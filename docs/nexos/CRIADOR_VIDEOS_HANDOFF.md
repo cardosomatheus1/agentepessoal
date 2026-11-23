@@ -91,7 +91,7 @@ Como funciona:
   - Prévia por cena usa o quadro do **fim** da cena (onde o texto já entrou), não o do começo.
   - `motor/credencial_voz.py`: a voz usa credencial curta própria; o render não depende da credencial do agente.
 - **Voz**: Amazon Nova 2 Sonic, voz Carolina (`motor/voz_sonic.mjs`). O texto antigo cita Polly; vale Sonic.
-- **Licenças**: músicas só CC0 (`motor/musica/licencas.json`), fontes só OFL (`motor/fontes`), filmagens geradas por nós.
+- **Licenças**: músicas só do banco do motor, com licença de uso comercial (Mixkit, `motor/musica/licencas.json`), fontes só OFL (`motor/fontes`), filmagens geradas por nós.
 
 ### 4.1 Crítico e ciclo de criação, como funcionam no agente desde 22/10
 

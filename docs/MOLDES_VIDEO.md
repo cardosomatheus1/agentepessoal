@@ -75,7 +75,7 @@ A tabela no fim deste arquivo sai dele.
 - Conversa encenada (molde conversa no celular) com selo de cena encenada, sem nome nem foto de pessoa real e sem o
   visual do WhatsApp.
 - Sem travessão nos textos (AR Board 13/10: "deixa com cara de IA"). Legendas sem emoji (decisão de 13/10).
-- Músicas só CC0 do banco; fontes só livres (OFL); filmagens geradas por nós (Wan 2.2 com o token do Matheus ou
+- Músicas só do banco do motor (Mixkit, licença comercial; o som é montado por `motor/som.py`); fontes só livres (OFL); filmagens geradas por nós (Wan 2.2 com o token do Matheus ou
   AWS Nova Reel), com uso comercial permitido.
 
 ## 4. Custo por post

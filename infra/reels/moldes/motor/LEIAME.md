@@ -61,7 +61,7 @@ conforme o estilo, o ajuste de tamanho do texto e a conferência.
 - **Com voz** (`voz: sim`): `F.falas` é a narração; a cena *i* dura a fala *i*; a última fala é a chamada e vira a
   cena final do motor. `montar` não devolve durações.
 - **Sem voz**: `montar` devolve `{duracoes: [s, s, …]}` (uma por cena, sem a final); o motor soma 3 s de cena final
-  e põe a música do banco (`esquema.musica`). Duração total dentro do catálogo.
+  e monta o som em `som.py` (23/11): a música do clima `esquema.musica` (faixa variando por peça, sob a narração com ducking, começando num compasso cheio), whoosh nas trocas de cena, brilho no fecho, voz tratada e -14 LUFS. Duração total dentro do catálogo.
 - `$m.ini(i)`, `$m.fim(i)`: início e fim da cena *i*. `$m.cena('#id', t, i[, j, {trans, x, y, push}])` mostra a cena
   durante *i…j* com a transição do estilo e devolve o progresso de entrada.
 

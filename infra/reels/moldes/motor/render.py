@@ -16,6 +16,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "motor"))
 from validar import palavras_novas, validar  # noqa: E402
+import som  # noqa: E402
 
 FPS = 30
 CACHE_VOZ = Path(os.environ.get("MOLDES_CACHE", Path.home() / ".cache" / "moldes")) / "voz"
@@ -214,20 +215,9 @@ def folha(imagens, destino, largura=270, por_linha=6):
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(filtros), "-map", "[o]", "-q:v", "3", str(destino)], check=True)
 
 
-def musica(ficha, esquema, marca):
-    pasta = RAIZ / "motor" / "musica"
-    lic = json.loads((pasta / "licencas.json").read_text()) if (pasta / "licencas.json").exists() else {}
-    nome = ficha.get("_musica") or marca.get("musica") or esquema.get("musica") or ("animada" if "animada" in lic else (sorted(lic) or [None])[0])
-    return (pasta / lic[nome]["arquivo"]) if nome in lic else None
-
-
-def misturar_musica(voz, mus, dur, saida, volume=0.14):
-    """ffmpeg command: the narration with the music low underneath (long narrated templates, `musica_sob_voz` in the
-    schema). The music loops if shorter than the video, fades in and out, and the mix lasts the whole video."""
-    return ["ffmpeg", "-v", "error", "-y", "-i", str(voz), "-stream_loop", "-1", "-i", str(mus), "-filter_complex",
-            f"[1:a]atrim=0:{dur:.3f},volume={volume},afade=t=in:d=1,afade=t=out:st={max(0, dur - 2):.3f}:d=2[m];"
-            f"[0:a]apad=whole_dur={dur:.3f}[v];[v][m]amix=inputs=2:duration=first:normalize=0[o]",
-            "-map", "[o]", "-t", f"{dur:.3f}", str(saida)]
+def nome_da_musica(ficha, esquema, marca):
+    """O clima (ou a faixa) da trilha: a ficha escolhe, senão a marca, senão o molde; som.py escolhe a faixa."""
+    return ficha.get("_musica") or marca.get("musica") or esquema.get("musica") or "animada"
 
 
 def juntar_falas(audios, destino):
@@ -327,20 +317,16 @@ def main():
             k = max(1, a.processos)
             jobs = [(str(pasta), script, formato, [(i, round(i / FPS, 4)) for i in range(j, n, k)], f"{tmp}/f{{:05d}}.jpg") for j in range(k)]
             with Pool(k) as pl: pl.map(_trabalho, jobs)
-            audio = None
-            if audios:
-                audio = juntar_falas(audios, f"{tmp}/voz.m4a")
-                m = musica(ficha, esquema, marca) if esquema.get("musica_sob_voz") else None
-                if m:
-                    subprocess.run(misturar_musica(audio, m, dur, f"{tmp}/voz_mus.m4a"), check=True)
-                    audio = f"{tmp}/voz_mus.m4a"
-            else:
-                m = musica(ficha, esquema, marca)
-                if m:
-                    audio = f"{tmp}/mus.m4a"
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(m), "-t", f"{dur:.3f}", "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.2):.3f}:d=1.2", audio], check=True)
+            # 23/11, Matheus: "a sonoplastia tem sido PÉSSIMA": música em todo vídeo (sob a narração também, com
+            # ducking), whoosh nas trocas de cena, voz tratada e loudness de Reels (som.py). Molde que não quer
+            # música sob a voz diz "musica_sob_voz": false.
+            voz_arq = juntar_falas(audios, f"{tmp}/voz.wav") if audios else None
+            nome = None if (voz_arq and esquema.get("musica_sob_voz") is False) else nome_da_musica(ficha, esquema, marca)
+            audio = f"{tmp}/audio.wav"
+            semente = som.semente_de(json.dumps(ficha, sort_keys=True, ensure_ascii=False))
+            rel["som"] = som.montar(voz_arq, nome, semente, info["DUR"], info["S"][1:info["N"]], audio)
             cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{tmp}/f%05d.jpg"]
-            if audio: cmd += ["-i", audio, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-shortest"]
+            cmd += ["-i", audio, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest"]  # já normalizado (som.py)
             cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", "-movflags", "+faststart", str(saida / "video.mp4")]
             subprocess.run(cmd, check=True)
         rel["video"] = str(saida / "video.mp4")
