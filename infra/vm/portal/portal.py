@@ -570,12 +570,12 @@ async def segundo_cerebro(request: web.Request) -> web.Response:
                                                              if k.lower() not in ("content-length", "transfer-encoding")})
 
 
-CONECTOR_URL = os.environ.get("CONECTOR_URL", "http://127.0.0.1:8660")
+CONECTOR_URL = os.environ.get("CONECTOR_URL", "http://127.0.0.1:8655")
 CONECTOR_CABECALHOS = ("content-type", "accept", "mcp-session-id", "mcp-protocol-version", "last-event-id")
 
 
 async def conector(request: web.Request) -> web.Response:
-    """Repassa /conector/... ao servidor MCP do Claude (127.0.0.1:8660), sem cookie nem outros cabeçalhos do navegador.
+    """Repassa /conector/... ao servidor MCP do Claude (127.0.0.1:8655), sem cookie nem outros cabeçalhos do navegador.
     O conector responde 404 a quem não tem o segredo; aqui não se decide nada."""
     import aiohttp
     corpo = await request.read()

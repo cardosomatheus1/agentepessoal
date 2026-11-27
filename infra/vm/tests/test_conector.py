@@ -156,6 +156,9 @@ checa(r["statusCode"] == 200 and "Set-Cookie" not in r["headers"] and r["headers
 portal = (RAIZ / "infra/vm/portal/portal.py").read_text(encoding="utf-8")
 checa('request.path.startswith("/conector/")' in portal and 'add_route("*", "/conector/{resto:.*}", conector)' in portal
       and '"cookie"' not in portal.split("CONECTOR_CABECALHOS =")[1].split("\n")[0], "o portal repassa /conector sem cookie")
+# 27/11: a 8660 era a do Hermes da convidada Ilia (convidado.sh usa de 8660 em diante): o conector ocupou e ela não subiu
+checa('"8655"' in (RAIZ / "infra/vm/hermes/conector/conector.py").read_text() and "8660" not in (RAIZ / "infra/vm/hermes/conector/subir.sh").read_text()
+      and "p=8660" in (RAIZ / "infra/vm/hermes/convidado.sh").read_text(), "a porta do conector fica fora da faixa dos convidados")
 sub = (RAIZ / "infra/vm/hermes/subir.sh").read_text(encoding="utf-8")
 checa('"$VIRADA" = 1 ] && [ -f "$AQUI/conector/subir.sh" ]' in sub, "o conector sobe com o Hermes, só na virada")
 cs = (RAIZ / "infra/vm/hermes/conector/subir.sh").read_text(encoding="utf-8")

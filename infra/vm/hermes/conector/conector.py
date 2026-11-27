@@ -3,14 +3,14 @@ remoto com o que ele escolheu liberar: consultar (Segundo Cérebro, agenda do In
 o Hermes, mexer no Instagram e mexer na prospecção.
 
 Como chega aqui: Claude → endereço fixo (Lambda na AWS, lambda_repasse.py) → túnel do portal → portal (/conector/...) →
-este servidor em 127.0.0.1:8660. A porta só existe dentro da VM.
+este servidor em 127.0.0.1:8655. A porta só existe dentro da VM.
 
 Segurança (decisão do Matheus: "endereço secreto"): todo pedido precisa do segredo no caminho
 (/conector/<segredo>/mcp), comparado em tempo constante; sem ele, 404 sem dizer nada. O segredo fica só na VM
 (/conector/segredo) e no cofre do Matheus (para ele colar nas configurações do Claude), nunca no chat nem no git.
 Toda mudança passa pelas funções dos helpers (as mesmas do operador), com AUTOR "operador: claude duet: <motivo>",
 que valida e registra no diário de cada um; nada edita dado vivo por fora delas.
-Executa: python3 conector.py (CONECTOR_PORTA, padrão 8660, só 127.0.0.1)."""
+Executa: python3 conector.py (CONECTOR_PORTA, padrão 8655, só 127.0.0.1)."""
 import asyncio
 import hmac
 import importlib.util
@@ -263,7 +263,7 @@ def main():
         streamable_http_path="/mcp", json_response=True, stateless_http=True,
         # o portal repassa com o Host do túnel; quem barra é o segredo do caminho
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
-    uvicorn.run(com_segredo(app, segredo), host="127.0.0.1", port=int(os.environ.get("CONECTOR_PORTA", "8660")),
+    uvicorn.run(com_segredo(app, segredo), host="127.0.0.1", port=int(os.environ.get("CONECTOR_PORTA", "8655")),
                 log_level="warning", proxy_headers=False)
 
 
