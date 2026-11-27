@@ -101,6 +101,9 @@ async def guarda(request: web.Request, handler):
     request["login"] = login_do_cookie(request.cookies.get(COOKIE, ""))
     if request.path in ("/entrar", "/saude"):
         return await handler(request)
+    if request.path.startswith("/conector/"):
+        # 27/11: o conector do Claude (hermes/conector): sem cookie; o próprio conector confere o segredo do caminho
+        return await handler(request)
     sem_login_com_link = (request.path == "/navegador" and request.query.get("t")) or (
         request.path == "/api/navegador" and request.method == "POST" and request.headers.get("X-Portal") == "1")
     if sem_login_com_link and not request["login"]:
@@ -567,6 +570,27 @@ async def segundo_cerebro(request: web.Request) -> web.Response:
                                                              if k.lower() not in ("content-length", "transfer-encoding")})
 
 
+CONECTOR_URL = os.environ.get("CONECTOR_URL", "http://127.0.0.1:8660")
+CONECTOR_CABECALHOS = ("content-type", "accept", "mcp-session-id", "mcp-protocol-version", "last-event-id")
+
+
+async def conector(request: web.Request) -> web.Response:
+    """Repassa /conector/... ao servidor MCP do Claude (127.0.0.1:8660), sem cookie nem outros cabeçalhos do navegador.
+    O conector responde 404 a quem não tem o segredo; aqui não se decide nada."""
+    import aiohttp
+    corpo = await request.read()
+    cab = {k: v for k, v in request.headers.items() if k.lower() in CONECTOR_CABECALHOS}
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=150)) as s:
+            async with s.request(request.method, CONECTOR_URL + request.path_qs, data=corpo or None, headers=cab) as r:
+                dados = await r.read()
+                sai = {k: v for k, v in r.headers.items() if k.lower() in ("content-type", "mcp-session-id")}
+                return web.Response(status=r.status, body=dados, headers={**sai, "Cache-Control": "no-store",
+                                                                           "Referrer-Policy": "no-referrer"})
+    except aiohttp.ClientError:
+        return web.Response(status=503, text="conector fora do ar")
+
+
 async def saude(request: web.Request) -> web.Response:
     return web.json_response({"ok": True})
 
@@ -577,6 +601,7 @@ def app() -> web.Application:
     a.router.add_route("*", "/entrar", entrar)
     a.router.add_get("/sair", sair)
     a.router.add_get("/saude", saude)
+    a.router.add_route("*", "/conector/{resto:.*}", conector)
     a.router.add_get("/", inicio)
     a.router.add_get("/{rota:painel|tarefas|cofre}", pagina)
     a.router.add_post("/plugins/painel/painel", api_painel)

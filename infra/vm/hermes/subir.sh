@@ -189,6 +189,10 @@ RESPOSTA=$(curl -sS -m 120 http://127.0.0.1:8642/v1/chat/completions -H "Authori
 if echo "$RESPOSTA" | grep -qi "PONTE OK"; then
   [ -f "$AQUI/../portal/subir.sh" ] && { PORTAL_VIRADA="$VIRADA" bash "$AQUI/../portal/subir.sh" "$IMAGEM" | grep "^PORTAL_OK" \
     || { echo "HERMES_SEM_PORTAL: o portal não subiu"; exit 1; }; }
+  # 27/11: o conector do Claude (Claude Duet), atrás do portal; só na virada (ele muda dados pelos helpers)
+  if [ "$VIRADA" = 1 ] && [ -f "$AQUI/conector/subir.sh" ]; then
+    bash "$AQUI/conector/subir.sh" "$IMAGEM" | grep "^CONECTOR_OK" || { echo "HERMES_SEM_CONECTOR"; exit 1; }
+  fi
   # Virada: um Hermes por convidado (memória, conversas, rotinas e navegador só dele); fora dela, nenhum
   for login in $(python3 -c "import importlib.util as u;s=u.spec_from_file_location('c','/opt/a0/usr/plugins/login_usuarios/helpers/convidados.py');m=u.module_from_spec(s);s.loader.exec_module(m);print(' '.join(sorted(m.CONVIDADOS)))"); do
     if [ "$VIRADA" = 1 ]; then
