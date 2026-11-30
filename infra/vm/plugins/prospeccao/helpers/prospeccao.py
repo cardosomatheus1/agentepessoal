@@ -770,9 +770,9 @@ SCRIPT_DIRECT = """(async () => {
     el.click(); await dormir(1800); return true;
   };
   const out = {principal: await ler()};
-  out.geral = await aba(/^(General|Geral)$/) ? await ler() : {erro: 'aba Geral não encontrada', linhas: []};
-  out.pedidos = await aba(/^(Requests|Solicita[cç][oõ]es)( \\(\\d+\\))?$/) ? await ler() : {erro: 'aba Solicitações não encontrada', linhas: []};
-  await aba(/^(Primary|Principal)$/);
+  out.geral = await aba(/^(General|Geral)( \\(\\d+\\))?$/) ? await ler() : {erro: 'aba Geral não encontrada', linhas: []};
+  out.pedidos = await aba(/^(Requests?|Solicita[cç][oõ]es)( \\(\\d+\\))?$/) ? await ler() : {erro: 'aba Solicitações não encontrada', linhas: []};
+  await aba(/^(Primary|Principal)( \\(\\d+\\))?$/);
   return JSON.stringify(out);
 })()"""
 

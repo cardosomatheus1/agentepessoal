@@ -3260,6 +3260,21 @@ class Suite:
         self.em(self.hora(10, dias=1))
         eq([l["handle"] for l in p.devidos(LOGIN)["dm_abertura"]], ["dia1"], "quem interagiu: no dia seguinte; o outro, em 2 dias")
 
+    def t_direct_em_ingles(self):
+        """30/11, Luffy: "a tela do Instagram agora aparece em inglês, com a aba 'Request (1)' no lugar de 'Solicitações'.
+        A ferramenta procura pelo nome em português e falha." As três abas, nas duas línguas, com ou sem contador."""
+        import re as _re
+        rx = {nome: _re.compile(m.replace("\\\\", "\\")) for nome, m in
+              zip(("geral", "pedidos", "principal"), _re.findall(r"aba\(/(\^.*?\$)/\)", self.p.SCRIPT_DIRECT))}
+        ok(set(rx) == {"geral", "pedidos", "principal"}, f"as três abas no script: {rx}")
+        for texto in ("Request (1)", "Requests", "Requests (12)", "Solicitações", "Solicitações (3)", "Solicitacoes"):
+            ok(rx["pedidos"].match(texto), f"aba de pedidos: {texto!r}")
+        for texto in ("General", "Geral", "General (2)"):
+            ok(rx["geral"].match(texto), f"aba geral: {texto!r}")
+        for texto in ("Primary", "Principal", "Primary (5)"):
+            ok(rx["principal"].match(texto), f"aba principal: {texto!r}")
+        ok(not rx["pedidos"].match("Request a feature") and not rx["geral"].match("Generalidades"), "nada além das abas")
+
     def t_painel(self):
         """/painel (12/10 review §7 item 11): funnel by who reached each stage, stock, the week and today."""
         p = self.p
