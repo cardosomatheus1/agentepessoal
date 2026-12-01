@@ -3275,8 +3275,8 @@ class Suite:
             ok(rx["principal"].match(texto), f"aba principal: {texto!r}")
         ok(not rx["pedidos"].match("Request a feature") and not rx["geral"].match("Generalidades"), "nada além das abas")
         # 01/12: logo depois de abrir a caixa a lista vinha vazia; o script espera as conversas aparecerem
-        ok("i < 25 && ![...lista.querySelectorAll('[role=\"button\"]')].some(b => (b.innerText || '').includes('·'))" in self.p.SCRIPT_DIRECT,
-           "o script espera as conversas da lista, não só a moldura")
+        ok("i < 25 && !comConversa(lista)" in self.p.SCRIPT_DIRECT and "lista = document.querySelector('[aria-label=\"Thread list\"]') || lista" in self.p.SCRIPT_DIRECT,
+           "o script espera as conversas da lista (procurando a lista de novo: ela é trocada ao carregar)")
 
     def t_painel(self):
         """/painel (12/10 review §7 item 11): funnel by who reached each stage, stock, the week and today."""

@@ -747,7 +747,9 @@ SCRIPT_DIRECT = """(async () => {
     if (!lista) return {erro: 'lista de conversas não apareceu', linhas: []};
     // 01/12: a moldura da lista aparece antes das conversas; logo depois de abrir a caixa a leitura voltava vazia
     // ("0 conversas") e a rodada não liberava nada. Espera as conversas (até 10 s; caixa vazia de verdade passa).
-    for (let i = 0; i < 25 && ![...lista.querySelectorAll('[role="button"]')].some(b => (b.innerText || '').includes('·')); i++) await dormir(400);
+    // A lista é trocada por outra quando carrega: procura de novo a cada volta (guardar a primeira esperava numa vazia).
+    const comConversa = (l) => !!l && [...l.querySelectorAll('[role="button"]')].some(b => (b.innerText || '').includes('·'));
+    for (let i = 0; i < 25 && !comConversa(lista); i++) { await dormir(400); lista = document.querySelector('[aria-label="Thread list"]') || lista; }
     await dormir(800);
     const rolador = [...lista.querySelectorAll('div')].find(d => d.scrollHeight > d.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(d).overflowY)) || lista;
     const vistas = new Map();
