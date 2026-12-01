@@ -745,6 +745,9 @@ SCRIPT_DIRECT = """(async () => {
     let lista = null;
     for (let i = 0; i < 8 && !lista; i++) { lista = document.querySelector('[aria-label="Thread list"]'); if (!lista) await dormir(400); }
     if (!lista) return {erro: 'lista de conversas não apareceu', linhas: []};
+    // 01/12: a moldura da lista aparece antes das conversas; logo depois de abrir a caixa a leitura voltava vazia
+    // ("0 conversas") e a rodada não liberava nada. Espera as conversas (até 10 s; caixa vazia de verdade passa).
+    for (let i = 0; i < 25 && ![...lista.querySelectorAll('[role="button"]')].some(b => (b.innerText || '').includes('·')); i++) await dormir(400);
     await dormir(800);
     const rolador = [...lista.querySelectorAll('div')].find(d => d.scrollHeight > d.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(d).overflowY)) || lista;
     const vistas = new Map();
@@ -2679,6 +2682,13 @@ def _commercial_permit(lead, login="matheus"):
         return False, str(exc)
 
 
+def erp_bloqueou(motivo: str) -> bool:
+    """The ERP's final answer about the lead (a partner reserved it, it is a client, or it asked not to be contacted), as
+    opposed to not being able to ask it (coordenacao.CoordenacaoIndisponivel) or a refused claim."""
+    m = str(motivo or "").lower()
+    return any(t in m for t in ("reservad", "já cliente", "ja cliente", "não contato", "nao contato"))
+
+
 RESERVA = 20 * 60  # an action handed out to a round is that round's; with no result in this time it becomes "incerta"
 
 
@@ -2761,6 +2771,13 @@ def proxima(login: str, conta_ativa: str = "", repor: bool = True, quem: str = "
         allowed, commercial_reason = _commercial_permit(lead, login)
         if not allowed:
             # Already-approved work is rechecked here, immediately before the browser sees it.
+            if erp_bloqueou(commercial_reason):
+                # 01/12: the ERP says this lead is a partner's, a client or asked not to be contacted: that is final
+                # for this action. Before, the round stopped here and the same lead stayed first in every round, so
+                # nothing went out from 17/11 to 01/12 (92 approved first messages waiting). Cancel it and go on.
+                _mudar(d, a, "cancelada", f"ERP: {commercial_reason}")
+                continue
+            # the ERP could not be asked (down, not configured): nothing goes out without its answer
             salvar(login, d)
             return None, commercial_reason
         a["em_execucao"], a["reservada_por"] = agora(), quem

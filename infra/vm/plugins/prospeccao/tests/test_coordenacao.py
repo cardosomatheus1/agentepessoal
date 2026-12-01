@@ -38,8 +38,45 @@ class CoordinationTests(unittest.TestCase):
    p.salvar('teste_boundary',d)
    p._commercial_permit=lambda lead, login="matheus":(False,'reservado por parceiro')
    action,reason=p.proxima('teste_boundary','raiz.connect',repor=False)
-   self.assertIsNone(action);self.assertIn('reservado',reason)
-   self.assertFalse(p.carregar('teste_boundary')['acoes'][0].get('em_execucao'))
+   self.assertIsNone(action)
+   acao=p.carregar('teste_boundary')['acoes'][0]
+   self.assertFalse(acao.get('em_execucao'))
+   # 01/12: o bloqueio do ERP é definitivo para essa ação: ela sai da fila (antes travava a fila inteira)
+   self.assertEqual(acao['estado'],'cancelada')
+ def test_blocked_lead_does_not_jam_the_queue(self):
+  # 01/12: o primeiro lead da fila estava reservado no ERP e a rodada parava nele: nada saiu de 17/11 a 01/12
+  import tempfile
+  from datetime import datetime
+  p=load('prospecting_queue',ROOT/'helpers/prospeccao.py')
+  with tempfile.TemporaryDirectory() as tmp:
+   p.PASTA=Path(tmp);p.agora=lambda:datetime(2026,11,9,16,tzinfo=p._tz()).timestamp()
+   p.definir_conta('teste_fila','raiz.connect')
+   d=p.carregar('teste_fila');d['config']['exigir_conferencia']=False;d['config']['executar_em_teste']=True
+   outro={**self.lead,'id':'test02','handle':'outrapadaria'}
+   d['leads']=[{**self.lead,'historico':[],'criado':p.agora()},{**outro,'historico':[],'criado':p.agora()}]
+   d['acoes']=[{'id':'a1','lead_id':'test01','tipo':'dm_abertura','estado':'aprovada','decidida':0,'texto':'um'},
+               {'id':'a2','lead_id':'test02','tipo':'dm_abertura','estado':'aprovada','decidida':1,'texto':'dois'}]
+   p.salvar('teste_fila',d)
+   p._commercial_permit=lambda lead, login="matheus":(False,'lead reservado, já cliente ou com pedido de não contato no ERP') if lead['id']=='test01' else (True,'')
+   action,reason=p.proxima('teste_fila','raiz.connect',repor=False)
+   self.assertEqual(action['id'],'a2')
+   acoes={a['id']:a for a in p.carregar('teste_fila')['acoes']}
+   self.assertEqual(acoes['a1']['estado'],'cancelada');self.assertIn('ERP',acoes['a1'].get('motivo','') or str(p.eventos('teste_fila',5)))
+ def test_erp_down_stops_the_round_and_keeps_the_action(self):
+  import tempfile
+  from datetime import datetime
+  p=load('prospecting_down',ROOT/'helpers/prospeccao.py')
+  with tempfile.TemporaryDirectory() as tmp:
+   p.PASTA=Path(tmp);p.agora=lambda:datetime(2026,11,9,16,tzinfo=p._tz()).timestamp()
+   p.definir_conta('teste_fora','raiz.connect')
+   d=p.carregar('teste_fora');d['config']['exigir_conferencia']=False;d['config']['executar_em_teste']=True
+   d['leads']=[{**self.lead,'historico':[],'criado':p.agora()}]
+   d['acoes']=[{'id':'a1','lead_id':'test01','tipo':'dm_abertura','estado':'aprovada','decidida':0,'texto':'um'}]
+   p.salvar('teste_fora',d)
+   p._commercial_permit=lambda lead, login="matheus":(False,'não foi possível conferir a reserva no ERP; aguarde')
+   action,reason=p.proxima('teste_fora','raiz.connect',repor=False)
+   self.assertIsNone(action);self.assertIn('aguarde',reason)
+   self.assertEqual(p.carregar('teste_fora')['acoes'][0]['estado'],'aprovada')
  def test_guest_never_inherits_global_raiz_credentials(self):
   with patch.dict(os.environ,{'RAIZ_CRM_URL':'https://api.raizconnect.com.br','PROSPECTING_BRIDGE_TOKEN':'fictitious-global-key-'*3}), patch.object(c,'_cofre_values',return_value={}), patch.object(c,'_pedir') as request:
    for login in ['convidado','teste_convidado']:
