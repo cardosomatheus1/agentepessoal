@@ -779,6 +779,10 @@ class Suite:
         # 02/12, Matheus: "toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de funcionalidades
         # novas ... precisa mostrar cada funcionalidade que o sistema faz"; "foco nas proximas semanas só em funcionalidades"
         c, s, chamadas = self._semana(reprovar=(), funcionalidades=True)
+        # 02/12, Matheus: "essas mudanças devem ser regras fixas": the focus ships on and every reader is told it is fixed
+        fonte = (RAIZ / "helpers" / "semana.py").read_text(encoding="utf-8")
+        ok("\nFOCO_FUNCIONALIDADES = True\n" in fonte, "o foco em funcionalidades sai ligado no código")
+        ok("regra fixa" in s.REGRAS_COMUNS, "as regras dizem que o foco em funcionalidades é fixo, não campanha")
         cat = s.funcionalidades()
         ok(len(cat) >= 60 and all(x.get("nome") and x.get("o_que_faz") and x.get("dor") and x.get("grupo") in ("custo", "gestao")
                                   for x in cat.values()), "o catálogo tem cada funcionalidade com nome, o que faz, a dor e o grupo")

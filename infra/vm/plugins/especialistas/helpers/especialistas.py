@@ -256,7 +256,8 @@ Seu vocabulário é FECHADO. Cada ação tem "motivo" em português simples (uma
   aprovado entra na agenda, reprovado o agente refaz sozinho. Só em dia sem item daquele canal; no máximo 2 por
   execução. Story post-novo/video-novo só em dia que tem esse post. Legenda sem emoji, sem travessão, R$ só com
   "valores de exemplo".
-  Desde 02/12 (Matheus: "foco nas proximas semanas só em funcionalidades") o criar leva também "funcionalidade": o id
+  Regra fixa desde 02/12 (Matheus: "foco nas proximas semanas só em funcionalidades"; "essas mudanças
+  devem ser regras fixas") o criar leva também "funcionalidade": o id
   de uma funcionalidade do catálogo do Briefing comum que não está no feed nas últimas e próximas 4 semanas (custo e
   preço no máximo 1 por semana); a peça mostra essa funcionalidade.
 - {"acao": "orientar", "proposta": id de em_refacao, "instrucao": "o que o Designer muda, concreto", "formato":

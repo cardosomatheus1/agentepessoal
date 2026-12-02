@@ -100,6 +100,8 @@ checa("nunca política, religião, tragédia" in pd and "não manda mensagem a n
 checa("`sem_post`" in fechamento and "não cobre nem avisa" in fechamento, "Iq73JPEP: o dia sem post não vai ao gestor")
 checa("`sem_post`" in pd and "Consciência Negra" in pd, "Hy9dAsTo: nunca aciona o gestor para o dia sem post")
 checa("SEM NOVIDADE: nada a criar" in semana_posts, "4qfNuwRX: semana cheia fica registrada como nada a criar, não só SEM NOVIDADE")
+checa("REGRA FIXA: FUNCIONALIDADES" in semana_posts and "acao \"funcionalidades\"" in semana_posts and "PRÓXIMAS SEMANAS" not in semana_posts,
+      "4qfNuwRX: uma funcionalidade por peça é regra fixa (Matheus, 02/12), não campanha de algumas semanas")
 checa('`conteudo` acao "cobrir"' in fechamento and "sessão do Claude que cuida" not in fechamento
       and "pedir o post" not in fechamento, "Iq73JPEP: dia sem post vai ao gestor, não ao Matheus nem à sessão do Claude")
 ap = (H / "rotinas_aplicar.py").read_text()

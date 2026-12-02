@@ -82,7 +82,8 @@ SEMANAS_COM_HUMOR = 2  # with 2 or more feed slots free, at least one proposal m
 
 # 02/12, Matheus: "toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de funcionalidades novas
 # ... precisa mostrar cada funcionalidade que o sistema faz, precisa mudar totalmente esse cronograma" e "vamo dar um foco
-# nas proximas semanas só em funcionalidades". Cada peça do feed mostra UMA funcionalidade real do catálogo
+# nas proximas semanas só em funcionalidades"; e logo depois: "essas mudanças devem ser regras fixas". É regra fixa,
+# não campanha: não desligue. Cada peça do feed mostra UMA funcionalidade real do catálogo
 # (funcionalidades.json: tirado do código do ERP, com as telas capturadas da conta de demonstração); a mesma não volta ao
 # feed em JANELA_FUNCIONALIDADE dias, e custo/preço (grupo "custo") entra no máximo CUSTO_POR_SEMANA vez por semana.
 FOCO_FUNCIONALIDADES = True
@@ -540,7 +541,7 @@ REGRAS_COMUNS = (
     "Regras que valem para quem cria, para o Crítico e para o Gestor (as mesmas para os três):\n"
     "- FOCO (Matheus, 02/12: \"toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de "
     "funcionalidades novas ... precisa mostrar cada funcionalidade\"; \"foco nas proximas semanas só em "
-    "funcionalidades\"): cada peça mostra UMA funcionalidade do catálogo abaixo (o campo \"funcionalidade\" com o id), "
+    "funcionalidades\"; \"essas mudanças devem ser regras fixas\"; regra fixa, não campanha): cada peça mostra UMA funcionalidade do catálogo abaixo (o campo \"funcionalidade\" com o id), "
     "a dor do dono que ela resolve e como ela funciona na tela de verdade. Nenhuma funcionalidade se repete na semana, e "
     "a do feed só volta depois de 4 semanas; custo e preço (ficha técnica, CMV, simulação, preço sugerido, Lucro na "
     "Mão) no máximo 1 vez por semana. Mostre a variedade: compras e fornecedores, nota de compra virando estoque, "
