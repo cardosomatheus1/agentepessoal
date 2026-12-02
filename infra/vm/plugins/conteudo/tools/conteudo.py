@@ -80,6 +80,9 @@ class Conteudo(Tool):
                             str(kwargs.get("fonte") or ""), str(kwargs.get("tipo") or "evento"))
         elif acao == "calendario":  # 19/11: as datas e os assuntos do momento que o briefing vai mostrar
             r = {"calendario": await rodar(None, _semana().calendario_texto) or "(nada nos próximos dias)"}
+        elif acao == "funcionalidades":  # 02/12: o catálogo do que o sistema faz (o foco das peças), com telas e uso recente
+            r = {"funcionalidades": await rodar(None, lambda: _semana().funcionalidades_texto(
+                str(kwargs.get("data") or "") or __import__("datetime").date.today().isoformat()))}
         elif acao == "briefing":  # 11/11: the one text the creator, the Crítico and the Gestor read
             r = {"briefing": await rodar(None, _semana().briefing_comum)}
         elif acao == "semana":

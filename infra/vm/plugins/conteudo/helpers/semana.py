@@ -65,17 +65,133 @@ REGRAS = ("A Raiz Connect é sistema de gestão para food service, com pedidos d
           "sempre no tema escuro e inteira, com o menu; para mostrar o sistema, vídeo com zoom e movimento. "
           "Fala com o dono do negócio que produz e vende comida, nunca com o consumidor; sem jargão; número sempre "
           "como \"valores de exemplo\"; legenda sem emoji e sem travessão; nunca \"aumente seu lucro\"; oferta: "
-          "Lucro na Mão em 30 Dias.")
+          "Lucro na Mão em 30 Dias. Desde 02/12 cada peça mostra uma funcionalidade do sistema (o campo \"funcionalidade\" "
+          "do briefing): o que ela faz, a dor que resolve e a tela real dela; não vire a peça para custo e preço.")
 # 05/11, Matheus: "é bom pelo menos 1 por semana com tom de humor". Formato que viraliza (POV da @trinta.app com As
 # Branquelas): a dor séria do dono dita como piada de identificação, com referência da cultura pop.
-HUMOR = ("POST DE HUMOR (Matheus, 05/11): a dor séria do dono de comida (não saber o custo do prato, estoque sumindo, "
-         "fim do mês sem saber o lucro) dita como piada de identificação, com uma referência da cultura pop que todo "
+HUMOR = ("POST DE HUMOR (Matheus, 05/11): a dor séria do dono de comida que a funcionalidade da peça resolve (02/12: "
+         "nada de custo do prato toda semana; ex.: fornecedor que some no dia da entrega, motoboy perdido, WhatsApp "
+         "lotado na sexta, maquininha cobrando taxa a mais, nota fiscal rejeitada, comanda esquecida aberta) dita como "
+         "piada de identificação, com uma referência da cultura pop que todo "
          "brasileiro reconhece em 1 segundo (novela, filme, Chaves, Nazaré fazendo conta, Seu Madruga, Faustão "
-         "\"errou\", BBB). Formato POV: o celular com o caderno no chute e o meme por cima, a legenda \"POV: eu "
+         "\"errou\", BBB). Formato POV: o celular com a bagunça de antes (caderno, WhatsApp ou notificações) e o meme por cima, a legenda \"POV: eu "
          "tentando ...\" e a virada para a tela da Raiz com \"a Raiz já sabe\". O meme vai DENTRO do vídeo (Matheus, "
          "05/11: \"Falei p ter o meme\"); julgue o vídeo pelos quadros. Humor leve, nunca debochando do cliente. As "
          "outras regras valem igual.")
 SEMANAS_COM_HUMOR = 2  # with 2 or more feed slots free, at least one proposal must have "tom": "humor"
+
+# 02/12, Matheus: "toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de funcionalidades novas
+# ... precisa mostrar cada funcionalidade que o sistema faz, precisa mudar totalmente esse cronograma" e "vamo dar um foco
+# nas proximas semanas só em funcionalidades". Cada peça do feed mostra UMA funcionalidade real do catálogo
+# (funcionalidades.json: tirado do código do ERP, com as telas capturadas da conta de demonstração); a mesma não volta ao
+# feed em JANELA_FUNCIONALIDADE dias, e custo/preço (grupo "custo") entra no máximo CUSTO_POR_SEMANA vez por semana.
+FOCO_FUNCIONALIDADES = True
+JANELA_FUNCIONALIDADE = 28
+CUSTO_POR_SEMANA = 1
+ARQ_FUNCIONALIDADES = Path(__file__).resolve().parents[1] / "funcionalidades.json"
+_CATALOGO: dict = {}
+
+
+def funcionalidades() -> dict:
+    """{id: funcionalidade} do catálogo (relido quando o arquivo muda)."""
+    try:
+        marca = ARQ_FUNCIONALIDADES.stat().st_mtime
+    except OSError:
+        return {}
+    if _CATALOGO.get("marca") != marca:
+        lista = json.loads(ARQ_FUNCIONALIDADES.read_text(encoding="utf-8"))
+        _CATALOGO.update(marca=marca, itens={x["id"]: x for x in lista if isinstance(x, dict) and x.get("id")})
+    return _CATALOGO["itens"]
+
+
+def funcionalidade(fid) -> dict | None:
+    return funcionalidades().get(str(fid or "").strip())
+
+
+def funcionalidades_recentes(dia: str, fora="", irmaos=()) -> dict:
+    """{id: dia} das funcionalidades que o feed mostrou ou vai mostrar a menos de JANELA_FUNCIONALIDADE dias de `dia`."""
+    try:
+        base = dt.date.fromisoformat(str(dia)[:10])
+    except ValueError:
+        return {}
+    saida = {}
+    for v in feed_vizinho(fora, irmaos):
+        fid = v.get("funcionalidade")
+        try:
+            outro = dt.date.fromisoformat(str(v.get("data"))[:10])
+        except ValueError:
+            continue
+        if fid and abs((outro - base).days) < JANELA_FUNCIONALIDADE:
+            saida.setdefault(fid, str(outro))
+    return saida
+
+
+def _sem_funcionalidade(rotulo: str, fid) -> str:
+    if not str(fid or "").strip():
+        return (f"{rotulo}: diga qual funcionalidade do sistema a peça mostra (\"funcionalidade\": um id do catálogo do "
+                "briefing; Matheus, 02/12: foco só em funcionalidades)")
+    return "" if funcionalidade(fid) else f"{rotulo}: funcionalidade {fid!r} não existe no catálogo (use um id da lista)"
+
+
+def conferir_funcionalidades(feed: list, stories: list, fora: str = "") -> str:
+    """'' ou o primeiro erro: cada post do feed e cada story (menos os que só chamam o post ou a oferta) mostra uma
+    funcionalidade do catálogo; nenhuma se repete na semana; o feed não repete uma funcionalidade dos últimos e próximos
+    JANELA_FUNCIONALIDADE dias; custo e preço no máximo CUSTO_POR_SEMANA vez."""
+    if not FOCO_FUNCIONALIDADES:
+        return ""
+    usadas, custo = {}, 0
+    for dia, x in feed:
+        rotulo = f"post de {_rotulo_dia(dia)} (\"{_texto(x.get('titulo'), 50)}\")"
+        fid = str(x.get("funcionalidade") or "").strip()
+        erro = _sem_funcionalidade(rotulo, fid)
+        if erro:
+            return erro
+        if fid in usadas:
+            return f"{rotulo}: a funcionalidade {fid} já é de {usadas[fid]} nesta semana; cada peça mostra outra"
+        antes = funcionalidades_recentes(dia, fora).get(fid)
+        if antes:
+            return (f"{rotulo}: a funcionalidade {fid} já está no feed em {_rotulo_dia(antes)}; ela só volta depois de "
+                    f"{JANELA_FUNCIONALIDADE} dias. Escolha uma que ainda não apareceu")
+        usadas[fid] = rotulo
+    for dia, x in stories:
+        if str(x.get("layout") or "") in SEM_REFERENCIA:
+            continue
+        rotulo = f"story de {_rotulo_dia(dia)}"
+        fid = str(x.get("funcionalidade") or "").strip()
+        erro = _sem_funcionalidade(rotulo, fid)
+        if erro:
+            return erro
+        if fid in usadas:
+            return f"{rotulo}: a funcionalidade {fid} já é de {usadas[fid]} nesta semana; cada peça mostra outra"
+        usadas[fid] = rotulo
+    for fid in usadas:
+        custo += (funcionalidade(fid) or {}).get("grupo") == "custo"
+    if custo > CUSTO_POR_SEMANA:
+        nomes = ", ".join(f for f in usadas if (funcionalidade(f) or {}).get("grupo") == "custo")
+        return (f"custo e preço no máximo {CUSTO_POR_SEMANA} vez por semana (Matheus, 02/12: \"toda hora mesmo video "
+                f"falando de custo, de calcular preço\"); vieram {custo}: {nomes}. Troque por outras funcionalidades")
+    return ""
+
+
+def funcionalidades_texto(dia: str = "", fora="", completo: bool = True) -> str:
+    """O catálogo: o que cada uma faz, a dor, como mostrar, as telas e as que já estão no feed (completo=False: só id,
+    nome e grupo, para o briefing comum, que vai em toda chamada do Designer e do Crítico)."""
+    itens = funcionalidades()
+    if not itens:
+        return ""
+    recentes = funcionalidades_recentes(dia, fora) if dia else {}
+    linhas = []
+    if not completo:  # só os ids, e as que não podem voltar ao feed agora: o briefing comum tem teto
+        livres = [x["id"] + ("*" if x.get("grupo") == "custo" else "") for x in itens.values() if x["id"] not in recentes]
+        return ", ".join(livres) + (f"\n(já no feed, não repetir: {', '.join(sorted(recentes))})" if recentes else "") + \
+            "\n(* = custo e preço, no máximo 1 por semana)"
+    for x in itens.values():
+        usada = f" [no feed em {recentes[x['id']]}: não use no feed]" if x["id"] in recentes else ""
+        telas = ", ".join(x.get("telas") or []) or "sem tela (sem vídeo de tela)"
+        grupo = 'custo e preço' if x.get('grupo') == 'custo' else 'gestão'
+        linhas.append(f"- {x['id']} ({x['nome']}; {grupo}){usada}" + (
+            f": {x['o_que_faz']} Dor: {x['dor']} Como mostrar: {x.get('como_mostrar', '')} Telas: {telas}" if completo else ""))
+    return "\n".join(linhas)
 
 _C: dict = {}
 
@@ -420,24 +536,33 @@ CONCORRENTES = (Path(__file__).resolve().parents[2] / "concorrentes" / "helpers"
 SEM_REFERENCIA = ("post-novo", "video-novo", "oferta")  # stories that only point at the day's post or at the offer
 REGRAS_COMUNS = (
     "Regras que valem para quem cria, para o Crítico e para o Gestor (as mesmas para os três):\n"
+    "- FOCO (Matheus, 02/12: \"toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de "
+    "funcionalidades novas ... precisa mostrar cada funcionalidade\"; \"foco nas proximas semanas só em "
+    "funcionalidades\"): cada peça mostra UMA funcionalidade do catálogo abaixo (o campo \"funcionalidade\" com o id), "
+    "a dor do dono que ela resolve e como ela funciona na tela de verdade. Nenhuma funcionalidade se repete na semana, e "
+    "a do feed só volta depois de 4 semanas; custo e preço (ficha técnica, CMV, simulação, preço sugerido, Lucro na "
+    "Mão) no máximo 1 vez por semana. Mostre a variedade: compras e fornecedores, nota de compra virando estoque, "
+    "estoque e validade, cozinha e salão, delivery e apps, WhatsApp, financeiro e banco, nota fiscal, a Fernanda (a IA "
+    "dentro do sistema) e os avisos automáticos do sininho.\n"
     "- Para quem: o dono do negócio que produz e vende comida (pizzaria, hamburgueria, lanchonete, restaurante, "
     "marmitaria, confeitaria), nunca o consumidor. Linguagem dele, sem jargão; sigla (CMV, DRE, curva ABC) só explicada.\n"
     "- Texto público: sem emoji, sem travessão, R$ só com \"valores de exemplo\", nunca \"aumente seu lucro\" nem promessa "
     "de resultado, nunca \"salve\" em story, nada de nome de cliente real nem depoimento inventado. A 99Food pode ser "
     "citada como integração. Oferta: Lucro na Mão em 30 Dias (link na bio).\n"
-    "- Telas do sistema: só as telas reais conhecidas, escuras e inteiras, com o menu. Não existe tela de comanda, de "
-    "divisão de conta, de cardápio digital nem de estoque: ideia que depende delas não se faz.\n"
+    "- Telas do sistema: só as telas reais da lista de cada funcionalidade (escuras e inteiras, com o menu, da "
+    "empresa de exemplo). O que a peça diz da tela tem de aparecer nela.\n"
     "- Só se afirma o que se sabe: regra de app de terceiro (prazo de repasse, estorno, comissão de verdade do iFood ou "
     "da 99) não é fato da Raiz; ou entra como conta de exemplo (\"numa comissão de 25%, valores de exemplo\") ou como "
-    "\"confira no contrato do seu app\", nunca como regra. E o que a Raiz faz é só o que está no Cérebro (pedido do "
-    "iFood e da 99 entrando sozinho, custo e sobra de cada produto, CMV, DRE, curva ABC, cozinha): ideia que precisa "
-    "de um recurso que ele não confirma (\"o repasse aparece como conta a receber\") não se faz.\n"
+    "\"confira no contrato do seu app\", nunca como regra. E o que a Raiz faz é só o que está no catálogo de "
+    "funcionalidades (tirado do código do sistema): ideia que precisa de um recurso que o catálogo não diz (\"o "
+    "repasse aparece como conta a receber\") não se faz, e o que a funcionalidade faz é dito como o catálogo diz.\n"
     "- Variedade no story: o layout e o visual não se repetem em dias seguidos, e em 7 dias nenhum layout aparece mais "
     f"de {MAX_LAYOUT} vezes. Quem cria escolhe o layout pelo assunto, não pelo dia da semana.\n"
     "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias; título em lista numerada "
     "(\"3 sinais\", \"3 passos\") ou capa com contagem (\"3 erros que custam caro\") só um a cada 14 dias; o título não "
-    "começa como o de um post recente. Vídeo não é só "
-    "passeio pelas telas: no máximo um vídeo de telas a cada 14 dias.\n"
+    "começa como o de um post recente. Vídeo mostra a funcionalidade funcionando: a dor em "
+    "uma cena e depois a tela real dela (molde lanca-app no computador ou demonstracao no celular, alternando), com a "
+    "fala dizendo o que a tela mostra; o molde de vídeo não repete o do Reel anterior.\n"
     "- Concreto e plausível: o conteúdo da peça se apoia em número ou exemplo concreto (o produto, a quantidade, a "
     "conta), não em frase que serve para qualquer negócio; a capa, a chamada para comentar e o fecho, que são fixos do "
     "molde, não precisam de número. Valores de exemplo do tamanho de um pequeno "
@@ -527,7 +652,8 @@ def feed_vizinho(fora="", irmaos=()) -> list[dict]:
             continue
         titulo = (i.get("origem") or {}).get("titulo") or (i.get("ficha") or {}).get("titulo") or ""
         saida.append({"data": str(i.get("data")), "titulo": _texto(titulo, 120), "molde": _molde_do_item(i, semanas),
-                      "tipo": i.get("tipo"), "id": i.get("id")})
+                      "tipo": i.get("tipo"), "id": i.get("id"),
+                      "funcionalidade": (i.get("origem") or {}).get("funcionalidade") or ""})
         vistos.add(i.get("id"))
     for p in [x for _, x in _abertas()] + list(irmaos or []):
         if p.get("formato_pedido") == "STORY" or p.get("id") in vistos or p.get("id") in _foras(fora):
@@ -535,7 +661,8 @@ def feed_vizinho(fora="", irmaos=()) -> list[dict]:
         vistos.add(p.get("id"))
         spec = p.get("spec") or {}
         saida.append({"data": p.get("data"), "titulo": _texto(p.get("titulo"), 120), "tipo": p.get("formato_pedido"),
-                      "molde": str(spec.get("molde") or ("pov" if p.get("pov") else "")), "id": p.get("id")})
+                      "molde": str(spec.get("molde") or ("pov" if p.get("pov") else "")), "id": p.get("id"),
+                      "funcionalidade": str(p.get("funcionalidade") or "")})
     return saida
 
 
@@ -762,7 +889,10 @@ def briefing_comum(agora: float | None = None, fora="") -> str:
     hist = historico_recente(agora, fora)
     cal = calendario_texto(agora)
     layouts = getattr(story(), "COMO", {})
+    cat = funcionalidades_texto(_hoje(agora or time.time()).isoformat(), fora, completo=False) if FOCO_FUNCIONALIDADES else ""
     return (REGRAS_COMUNS
+            + (f"\n\nCatálogo de funcionalidades (os ids livres; o detalhe de cada uma vem no campo \"funcionalidade\" "
+               f"da peça e em `conteudo` acao \"funcionalidades\"):\n{cat}" if cat else "")
             + ("\n\nLayouts de story (cada um com outra cara):\n" + "\n".join(f"- {k}: {v}" for k, v in layouts.items())
                if layouts else "")
             + (f"\n\nDatas e assuntos do momento (próximos {CALENDARIO_DIAS} dias):\n{cal}" if cal else "")
@@ -1159,7 +1289,7 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
         numerada = numerada or estrutura(v.get("titulo"))[0] == "lista numerada" or v.get("molde") in CAPA_NUMERADA
         if v.get("molde") and longe <= janela:
             usados.add(v["molde"])
-    if usados & set(TOUR):
+    if usados & set(TOUR) and not FOCO_FUNCIONALIDADES:  # 02/12: o vídeo mostra a funcionalidade, e a tela é a prova
         usados |= set(TOUR)
     if numerada:  # one numbered list in 14 days, in the title or on the cover
         usados |= set(CAPA_NUMERADA)
@@ -1190,8 +1320,18 @@ def _briefing(formato: str, dia: str, p: dict, irmaos=()) -> dict:
             "legenda": str(p.get("legenda") or "").strip(), "data": dia,
             "regras": REGRAS + (" " + HUMOR if _humor(p) else ""), **({"tom": "humor"} if _humor(p) else {}),
             **({"referencia": ref} if ref else {}),
+            **({"funcionalidade": _ficha_funcionalidade(p.get("funcionalidade"))} if funcionalidade(p.get("funcionalidade")) else {}),
             # 11/11: the same text the Crítico and the Gestor read (rules, radar of references, the last 14 days)
             "briefing_comum": briefing_comum(fora=fora)}
+
+
+def _ficha_funcionalidade(fid) -> dict:
+    """A funcionalidade que a peça mostra, para o Designer e o Crítico: o que faz, a dor, como mostrar e as telas dela."""
+    x = funcionalidade(fid) or {}
+    return {"id": x.get("id"), "nome": x.get("nome"), "o_que_faz": x.get("o_que_faz"), "dor": x.get("dor"),
+            "como_mostrar": x.get("como_mostrar"),
+            "telas": [f"/a0/usr/plugins/conteudo/story/telas/{t}" for t in x.get("telas") or []],
+            **({"sinais": x["sinais"]} if x.get("sinais") else {})}
 
 
 def _humor(p: dict) -> bool:
@@ -1275,6 +1415,7 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
                                                    if isinstance(p.get("gestor"), dict) and p["gestor"].get("instrucao") else ""),
           "formato_pedido": formato, "tipo": tipo, "arquivos": arquivos,
           **({"referencia": p["referencia"]} if isinstance(p.get("referencia"), dict) else {}),
+          **({"funcionalidade": str(p["funcionalidade"])} if p.get("funcionalidade") else {}),
           **({"tom": "humor"} if _humor(p) else {}), **({"pov": p["pov"]} if isinstance(p.get("pov"), dict) else {}),
           "capa": capa, "legenda": legenda, "spec": d["spec"], "critica": d["critica"],
           "problema": problema, "estado": "proposta",
@@ -1285,7 +1426,7 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
 
 
 def _item_story(esp, sid: str, n: int, campos: dict, dia: str, itens: list, sufixo: str = "", vizinhos: dict | None = None,
-                ref: dict | None = None, substitui: str = "") -> dict:
+                ref: dict | None = None, substitui: str = "", fid: str = "") -> dict:
     """One story of the week, drawn from the kit, judged (with the day's post it calls) and redone when reproved.
     vizinhos: {day: layout} of the other live stories, for the variety rule when a redo changes the layout."""
     post, sem_post = _post_do_dia(campos, dia, itens)
@@ -1301,7 +1442,8 @@ def _item_story(esp, sid: str, n: int, campos: dict, dia: str, itens: list, sufi
                                     {"arquivos": [], "problema": "espera o post do dia", "critica": {
                                         "veredito": SEM_REVISAO, "motivos": ["espera o post do dia: " + motivo], "sugestoes": []}}, ref),
                     espera_post=True)
-    ctx = {"briefing_comum": briefing_comum(fora=(f"{sid}-{n}", substitui)), **({"referencia": ref} if ref else {})}
+    ctx = {"briefing_comum": briefing_comum(fora=(f"{sid}-{n}", substitui)), **({"referencia": ref} if ref else {}),
+           **({"funcionalidade": _ficha_funcionalidade(fid)} if funcionalidade(fid) else {})}
     d = _desenhar_story(esp, campos, _pasta() / sid / f"story-{n}{sufixo}.jpg", post, ctx)
     for k in range(REFAZER_STORY if esp is not None else 0):  # reproved: redone before he sees it
         if d["critica"]["veredito"] != "reprova":
@@ -1325,7 +1467,7 @@ def _proposta_story(sid: str, n: int, campos: dict, dia: str, d: dict, ref: dict
 
 def _separar_story(x: dict) -> tuple[dict, dict | None]:
     """(the kit's fields, the declared reference) of one story as the creator sends it."""
-    campos = {k: v for k, v in x.items() if k != "referencia"}
+    campos = {k: v for k, v in x.items() if k not in ("referencia", "funcionalidade")}
     return campos, (x.get("referencia") if isinstance(x.get("referencia"), dict) else None)
 
 
@@ -1357,6 +1499,9 @@ def conferir_propostas(feed: list, stories: list, refs: list | None = None, fora
             _, erro = referencia(x, refs, publico)
             if erro:
                 return f"story de {_rotulo_dia(dia)}: {erro}"
+    erro = conferir_funcionalidades(feed, stories, fora)
+    if erro:
+        return erro
     vistos = feed_vizinho(fora)
     for dia, x in feed:
         rotulo = f"post de {_rotulo_dia(dia)} (\"{_texto(x.get('titulo'), 50)}\")"
@@ -1424,8 +1569,8 @@ def propor(propostas: list, agora: float | None = None, enviar=None, login: str 
                                          "outro assunto"}
     if len(vagas) >= SEMANAS_COM_HUMOR and not any(_humor(p) for p in propostas):
         return {"ok": False, "erro": "a semana precisa de pelo menos 1 post de humor (Matheus, 05/11): marque uma das "
-                                     "propostas com \"tom\": \"humor\" (POV com meme da cultura pop, ex.: Nazaré "
-                                     "fazendo conta do custo da pizza; o meme ele põe no CapCut)"}
+                                     "propostas com \"tom\": \"humor\" (POV com meme da cultura pop sobre a dor que a "
+                                     "funcionalidade resolve, ex.: Nazaré confusa com o motoboy rodando à toa)"}
     if so_conferir:  # everything code can refuse was checked; nothing was drawn (propor_em_segundo_plano)
         return {"ok": True, "conferido": True, "feed": len(vagas), "stories": len(dias_story)}
     try:
@@ -1447,7 +1592,8 @@ def propor(propostas: list, agora: float | None = None, enviar=None, login: str 
     for n, (x, dia) in enumerate(zip(stories, dias_story), start=len(vagas) + 1):
         campos, _ = _separar_story(x)
         ref, _ = referencia(x, refs, json.dumps(campos, ensure_ascii=False)) if refs else (None, "")
-        item = _item_story(esp, sid, n, campos, dia, itens, vizinhos={d: l for d, l in plano.items() if d != dia}, ref=ref)
+        item = _item_story(esp, sid, n, campos, dia, itens, vizinhos={d: l for d, l in plano.items() if d != dia}, ref=ref,
+                           fid=str(x.get("funcionalidade") or ""))
         plano[dia] = str(item["spec"]["story"].get("layout") or plano[dia])  # a redo may have changed the layout
         itens.append(item)
     semana = {"id": sid, "criada_em": agora, "estado": "proposta", "login": login, "propostas": itens, "autonomo": True,
@@ -2024,7 +2170,8 @@ def criar(data: str, formato: str, dados: dict, agora: float | None = None, subi
     refs = radar(agora).get("refs") or []
     declarado = dados.get("referencia") if isinstance(dados.get("referencia"), dict) else None
     if formato == "STORY":
-        envio = dict(dados["story"], **({"referencia": declarado} if declarado else {}))
+        envio = dict(dados["story"], **({"referencia": declarado} if declarado else {}),
+                     **({"funcionalidade": dados["funcionalidade"]} if dados.get("funcionalidade") else {}))
         erro = conferir_propostas([], [(data, envio)], refs, fora=substitui)
         ref = referencia(envio, refs, json.dumps(dados["story"], ensure_ascii=False))[0] if refs else None
     else:
@@ -2045,9 +2192,9 @@ def criar(data: str, formato: str, dados: dict, agora: float | None = None, subi
     if formato == "STORY":
         p = _item_story(esp, sid, n, dados["story"], data, carregar(sid)["propostas"], sufixo="-gestor",
                         vizinhos={d: l for d, l in stories_vizinhos(fora=substitui).items() if d != data}, ref=ref,
-                        substitui=substitui)
+                        substitui=substitui, fid=str(dados.get("funcionalidade") or ""))
     else:
-        p = _item_feed(esp, "", sid, n, formato, data, {**{k: dados.get(k) for k in ("titulo", "ideia", "legenda")},
+        p = _item_feed(esp, "", sid, n, formato, data, {**{k: dados.get(k) for k in ("titulo", "ideia", "legenda", "funcionalidade")},
                                                         **({"referencia": ref} if ref else {}),
                                                         **({"substitui": substitui} if substitui else {})})
     p["criada_por"] = quem
@@ -2304,7 +2451,8 @@ def _agendar_item(conteudo, p: dict, sid: str, quem: str, agora: float, subir=No
     except Exception as exc:
         return f"o arquivo não subiu para o S3 ({str(exc)[:120]})"
     item = {"id": p["id"], "data": p["data"], "hora": p["hora"], "tipo": p["tipo"], "arquivos": arquivos,
-            "legenda": p["legenda"], "origem": {"semana": sid, "n": p["n"], "titulo": p["titulo"]}}
+            "legenda": p["legenda"], "origem": {"semana": sid, "n": p["n"], "titulo": p["titulo"],
+                                                         **({"funcionalidade": p["funcionalidade"]} if p.get("funcionalidade") else {})}}
     if p.get("substitui"):  # 11/11: the old one leaves the agenda only now, when its replacement is approved
         velho = next((i for i in conteudo.carregar()["itens"] if i["id"] == p["substitui"]), None)
         if velho and velho["estado"] in ("pendente", "bloqueada"):

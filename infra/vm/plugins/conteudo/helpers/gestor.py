@@ -51,12 +51,12 @@ ACOES = {
     "cancelar": {"item"},
     "refazer": {"item", "instrucao"},
     "trocar": {"item_a", "item_b"},
-    "criar": {"data", "formato", "titulo", "ideia", "legenda", "story", "substitui", "referencia"},
+    "criar": {"data", "formato", "titulo", "ideia", "legenda", "story", "substitui", "referencia", "funcionalidade"},
     # 10/11 (Matheus: "ele não simplesmente muda o contexto, o tipo"): on a proposal the agent is still redoing
     "orientar": {"proposta", "instrucao", "formato", "trocar_molde", "assunto_novo"},
     "desistir": {"proposta"},
 }
-OPCIONAIS = {"criar": {"titulo", "ideia", "legenda", "story", "substitui", "referencia"}, "orientar": {"formato", "trocar_molde", "assunto_novo"}}
+OPCIONAIS = {"criar": {"titulo", "ideia", "legenda", "story", "substitui", "referencia", "funcionalidade"}, "orientar": {"formato", "trocar_molde", "assunto_novo"}}
 FORMATOS_CRIAR = ("CARROSSEL", "REELS", "IMAGE", "STORY")
 NAO_TOCA = ("publicando", "publicada", "incerta", "falhou")
 EVENTOS = ("bloqueada", "falhou", "incerta")
@@ -547,7 +547,7 @@ def executar(a: dict, refazer=None, agora: float | None = None, criar=None) -> d
         if nome == "trocar":
             return conteudo.trocar_datas(a["item_a"], a["item_b"], a["motivo"], agora)
         if nome == "criar":
-            dados = {k: a[k] for k in ("titulo", "ideia", "legenda", "story", "referencia") if a.get(k)}
+            dados = {k: a[k] for k in ("titulo", "ideia", "legenda", "story", "referencia", "funcionalidade") if a.get(k)}
             extra = {"substitui": a["substitui"]} if a.get("substitui") else {}
             r = (criar or semana().criar)(a["data"], a["formato"], dados, agora=agora,
                                           quem=f"gestor: {_curto(a['motivo'], 120)}", **extra)

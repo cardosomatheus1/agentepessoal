@@ -180,9 +180,10 @@ O que você faz:
   (anúncios dos concorrentes há mais tempo no ar, posts que mais renderam, vídeos em alta) e o que a Raiz já publicou.
   Aproveita o formato e o gancho da referência indicada no briefing ("referencia"), com outro texto e a cara da Raiz;
   não repete o que a Raiz fez nos últimos 14 dias; nunca cita concorrente.
-- Vídeo não é só passeio pelas telas do sistema (11/11: todos os Reels eram o molde lanca-app e morriam nas regras
-  dele): a maioria dos vídeos ensina o dono sem tela nenhuma (a conta que mudou, o custo escondido, mito ou verdade,
-  conversa encenada, expectativa e realidade, quiz, passo a passo). Tela só quando a ideia É a tela, e só as que existem.
+- Desde 02/12 (Matheus: "toda hora mesmo video falando de custo ... precisa mostrar cada funcionalidade que o sistema
+  faz") cada peça mostra a funcionalidade do briefing (campo "funcionalidade": o que faz, a dor, como mostrar e as telas
+  dela): a dor do dono, como a funcionalidade resolve e a tela real dela como prova. Não troque o assunto por custo e
+  preço. No vídeo, lanca-app (computador) ou demonstracao (celular) com as telas da funcionalidade; só telas que existem.
 - Fica no assunto do briefing: o título e a ideia pedidos são a peça. Se o molde escolhido não consegue mostrar essa
   ideia, troca de molde, nunca de assunto (11/11: um carrossel pedido sobre "quando o dinheiro do app entra" voltou
   como um passeio pela tela do mês).
@@ -255,6 +256,9 @@ Seu vocabulário é FECHADO. Cada ação tem "motivo" em português simples (uma
   aprovado entra na agenda, reprovado o agente refaz sozinho. Só em dia sem item daquele canal; no máximo 2 por
   execução. Story post-novo/video-novo só em dia que tem esse post. Legenda sem emoji, sem travessão, R$ só com
   "valores de exemplo".
+  Desde 02/12 (Matheus: "foco nas proximas semanas só em funcionalidades") o criar leva também "funcionalidade": o id
+  de uma funcionalidade do catálogo do Briefing comum que não está no feed nas últimas e próximas 4 semanas (custo e
+  preço no máximo 1 por semana); a peça mostra essa funcionalidade.
 - {"acao": "orientar", "proposta": id de em_refacao, "instrucao": "o que o Designer muda, concreto", "formato":
   "CARROSSEL"|"REELS" (opcional, só feed), "trocar_molde": true (opcional: o molde atual não volta), "assunto_novo":
   true (opcional), "motivo"}: a próxima versão sai com isso, e o Crítico julga como sempre (até 2 por proposta);
@@ -1056,6 +1060,25 @@ TELAS = {
 }
 
 
+def _telas_do_catalogo() -> dict:
+    """02/12, Matheus: "foco nas proximas semanas só em funcionalidades". As telas de cada funcionalidade do catálogo
+    (conteudo/funcionalidades.json, capturadas da conta de demonstração no tema escuro): f-<rota>.jpg é a tela como ela
+    abre, f-<rota>-2.jpg a mesma tela rolada para baixo."""
+    try:
+        lista = json.loads((PLUGINS / "conteudo" / "funcionalidades.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    telas = {}
+    for x in lista:
+        for t in x.get("telas") or []:
+            onde = "a mesma tela rolada para baixo" if t.endswith("-2.jpg") else "a tela como ela abre"
+            telas.setdefault(t, f"{x.get('nome')} ({onde})")
+    return telas
+
+
+TELAS.update({k: v for k, v in _telas_do_catalogo().items() if k not in TELAS})
+
+
 # 12/11, the simulation: the Designer wrote "fotos/pizza_cozinha.jpg" (no such photo) and, before that, a description
 # of the scene in the photo field: it was never told which photos exist. The bank's food photos go with the task.
 FORA_DO_BANCO_DA_RAIZ = ("atelie", "oficina", "salao", "inauguracao_oficina", "inauguracao_salao", "lanca-produto_fds",
@@ -1097,11 +1120,11 @@ def telas_do_sistema(formato: str = "") -> str:
                 "\"Valores de exemplo\" ao lado de cada tela e \"valores de exemplo\" pequeno no pé de todo slide que "
                 "mostra R$ (12/11): não repita isso no texto dos slides; na legenda, uma vez."
                 if formato == "carrossel" else
-                "Um vídeo não precisa mostrar o sistema: a maioria ensina o dono sem tela nenhuma (conta-mudou, "
-                "custo-escondido, mito, quiz, chat, frases, passo-a-passo, explica). Só quando a ideia É a "
-                "tela use o molde lanca-app com \"aparelho\": \"computador\" (a câmera dá zoom no \"destaque\" de cada "
-                "tela, em % da tela; demonstracao é moldura de celular), e só com as telas desta lista: não existe tela de "
-                "comanda, de divisão de conta, de cardápio digital nem de estoque.")
+                "Desde 02/12 (Matheus: \"precisa mostrar cada funcionalidade que o sistema faz\") o vídeo mostra a "
+                "funcionalidade do briefing funcionando: a dor em uma cena e depois as telas dela (as do campo "
+                "\"funcionalidade\" do briefing), no molde lanca-app com \"aparelho\": \"computador\" (a câmera dá zoom no "
+                "\"destaque\" de cada tela, em % da tela) ou demonstracao (moldura de celular), só com as telas desta lista; "
+                "a fala diz o que a tela mostra.")
             + " Campo \"real\" pede \"_origem\" com \"sistema\" (tela) ou \"dono\".\n\n")
 
 

@@ -1,0 +1,1062 @@
+[
+ {
+  "id": "descoberta-de-fornecedores",
+  "nome": "Encontrar novos fornecedores",
+  "o_que_faz": "Você escolhe o ramo (ex.: hortifrúti) e a cidade e clica em Buscar fornecedores: o sistema procura empresas atacadistas ativas no cadastro da Receita e na web, e só lista quem tem CNPJ confirmado. Cada empresa ganha uma nota de chance de atender (tem celular/WhatsApp, aparece na web como distribuidora, atacado como atividade principal, anos de empresa, mesma cidade; MEI e empresa nova perdem pontos).",
+  "dor": "Achar fornecedor novo na sua região depende de indicação e de horas no Google.",
+  "como_mostrar": "Cadastros > Fornecedores > aba Encontrar novos. Escolher o Ramo, deixar a cidade vazia (usa a da empresa), clicar em Buscar fornecedores. A tabela mostra Empresa, Chance (selo e motivos), Ramo e local, Contato. Clicar em Virar fornecedor (aceitar o texto de uso dos dados): a empresa entra em Cadastros > Fornecedores. Depois, Mensagem de contato abre o seu WhatsApp com a mensagem pronta. No topo aparece o funil (contatadas, responderam).",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-descoberta.jpg",
+   "f-suprimentos-descoberta-2.jpg"
+  ]
+ },
+ {
+  "id": "nfe-de-entrada-xml",
+  "nome": "Nota do fornecedor (XML) vira estoque",
+  "o_que_faz": "Você sobe o XML da NF-e de compra. O sistema lê fornecedor, itens, valores, lote, validade e parcelas, cadastra o fornecedor sozinho pelo CNPJ se ele não existir e liga cada item ao seu insumo (pelo código do fornecedor já usado antes, pelo código de barras, ou sugere pelo nome). Ao clicar em Processar NF-e, dá entrada no estoque, recalcula o custo médio e cria as contas a pagar com os vencimentos da nota. Também compara pedido x nota x recebido e destaca divergência de preço acima de 5% e de quantidade acima de 1%.",
+  "dor": "Digitar nota de compra item por item, e o custo e o contas a pagar ficarem desatualizados.",
+  "como_mostrar": "Compras > Notas de fornecedor. Arrastar o XML na área de envio; a nota aparece na lista com status (Pendente/Divergente/Processada). Abrir Ver detalhes: itens já ligados aos insumos e fator de conversão. Clicar em Processar NF-e (ou Processar sem Pedido) e mostrar o estoque e a conta a pagar criados. Opcional: digitar a chave de acesso para importar da SEFAZ.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-nfe.jpg",
+   "f-suprimentos-nfe-2.jpg"
+  ]
+ },
+ {
+  "id": "notas-da-sefaz-sem-digitar",
+  "nome": "Buscar na SEFAZ as notas emitidas para o seu CNPJ",
+  "o_que_faz": "Com o certificado digital cadastrado, o botão Buscar notas na SEFAZ traz as NF-e de compra emitidas contra o seu CNPJ (uma busca por hora). As que vêm só em resumo recebem a Ciência da Operação e o XML completo chega na busca seguinte.",
+  "dor": "Ficar pedindo XML ao fornecedor ou descobrir uma nota de compra só quando o contador cobra.",
+  "como_mostrar": "Compras > Notas de fornecedor, quadro Notas emitidas para o seu CNPJ > botão Buscar notas na SEFAZ; mostrar a frase de resultado (X notas importadas) e a lista das que aguardam o XML. A busca automática de hora em hora existe, mas vem desligada.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-nfe.jpg",
+   "f-suprimentos-nfe-2.jpg"
+  ]
+ },
+ {
+  "id": "compra-rapida",
+  "nome": "Compra rápida",
+  "o_que_faz": "Registra uma compra avulsa (inclusive sem fornecedor cadastrado) em poucos cliques: escolhe o insumo ou o produto de revenda, informa quantidade e custo (vem o custo médio), lote e validade quando o item pede, e se foi Pago agora ou A prazo. Ao clicar em Comprar, o item entra no estoque, o custo médio é recalculado e a conta a pagar é criada (já quitada se foi pago agora).",
+  "dor": "Compra na feira ou no atacado que nunca entra no sistema e deixa estoque e custo errados.",
+  "como_mostrar": "Compras > Compra rápida. Clicar em Insumos, buscar o item (a linha mostra estoque, custo médio e o aviso Abaixo do mínimo), digitar a quantidade, escolher o fornecedor, marcar Pago agora e clicar em Comprar. Depois abrir Financeiro > A pagar para mostrar a conta criada.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-compra-rapida.jpg",
+   "f-suprimentos-compra-rapida-2.jpg"
+  ]
+ },
+ {
+  "id": "cotacoes",
+  "nome": "Cotação com vários fornecedores",
+  "o_que_faz": "Você monta uma lista de insumos e convida fornecedores. Cada um recebe um link (sem login) e preenche preço na unidade em que vende, prazo, 'não tenho', frete, pedido mínimo e validade. A tela compara os preços por insumo e, ao finalizar, escolhe o menor preço de cada item e gera os pedidos de compra.",
+  "dor": "Comparar preço de fornecedor por WhatsApp e papel e acabar comprando mais caro.",
+  "como_mostrar": "Compras > Cotações > + Nova cotação. Adicionar insumos e fornecedores; nos convites, Enviar pelo WhatsApp (abre o seu WhatsApp com o link pronto). Abrir o link /cotacao/... como fornecedor e preencher. Voltar e mostrar o comparativo; clicar em Finalizar: os pedidos são gerados com o menor preço.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-cotacoes.jpg"
+  ]
+ },
+ {
+  "id": "pedidos-de-compra-e-link-do-fornecedor",
+  "nome": "Pedido de compra com link para o fornecedor",
+  "o_que_faz": "Cria o pedido de compra e manda ao fornecedor um link (sem login) em que ele confirma a entrega com data, pede alteração (vira proposta, que só vale se você aceitar) ou avisa o que não tem. No recebimento, o estoque entra, o custo médio é atualizado e a conta a pagar é criada. Também gera o PDF do pedido e permite devolver mercadoria ao fornecedor.",
+  "dor": "Pedido feito por telefone sem registro, entrega diferente do combinado e conta a pagar esquecida.",
+  "como_mostrar": "Compras > Pedidos de compra > + Novo pedido; enviar ao fornecedor; abrir o link /compra/... e clicar em Confirmar. Voltar e receber o pedido; mostrar estoque e conta a pagar gerados.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-pedidos.jpg",
+   "f-suprimentos-pedidos-2.jpg"
+  ]
+ },
+ {
+  "id": "reposicao-automatica",
+  "nome": "Reposição: o que vai faltar",
+  "o_que_faz": "Todo dia às 6h30 (ou quando você clica em Repor agora) o sistema confere os itens que têm estoque mínimo e lista as faltas: motivo, quanto comprar e quando acaba. Pode mandar usar a sobra de outra loja antes de comprar e aceita regras de tolerância na entrega. O pedido gerado fica em rascunho; nada é enviado ao fornecedor sozinho.",
+  "dor": "Descobrir que acabou o insumo no meio do serviço.",
+  "como_mostrar": "Compras > Reposição. Clicar em Repor agora, mostrar a faixa Última rodada e a lista de faltas com Quantidade e a data em que acaba. Abrir Regras para mostrar o uso da sobra de outra loja e a tolerância de peso.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-reposicao.jpg"
+  ]
+ },
+ {
+  "id": "previsao-de-compras",
+  "nome": "Previsão de compras e quanto tempo o estoque dura",
+  "o_que_faz": "Usa as vendas faturadas dos últimos 90 dias (com mais peso nas recentes e considerando o dia da semana) para projetar o consumo de cada insumo e sugerir quando e quanto comprar. O quadro Quanto tempo o estoque dura divide o estoque de hoje pelo consumo diário e marca 'acaba antes de chegar' quando uma compra feita hoje chega depois de o insumo acabar.",
+  "dor": "Comprar no chute: sobra o que estraga e falta o que vende.",
+  "como_mostrar": "Resultados > Relatórios > Previsão de compras. Escolher um insumo e mostrar o gráfico de consumo passado e projetado, depois as Sugestões de compra e, mais abaixo, o quadro com 'acaba antes de chegar'. (Plano com Intelligence completo.)",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-forecast.jpg",
+   "f-suprimentos-forecast-2.jpg"
+  ]
+ },
+ {
+  "id": "aprovacoes-de-compra",
+  "nome": "Aprovação de compras com alçadas",
+  "o_que_faz": "Define quando um pedido precisa do seu aval: acima de um valor, preço que subiu demais, quantidade fora do consumo, orçamento do mês e prazo para aprovar. Há 2º nível de aprovação e autoaprovação para compras pequenas, com teto por pedido e por mês. O aprovador também pode decidir pelo celular, sem login, por um link de uso único.",
+  "dor": "Compra cara ou fora do padrão feita sem ninguém ver.",
+  "como_mostrar": "Compras > Aprovações de compra: Compras para aprovar, Respostas de fornecedor e Avisos. Clicar em Regras de aprovação e mostrar o valor do 2º nível, o orçamento do mês e a Autoaprovação. Opcional: abrir um link /aprovar/... no celular.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-aprovacoes.jpg",
+   "f-suprimentos-aprovacoes-2.jpg"
+  ]
+ },
+ {
+  "id": "painel-de-compras-e-inflacao",
+  "nome": "Painel de compras e inflação dos insumos",
+  "o_que_faz": "Mostra compras sobre vendas, pedidos pendentes e atrasados, alertas de mínimo e prazo médio de entrega, e se você comprou pelo melhor preço das cotações (com o sobrecusto que dava para evitar). Também mostra quanto cada insumo subiu mês a mês e o impacto disso no custo de cada prato, apontando o insumo que mais pesou.",
+  "dor": "O fornecedor vai subindo o preço aos poucos e a margem do prato some sem você perceber.",
+  "como_mostrar": "Resultados > Painéis por área > Compras. Mostrar os cartões e o Aderência Melhor Oferta; rolar até Preços dos insumos no período, escolher um insumo em Preço mês a mês e mostrar o quadro Impacto nos pratos (Custo no início, Custo hoje, Quem puxou).",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-dashboard.jpg",
+   "f-suprimentos-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "curva-abc-compras",
+  "nome": "Curva ABC de compras",
+  "o_que_faz": "Classifica os insumos pelo valor comprado: A (cerca de 80% do gasto), B (15%) e C (5%), com a curva de Pareto, para você saber onde negociar primeiro.",
+  "dor": "Gastar energia negociando item barato enquanto os 3 insumos que pesam de verdade passam batido.",
+  "como_mostrar": "Resultados > Curva ABC > aba Compras. Clicar em Atualizar Curva ABC; mostrar os cartões por classe e a tabela/Pareto. (Plano com Intelligence completo.)",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-abc.jpg",
+   "f-suprimentos-abc-2.jpg"
+  ]
+ },
+ {
+  "id": "score-de-fornecedores",
+  "nome": "Nota dos fornecedores",
+  "o_que_faz": "Dá uma nota a cada fornecedor por pontualidade, estabilidade de preço, entregas completas e frequência de compras, e mostra o ranking.",
+  "dor": "Escolher fornecedor só pelo preço e sofrer com atraso e entrega incompleta.",
+  "como_mostrar": "Cadastros > Fornecedores > aba Score. Clicar em Recalcular Scores e mostrar o ranking e o quadro Como este score funciona.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-suppliers.jpg",
+   "f-suprimentos-suppliers-2.jpg"
+  ]
+ },
+ {
+  "id": "curva-abc-vendas",
+  "nome": "Curva ABC dos produtos",
+  "o_que_faz": "Classifica os produtos vendidos em A, B e C pela receita, com margem de contribuição de cada um, gráfico de Pareto e tabela completa por item.",
+  "dor": "Não saber quais pratos realmente sustentam o faturamento.",
+  "como_mostrar": "Resultados > Curva ABC > aba Produtos. Filtrar o período; mostrar Receita Líquida, Margem de Contribuição, as classes e o Pareto dos 20 maiores.",
+  "grupo": "gestao",
+  "telas": [
+   "f-cmv-analise.jpg",
+   "f-cmv-analise-2.jpg"
+  ]
+ },
+ {
+  "id": "curva-abc-custos",
+  "nome": "Curva ABC de custos",
+  "o_que_faz": "Mostra as poucas contas de despesa (ou os poucos fornecedores) que concentram a maior parte do dinheiro que sai, em classes A, B e C com Pareto.",
+  "dor": "Tentar cortar custo em tudo e não saber por onde começar.",
+  "como_mostrar": "Resultados > Curva ABC > aba Custos. Alternar entre Por conta e Por fornecedor; mostrar os cartões por classe e o Pareto das 15 maiores linhas.",
+  "grupo": "custo",
+  "telas": [
+   "f-financial-abc-custos.jpg",
+   "f-financial-abc-custos-2.jpg"
+  ]
+ },
+ {
+  "id": "engenharia-de-cardapio",
+  "nome": "Matriz estratégica (engenharia de cardápio)",
+  "o_que_faz": "Coloca cada produto num gráfico de volume vendido x margem e separa em 4 quadrantes: Campeão, Oportunidade (pouco volume e margem alta), Volume sensível e Revisar (candidatos a sair do cardápio). Cada bolha é um produto, e quanto maior a bolha, mais receita.",
+  "dor": "Manter no cardápio prato que vende pouco e dá pouco lucro, e não promover o que dá dinheiro.",
+  "como_mostrar": "Resultados > Preço e margem > Matriz estratégica. Escolher o método de corte (Média/Mediana), clicar no cartão Revisar para filtrar e mostrar o gráfico de bolhas e a Classificação dos itens.",
+  "grupo": "gestao",
+  "telas": [
+   "f-cmv-matrix.jpg",
+   "f-cmv-matrix-2.jpg"
+  ]
+ },
+ {
+  "id": "cmv-real",
+  "nome": "CMV real do mês",
+  "o_que_faz": "Calcula quanto custou de fato o que você vendeu: Estoque inicial + Compras - Estoque final, em R$ e em % da receita, por PDV e por mês, com a comparação semana a semana contra a meta. Só existe quando há conferência de estoque aprovada no período.",
+  "dor": "Não saber o CMV de verdade e só descobrir o prejuízo no fim do ano.",
+  "como_mostrar": "Resultados > CMV > CMV real. Escolher PDV e mês; mostrar Receita bruta, CMV real (R$ e %) e o quadro De onde vem o número, e depois o Semana a semana.",
+  "grupo": "custo",
+  "telas": [
+   "f-cmv-geral.jpg",
+   "f-cmv-geral-2.jpg"
+  ]
+ },
+ {
+  "id": "cmv-teorico-x-real",
+  "nome": "CMV teórico x real (onde a margem escapou)",
+  "o_que_faz": "Compara o custo ideal (se todas as fichas técnicas fossem seguidas) com o custo real e mostra a diferença em R$. Aponta os produtos e insumos com maior diferença e soma a diferença mês a mês no ano (vermelho quando gastou acima da ficha).",
+  "dor": "Porção maior que a ficha, desperdício e desvio que ninguém enxerga.",
+  "como_mostrar": "Resultados > CMV > Teórico x real. Mostrar CMV Teórico %, a Variância (real - teórico), o gráfico e Onde a margem escapou; rolar até Diferença acumulada no ano e a tabela por insumo.",
+  "grupo": "custo",
+  "telas": [
+   "f-cmv-teorico.jpg",
+   "f-cmv-teorico-2.jpg"
+  ]
+ },
+ {
+  "id": "simulacoes-de-preco",
+  "nome": "Simulação de preço, custo e desconto",
+  "o_que_faz": "Simula o efeito na margem de um novo preço de venda, de um novo custo (ex.: reajuste do fornecedor) e calcula o maior desconto possível mantendo a margem mínima. Não altera nada no sistema.",
+  "dor": "Aceitar reajuste ou dar desconto sem saber quanto sobra no prato.",
+  "como_mostrar": "Resultados > Preço e margem > Simulação. Escolher um produto, digitar um novo custo em Simulação de Custo e clicar em Simular; depois usar Desconto Máximo > Calcular.",
+  "grupo": "custo",
+  "telas": [
+   "f-cmv-simulations.jpg"
+  ]
+ },
+ {
+  "id": "custo-do-produto-e-preco-sugerido",
+  "nome": "Custo completo do produto e preço sugerido",
+  "o_que_faz": "Soma ao custo dos ingredientes os custos da produção (salários, aluguel, energia, gás, água, pela média de 3 meses) e calcula, para cada produto, o custo por unidade, a margem de contribuição no preço atual e o preço sugerido que paga as despesas e deixa o lucro desejado.",
+  "dor": "Definir preço só pelo custo do ingrediente e trabalhar no prejuízo sem saber.",
+  "como_mostrar": "Resultados > Preço e margem > Custo do produto e preço. Digitar o Lucro desejado (%) e mostrar a tabela Cada produto: Custo de produção, Preço atual, Margem e Preço sugerido.",
+  "grupo": "custo",
+  "telas": [
+   "f-financial-custos-indiretos.jpg",
+   "f-financial-custos-indiretos-2.jpg"
+  ]
+ },
+ {
+  "id": "ponto-de-equilibrio",
+  "nome": "Quanto preciso faturar para empatar",
+  "o_que_faz": "Calcula o ponto de equilíbrio do período (custo fixo dividido pela margem de contribuição) e mostra numa barra quanto já foi faturado e quanto falta. Avisa quando cada venda custa mais do que rende.",
+  "dor": "Não saber a partir de que faturamento o mês começa a dar lucro.",
+  "como_mostrar": "Resultados > Visão executiva, quadro Sobrou em: frase Você precisa faturar R$ ... para empatar e a barra de progresso. Também aparece em Resultados > CMV > Teórico x real.",
+  "grupo": "custo",
+  "telas": [
+   "f-dashboard.jpg",
+   "f-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "ficha-tecnica",
+  "nome": "Ficha técnica",
+  "o_que_faz": "Monta a receita de cada produto (insumos e semiacabados, rendimento, porção, validade, alergênicos, modo de preparo) e calcula o custo de produção. É ela que alimenta o CMV teórico, a baixa automática dos insumos na produção e os alertas de reposição.",
+  "dor": "Não saber quanto custa cada prato e cada cozinheiro fazer de um jeito.",
+  "como_mostrar": "Produção > Fichas técnicas > Nova ficha. Escolher o produto, definir o rendimento, adicionar insumos e mostrar o custo calculado e o quadro Utilidades (energia, gás e água).",
+  "grupo": "custo",
+  "telas": [
+   "f-estoque-producao-fichas.jpg",
+   "f-estoque-producao-fichas-2.jpg"
+  ]
+ },
+ {
+  "id": "ordens-de-producao",
+  "nome": "Ordens de produção",
+  "o_que_faz": "Fila do que falta produzir. A ordem nasce à mão ou sozinha, quando uma venda fecha sem estoque. A coluna O que falta diz qual insumo segura a ordem. A ordem imprime em A4 ou térmica para a bancada (com caixinhas de separação), e Concluir e dar baixa consome os insumos pela ficha e dá entrada no produto pronto de uma vez.",
+  "dor": "A cozinha não sabe o que produzir primeiro e descobre a falta de insumo na hora.",
+  "como_mostrar": "Produção > Ordens > A produzir. Mostrar a coluna O que falta, clicar em Verificar insumos, abrir a ordem, clicar em Imprimir térmica e depois em Concluir e dar baixa.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-producao-ordens.jpg",
+   "f-estoque-producao-ordens-2.jpg"
+  ]
+ },
+ {
+  "id": "registrar-producao",
+  "nome": "Registrar produção",
+  "o_que_faz": "Registra o que a cozinha produziu: o produto pronto entra no estoque e os insumos saem automaticamente conforme a ficha técnica.",
+  "dor": "Estoque de insumo que nunca bate porque a produção não é lançada.",
+  "como_mostrar": "Produção > Ordens > Produzido > Nova produção. Escolher o destino e o produto, digitar a quantidade, mostrar a prévia dos insumos e clicar em Produzir.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-producao-producao.jpg",
+   "f-estoque-producao-producao-2.jpg"
+  ]
+ },
+ {
+  "id": "energia-gas-agua",
+  "nome": "Rateio de energia, gás e água",
+  "o_que_faz": "Você lança a conta do mês de energia, gás e água e o sistema divide o valor entre os produtos produzidos, na proporção do custo dos insumos de cada um. A soma bate com a conta ao centavo.",
+  "dor": "Não saber quanto da conta de luz e gás cada produto precisa pagar.",
+  "como_mostrar": "Produção > Energia, gás e água > Lançar conta do mês; mostrar o Rateio do mês por produto e o selo Conta lançada ou Estimada.",
+  "grupo": "custo",
+  "telas": [
+   "f-estoque-producao-utilidades.jpg",
+   "f-estoque-producao-utilidades-2.jpg"
+  ]
+ },
+ {
+  "id": "lotes-validade-fefo",
+  "nome": "Lotes, validade e recall",
+  "o_que_faz": "Controla cada lote com saldo, valor e validade. Venda e produção consomem primeiro o lote que vence antes (FEFO). Toda madrugada o lote vencido com saldo é marcado e para de sair. Você pode bloquear um lote, imprimir a etiqueta e rastrear para quem ele foi vendido e de que lotes de insumo foi feito. O Recall bloqueia de uma vez toda a cadeia.",
+  "dor": "Produto vencido indo para o cliente e nenhum controle quando dá problema com um lote.",
+  "como_mostrar": "Estoque > Lotes e validade. Clicar no cartão Vencem em 7 dias, abrir um lote, mostrar as abas Para quem foi, Do que é feito e Recall, e clicar em Bloquear todos os lotes da cadeia.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-lotes.jpg",
+   "f-estoque-estoque-lotes-2.jpg"
+  ]
+ },
+ {
+  "id": "perdas",
+  "nome": "Perdas, quebras e vencimentos",
+  "o_que_faz": "Registra baixas por perda, quebra ou vencimento com motivo e mostra quanto dinheiro foi perdido no período e quem registrou. A perda sai do estoque na hora e entra no cálculo de perdas do CMV.",
+  "dor": "Desperdício que não aparece em lugar nenhum e come o lucro.",
+  "como_mostrar": "Estoque > Perdas. Mostrar os cartões de valor perdido; clicar em Registrar baixa, escolher o item, o tipo Quebra e o motivo, e confirmar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-perdas.jpg",
+   "f-estoque-estoque-perdas-2.jpg"
+  ]
+ },
+ {
+  "id": "conferencia-de-estoque",
+  "nome": "Conferência (inventário) de estoque",
+  "o_que_faz": "Faz a contagem do estoque por tipo (insumos, semiacabados, acabados, revenda), mostra as colunas Sistema, Contado e Divergência, pede o motivo de cada diferença e, ao aprovar, ajusta o estoque. A conferência do estoque inteiro alimenta o CMV real.",
+  "dor": "Saldo do sistema que não bate com a prateleira.",
+  "como_mostrar": "Estoque > Conferência > Nova conferência. Abrir a conferência, digitar o contado, mostrar a divergência, clicar em Apurar e depois em Aprovar e ajustar estoque.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-conferencias.jpg",
+   "f-estoque-estoque-conferencias-2.jpg"
+  ]
+ },
+ {
+  "id": "visao-geral-estoque",
+  "nome": "Visão geral do estoque",
+  "o_que_faz": "Mostra o valor do estoque (insumos, acabados, revenda e por local), os itens abaixo do mínimo, os que vencem em 7 dias, a cobertura crítica (o item com menos dias de estoque) e o valor parado sem giro há 30 dias, com uma lista Atenção ordenada por urgência e os botões Comprar e Ver lotes.",
+  "dor": "Dinheiro parado na prateleira e falta de item ao mesmo tempo.",
+  "como_mostrar": "Estoque > Visão geral. Mostrar os cartões, clicar em Parado (30d) e no quadro Atenção clicar em Comprar (abre a Compra rápida com o item).",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-dashboard.jpg",
+   "f-estoque-estoque-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "minimo-e-maximo",
+  "nome": "Mínimo, máximo e ponto de pedido",
+  "o_que_faz": "Calcula o consumo médio diário de cada item pelo histórico e define o ponto de pedido = consumo diário x prazo de entrega + estoque de segurança. O item que chega a esse ponto aparece como Repor e gera alerta.",
+  "dor": "Definir estoque mínimo no achismo.",
+  "como_mostrar": "Estoque > Mínimo e máximo. Clicar em Recalcular Todos e mostrar CMD, prazo (LT), estoque de segurança, ponto de pedido e a situação Repor.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-parametros.jpg",
+   "f-estoque-estoque-parametros-2.jpg"
+  ]
+ },
+ {
+  "id": "relatorios-estoque-kardex",
+  "nome": "Kardex diário e obsolescência",
+  "o_que_faz": "Mostra dia a dia o que entrou e saiu de cada item em quantidade e em R$ (entradas, venda/ficha, perdas, ajustes, transferências) e quanto dinheiro está em lotes vencidos ou que vencem em 7, 15 e 30 dias. Os relatórios exportam em PDF A4 ou cupom.",
+  "dor": "Não conseguir explicar para onde foi o estoque.",
+  "como_mostrar": "Resultados > Relatórios > Estoque. Rolar até Kardex diário, escolher um item e mostrar o Total do dia; depois o quadro Obsolescência por validade.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-relatorios.jpg",
+   "f-estoque-estoque-relatorios-2.jpg"
+  ]
+ },
+ {
+  "id": "locais-e-transferencias",
+  "nome": "Locais de estoque e transferências",
+  "o_que_faz": "Cadastra os lugares onde o estoque fica (câmara fria, almoxarifado, loja, vitrine...), mostra o saldo e o valor de cada um e transfere mercadoria entre locais e lojas.",
+  "dor": "Não saber quanto há em cada câmara ou loja.",
+  "como_mostrar": "Configurações > Locais de estoque > Novo local; na linha de um local clicar em Transferir (abre Estoque > Movimentações > Movimentar).",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-locais.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-assistente",
+  "nome": "Fernanda, a assistente com IA",
+  "o_que_faz": "Chat em todas as telas: responde dúvidas sobre o sistema e sobre os números da empresa, com sugestões de perguntas que mudam conforme a tela. Pela conversa ela também prepara ações que só são gravadas depois que você clica em confirmar: compra ('comprei 4 kg de camarão a 30 o kg' vira compra rápida; 'preciso comprar' vira pedido para aprovação), despesa já paga ('paguei 150 de luz'), conta a pagar ('boleto da Enel de 180 vence sexta'), perda e ajuste de estoque, produção ('produzir 20 raviolis', com prévia dos insumos), cadastro de cliente, entregador e produto, mudança de preço, reserva de mesa, cupom de desconto, pausar ou retomar o delivery, aprovar pedido de compra (para quem tem permissão) e leitura e correção de ficha técnica (quantidade e linha repetida).",
+  "dor": "Ter que aprender várias telas para registrar o dia a dia.",
+  "como_mostrar": "Clicar em Falar com a Fernanda, perguntar 'qual meu CMV do mês?', depois digitar 'comprei 4kg de camarão a 30 reais o kg' e mostrar o cartão de confirmação com o botão Confirmar. Mostrar o botão Rascunhos para aprovação.",
+  "grupo": "gestao",
+  "telas": [
+   "f-fernanda-resposta.jpg",
+   "f-fernanda-aberta.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-receita-por-foto-e-audio",
+  "nome": "Fernanda monta a ficha técnica por foto ou áudio",
+  "o_que_faz": "Pelo botão da câmera no chat você manda uma foto (JPEG/PNG), um áudio gravado na hora ou um texto/CSV com a receita de um produto. A Fernanda lê, extrai os ingredientes e as quantidades como dados a conferir e você confirma cada um para compor a ficha técnica, vendo o antes e o depois do custo.",
+  "dor": "Receita guardada no caderno ou na cabeça do cozinheiro, sem ficha técnica.",
+  "como_mostrar": "Abrir a Fernanda, clicar na câmera, escolher o produto, tirar a foto do caderno de receitas ou gravar um áudio ditando a receita. Mostrar os candidatos lidos (ingrediente, quantidade, unidade) e confirmar um na ficha.",
+  "grupo": "gestao",
+  "telas": [
+   "f-fernanda-aberta.jpg",
+   "f-fernanda-resposta.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-recebimento-por-foto-audio",
+  "nome": "Conferir mercadoria recebida pela Fernanda",
+  "o_que_faz": "Quem recebeu a mercadoria declara à Fernanda o que chegou, por texto, áudio ou foto. Ela associa cada linha ao pedido de compra e converte a unidade (embalagem só com conversão já confirmada por uma pessoa). O que ficou faltando vira pergunta; divergência e entrega parcial pedem decisão antes de receber.",
+  "dor": "Recebimento sem conferência: paga-se o que não chegou.",
+  "como_mostrar": "Com um pedido de compra enviado, abrir a Fernanda > câmera > Trabalhos; no trabalho de compra, declarar o que chegou e mostrar a tela Confirmar recebimento com as pendências (divergência, aceite da parcial).",
+  "grupo": "gestao",
+  "telas": [
+   "f-fernanda-aberta.jpg",
+   "f-fernanda-resposta.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-boletos-e-comprovantes",
+  "nome": "Boleto e comprovante por foto",
+  "o_que_faz": "Você manda a foto ou o PDF de um boleto, recibo ou comprovante (pelo clipe do chat ou pela tela Boletos e comprovantes). A Fernanda lê os dados, mostra o rascunho e, quando você confirma, anexa o documento à conta certa como prova. O documento nunca dá baixa sozinho.",
+  "dor": "Comprovante perdido no WhatsApp na hora de conferir um pagamento.",
+  "como_mostrar": "Financeiro > Boletos e comprovantes > Enviar documento (ou o clipe no chat). Mostrar o estado Lendo e depois Rascunho, clicar em Revisar e confirmar a ligação com a conta a pagar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-documentos.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-delegacoes",
+  "nome": "Delegar tarefas à Fernanda com teto de valor",
+  "o_que_faz": "Você autoriza a Fernanda a agir sozinha dentro de limites. Em compras: aprovar pedidos que ela preparou, com escopo de fornecedores, itens e lojas, teto por pedido, teto mensal e validade (só com a autoaprovação da empresa ligada; qualquer motivo de 2º nível volta para uma pessoa). No financeiro: conciliar extrato com conta que já existe (só caso inequívoco) e lançar despesa já paga de uma recorrência, com teto por lançamento e mensal. Ninguém delega acima da própria alçada.",
+  "dor": "O dono vira gargalo de toda aprovação pequena.",
+  "como_mostrar": "Compras > Aprovações de compra, quadro da delegação de compras: mostrar o teto por pedido, o teto mensal e o consumo do mês. Financeiro > Conciliação > Regras, quadro Delegação financeira.",
+  "grupo": "gestao",
+  "telas": [
+   "f-suprimentos-aprovacoes.jpg",
+   "f-suprimentos-aprovacoes-2.jpg"
+  ]
+ },
+ {
+  "id": "fernanda-no-telegram",
+  "nome": "Fernanda e avisos urgentes no Telegram",
+  "o_que_faz": "Você vincula o seu Telegram e conversa com a Fernanda por lá (texto, áudio e foto). Com a preferência ligada, os avisos urgentes do sininho também chegam no Telegram para quem pode vê-los.",
+  "dor": "Só saber de problema quando abre o computador.",
+  "como_mostrar": "Clicar no seu nome no rodapé do menu (Minha conta) e mostrar o quadro Conectar Telegram; em Configurações > Avisos, ligar Avisos urgentes também no Telegram.",
+  "grupo": "gestao",
+  "telas": [
+   "f-account.jpg",
+   "f-account-2.jpg"
+  ]
+ },
+ {
+  "id": "uso-da-fernanda",
+  "nome": "Quanto a Fernanda foi usada",
+  "o_que_faz": "Mostra por período (7, 30 ou 90 dias) quantas respostas a Fernanda deu, quantas fotos e áudios leu e o custo, dia a dia.",
+  "dor": "Não saber se a equipe está usando a assistente.",
+  "como_mostrar": "Configurações > Fernanda (IA): escolher Últimos 30 dias e mostrar os cartões e a tabela diária.",
+  "grupo": "gestao",
+  "telas": [
+   "f-account-fernanda.jpg"
+  ]
+ },
+ {
+  "id": "sininho-avisos-automaticos",
+  "nome": "Sininho: avisos automáticos do negócio",
+  "o_que_faz": "Um sino no menu reúne os avisos da empresa, cada um com um botão que leva à tela que resolve. Os avisos são gerados por regras e somas no banco, sem gastar IA, e cada pessoa só vê os avisos da sua área. Em Configurações > Avisos o dono liga e desliga cada aviso e ajusta os limites. Plano Profissional para cima.",
+  "dor": "Problema que só aparece quando o prejuízo já aconteceu.",
+  "como_mostrar": "Clicar no sininho do menu e mostrar a lista com Marcar como lido e o botão de ação. Abrir Configurações > Avisos e mudar o limite de Caixa fechado com diferença para R$ 20.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sininho-aberto.jpg",
+   "f-account-avisos.jpg"
+  ],
+  "sinais": [
+   {
+    "tipo": "RESUMO_DIARIO",
+    "gatilho": "Todo dia às 7h41: vendas de ontem comparadas ao mesmo dia da semana anterior, caixas com diferença, contas a pagar de hoje e vencidas, contas a receber vencidas (cartão de maquininha à parte), itens no ponto de pedido e notas fiscais paradas."
+   },
+   {
+    "tipo": "QUEDA_DE_VENDAS",
+    "gatilho": "De manhã: ontem vendeu X% menos que o mesmo dia da semana passada (padrão 30%, ajustável de 5 a 90%), só se a semana passada teve pelo menos R$ 300."
+   },
+   {
+    "tipo": "VENDA_ABAIXO_DO_CUSTO",
+    "gatilho": "De manhã: produto vendido ontem por preço efetivo (já com desconto) menor que o custo; lista os 5 com maior prejuízo."
+   },
+   {
+    "tipo": "ESTOQUE_ANTES_DA_ENTREGA",
+    "gatilho": "De manhã: insumo que, no ritmo de consumo, acaba antes de uma compra feita hoje chegar (prazo do fornecedor)."
+   },
+   {
+    "tipo": "CAIXA_COM_DIFERENCA",
+    "gatilho": "A cada 15 min: caixa fechado nas últimas 24 h com sobra ou falta a partir de R$ 10 (ajustável); vira urgente se faltar 3 vezes o limite."
+   },
+   {
+    "tipo": "COMANDA_ABERTA_HA_HORAS",
+    "gatilho": "A cada 15 min: comanda de mesa ou balcão aberta há mais de 4 h (ajustável)."
+   },
+   {
+    "tipo": "CANCELAMENTOS_POR_PESSOA",
+    "gatilho": "A cada 15 min: uma pessoa cancelou 5 ou mais itens ou comandas hoje (ajustável). Visto por quem gerencia a equipe."
+   },
+   {
+    "tipo": "DESCONTOS_POR_PESSOA",
+    "gatilho": "A cada 15 min: uma pessoa deu R$ 100 ou mais em descontos hoje (ajustável)."
+   },
+   {
+    "tipo": "IFOOD_LOJA_FECHADA",
+    "gatilho": "A cada 15 min: o iFood marcou a loja indisponível por problema (não por horário) há mais de 15 min (ajustável). Urgente."
+   },
+   {
+    "tipo": "CONFERENCIA_DO_SALAO",
+    "gatilho": "A cada 15 min: comanda travada no fechamento, comanda fechada com total diferente da venda, pagamento acima da conta, comanda paga que não entrou no caixa, mesma venda em duas comandas, mesa com situação trocada no mapa."
+   },
+   {
+    "tipo": "NOTA_PARADA",
+    "gatilho": "De hora em hora: nota fiscal rejeitada sem reemissão ou sem resposta da SEFAZ."
+   },
+   {
+    "tipo": "NFCE_CONTINGENCIA",
+    "gatilho": "NFC-e emitida em contingência que continua sem transmitir à SEFAZ dentro do prazo."
+   },
+   {
+    "tipo": "CERTIFICADO_VENCENDO",
+    "gatilho": "Certificado digital vence em até 30 dias (atenção), em até 7 dias ou já venceu (urgente)."
+   },
+   {
+    "tipo": "APROVACAO_COMPRA",
+    "gatilho": "Pedido de compra esperando a sua aprovação."
+   },
+   {
+    "tipo": "COTACAO_COMPRA",
+    "gatilho": "Movimento na cotação (resposta de fornecedor pelo link)."
+   },
+   {
+    "tipo": "ENTREGA_COMPRA",
+    "gatilho": "O fornecedor confirmou, pediu alteração ou avisou falta pelo link do pedido."
+   },
+   {
+    "tipo": "RECEBIMENTO_DIVERGENTE",
+    "gatilho": "Recebimento declarado diferente do pedido."
+   },
+   {
+    "tipo": "REPOSICAO",
+    "gatilho": "A rodada de reposição encontrou falta nova."
+   },
+   {
+    "tipo": "TRANSMISSAO_COMPRA",
+    "gatilho": "Lembrete: pedido aprovado que ainda não foi enviado ao fornecedor."
+   },
+   {
+    "tipo": "APROVACAO_TITULO",
+    "gatilho": "Conta a pagar de compra preparada pela Fernanda esperando aprovação."
+   },
+   {
+    "tipo": "CREDITO_NAO_IDENTIFICADO / RESUMO_CREDITOS_SEMANAL",
+    "gatilho": "Entrada no extrato do banco sem origem identificada (e o resumo semanal delas)."
+   },
+   {
+    "tipo": "TITULO_REJEITADO_NO_EXTRATO / DESPESA_AVULSA_REJEITADA / RESUMO_REJEITADOS_SEMANAL",
+    "gatilho": "Pagamento que aparece no extrato mas cujo título ou despesa foi rejeitado na aprovação."
+   },
+   {
+    "tipo": "PENDENCIA_DO_APROVADOR / RESUMO_APROVADOR_SEMANAL",
+    "gatilho": "Pagamento no extrato esperando a sua aprovação (e o resumo semanal)."
+   },
+   {
+    "tipo": "IFOOD_DISPUTA",
+    "gatilho": "Cliente abriu disputa num pedido do iFood."
+   },
+   {
+    "tipo": "IFOOD_ESTORNO / FOOD99_ESTORNO / OPEN_DELIVERY_ESTORNO",
+    "gatilho": "Pedido do app cancelado depois de concluído: estornar a venda."
+   },
+   {
+    "tipo": "OPEN_DELIVERY_CLIENTE",
+    "gatilho": "Cliente da Keeta/Open Delivery pediu o cancelamento do pedido: responder."
+   },
+   {
+    "tipo": "AUTOMACAO",
+    "gatilho": "Automação do funil de vendas disparou."
+   }
+  ]
+ },
+ {
+  "id": "resumo-do-dia",
+  "nome": "Resumo do dia para o dono",
+  "o_que_faz": "Todo dia às 7h41, um único aviso diz como foi ontem (R$ vendido, número de vendas e % contra o mesmo dia da semana passada) e o que pede ação hoje: caixa com diferença, contas que vencem hoje ou já venceram, clientes em atraso, cartão a conferir, itens no ponto de pedido e notas fiscais paradas.",
+  "dor": "Abrir cinco telas toda manhã para saber como está o negócio.",
+  "como_mostrar": "Abrir o sininho e mostrar o aviso Ontem: R$ ... em N vendas (+X% em relação a ...), com as linhas de pendência; clicar em Abrir visão executiva.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sininho-aberto.jpg",
+   "f-dashboard.jpg"
+  ]
+ },
+ {
+  "id": "analises-automaticas-insights",
+  "nome": "Análises automáticas (insights)",
+  "o_que_faz": "Todo dia de madrugada o sistema roda 6 análises e publica as que acharem algo: CMV real mais de 20% acima do teórico (crítico acima de 50%; se menos de 95% da receita tem ficha técnica, o aviso aponta a ficha faltando em vez de desperdício); lote vencido ou perto de vencer (30 dias para congelado, 7 para resfriado, 15 para ambiente); produto com estoque e sem venda há 60 dias; preço de compra fora da curva (desvio estatístico e variação mínima de 10% contra o histórico de 90 dias); fornecedor com mais de 30% de entregas atrasadas (mínimo 3 entregas em 90 dias); categoria comprada de 3 ou mais fornecedores (oportunidade de juntar as compras).",
+  "dor": "Problemas escondidos nos dados que ninguém tem tempo de procurar.",
+  "como_mostrar": "Resultados > Visão executiva, rolar até o quadro Insights no fim da tela (aparece quando há insight não lido); abrir um e marcar como lido. O menu lateral mostra a contagem.",
+  "grupo": "gestao",
+  "telas": [
+   "f-dashboard.jpg",
+   "f-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "visao-executiva",
+  "nome": "Visão executiva",
+  "o_que_faz": "Painel do mês por PDV: quanto sobrou (receita líquida, CMV, despesas), caixa hoje, recebíveis vencidos, CMV real e meta de vendas, uma lista Precisa de ação ordenada pelo dinheiro em jogo (com botões Cobrar, Ver contas, Ver mínimo) e gráficos de faturamento, CMV, caixa e estoque.",
+  "dor": "Precisar juntar planilhas para saber se o mês deu lucro.",
+  "como_mostrar": "Resultados > Visão executiva. Escolher o mês e mostrar o quadro Sobrou em e a lista Precisa de ação; clicar em Cobrar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-dashboard.jpg",
+   "f-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "relatorio-do-mes",
+  "nome": "Relatório do mês em linguagem simples",
+  "o_que_faz": "Resume o mês com um selo (Bom, Atenção ou Ruim), uma frase sobre o negócio e até três próximos passos com o caminho no menu. Traz cartões com farol, comparação com o mês anterior e explicação: vendas do mês, custo da mercadoria, perdas, clientes em atraso, reserva de caixa, dinheiro que entrou e quanto vem do maior cliente.",
+  "dor": "Receber relatório cheio de números e não saber o que fazer com ele.",
+  "como_mostrar": "Resultados > Relatório do mês. Mostrar o selo e Seus próximos passos; abrir um cartão e clicar em Entender mais.",
+  "grupo": "gestao",
+  "telas": [
+   "f-relatorio-do-mes.jpg",
+   "f-relatorio-do-mes-2.jpg"
+  ]
+ },
+ {
+  "id": "lucro-na-mao",
+  "nome": "Lucro na Mão (Raio-X e atacado)",
+  "o_que_faz": "Três abas. Implementação: você lista até 10 produtos com preço e anexa receitas em foto, áudio ou planilha, e a equipe da Raiz cadastra tudo. Raio-X do negócio: para cada produto, quanto custa fazer, por quanto vende e quanto sobra, e onde o dinheiro escapa (validade, compra acima do necessário), com planilha e PDF. Atacado x varejo: gera uma tabela de preço de atacado calculada pelo custo.",
+  "dor": "Vender bem e não ver a cor do dinheiro.",
+  "como_mostrar": "Resultados > Lucro na Mão. Na aba Raio-X do negócio, digitar quanto quer que sobre, clicar em Recalcular e mostrar a lista de vazamentos e a margem de cada produto. Na aba Atacado x varejo, clicar em Gerar tabela de atacado.",
+  "grupo": "custo",
+  "telas": [
+   "f-lucro-na-mao.jpg",
+   "f-lucro-na-mao-2.jpg"
+  ]
+ },
+ {
+  "id": "atendimento-mesas",
+  "nome": "Mapa de mesas e atendimento",
+  "o_que_faz": "Mapa do salão com a situação de cada mesa por cor (livre, ocupada, conta, reservada, bloqueada, atenção). O garçom abre a comanda, lança os itens com adicionais e envia à cozinha. Na conta: taxa de serviço, desconto com motivo, várias formas de pagamento, dividir por pessoa ou por item, juntar mesas, transferir itens, cortesia, cupom e pontos, histórico de alterações e impressão da conta.",
+  "dor": "Pedido anotado no papel, conta errada e mesa esquecida.",
+  "como_mostrar": "Salão e delivery > Atendimento. Clicar numa mesa verde, lançar dois itens na aba Cardápio e clicar em Enviar pedido; na aba Conta, Dividir por 2, registrar o pagamento e Fechar Comanda.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-atendimento.jpg",
+   "f-restaurant-atendimento-2.jpg"
+  ]
+ },
+ {
+  "id": "comandas",
+  "nome": "Comandas e balcão",
+  "o_que_faz": "Lista todas as comandas abertas (mesa, balcão, delivery) com tempo aberto e valor parcial, e as fechadas nos últimos 7 dias. Permite abrir atendimento de balcão sem mesa e fechar a conta direto na linha. O tempo muda de cor quando a comanda está aberta há muito tempo.",
+  "dor": "Comanda esquecida aberta e consumo que não foi cobrado.",
+  "como_mostrar": "Salão e delivery > Comandas. Clicar em Abrir balcão, depois em Fechar conta numa linha; trocar para Fechadas (7 dias).",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-comandas.jpg",
+   "f-restaurant-comandas-2.jpg"
+  ]
+ },
+ {
+  "id": "kds-cozinha",
+  "nome": "Tela da cozinha (KDS) e impressoras",
+  "o_que_faz": "Os pedidos lançados chegam em tempo real na tela da cozinha, separados por estação (chapa, bar, sobremesa), com alerta amarelo e vermelho por tempo, som e impressão automática na impressora de cada estação. Cada item vai de Pendente a Preparando, Pronto e Entregue. A tela continua funcionando sem internet (fila local).",
+  "dor": "Pedido perdido entre o salão e a cozinha.",
+  "como_mostrar": "Salão e delivery > Cozinha, botão Modo cozinha (tela cheia). Lançar um pedido no Atendimento e mostrar o item chegando; avançar para Pronto. Em Configurações > Salão > Estações e impressoras, clicar em Imprimir teste.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-kds.jpg",
+   "f-restaurant-kds-2.jpg"
+  ]
+ },
+ {
+  "id": "painel-de-senhas",
+  "nome": "Painel de senhas para a TV",
+  "o_que_faz": "Tela para a TV do salão com as senhas em Preparando e Pronto - pode retirar. O tempo fica vermelho a partir de 20 minutos. Atualiza sozinha.",
+  "dor": "Cliente perguntando no balcão se o pedido está pronto.",
+  "como_mostrar": "Salão e delivery > Painel de senhas em tela cheia; marcar um item como pronto no KDS e mostrar a senha mudando para a coluna verde.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-painel.jpg"
+  ]
+ },
+ {
+  "id": "reservas",
+  "nome": "Reservas (com página de reserva online)",
+  "o_que_faz": "Registra reservas com cliente, data, hora, pessoas e mesa, em lista ou calendário, com Chegou e No-show. Gera um link público com o logo e as cores da casa para o cliente reservar sozinho, dentro dos turnos, dias, antecedência e datas bloqueadas que você define; a confirmação pode ser automática, por e-mail ou manual.",
+  "dor": "Reserva por telefone anotada em caderno e mesa dada duas vezes.",
+  "como_mostrar": "Configurações > Salão > Reservas online: copiar o Link público e abri-lo como cliente, fazendo uma reserva. Voltar em Salão e delivery > Reservas e fila > Reservas e mostrar a reserva no Calendário.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-reservas.jpg"
+  ]
+ },
+ {
+  "id": "fila-de-espera",
+  "nome": "Fila de espera da porta",
+  "o_que_faz": "Coloca o grupo na fila com nome, telefone e número de pessoas, mostra a posição, o tempo de espera e a estimativa, e tem os botões Chamar, Sentou e Foi embora.",
+  "dor": "Lista de espera no papel e cliente que passa na frente.",
+  "como_mostrar": "Salão e delivery > Reservas e fila > Fila de espera. Preencher o nome e 4 pessoas, clicar em Colocar na fila, depois em Chamar e Sentou.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-fila.jpg"
+  ]
+ },
+ {
+  "id": "cupons-e-pontos",
+  "nome": "Cupons de desconto e programa de pontos",
+  "o_que_faz": "Cria cupons de percentual ou valor fixo, com valor mínimo da conta, validade e limite de usos no total e por cliente, e um programa de pontos (pontos por real gasto e valor de cada ponto). O atendente aplica o cupom na conta da comanda.",
+  "dor": "Não ter como trazer o cliente de volta nem controlar promoção.",
+  "como_mostrar": "Configurações > Salão > Cupons e pontos > Novo cupom (BEMVINDO10, 10%); salvar o programa de pontos; aplicar o cupom na aba Conta de uma comanda.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-cupons.jpg"
+  ]
+ },
+ {
+  "id": "cardapio-digital-qr",
+  "nome": "Cardápio digital com QR Code",
+  "o_que_faz": "Cada PDV tem o seu cardápio (categorias, itens ligados aos produtos, adicionais que baixam insumo do estoque, fotos). Gera QR Codes da mesa: o cliente vê o cardápio no celular e, se você ativar Permitir pedidos, faz o pedido pela mesa. Item sem custo ou sem produto ligado é avisado.",
+  "dor": "Cardápio impresso desatualizado e garçom sobrecarregado.",
+  "como_mostrar": "Cadastros > Cardápio, aba QR Codes; escanear o QR com o celular e navegar no cardápio. Na aba Configuração, ligar Mostrar preços e Permitir pedidos.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-cardapio.jpg",
+   "f-restaurant-cardapio-2.jpg"
+  ]
+ },
+ {
+  "id": "delivery-proprio",
+  "nome": "Delivery próprio com link da loja",
+  "o_que_faz": "O cliente pede pelo link do cardápio, escolhe entrega ou retirada, bairro (com taxa por bairro) e forma de pagamento, podendo pagar Pix na hora, e acompanha o pedido por um link. Na loja você pausa ou retoma o delivery, lança pedido por telefone, avança cada pedido até Entregue, cancela com motivo obrigatório e vê o acerto de cada motoboy.",
+  "dor": "Pagar comissão de app em todo pedido e perder pedido de telefone.",
+  "como_mostrar": "Salão e delivery > Delivery > Entregas. Mostrar Sua loja de delivery (pausa e link do cardápio), clicar em Novo pedido por telefone, avançar um pedido até Entregue e, em Entregadores, clicar em Ver acerto.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-delivery.jpg",
+   "f-restaurant-delivery-2.jpg"
+  ]
+ },
+ {
+  "id": "roteirizacao",
+  "nome": "Roteirização das entregas",
+  "o_que_faz": "Junta os pedidos que esperam motoboy em rotas no mapa, saindo do local da loja (manual com Roteirizar agora, ou Automático). Também ordena uma lista de endereços avulsos. Ao despachar, o motoboy recebe um link no WhatsApp com as paradas, o atalho do Waze ou Maps, quanto cobrar e o troco, e marca Entregue em cada parada; o cliente vê quantas entregas faltam antes da dele.",
+  "dor": "Motoboy rodando à toa e cliente ligando para saber onde está o pedido.",
+  "como_mostrar": "Salão e delivery > Delivery > Roteirização: clicar em Roteirizar agora, mostrar as rotas no mapa e despachar. Abrir o link /motoboy/... no celular e marcar uma parada como Entregue.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-delivery-roteirizacao.jpg",
+   "f-restaurant-delivery-roteirizacao-2.jpg"
+  ]
+ },
+ {
+  "id": "ifood-99food-keeta",
+  "nome": "iFood, 99Food e Keeta no mesmo sistema",
+  "o_que_faz": "Os pedidos do iFood, da 99Food e da Keeta (Open Delivery) entram no ERP junto com o delivery próprio: você confirma, marca pronto e acompanha. No iFood: situação e pausas da loja, sincronização do cardápio e avisos de disputa. Na 99Food: o repasse previsto, com as taxas do contrato e a data de pagamento.",
+  "dor": "Um tablet para cada app e pedido de app que não baixa estoque nem entra no CMV.",
+  "como_mostrar": "Salão e delivery > Delivery > iFood: abas Pedidos, Loja e Cardápio, e o quadro Conexão com o iFood. Aba 99Food: Repasse da 99Food. Aba Keeta.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-ifood.jpg"
+  ]
+ },
+ {
+  "id": "indicadores-delivery",
+  "nome": "Indicadores do delivery",
+  "o_que_faz": "Compara iFood, 99Food e delivery próprio: tempos médios de preparo e entrega, tempo até alocar o motoboy, espera do motoboy na loja, pedidos em atraso (com tolerância e prazo ajustáveis) e motivos de cancelamento de todos os canais. Do iFood traz a nota, as avaliações (com resposta pelo ERP), os tempos informados pelo iFood e quanto tempo a loja ficou aberta.",
+  "dor": "Não saber por que o delivery atrasa e perde pedido.",
+  "como_mostrar": "Resultados > Relatórios > Delivery. Clicar em 7 dias, mostrar Por canal, o quadro Entregador e atraso - iFood x próprio e Motivos de cancelamento; no fim, Avaliações no iFood > Responder.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-indicadores-delivery.jpg",
+   "f-restaurant-indicadores-delivery-2.jpg"
+  ]
+ },
+ {
+  "id": "robo-whatsapp",
+  "nome": "Robô de WhatsApp que tira pedidos",
+  "o_que_faz": "Você conecta o WhatsApp da loja por QR Code e o robô atende os clientes: tira dúvidas, monta o pedido na conversa, confirma, lança como delivery ou retirada e avisa o andamento. Você configura a mensagem de boas-vindas e a de fora do horário, vê as conversas e pode Assumir conversa (o robô pausa) ou Devolver ao robô. Só no plano Enterprise e com o recurso liberado.",
+  "dor": "WhatsApp da loja lotado na hora do pico e pedido sem resposta.",
+  "como_mostrar": "Salão e delivery > Delivery > WhatsApp: clicar em Conectar WhatsApp e escanear o QR; ligar o robô; mandar 'quero uma pizza' de outro celular e mostrar a conversa e o pedido; clicar em Assumir conversa.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-whatsapp.jpg"
+  ]
+ },
+ {
+  "id": "pix-e-maquininha",
+  "nome": "Pix e maquininha integrados",
+  "o_que_faz": "Liga a conta da casa na Efí ou no Mercado Pago para gerar o QR Code Pix com o valor da conta, e a maquininha PayGo para a cobrança ir sozinha para o terminal, sem digitar o valor. Há ainda uma maquininha própria para o totem de autoatendimento.",
+  "dor": "Erro de digitação na maquininha e Pix sem conferência.",
+  "como_mostrar": "Configurações > Salão > Pix e maquininha: mostrar os cartões Efí, Mercado Pago e PayGo e clicar em Configurar; na conta de uma comanda, gerar o Pix.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-pagamentos.jpg"
+  ]
+ },
+ {
+  "id": "totem-autoatendimento",
+  "nome": "Totem de autoatendimento",
+  "o_que_faz": "Página de pedido em tela cheia para um totem no saguão: o cliente escolhe os itens por categoria e paga na maquininha PayGo ao lado (ou é orientado a pagar no caixa se não houver terminal).",
+  "dor": "Fila no caixa em horário de pico.",
+  "como_mostrar": "Abrir /totem/{slug da empresa} num tablet, montar um pedido e finalizar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-pagamentos.jpg"
+  ]
+ },
+ {
+  "id": "gorjetas",
+  "nome": "Divisão de gorjetas por garçom",
+  "o_que_faz": "Divide a taxa de serviço e a gorjeta do turno entre os garçons, conforme quem lançou cada pedido, por critério (padrão da casa, proporcional ao que vendeu ou igual entre todos). Ao fechar o turno, cria uma conta a pagar para cada garçom. Dá para estornar o fechamento.",
+  "dor": "Divisão da caixinha na mão, com briga no fim da noite.",
+  "como_mostrar": "Salão e delivery > Gorjetas. Informar início e fim do turno, escolher Proporcional ao que vendeu, clicar em Recalcular e mostrar a tabela por garçom; clicar em Fechar turno.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-turno.jpg"
+  ]
+ },
+ {
+  "id": "notas-presas",
+  "nome": "Notas presas (NFC-e não autorizada)",
+  "o_que_faz": "Reúne as NFC-e de comandas que a SEFAZ não autorizou, com a mesa, o valor, há quanto tempo está presa e o motivo, com os botões Reenviar e Reenviar todas.",
+  "dor": "Descobrir dias depois, pelo contador, que a nota não saiu.",
+  "como_mostrar": "Salão e delivery > Notas presas: mostrar uma nota com o motivo da SEFAZ e clicar em Reenviar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-notas-presas.jpg"
+  ]
+ },
+ {
+  "id": "salao-sem-internet",
+  "nome": "Salão funciona sem internet",
+  "o_que_faz": "Se a internet cair, abrir comanda, lançar pedido, marcar servido, registrar pagamento, avançar item na cozinha e venda rápida ficam guardados no aparelho e são enviados sozinhos quando a conexão volta. Um selo mostra as pendências.",
+  "dor": "Internet cai no sábado à noite e o salão para.",
+  "como_mostrar": "Desligar o Wi-Fi, lançar um pedido numa mesa, mostrar o selo flutuante da fila offline e religar o Wi-Fi para ver o envio.",
+  "grupo": "gestao",
+  "telas": [
+   "f-restaurant-atendimento.jpg",
+   "f-restaurant-atendimento-2.jpg"
+  ]
+ },
+ {
+  "id": "venda-rapida-pdv",
+  "nome": "Venda rápida (PDV de balcão)",
+  "o_que_faz": "Vende no balcão em poucos cliques: busca ou bipa o produto, ajusta o carrinho, escolhe a forma de pagamento (dinheiro com troco, Pix, cartão, várias formas ou Recebe depois para um cliente) e finaliza. A venda é faturada e o estoque baixado na hora; pode imprimir o comprovante.",
+  "dor": "Fila no caixa e venda que não baixa estoque.",
+  "como_mostrar": "Vendas > Venda rápida > Produtos: clicar em dois produtos, FINALIZAR, Dinheiro, digitar o valor recebido e mostrar o troco.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-venda-rapida-produtos.jpg",
+   "f-sales-venda-rapida-produtos-2.jpg"
+  ]
+ },
+ {
+  "id": "caixa-e-turno",
+  "nome": "Abertura e fechamento de caixa",
+  "o_que_faz": "Abre o caixa com o fundo de troco, registra sangria e suprimento, calcula o saldo esperado (abertura + vendas em dinheiro + suprimentos - sangrias - devoluções) e, no fechamento, compara com o contado e mostra a diferença. Mantém o histórico com o operador; o fechamento cego pode ser ligado por PDV.",
+  "dor": "Furo de caixa que ninguém sabe explicar.",
+  "como_mostrar": "Vendas > Caixa: Abrir caixa, fazer uma Sangria, Fechar caixa digitando um valor diferente e mostrar a diferença no Histórico de caixas.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-caixa.jpg",
+   "f-sales-caixa-2.jpg"
+  ]
+ },
+ {
+  "id": "multi-pdv",
+  "nome": "Várias lojas e pontos de venda",
+  "o_que_faz": "Cada loja ou balcão é um PDV com o seu caixa, o seu cardápio (pode ser copiado de outro PDV e ter preços próprios), a sua série de NFC-e e o seu estoque. Os painéis e o CMV filtram por PDV.",
+  "dor": "Não conseguir comparar uma loja com a outra.",
+  "como_mostrar": "Configurações > Pontos de venda > Novo PDV, usando Clonar cardápio de; depois trocar o PDV no seletor do CMV real.",
+  "grupo": "gestao",
+  "telas": [
+   "f-cadastro-pdv.jpg"
+  ]
+ },
+ {
+  "id": "emissao-nfce-nfe",
+  "nome": "Emissão de NFC-e e NF-e",
+  "o_que_faz": "Emite NFC-e e NF-e direto na SEFAZ com o certificado A1, a partir das vendas e das comandas. O passo a passo Ativar emissão mostra o que falta (dados da empresa, certificado, regra de imposto, NCM do produto) com um botão que leva à correção. Lista as notas emitidas com taxa de autorização, as vendas sem nota, inutilização e exportação do mês para o contador.",
+  "dor": "Pagar outro emissor e ficar com venda sem nota.",
+  "como_mostrar": "Nota fiscal > Ativar emissão: mostrar os passos verde e vermelho. Nota fiscal > Notas emitidas: cartões Autorizadas e Rejeitadas, a lista Vendas sem nota com Emitir NFC-e e a aba de exportação para o contador.",
+  "grupo": "gestao",
+  "telas": [
+   "f-nota-fiscal-notas.jpg",
+   "f-nota-fiscal-notas-2.jpg"
+  ]
+ },
+ {
+  "id": "conciliacao-bancaria-ofx",
+  "nome": "Conciliação bancária (extrato OFX)",
+  "o_que_faz": "Importa o extrato do banco (OFX ou CSV), casa sozinho cada lançamento com a conta a pagar ou a receber que tem par certo e deixa o resto para você conferir, com regras automáticas para débitos que se repetem (energia, internet, aluguel) e uma barra de quanto do extrato já bate.",
+  "dor": "Conferir extrato linha a linha no fim do mês.",
+  "como_mostrar": "Financeiro > Conciliação > Importar extrato: escolher a conta e o arquivo OFX. Depois a aba Pendências (Sem par, Já batem, barra de progresso) e Regras > Nova regra.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-conciliacao-extratos.jpg"
+  ]
+ },
+ {
+  "id": "taxas-de-maquininha-e-divergencias",
+  "nome": "Taxa da maquininha e recebíveis de cartão",
+  "o_que_faz": "Conecta Stone, Cielo, Rede, Getnet, PagSeguro, iFood e 99Food (ou importa o relatório) e cruza as vendas com o sistema e o extrato. Mostra onde a operadora cobrou taxa acima do contratado (e quanto no total), a agenda de recebíveis dia a dia e a taxa contratada x cobrada por bandeira.",
+  "dor": "Maquininha cobrando taxa a mais sem ninguém perceber.",
+  "como_mostrar": "Financeiro > Conciliação > Cartões e delivery: Adicionar adquirente, Sincronizar e Conferir com vendas; abrir Divergências de cartão e mostrar o total cobrado a mais; depois Agenda de recebíveis e Taxas de cartão.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-conciliacao-adquirentes.jpg",
+   "f-financial-conciliacao-adquirentes-2.jpg"
+  ]
+ },
+ {
+  "id": "contas-a-pagar-e-receber",
+  "nome": "Contas a pagar e a receber",
+  "o_que_faz": "Controla contas a pagar e a receber com parcelas (valor e vencimento de cada uma), baixa (inclusive em lote), renegociação, estorno de pagamento, filtros e situação de aprovação. Vendas faturadas geram as contas a receber e compras recebidas geram as contas a pagar sozinhas. Contas que se repetem (aluguel, internet, folha) são lançadas sozinhas na data, pela aba Recorrências.",
+  "dor": "Pagar conta atrasada com juros e esquecer de cobrar cliente.",
+  "como_mostrar": "Financeiro > A pagar > Contas a pagar: Nova conta com 3 parcelas e depois Pagar. Aba Recorrências > Nova Recorrência (aluguel, mensal, dia 10) e mostrar Próxima vez.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-pagar.jpg",
+   "f-financial-pagar-2.jpg"
+  ]
+ },
+ {
+  "id": "aprovacoes-de-pagamento",
+  "nome": "Aprovação de pagamentos",
+  "o_que_faz": "Fila das contas que precisam de autorização antes de pagar, com alçadas por valor, botões Aprovar e Rejeitar e histórico das decisões.",
+  "dor": "Pagamento saindo sem o dono saber.",
+  "como_mostrar": "Financeiro > Aprovações de pagamento: mostrar os cartões (esperando, vencidas, vencem em 3 dias), clicar em Aprovar e abrir Configurar alçadas.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-aprovacoes.jpg"
+  ]
+ },
+ {
+  "id": "fluxo-de-caixa",
+  "nome": "Fluxo de caixa realizado e projetado",
+  "o_que_faz": "Mostra o que já entrou e saiu e projeta os próximos 7, 15, 30, 60 ou 90 dias pelos vencimentos, com saldo inicial, entradas, saídas, saldo final e o gráfico do saldo acumulado.",
+  "dor": "Ser pego de surpresa por falta de dinheiro na semana que vem.",
+  "como_mostrar": "Financeiro > Fluxo de caixa > aba Projetado > 30 dias: mostrar o gráfico (barras e linha do saldo).",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-fluxo.jpg",
+   "f-financial-fluxo-2.jpg"
+  ]
+ },
+ {
+  "id": "dre-e-plano-de-contas",
+  "nome": "DRE e plano de contas",
+  "o_que_faz": "DRE por competência em três modos (normal, comparativo de dois períodos ou mês a mês), com receita, CMV, lucro bruto, despesas, resultado líquido e prime cost (CMV + gastos com pessoal), filtrável por centro de custo. No plano de contas você marca cada despesa como fixa, variável ou semivariável e como gasto de pessoal, o que alimenta o ponto de equilíbrio e o prime cost.",
+  "dor": "Não saber se a empresa dá lucro ou prejuízo.",
+  "como_mostrar": "Resultados > DRE em modo Mensal. Depois Configurações > Categorias financeiras > Plano de contas: marcar uma despesa como Custo fixo e a caixa de Custo de pessoal.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-dre.jpg",
+   "f-financial-dre-2.jpg"
+  ]
+ },
+ {
+  "id": "visao-financeira-bancos",
+  "nome": "Visão financeira, bancos e transferências",
+  "o_que_faz": "Mostra quanto sobrou em caixa no período, o saldo das contas bancárias, o dinheiro na gaveta dos caixas abertos e o que está vencido a pagar e a receber. Cadastra as contas e os caixas físicos, mostra a movimentação consolidada e registra transferências entre contas. Tem 8 relatórios financeiros prontos (CSV e PDF).",
+  "dor": "Dinheiro espalhado em várias contas sem visão do total.",
+  "como_mostrar": "Financeiro > Visão geral: cartões Saldo em contas, Em caixa (gaveta) e Total. Depois Bancos > Movimentação e clicar em uma conta no quadro Saldo por conta.",
+  "grupo": "gestao",
+  "telas": [
+   "f-financial-dashboard.jpg",
+   "f-financial-dashboard-2.jpg"
+  ]
+ },
+ {
+  "id": "consignado",
+  "nome": "Consignado em padarias e mercados",
+  "o_que_faz": "Controla o produto deixado em pontos comerciais: cadastra o ponto (até pelo CNPJ na Receita), registra a remessa (sai do estoque e passa a contar no ponto), faz o acerto na visita contando o que sobrou (o vendido vira venda faturada com cobrança na forma e no prazo combinados) e recolhe o que não vendeu. Avisa acertos atrasados e lotes que vencem em até 3 dias.",
+  "dor": "Não saber quanto produto está na mão de cada revendedor nem quanto ele deve.",
+  "como_mostrar": "Vendas > Consignado > Novo ponto; no ponto clicar em Levar produtos e depois em Fazer acerto; mostrar o pedido faturado gerado.",
+  "grupo": "gestao",
+  "telas": [
+   "f-estoque-estoque-consignado.jpg"
+  ]
+ },
+ {
+  "id": "agenda-de-encomendas",
+  "nome": "Agenda de entregas e encomendas",
+  "o_que_faz": "Lista dia a dia as vendas e encomendas com data de entrega ou retirada (hora, cliente, itens, observação, valor do dia), com botão para abrir o WhatsApp do cliente, Maps e Marcar entregue.",
+  "dor": "Encomenda de bolo esquecida ou entregue no dia errado.",
+  "como_mostrar": "Vendas > Agenda de entregas > 7 dias: mostrar o cabeçalho de cada dia e clicar em WhatsApp e Marcar entregue.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-agenda.jpg",
+   "f-sales-agenda-2.jpg"
+  ]
+ },
+ {
+  "id": "orcamento-online-para-cliente",
+  "nome": "Orçamento que o cliente aprova pelo link",
+  "o_que_faz": "Você manda ao cliente um link de uso único com os itens, o total e a validade do orçamento; ele aprova (o orçamento vira pedido) ou recusa com motivo, sem login.",
+  "dor": "Orçamento por WhatsApp que se perde e nunca vira pedido.",
+  "como_mostrar": "Vendas > Vendas e encomendas > Vendas: abrir um orçamento e enviar o link; abrir o link e clicar em aprovar; mostrar o pedido criado.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-pdv.jpg",
+   "f-sales-pdv-2.jpg"
+  ]
+ },
+ {
+  "id": "funil-de-vendas",
+  "nome": "Funil de vendas",
+  "o_que_faz": "Quadro com as etapas da venda (configuráveis) em que você arrasta os cartões. Cada cartão mostra cliente, valor e dias parado, com atalho para o WhatsApp do cliente. Mostra pipeline ativo, vendas paradas, taxa de conversão e previsão, e tem automações que geram aviso.",
+  "dor": "Cliente de encomenda grande que esfria porque ninguém retornou.",
+  "como_mostrar": "Vendas > Funil de vendas: arrastar um cartão de coluna e mostrar os indicadores do topo.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-funil.jpg",
+   "f-sales-funil-2.jpg"
+  ]
+ },
+ {
+  "id": "horarios-de-venda",
+  "nome": "Mapa de calor dos horários de venda",
+  "o_que_faz": "Mostra em que hora do dia e em que dia da semana você mais vende (pedidos ou ticket médio), com o pico e o horário mais fraco.",
+  "dor": "Escala de equipe e produção montadas no chute.",
+  "como_mostrar": "Resultados > Relatórios > Horários de venda: mostrar o mapa de calor e clicar em Ticket médio para trocar a métrica.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-analise.jpg",
+   "f-sales-analise-2.jpg"
+  ]
+ },
+ {
+  "id": "relatorios-de-vendas",
+  "nome": "Relatórios de vendas e comissões",
+  "o_que_faz": "Mostra total vendido, número de vendas, ticket médio e média diária, por vendedor, produto, comissões, forma de pagamento e cliente, filtrável por PDV. O painel de vendas acompanha a meta do mês (realizado, projeção e quanto falta).",
+  "dor": "Não saber quem vende mais nem quanto pagar de comissão.",
+  "como_mostrar": "Resultados > Relatórios > Vendas, aba Comissões; depois Resultados > Painéis por área > Vendas para cadastrar a meta.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-relatorios.jpg"
+  ]
+ },
+ {
+  "id": "importar-vendas-de-outro-pdv",
+  "nome": "Importar vendas de outro PDV",
+  "o_que_faz": "Para quem continua usando outro sistema no caixa: importa o CSV de vendas, liga uma vez cada código ao produto daqui e passa a ter faturamento, CMV e DRE no Raiz Connect. Recusa o mesmo arquivo duas vezes e permite desfazer a importação. Não mexe no estoque.",
+  "dor": "Trocar de PDV só para ter controle de custo.",
+  "como_mostrar": "Vendas > Importar vendas: escolher o PDV de origem, subir o CSV, clicar em Analisar, mostrar o De-para de produtos e confirmar.",
+  "grupo": "gestao",
+  "telas": [
+   "f-sales-importar-pdv.jpg",
+   "f-sales-importar-pdv-2.jpg"
+  ]
+ },
+ {
+  "id": "modulos-do-negocio",
+  "nome": "Menu do tamanho do seu negócio",
+  "o_que_faz": "Duas perguntas (você produz o que vende? como você vende: mesas, delivery, encomenda, consignado?) definem quais telas aparecem no menu. Desligar só esconde, nada é apagado.",
+  "dor": "Sistema cheio de tela que você não usa.",
+  "como_mostrar": "Configurações > Módulos: desmarcar Mesas, clicar em Salvar e mostrar o menu mudando na hora.",
+  "grupo": "gestao",
+  "telas": [
+   "f-account-modulos.jpg"
+  ]
+ }
+]

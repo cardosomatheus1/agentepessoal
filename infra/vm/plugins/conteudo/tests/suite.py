@@ -191,7 +191,9 @@ class Suite:
         from PIL import Image, ImageStat
         for tela in sorted((RAIZ / "story" / "telas").iterdir()):
             with Image.open(tela) as im:
-                ok(ImageStat.Stat(im.convert("L")).mean[0] < 70, f"{tela.name}: tela no tema escuro")
+                # 02/12: a roteirização é um mapa de rua (claro por natureza); o sistema em volta dele, menu e painel, é escuro
+                limite = 95 if "roteirizacao" in tela.name else 70
+                ok(ImageStat.Stat(im.convert("L")).mean[0] < limite, f"{tela.name}: tela no tema escuro")
                 ok(abs(im.size[0] / im.size[1] - 1.6) < 0.01, f"{tela.name}: tela inteira (16:10, com o menu)")
         mau = {"layout": "dica", "manchete": "</script><script>fetch('file:///etc/passwd')</script>"}
         pagina = st.injetar((RAIZ / "story" / "story.html").read_text(encoding="utf-8"), mau)
@@ -669,7 +671,7 @@ class Suite:
 
     # ------------------------------------------------------------------ the week (helpers/semana.py) and the gate
 
-    def _semana(self, esp="falso", reprovar=(3,), quebrar=(), video_pendente=False, humor=False):
+    def _semana(self, esp="falso", reprovar=(3,), quebrar=(), video_pendente=False, humor=False, funcionalidades=False):
         """semana.py over a fresh conteudo, with a fake Designer/Crítico (or none) and local art files on disk.
         humor=False: the weekly humor post (05/11) is not required, for the tests about the rest of the week."""
         c = _modulo()
@@ -679,6 +681,7 @@ class Suite:
         s._C["fixo"] = c
         if not humor:
             s.SEMANAS_COM_HUMOR = 99
+        s.FOCO_FUNCIONALIDADES = funcionalidades  # 02/12: the feature focus has its own test
         # 04/11: propor() schedules what the Crítico approved by itself: no S3 and no background render in a test
         s._subir_pelo_proxy = lambda local, chave: None
         s.iniciar_video = lambda sid, n, popen=None: None
@@ -772,6 +775,74 @@ class Suite:
         layouts = ["post-novo", "video-novo", "bastidor", "post-novo", "oferta", "video-novo", "dica"]
         return [{"layout": l, "manchete": f"Story {n}"} for n, l in enumerate(layouts, start=1)]
 
+    def t_foco_em_funcionalidades(self):
+        # 02/12, Matheus: "toda hora mesmo video falando de custo, de calcular preço, o raiz tem milhoes de funcionalidades
+        # novas ... precisa mostrar cada funcionalidade que o sistema faz"; "foco nas proximas semanas só em funcionalidades"
+        c, s, chamadas = self._semana(reprovar=(), funcionalidades=True)
+        cat = s.funcionalidades()
+        ok(len(cat) >= 60 and all(x.get("nome") and x.get("o_que_faz") and x.get("dor") and x.get("grupo") in ("custo", "gestao")
+                                  for x in cat.values()), "o catálogo tem cada funcionalidade com nome, o que faz, a dor e o grupo")
+        telas = RAIZ / "story" / "telas"
+        faltando = [t for x in cat.values() for t in x.get("telas") or [] if not (telas / t).exists()]
+        ok(not faltando, f"toda tela do catálogo existe: {faltando}")
+        for fid in ("descoberta-de-fornecedores", "nfe-de-entrada-xml", "engenharia-de-cardapio", "fernanda-assistente",
+                    "sininho-avisos-automaticos", "curva-abc-compras", "roteirizacao", "robo-whatsapp"):
+            ok(fid in cat and cat[fid].get("telas"), f"{fid} está no catálogo, com tela")
+        agora = _ts(c, "2026-10-26", "07:50")
+        ids = ["descoberta-de-fornecedores", "nfe-de-entrada-xml", "roteirizacao", "fernanda-assistente"]
+        feed = [dict(p, funcionalidade=f) for p, f in zip(self._feed(), ids)]
+        historias = [dict(x, funcionalidade=f) if x["layout"] not in s.SEM_REFERENCIA else x
+                     for x, f in zip(self._stories(), ["", "", "kds-cozinha", "", "", "", "sininho-avisos-automaticos"])]
+        conferir = lambda f, h=historias: s.propor(f, agora, enviar=lambda *a: "", stories=h, so_conferir=True)  # noqa: E731
+        ok(conferir(feed)["ok"], conferir(feed))
+        sem = [dict(p) for p in feed]
+        sem[1].pop("funcionalidade")
+        ok("diga qual funcionalidade" in conferir(sem)["erro"], "post sem funcionalidade volta")
+        ok("não existe no catálogo" in conferir([dict(feed[0], funcionalidade="teletransporte")] + feed[1:])["erro"],
+           "funcionalidade inventada volta")
+        dupla = feed[:1] + [dict(feed[1], funcionalidade=ids[0])] + feed[2:]
+        ok("já é de" in conferir(dupla)["erro"], "a mesma funcionalidade duas vezes na semana, não")
+        custo = [dict(feed[0], funcionalidade="cmv-real"), dict(feed[1], funcionalidade="ficha-tecnica")] + feed[2:]
+        erro = conferir(custo)["erro"]
+        ok("custo e preço no máximo 1" in erro and "cmv-real" in erro, f"duas de custo na semana, não: {erro}")
+        ok(conferir([dict(feed[0], funcionalidade="cmv-real")] + feed[1:])["ok"], "uma de custo, sim")
+        sem_story = [dict(x) for x in historias]
+        sem_story[2].pop("funcionalidade")
+        ok("story de" in conferir(feed, sem_story)["erro"], "story de conteúdo também mostra uma funcionalidade")
+        repetida = [dict(x) for x in historias]
+        repetida[6]["funcionalidade"] = ids[3]
+        ok("já é de" in conferir(feed, repetida)["erro"], "story não repete a funcionalidade de um post da semana")
+        # the feed does not show the same feature again within 4 weeks (past and already scheduled)
+        c.carregar = lambda: {"itens": [{"id": "v", "data": "2026-10-10", "tipo": "REELS", "estado": "publicada",
+                                         "origem": {"titulo": "velho", "funcionalidade": "roteirizacao"}},
+                                        {"id": "w", "data": "2026-09-20", "tipo": "REELS", "estado": "publicada",
+                                         "origem": {"titulo": "antigo", "funcionalidade": "fernanda-assistente"}}]}
+        erro = conferir(feed)["erro"]
+        ok("roteirizacao já está no feed" in erro and "28 dias" in erro, f"repetida em 4 semanas, não: {erro}")
+        ok(conferir([p if p["funcionalidade"] != "roteirizacao" else dict(p, funcionalidade="kds-cozinha") for p in feed],
+                    [dict(x, funcionalidade="reservas") if x.get("funcionalidade") == "kds-cozinha" else x for x in historias])["ok"],
+           "a de mais de 4 semanas atrás pode voltar")
+        texto = s.funcionalidades_texto("2026-10-27")
+        ok("roteirizacao (Roteirização das entregas; gestão) [no feed em 2026-10-10" in texto, "o catálogo diz o que já está no feed")
+        comum = s.briefing_comum(agora)
+        ok("Catálogo de funcionalidades" in comum and "Como mostrar" not in comum and "não repetir: roteirizacao" in comum
+           and "cmv-real*" in comum, "o briefing comum lista os ids livres e os que não podem voltar (o detalhe vai na peça)")
+        b = s._briefing("REELS", "2026-10-28", feed[2])
+        ok(b["funcionalidade"]["id"] == "roteirizacao" and b["funcionalidade"]["telas"][0].endswith(".jpg")
+           and "funcionalidade do sistema" in b["regras"], "o Designer recebe a funcionalidade com as telas dela")
+        item = s._item_feed(c.especialistas(), "", "s20261026-7", 3, "REELS", "2026-10-28", feed[2])
+        ok(item["funcionalidade"] == "roteirizacao", "a proposta guarda a funcionalidade (para o rodízio)")
+        # the Gestor creates under the same rule (criar leva "funcionalidade")
+        r = s.criar("2026-10-30", "CARROSSEL", {"titulo": "Nota de compra vira estoque", "ideia": "o XML entra"}, agora=agora)
+        ok(not r["ok"] and "diga qual funcionalidade" in r["erro"], f"o Gestor também diz a funcionalidade: {r}")
+        import importlib.util as iu
+        spec = iu.spec_from_file_location("gestor_foco_teste", RAIZ / "helpers" / "gestor.py")
+        g = iu.module_from_spec(spec)
+        spec.loader.exec_module(g)
+        ok("funcionalidade" in g.ACOES["criar"] and "funcionalidade" in g.OPCIONAIS["criar"], "o criar do Gestor aceita o campo")
+        ok("FOCO" in s.REGRAS_COMUNS and "Não existe tela de comanda" not in s.REGRAS_COMUNS
+           and "no máximo um vídeo de telas" not in s.REGRAS_COMUNS, "as regras velhas que travavam as telas saíram")
+
     def t_pov_semanal_nao_e_mais_do_mesmo_pelo_formato(self):
         # 12/11, rodadas 3 e 4: the weekly humor POV (Matheus, 05/11) was reproved as "mais do mesmo" of last week's POV
         import importlib.util as iu
@@ -811,7 +882,7 @@ class Suite:
             spec.loader.exec_module(m)
             regras = m.REGRAS_COMUNS
         ok("regra de app de terceiro" in regras and "confira no contrato do seu app" in regras
-           and "não confirma" in regras, "a regra comum diz o que não se afirma")
+           and "que o catálogo não diz" in regras, "a regra comum diz o que não se afirma")
 
     def t_pov_relogio_do_celular_bate_com_a_cena(self):
         # 12/11: the status bar said 19:45 over a lock screen at 23:12; the Crítico reproved the POV
@@ -2018,6 +2089,7 @@ class Suite:
         spec = importlib.util.spec_from_file_location("gestor_teste", RAIZ / "helpers" / "gestor.py")
         g = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(g)
+        s.FOCO_FUNCIONALIDADES = False  # 02/12: the feature focus has its own test (t_foco_em_funcionalidades)
         g._C.update(fixo=c, semana_fixa=s)
         s._G["fixo"] = g
         jpgs = [f"conteudo/semanas/s1/c{i}.jpg" for i in range(1, 4)]
@@ -2293,6 +2365,7 @@ class Suite:
         spec = importlib.util.spec_from_file_location("gestor_serie", RAIZ / "helpers" / "gestor.py")
         g = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(g)
+        s.FOCO_FUNCIONALIDADES = False  # 02/12: the feature focus has its own test (t_foco_em_funcionalidades)
         g._C.update(fixo=c, semana_fixa=s)
         s._G["fixo"] = g
         arte = Path(tempfile.mkdtemp(prefix="serie_"))
@@ -2873,7 +2946,7 @@ class Suite:
            and "3 sinais de que o seu preço ficou para trás" in briefing and "layout" in briefing
            and "não se repetem em dias seguidos" in briefing and "Mais do mesmo reprova" in briefing,
            f"regras fixas + radar + histórico recente: {briefing[:3000]}")
-        ok(len(briefing) < 10500, f"cabe no teto do gestor: {len(briefing)} letras")
+        ok(len(briefing) < 12500, f"cabe no teto do gestor: {len(briefing)} letras")  # 02/12: + os ids do catálogo
         ok("duas opções são escolhas de verdade opostas" in briefing and "Concreto e plausível" in briefing, "enquete de verdade e números plausíveis na régua comum")
         ok(recebidos["designer"] and recebidos["critico"] and modelo.pedidos, "os três foram chamados")
         cabecalho = esp.BRIEFING_COMUM
@@ -2986,7 +3059,7 @@ class Suite:
         ok("Datas e assuntos do momento (próximos 10 dias):" in briefing and "Lançamento do GTA VI" in briefing, "entra no briefing comum")
         ok("Marca de terceiros só inspira a estética" in briefing and "Legenda organizada" in briefing,
            "a régua: usa o assunto sem logo nem personagem, e legenda organizada sem cara de IA")
-        ok(len(briefing) < 10500, f"cabe no teto do gestor: {len(briefing)} letras")
+        ok(len(briefing) < 12500, f"cabe no teto do gestor: {len(briefing)} letras")  # 02/12: + os ids do catálogo
         # 19/11, Matheus: "Não so datas, mas esses hypes mesmo, memes da semana, hypes, assuntos polêmicos": o tipo
         # aparece; meme e viral só no auge; polêmica só a leve (política, religião, tragédia ficam fora, nem como meme)
         ok(not s.registrar_hype("Meme do café", "2026-11-19", "", "x", "y", "https://x.com", tipo="fofoca")["ok"], "tipo desconhecido não")
@@ -3006,7 +3079,7 @@ class Suite:
             briefing = s.briefing_comum(agora)
         ok("Meme e viral só no auge" in briefing and "Polêmica só a leve" in briefing and "nunca política, religião" in briefing,
            "a régua do meme e da polêmica está no briefing que os três leem")
-        ok(len(briefing) < 10500, f"com mais assuntos, ainda cabe no teto do gestor: {len(briefing)} letras")
+        ok(len(briefing) < 12500, f"com mais assuntos, ainda cabe no teto do gestor: {len(briefing)} letras")
         tool = (RAIZ / "tools" / "conteudo.py").read_text(encoding="utf-8")
         doc = (RAIZ / "prompts" / "agent.system.tool.conteudo.md").read_text(encoding="utf-8")
         ok('acao == "hype"' in tool and 'kwargs.get("tipo")' in tool and 'acao == "calendario"' in tool and 'acao "hype"' in doc
