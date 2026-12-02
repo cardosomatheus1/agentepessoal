@@ -1,0 +1,690 @@
+{
+ "f-account-avisos.jpg": {
+  "mostra": "Configurações, aba Avisos: alertas que o sistema confere e avisa no sino, cada um marcado e com limite: Resumo do dia, Queda de vendas (30%), Venda abaixo do custo, Caixa com diferença (R$ 10), Comanda aberta há muito tempo (4 h), Cancelamentos (5), Descontos (R$ 100), iFood indisponível.",
+  "destaque": {
+   "x": 45,
+   "y": 30,
+   "o_que": "Alerta 'Queda de vendas' com limite 30%"
+  }
+ },
+ "f-account-fernanda.jpg": {
+  "mostra": "Configurações, aba Fernanda (IA): uso da IA nos últimos 30 dias, cartões Respostas da Fernanda 1, Fotos e áudios lidos 0, Custo no período R$ 0,46; aviso da cotação do dólar (US$ 1 = R$ 5,5686); tabela por dia (02/12/2026, 1 resposta, R$ 0,46) e 'Avaliação das respostas' sem avaliações.",
+  "destaque": {
+   "x": 70,
+   "y": 38,
+   "o_que": "Cartões Respostas / Fotos e áudios / Custo no período R$ 0,46"
+  }
+ },
+ "f-account-modulos.jpg": {
+  "mostra": "Configurações, aba Módulos: questionário para o menu mostrar só o que a empresa usa. 'Você produz o que vende?' (Sim, eu fabrico marcado) e 'Como você vende?' com caixas desmarcadas: Balcão ou retirada, Mesas (salão), Delivery, Encomenda com data, Atacado ou consignado; botão Salvar.",
+  "destaque": {
+   "x": 40,
+   "y": 55,
+   "o_que": "Opções 'Como você vende?' (Balcão, Mesas, Delivery, Encomenda, Atacado)"
+  }
+ },
+ "f-account.jpg": {
+  "mostra": "Configurações, aba Minha conta: cartão Dados pessoais (Marina Costa, e-mail vitrine.local@raiz.local, e-mail verificado Sim, perfil Administrador, botão Alterar senha), Comissão e Cadastro Comercial (campos vazios) e Empresas vinculadas (Pizzaria Bella Napoli LTDA, Atual).",
+  "destaque": {
+   "x": 40,
+   "y": 28,
+   "o_que": "Cartão Dados pessoais com perfil Administrador"
+  }
+ },
+ "f-cmv-analise-2.jpg": {
+  "mostra": "Curva ABC de produtos rolada: cartões Classe A 17 produtos (82,0% da receita, R$ 6.148,18), B 8 (13,9%), C 6 (4,1%); gráfico 'Curva ABC (Pareto)' dos top 20 produtos por receita com barras e linha de % acumulado, cortes 80% (A) e 95% (A+B). Início de 'Receita vs Margem por Categoria'.",
+  "destaque": {
+   "x": 58,
+   "y": 50,
+   "o_que": "Gráfico de Pareto com linha de % acumulado e cortes 80%/95%"
+  }
+ },
+ "f-cmv-analise.jpg": {
+  "mostra": "Resultados > Curva ABC, aba Produtos: filtros (PDV, Por mês, Dez de 2026); cartões Receita líquida R$ 7.495,08, Margem de contribuição R$ 4.619,90 (61,6%), CMV do período R$ 2.875,18 (38,4%), Margem operacional R$ 4.124,32, Perdas R$ 495,59, Devolvido R$ 0,00; Classificação ABC: A 17, B 8, C 6.",
+  "destaque": {
+   "x": 58,
+   "y": 81,
+   "o_que": "Cartões Classe A 17 / B 8 / C 6"
+  }
+ },
+ "f-cmv-geral-2.jpg": {
+  "mostra": "CMV real rolado: 'De onde vem o número': Estoque inicial R$ 37.328,44 + Compras R$ 1.270,77 − Estoque final R$ 36.587,47 = R$ 2.011,74; 'Energia, gás e água' (fora do CMV) R$ 330,98; gráfico 'Semana a semana' CMV real x teórico só com a linha da meta 32%, sem pontos.",
+  "destaque": {
+   "x": 60,
+   "y": 16,
+   "o_que": "Conta estoque inicial + compras − estoque final = R$ 2.011,74"
+  }
+ },
+ "f-cmv-geral.jpg": {
+  "mostra": "Resultados > CMV, aba CMV real (dez/2026): aviso laranja de apuração 30/11 a 01/12; 'CMV real do mês 51,3%', meta 32%, 19,3 p.p. acima; 'R$ 456,30 escaparam entre a ficha técnica e o estoque'; cartões Receita bruta R$ 7.495,08, CMV real R$ 2.011,74, Perdas R$ 1.057,25, Meta 32%.",
+  "destaque": {
+   "x": 30,
+   "y": 39,
+   "o_que": "CMV real do mês 51,3% e 19,3 p.p. acima da meta"
+  }
+ },
+ "f-cmv-matrix-2.jpg": {
+  "mostra": "Matriz estratégica rolada: gráfico de bolhas 'Quanto vende' x 'Quanto sobra por unidade' em 4 quadrantes: Oportunidade 5, Campeão 4, Revisar 12, Volume sensível 8; cortes 8 un e R$ 20,31; nomes como Kit Degustação, Ravioli de ricota; aviso de 2 itens fora por não ter custo.",
+  "destaque": {
+   "x": 60,
+   "y": 35,
+   "o_que": "Gráfico de bolhas com os 4 quadrantes do cardápio"
+  }
+ },
+ "f-cmv-matrix.jpg": {
+  "mostra": "Preço e margem, aba Matriz estratégica: método de corte Média (alto volume a partir de 8 un, alta margem a partir de R$ 20,31); cartões dos quadrantes: 4 Campeão (28,9% receita), 5 Oportunidade (12,3%), 8 Volume sensível (40,0%), 12 Revisar (18,9%); começo do gráfico 'Engenharia de cardápio'.",
+  "destaque": {
+   "x": 58,
+   "y": 51,
+   "o_que": "Cartões Campeão 4 / Oportunidade 5 / Volume sensível 8 / Revisar 12"
+  }
+ },
+ "f-cmv-teorico-2.jpg": {
+  "mostra": "CMV Teórico x Real rolado: insights CMV real 51,3% e perdas R$ 1.057,25; barras 'CMV Teórico vs Real — Semanal' só na Semana 1 (teórico ~R$ 2.850, real ~R$ 2.000); 'Onde a margem escapou' sem linhas; 'Perdas registradas' (VENCIMENTO), ex. Massa base ao ovo R$ 258,92.",
+  "destaque": {
+   "x": 78,
+   "y": 85,
+   "o_que": "Tabela Perdas registradas (Massa base ao ovo R$ 258,92)"
+  }
+ },
+ "f-cmv-teorico.jpg": {
+  "mostra": "CMV, aba Teórico x real: cartões CMV teórico 38,2%, CMV real 51,3%, Variância (real − teórico) R$ 456,30, Variância 11,6 p.p. (até 3 p.p. aceitável); Insights: Variância elevada, CMV real elevado, Perdas registradas; aviso 'Nenhum custo fixo lançado no período'.",
+  "destaque": {
+   "x": 59,
+   "y": 52,
+   "o_que": "Cartões CMV teórico 38,2% x real 51,3% e variância R$ 456,30"
+  }
+ },
+ "f-dashboard-2.jpg": {
+  "mostra": "Visão executiva rolada: 'Precisa de ação' com 5 itens e botões: R$ 9.995,48 a pagar vencidos (Ver contas), R$ 3.278,10 a receber vencidos (Cobrar), CMV 19,3 p.p. acima da meta (Abrir CMV), 14 pedidos pendentes · 2 atrasados, 2 contas vencem hoje; gráfico 'Faturamento do ano' 2025 x 2026.",
+  "destaque": {
+   "x": 58,
+   "y": 34,
+   "o_que": "Lista 'Precisa de ação' com botões Ver contas / Cobrar / Abrir CMV"
+  }
+ },
+ "f-dashboard.jpg": {
+  "mostra": "Resultados > Visão executiva (dez/2026): faixa Atenção do relatório de novembro; 'Sobrou em dezembro R$ 3.942,77' com Receita líquida R$ 6.957,93 → CMV −R$ 2.863,99 → Despesas −R$ 151,17; cartões Caixa hoje R$ 144.501,98, A receber vencido R$ 3.278,10, CMV real 51,3%, Meta de vendas 93,5%.",
+  "destaque": {
+   "x": 40,
+   "y": 38,
+   "o_que": "Sobrou R$ 3.942,77 e cadeia receita → CMV → despesas"
+  }
+ },
+ "f-estoque-estoque-conferencias.jpg": {
+  "mostra": "Estoque > Conferência de estoque ('Contagem física, divergência e ajuste — com motivo em cada diferença'): tabela com Data, PDV, Escopo, Status, Observação; conferência de 02/12/2026 com status Apurado e as anteriores (01/12, 30/11, 21/11...) Aprovado; botão '+ Nova conferência'.",
+  "destaque": {
+   "x": 70,
+   "y": 23,
+   "o_que": "Linha 02/12/2026 com status Apurado"
+  }
+ },
+ "f-estoque-estoque-consignado.jpg": {
+  "mostra": "Vendas > Consignado: cartões Em consignação R$ 512,83, A receber dos pontos R$ 78,00, Acertos atrasados 0, Perto de vencer 0; tabela de pontos: Empório Boa Mesa (custo R$ 92,74, acerto há 1 dia, a receber R$ 78,00) e Mercearia Fina Itapuã (R$ 420,09, nenhum acerto ainda).",
+  "destaque": {
+   "x": 58,
+   "y": 45,
+   "o_que": "Tabela de pontos consignados com valor a receber"
+  }
+ },
+ "f-estoque-estoque-dashboard-2.jpg": {
+  "mostra": "Estoque > Visão geral rolada: bloco 'Atenção' por urgência: Camarão cinza limpo (faltam 1,22 KG, 0,0 dias de cobertura), Farinha de mandioca, Gás GLP com botão Comprar; Bechamel e massas base vencem em 2 d (Ver lotes); 'Validade dos lotes': Vencidos com saldo 0, Vencendo em 7 dias 57.",
+  "destaque": {
+   "x": 58,
+   "y": 24,
+   "o_que": "Alerta Camarão cinza limpo com botão Comprar"
+  }
+ },
+ "f-estoque-estoque-dashboard.jpg": {
+  "mostra": "Estoque > Visão geral: cartões Insumos R$ 21.499,63, Produtos acabados R$ 4.488,87, Revenda R$ 9.590,12, Valor em estoque R$ 35.578,62; tabela 'Onde está o valor' por local; cartões Insumos abaixo da segurança 4, Vencendo em 7 dias 57, Cobertura crítica: Sem estoque (Camarão).",
+  "destaque": {
+   "x": 58,
+   "y": 41,
+   "o_que": "Tabela 'Onde está o valor' por local de estoque"
+  }
+ },
+ "f-estoque-estoque-lotes.jpg": {
+  "mostra": "Estoque > Lotes e validade: cartões Vencidos com saldo 0, Vencendo em 7 dias 57 (R$ 6.100,15), Lotes com saldo 247; filtros Todos/Vencendo/Ativos/Vencidos/Bloqueados; tabela com lote, item, situação (Vence hoje, Vence amanhã), saldo, valor, validade, origem e ações Bloquear/Etiqueta.",
+  "destaque": {
+   "x": 44,
+   "y": 59,
+   "o_que": "Lote Penne de sêmola com selo 'Vence hoje'"
+  }
+ },
+ "f-estoque-estoque-parametros-2.jpg": {
+  "mostra": "Mínimo e máximo rolado: quadro 'Como a reposição é calculada' (PP = CMD × LT + ES) e tabela de insumos (abas Insumos/Acabados/Semiacabados/Revenda) com colunas Est. atual, CMD, Modo do CMD (Auto), LT, Segurança (ES), LC, PP, Máximo e situação 'Em dia' (ex. Abóbora cabotiá, Alho descascado, Azeite).",
+  "destaque": {
+   "x": 60,
+   "y": 12,
+   "o_que": "Fórmula PP (Ponto de Pedido) = (CMD × LT) + ES"
+  }
+ },
+ "f-estoque-estoque-parametros.jpg": {
+  "mostra": "Estoque > Mínimo e máximo: faixa 'Alertas (6)' — insumos no ponto de pedido ou abaixo; tabela Insumo, Estoque atual (vermelho), Ponto de pedido e selo 'Repor': Camarão cinza limpo 0,0/1,6, Carne bovina moída 13,8/16,3, Lombo, Peito de frango, Ricota, Tomate 46,0/82,1.",
+  "destaque": {
+   "x": 60,
+   "y": 32,
+   "o_que": "Tabela de insumos com selo vermelho 'Repor'"
+  }
+ },
+ "f-estoque-estoque-perdas.jpg": {
+  "mostra": "Estoque > Perdas: cartões Perdas no período R$ 1.057,25, Sobre o valor em estoque 2,97%, Registros 14; filtros Todos/Perda/Quebra/Vencimento e datas; tabela Item, Tipo (Vencimento), Motivo (Validade vencida), Quantidade, Valor, Quando, Responsável (Heitor Bastos); botão '+ Registrar baixa'.",
+  "destaque": {
+   "x": 32,
+   "y": 16,
+   "o_que": "Cartão Perdas no período R$ 1.057,25"
+  }
+ },
+ "f-estoque-estoque-relatorios-2.jpg": {
+  "mostra": "Relatórios de estoque rolado: 'Valor do estoque por dia' sem dado (Reconstruir últimos 30 dias); 'Kardex diário' 26/11 a 02/12 com filtros Entradas, Venda/ficha, Perdas, Ajustes, Transferências, líquido do período −R$ 2.275,85 e tabela por item com saídas em vermelho.",
+  "destaque": {
+   "x": 58,
+   "y": 49,
+   "o_que": "Kardex diário: resumo do período e total do dia −R$ 1.678,15"
+  }
+ },
+ "f-estoque-producao-fichas.jpg": {
+  "mostra": "Produção > Fichas técnicas: lista de produtos com código (MAN-/SEM-), Versão v1, Rendimento 1 un, nº de Insumos (ex. Lasanha quatro queijos 1kg: 10), Situação ATIVO e Criada em 02/12/2026; botões Importar CSV e '+ Nova ficha'. Não mostra custo nem margem na lista.",
+  "destaque": {
+   "x": 55,
+   "y": 28,
+   "o_que": "Ficha Lasanha quatro queijos 1kg com 10 insumos"
+  }
+ },
+ "f-estoque-producao-ordens.jpg": {
+  "mostra": "Produção > Ordens, aba A produzir: filtros Todas/Falta insumo/Prontas/Em produção/Concluídas; caixa marcada 'Vendas abrem ordens de produção' (quando uma venda fecha sem estoque); tabela produto, quantidade, prioridade (Normal, Urgente), situação Concluída, aberta em.",
+  "destaque": {
+   "x": 68,
+   "y": 28,
+   "o_que": "Caixa marcada 'Vendas abrem ordens de produção'"
+  }
+ },
+ "f-estoque-producao-producao.jpg": {
+  "mostra": "Produção > Ordens, aba Produzido ('O que a cozinha produziu'): tabela Data, Produto, Quantidade, PDV (Estoque principal), Registrado por (Heitor Bastos), ex. Lasanha à bolonhesa 5, Massa base ao ovo 12, Tortelli 11; botão '+ Nova produção'. Consumo de insumo não aparece.",
+  "destaque": {
+   "x": 50,
+   "y": 45,
+   "o_que": "Tabela de produções do dia 02/12/2026"
+  }
+ },
+ "f-estoque-producao-utilidades.jpg": {
+  "mostra": "Produção > Energia, gás e água (nov/2026): 'Rateio do mês R$ 8.541,23' (Conta lançada), R$ 0,17 por R$ 1,00 de insumo; tabela por produto: Produzido, Custo dos insumos, % da base, Utilidades e Por unidade (ex. Massa base ao ovo 811 KG, R$ 1.739,45, R$ 2,14/un). Fora do CMV.",
+  "destaque": {
+   "x": 30,
+   "y": 26,
+   "o_que": "Rateio do mês R$ 8.541,23 (Conta lançada)"
+  }
+ },
+ "f-fernanda-aberta.jpg": {
+  "mostra": "Visão executiva com o chat da Fernanda aberto no canto direito: 'Fernanda, Especialista Raiz Connect', saudação 'Oi! Sou a Fernanda...' e sugestões 'Como estão minhas vendas?', 'Tenho algum alerta?', 'Como posso melhorar meu faturamento?' e campo 'Digite sua pergunta...'. Ainda sem resposta.",
+  "destaque": {
+   "x": 85,
+   "y": 70,
+   "o_que": "Janela de chat da Fernanda com perguntas sugeridas"
+  }
+ },
+ "f-fernanda-resposta.jpg": {
+  "mostra": "Visão executiva com o chat da Fernanda mostrando uma resposta em texto sobre o CMV de dezembro: cita 'Top Variâncias por Produto', 'Top Perdas no Período' e a conclusão 'o custo real de R$ 2.011,74 está confirmado'; botões de polegar para avaliar. Parte da resposta está cortada no topo.",
+  "destaque": {
+   "x": 84,
+   "y": 52,
+   "o_que": "Resposta da Fernanda com conclusão sobre o custo real R$ 2.011,74"
+  }
+ },
+ "f-financial-abc-custos-2.jpg": {
+  "mostra": "Curva ABC de Custos rolada: Pareto (barras + % acumulado) e tabela por conta com classe A/B/C, lançamentos, valor e %: CMV - Mercadorias R$ 764.301,26 (45,1%), Salários R$ 503.800,00 (29,7%), Impostos sobre Vendas R$ 165.475,72, Aluguel, Energia, Água e gás...",
+  "destaque": {
+   "x": 58,
+   "y": 50,
+   "o_que": "Tabela de contas com classe A/B/C e % acumulado"
+  }
+ },
+ "f-financial-abc-custos.jpg": {
+  "mostra": "Resultados > Curva ABC, aba Custos (Por conta, 01/01 a 02/12/2026): cartões Custo do período R$ 1.694.542,40, Classe A R$ 1.433.576,98 (3 linhas, 84,6%), Classe B R$ 200.124,61 (2 linhas, 11,8%), Classe C R$ 60.840,81 (3 linhas, 3,6%); gráfico 'Pareto do custo'. Há opção 'Por fornecedor' não aberta.",
+  "destaque": {
+   "x": 58,
+   "y": 47,
+   "o_que": "Cartões Classe A/B/C do custo"
+  }
+ },
+ "f-financial-aprovacoes.jpg": {
+  "mostra": "Financeiro > Aprovações de pagamento: cartões Esperando você 2 (R$ 9.175,37), Já venceu e não saiu R$ 0,00, Vence em 3 dias R$ 0,00, Liberado hoje R$ 0,00; fila com 2 NF entrada Importadora Vinhos do Sul (R$ 4.102,37 e R$ 5.073,00), 'Aprovação única', botões Aprovar/Rejeitar.",
+  "destaque": {
+   "x": 82,
+   "y": 43,
+   "o_que": "Botões verdes Aprovar / Rejeitar na fila"
+  }
+ },
+ "f-financial-conciliacao-adquirentes-2.jpg": {
+  "mostra": "Cartões e delivery rolado: 'R$ 23.420,40 a receber em 30 dias'; cartões Divergências no mês 1 (taxa acima do contrato), Taxa média cobrada 2,92%, Vendas que batem ponta a ponta 0%; Stone — maquininha do salão (Ativa, 486 vendas); histórico de sincronizações vazio.",
+  "destaque": {
+   "x": 48,
+   "y": 17,
+   "o_que": "Cartões Divergências 1 e Taxa média 2,92%"
+  }
+ },
+ "f-financial-conciliacao-adquirentes.jpg": {
+  "mostra": "Financeiro > Conciliação, aba Cartões e delivery: 'R$ 23.420,40 a receber em 30 dias', 1 venda com taxa diferente do contrato (Ver divergências); cartões Divergências 1, Taxa média cobrada 2,92%, Vendas que batem ponta a ponta 0%; adquirente Stone (Ativa).",
+  "destaque": {
+   "x": 34,
+   "y": 23,
+   "o_que": "R$ 23.420,40 a receber em 30 dias"
+  }
+ },
+ "f-financial-conciliacao-extratos.jpg": {
+  "mostra": "Conciliação, aba Importar extrato (OFX): cartões Lançamentos sem par 8, Importados 869, Última importação 02/12/2026; contas Banco do Brasil (por arquivo OFX) e Caixa da cantina; extrato 02/11 a 02/12: 869 lançamentos, 8 sem par, Conciliando, botão Resolver.",
+  "destaque": {
+   "x": 40,
+   "y": 19,
+   "o_que": "Cartão Lançamentos sem par 8"
+  }
+ },
+ "f-financial-custos-indiretos-2.jpg": {
+  "mostra": "Custo do produto e preço rolado: fim de 'Custos da produção' (Aluguel R$ 12.400, Energia, Água e gás; Custo da produção por mês R$ 67.157,36) e 'Despesas do negócio' com tipo e onde fica: Impostos sobre Vendas R$ 15.738,30, Serviços de Terceiros, Telefone, Comissões; Despesas por mês R$ 21.902,13.",
+  "destaque": {
+   "x": 58,
+   "y": 72,
+   "o_que": "Tabela Despesas do negócio, total R$ 21.902,13/mês"
+  }
+ },
+ "f-financial-custos-indiretos.jpg": {
+  "mostra": "Preço e margem, aba Custo do produto e preço: lucro desejado 15%; cartões Custo da produção por unidade 'Varia por produto' (R$ 67.157,36/mês), Despesas fixas 1,6%, Despesas variáveis 11,0%, Faturamento R$ 174.870,03; tabela Custos da produção com tipo e 'Onde fica'.",
+  "destaque": {
+   "x": 58,
+   "y": 46,
+   "o_que": "Cartões despesas fixas 1,6% / variáveis 11,0% / faturamento"
+  }
+ },
+ "f-financial-dashboard-2.jpg": {
+  "mostra": "Financeiro > Visão geral rolada: A receber vencido R$ 3.278,10, A pagar vencido R$ 9.995,48; Saldo por conta (Banco do Brasil R$ 144.301,98, Caixa R$ 200,00); Recebimentos x Pagamentos por mês; 'Para onde foi o dinheiro'; 'Quem está devendo': cliente 70 dias, R$ 1.120,17, Cobrar.",
+  "destaque": {
+   "x": 58,
+   "y": 94,
+   "o_que": "Quem está devendo: cliente vencido há 70 dias com botão Cobrar"
+  }
+ },
+ "f-financial-dashboard.jpg": {
+  "mostra": "Financeiro > Visão geral (regime de caixa, este mês): faixas '2 contas vencem hoje — R$ 1.559,80', 'a pagar vencidas R$ 9.995,48' e 'a receber vencidas R$ 3.278,10'; 'Sobrou em caixa este mês R$ 8.230,45'; cartões Saldo em contas R$ 144.501,98, Em caixa (gaveta) R$ 0,00, Total.",
+  "destaque": {
+   "x": 40,
+   "y": 48,
+   "o_que": "Sobrou em caixa este mês R$ 8.230,45"
+  }
+ },
+ "f-financial-dre-2.jpg": {
+  "mostra": "DRE gerencial rolado: tabela Conta/Valor/% da receita: Receita bruta R$ 7.638,36, Deduções R$ 680,43, Receita líquida R$ 6.957,93, CMV (estimado pela ficha) R$ 2.863,99, Lucro bruto R$ 4.093,94 (58,8%), Desp. operacionais R$ 151,17, Resultado líquido R$ 3.942,77 (56,7%).",
+  "destaque": {
+   "x": 49,
+   "y": 60,
+   "o_que": "Linha (=) RESULTADO LÍQUIDO R$ 3.942,77 em verde"
+  }
+ },
+ "f-financial-dre.jpg": {
+  "mostra": "Resultados > DRE gerencial (Normal, 01-02/12/2026, Competência): aviso de EBITDA sem depreciação; cartões Receita líquida R$ 6.957,93, Lucro bruto R$ 4.093,94 (58,8%), Resultado líquido R$ 3.942,77 (56,7%), Prime cost R$ 2.863,99, EBITDA; botões Imprimir/PDF e Exportar CSV.",
+  "destaque": {
+   "x": 58,
+   "y": 46,
+   "o_que": "Cartões Receita líquida / Lucro bruto / Resultado líquido"
+  }
+ },
+ "f-financial-fluxo-2.jpg": {
+  "mostra": "Fluxo de caixa rolado: fim do gráfico por dia (01/12 e 02/12) e lista 'Dezembro de 2026, 59 lançamentos' com Entradas R$ 9.245,36, Saídas R$ 1.041,82, Resultado R$ 8.203,54; linhas de vendas (cliente, categoria Venda de Mercadorias, conta Banco do Brasil, entrada em verde, saldo depois).",
+  "destaque": {
+   "x": 58,
+   "y": 40,
+   "o_que": "Faixa do mês: Entradas R$ 9.245,36 / Saídas R$ 1.041,82 / Resultado"
+  }
+ },
+ "f-financial-fluxo.jpg": {
+  "mostra": "Financeiro > Fluxo de caixa, Realizado, Este mês: aviso de 8 linhas do extrato não conferidas; cartões Entradas R$ 9.245,36, Saídas R$ 1.041,82, Resultado do período R$ 8.203,54, Saldo em contas R$ 144.501,98; gráfico por dia com linha de saldo acumulado.",
+  "destaque": {
+   "x": 58,
+   "y": 22,
+   "o_que": "Cartões Entradas / Saídas / Resultado do período"
+  }
+ },
+ "f-financial-pagar.jpg": {
+  "mostra": "Financeiro > A pagar, aba Contas a pagar: cartões Vencido 11 títulos (R$ 9.995,48), Vence hoje 2 (R$ 1.559,80), Próximos 7 dias 21 (R$ 18.666,48), Em aberto 89 (R$ 96.153,90); tabela descrição, fornecedor, categoria, parcelas, valor, vencimento, status Aberto, botão Pagar.",
+  "destaque": {
+   "x": 58,
+   "y": 24,
+   "o_que": "Cartões Vencido 11 títulos / Vence hoje 2 / Em aberto 89"
+  }
+ },
+ "f-lucro-na-mao.jpg": {
+  "mostra": "Resultados > Lucro na Mão ('Lucro na Mão em 30 Dias'): abas Implementação/Raio-X do negócio/Atacado x varejo; formulário vazio para até 10 produtos e preço e envio de receitas por fotos, áudios ou planilhas; quadro 'Restam 5 vagas nesta semana' com 3 passos e botão 'Mandar para a Raiz'.",
+  "destaque": {
+   "x": 82,
+   "y": 43,
+   "o_que": "Quadro de vagas com 3 passos e botão Mandar para a Raiz"
+  }
+ },
+ "f-nota-fiscal-notas-2.jpg": {
+  "mostra": "Notas emitidas (Dashboard) rolado: cartões Autorizadas 1038, Rejeitadas 6, Em contingência 0, Canceladas 5, Taxa de autorização 99,0% (1049 notas), Valor autorizado R$ 164.042,90 (NF-e 128, NFC-e 910); gráfico completo 'Emissões por dia' de 02/11 a 02/12; 'Nenhuma nota em contingência no período'.",
+  "destaque": {
+   "x": 58,
+   "y": 56,
+   "o_que": "Gráfico Emissões por dia (autorizadas x rejeitadas x contingência)"
+  }
+ },
+ "f-nota-fiscal-notas.jpg": {
+  "mostra": "Nota fiscal > Notas emitidas, Dashboard (02/11 a 02/12/2026): cartões Autorizadas 1038 (aceitas pela SEFAZ), Rejeitadas 6, Em contingência 0, Canceladas 5, Taxa de autorização 99,0%, Valor autorizado R$ 164.042,90; início do gráfico Emissões por dia.",
+  "destaque": {
+   "x": 40,
+   "y": 45,
+   "o_que": "Cartões Autorizadas 1038 e Taxa de autorização 99,0%"
+  }
+ },
+ "f-relatorio-do-mes-2.jpg": {
+  "mostra": "Relatório do mês rolado: cartões com selo e régua colorida: Vendas R$ 170.155,42 (Atenção, 92,6% da meta), Custo da mercadoria 41,5% (Ruim), Perdas R$ 4.655,14 (Atenção), Lucro R$ 11.379,34 (Bom), Clientes em atraso R$ 3.278,10, Reserva de caixa 0,9 mês (Ruim).",
+  "destaque": {
+   "x": 58,
+   "y": 35,
+   "o_que": "Cartões com selos Atenção / Ruim e régua de faixa"
+  }
+ },
+ "f-relatorio-do-mes.jpg": {
+  "mostra": "Resultados > Relatório do mês (nov/2026): selo Atenção, 'O negócio está de pé, com 5 pontos que pedem atenção'; Vendeu R$ 170.155,42 (−9,0%), Sobrou no caixa R$ 15.400,31, Ponto de atenção 41,5% custo da mercadoria; 'Seus próximos 3 passos' com o caminho de cada tela.",
+  "destaque": {
+   "x": 58,
+   "y": 62,
+   "o_que": "Lista 'Seus próximos 3 passos'"
+  }
+ },
+ "f-restaurant-atendimento.jpg": {
+  "mostra": "Salão e delivery > Atendimento: 'Mapa das mesas' com 18 mesas em cartões por status (verde livre, azul ocupada, vermelho atenção), com pessoas, tempo (ex. 1h40), valor (ex. R$ 303,70), itens 'prontos' e aviso 'Sem atividade'; sino com 10 avisos e botão '+ Balcão'.",
+  "destaque": {
+   "x": 40,
+   "y": 40,
+   "o_que": "Mesas vermelhas com 'Sem atividade' (Mesa 1, Mesa 7)"
+  }
+ },
+ "f-restaurant-cardapio.jpg": {
+  "mostra": "Cadastros > Cardápio, aba Configuração: nome 'Mamma — Massas Artesanais', logo, cores, mensagem 'Massa fresca feita na casa, todo dia.', Mostrar preços e Permitir pedidos marcados, chave PIX vazia, desconto do garçom 0%, couvert desmarcado. Nenhum item do cardápio na tela.",
+  "destaque": {
+   "x": 60,
+   "y": 28,
+   "o_que": "Nome e logo do cardápio Mamma"
+  }
+ },
+ "f-restaurant-comandas.jpg": {
+  "mostra": "Salão e delivery > Comandas: '13 comandas abertas · R$ 1.516,88 em aberto'; faixa 'Caixa aberto desde 02/12, 05:30, abertura R$ 200,00'; filtros Abertas/Fechadas (7 dias) e Todas/Mesa/Balcão/Delivery; tabela Atendimento, Cliente, Tempo, Status Aberta, Parcial e botão Fechar conta.",
+  "destaque": {
+   "x": 28,
+   "y": 13,
+   "o_que": "Faixa Caixa aberto e total em aberto R$ 1.516,88"
+  }
+ },
+ "f-restaurant-delivery-2.jpg": {
+  "mostra": "Delivery > Entregas rolada: pedidos com estado e próximo passo: D0043 Em preparo (Cliente novo, troco, obs. sem cebola) com 'Quem vai entregar?'/'Saiu para entrega'; D0044 Retirada (Pronto p/ retirar); D0045 Novo (12º pedido do telefone) com Aceitar/Recusar e Avisar no WhatsApp.",
+  "destaque": {
+   "x": 40,
+   "y": 77,
+   "o_que": "Pedido Novo D0045 com Aceitar / Avisar no WhatsApp / Recusar"
+  }
+ },
+ "f-restaurant-delivery-roteirizacao-2.jpg": {
+  "mostra": "Delivery > Roteirização, aba '2 pedidos pendentes': lista com Comanda D0043 Eduardo Vasconcelos (Em preparo, Rua Simões Filho, Boca do Rio) e D0045 Thiago Cerqueira (Recebido, Pituba) ao lado de um mapa afastado da região de Salvador; botões Roteirizar agora e Configurar.",
+  "destaque": {
+   "x": 33,
+   "y": 52,
+   "o_que": "Lista de 2 pedidos pendentes de rota"
+  }
+ },
+ "f-restaurant-delivery-roteirizacao.jpg": {
+  "mostra": "Delivery > Roteirização, aba '1 rota': cartão 'Rota 1' Na rua (1 pedido, 2,6 km, 14 min, entregador Jeferson Santana, sem localização do motoboy), ações Ver pedidos/Google Maps/Gerar link novo/Concluir; mapa com o trajeto azul da loja até a parada 1.",
+  "destaque": {
+   "x": 77,
+   "y": 51,
+   "o_que": "Trajeto da Rota 1 no mapa (loja até parada 1)"
+  }
+ },
+ "f-restaurant-delivery.jpg": {
+  "mostra": "Salão e delivery > Delivery, aba Entregas: '4 entregas em andamento'; 'Sua loja de delivery' com link do cardápio e botões Pausar 30 min/Pausar 1 h/Desligar; aviso '2 entregas sem rota'; pedido D0042 'Saiu para entrega · Em rota' (Jeferson Santana) com Entregue e Avisar no WhatsApp.",
+  "destaque": {
+   "x": 58,
+   "y": 60,
+   "o_que": "Pedido D0042 'Saiu para entrega · Em rota'"
+  }
+ },
+ "f-restaurant-fila.jpg": {
+  "mostra": "Reservas e fila, aba Fila de espera: '3 grupos na fila · 2 aguardando'; formulário Nome/Telefone/Pessoas e 'Colocar na fila'; fila: 1 Família Moreira 5 pessoas (Chamado, há 50 min, precisa de cadeirão), 2 Beatriz Andrade, 3 Sérgio Lopes; botões Chamar/Sentou/Foi embora.",
+  "destaque": {
+   "x": 58,
+   "y": 43,
+   "o_que": "Família Moreira com selo Chamado e botões Sentou/Foi embora"
+  }
+ },
+ "f-restaurant-indicadores-delivery-2.jpg": {
+  "mostra": "Indicadores do Delivery rolado: tabela 'Por canal' iFood/99Food/Próprio — só o Próprio tem dados (13 pedidos, 8 entregues, 1 cancelado; preparo 20 min; entrega 19,1 min; total 43,1 min); gráficos de cancelados por hora e por dia com 1 caso; motivo: sem motivo informado.",
+  "destaque": {
+   "x": 58,
+   "y": 30,
+   "o_que": "Tabela Por canal com iFood / 99Food / Próprio"
+  }
+ },
+ "f-restaurant-indicadores-delivery.jpg": {
+  "mostra": "Relatórios, aba Delivery (7 dias): cartões Tempo médio de preparo 20 min, de entrega 19,1 min, total 43,1 min, Pedidos em atraso 'Sem dado', Cancelados ÷ entregues 12,5%, Cancelados ÷ total 7,7%, Valor dos cancelados R$ 251,82; todos do canal Próprio.",
+  "destaque": {
+   "x": 58,
+   "y": 47,
+   "o_que": "Cartões de tempo médio de preparo / entrega / total"
+  }
+ },
+ "f-restaurant-kds-2.jpg": {
+  "mostra": "Salão e delivery > Cozinha rolada: cartões de pedido da tela da cozinha (Delivery Rodrigo Azevedo 35:14, Mesa 14 28:14, Delivery Thiago Cerqueira 27:14 com borda vermelha; Mesa 7, Mesa 16, Mesa 6 12:00 em verde), cada item com botão Preparando/Pronto/Entregue e faixa 'Tudo pronto'.",
+  "destaque": {
+   "x": 38,
+   "y": 30,
+   "o_que": "Cartão Delivery Rodrigo Azevedo com cronômetro 35:14"
+  }
+ },
+ "f-restaurant-kds.jpg": {
+  "mostra": "Salão e delivery > Cozinha: '17 itens na fila · mais antigo primeiro'; contadores Todos 27, Pendente 5, Preparando 12, Pronto 10; filtros Cozinha quente/fria/Bar/Sobremesas; cartões por mesa/delivery com cronômetro (Mesa 13 91:13), botão Pronto por item e 'Tudo pronto'.",
+  "destaque": {
+   "x": 28,
+   "y": 40,
+   "o_que": "Cartão Mesa 13 com cronômetro 91:13 em vermelho"
+  }
+ },
+ "f-restaurant-notas-presas.jpg": {
+  "mostra": "Salão e delivery > Notas presas: '1 nota aguardando'; linha Mesa 18, nº 12203/2, R$ 256,82, presa há 12 dias, selo REJEITADA, 'Problema com a regra de imposto' (Rejeição 598: CST do ICMS incompatível com o CRT), botões Abrir regras de imposto, Perguntar à Fernanda, Reenviar e Reenviar todas.",
+  "destaque": {
+   "x": 62,
+   "y": 27,
+   "o_que": "Selo REJEITADA com o motivo da SEFAZ"
+  }
+ },
+ "f-restaurant-painel.jpg": {
+  "mostra": "Salão e delivery > Painel de senhas (para a TV do salão): coluna 'Preparando' com senhas grandes 5654, 5655, 5658, 5661, 9043, 9044, 9045 (mesa/delivery e minutos em vermelho) e coluna 'Pronto — pode retirar' com 5656 (Mesa 6), 5659 (Mesa 16), 5662 (Mesa 7) em verde.",
+  "destaque": {
+   "x": 76,
+   "y": 23,
+   "o_que": "Senhas verdes 'Pronto — pode retirar'"
+  }
+ },
+ "f-sales-agenda.jpg": {
+  "mostra": "Vendas > Agenda de entregas ('Só encomendas com data'), filtro 7 dias: grupos por dia (Hoje 02/12 R$ 9.058,07; Amanhã; Sexta; Sábado) com hora, cliente (Bar do Porto Seguro, Bistrô Ondina...), selos RETIRA/ENTREGA e A ENTREGAR, itens e quantidades, endereço, valor e botões Maps/WhatsApp.",
+  "destaque": {
+   "x": 58,
+   "y": 33,
+   "o_que": "Grupo 'Hoje 02/12' com 1 entrega e 1 retirada, R$ 9.058,07"
+  }
+ },
+ "f-sales-analise-2.jpg": {
+  "mostra": "Horários de venda rolado: fim do mapa de calor dia × hora; 'Por hora do dia': Pico de faturamento 14h (R$ 71.006,57 em 433 vendas), Mais fraco 05h; barras de faturamento + linha de vendas por hora; tabela Hora, Vendas, Faturamento, Ticket médio, Itens/pedido.",
+  "destaque": {
+   "x": 40,
+   "y": 27,
+   "o_que": "Cartão 'Pico de faturamento 14h'"
+  }
+ },
+ "f-sales-analise.jpg": {
+  "mostra": "Resultados > Relatórios, aba Horários de venda (04/09 a 02/12/2026): cartões Vendas no período 3273, Faturamento R$ 516.510,01, Ticket médio R$ 157,81, Itens por pedido 4,59; 'Mapa de calor: dia da semana × hora' com valores por célula, mais forte sexta e sábado entre 12h e 15h (até 19,9k).",
+  "destaque": {
+   "x": 72,
+   "y": 75,
+   "o_que": "Células mais verdes do mapa de calor (sex/sáb 13h-14h)"
+  }
+ },
+ "f-sales-caixa-2.jpg": {
+  "mostra": "Caixa rolado: gráfico 'Últimos fechamentos' (20/11 a 01/12/2026) e 'Histórico de caixas' com operador, quem fechou, abertura R$ 200,00, esperado, contado e diferença: quase todos 'R$ 0,00 (confere)' em verde e um '−R$ 9,32 (falta)' em vermelho em 26/11; caixa de hoje Aberto.",
+  "destaque": {
+   "x": 85,
+   "y": 82,
+   "o_que": "Diferença −R$ 9,32 (falta) em vermelho"
+  }
+ },
+ "f-sales-caixa.jpg": {
+  "mostra": "Vendas > Caixa (PDV Cantina Mamma), aberto em 02/12 por Patrícia Guimarães: botões Sangria, Suprimento, Pagar despesa, Fechar caixa; cartões Abertura R$ 200,00, Vendas R$ 0,00, Sangrias, Suprimentos, Saldo esperado R$ 200,00; 'Nenhuma movimentação neste caixa'.",
+  "destaque": {
+   "x": 67,
+   "y": 12,
+   "o_que": "Botões Sangria / Suprimento / Pagar despesa / Fechar caixa"
+  }
+ },
+ "f-sales-funil.jpg": {
+  "mostra": "Vendas > Funil de vendas (kanban): cartões Valor médio ganho R$ 10.279,00, Pipeline Ativo R$ 556.690,37, Vendas Paradas 0, Taxa de Conversão 50,0%, Forecast R$ 237.116,99; colunas Contato inicial (10%), Degustação enviada (30%), Proposta (55%), Negociação (75%), 12 cada.",
+  "destaque": {
+   "x": 60,
+   "y": 34,
+   "o_que": "Cabeçalhos das colunas do funil com % (10/30/55/75)"
+  }
+ },
+ "f-sales-importar-pdv.jpg": {
+  "mostra": "Vendas > Importar vendas do seu PDV: 3 passos em cartões: 1. O arquivo (escolher o PDV, ex. CONSUMER, enviar CSV, botão Analisar, link Baixar modelo), 2. O que este arquivo tem, 3. De-para de produtos; 'Importações já feitas: Nenhuma importação ainda'. Sem dados importados na tela.",
+  "destaque": {
+   "x": 58,
+   "y": 26,
+   "o_que": "Passo 1: Seu PDV + Arquivo CSV + Analisar"
+  }
+ },
+ "f-sales-pdv.jpg": {
+  "mostra": "Vendas > Vendas e encomendas, lista rolada (sem o cabeçalho): cada venda com nº, cliente, origem PDV ou Pedido, valor, selo verde Faturado, selo laranja 'A receber · previsto dd/mm', data 02/12/2026 e botão verde Recebi.",
+  "destaque": {
+   "x": 72,
+   "y": 50,
+   "o_que": "Selos Faturado / A receber · previsto e botão Recebi"
+  }
+ },
+ "f-sales-relatorios.jpg": {
+  "mostra": "Resultados > Relatórios de vendas, aba Vendedor (abas Produto, Comissões, Pagamento, Clientes): gráfico de barras horizontais por vendedor (Wellington Sá R$ 2.484,77, Caio Mendonça R$ 1.507,46, Rogério Tavares R$ 1.488,21...) e tabela Vendedor, Vendas, Total, Ticket médio.",
+  "destaque": {
+   "x": 60,
+   "y": 25,
+   "o_que": "Barra do vendedor líder Wellington Sá R$ 2.484,77"
+  }
+ },
+ "f-sales-venda-rapida-produtos.jpg": {
+  "mostra": "Vendas > Venda rápida, aba Produtos (Cantina Mamma): aviso 'Falta dados da empresa para emitir a NFC-e'; busca/bipar produto; filtros Kits/Massas frescas/Massas recheadas/Molhos/Pratos prontos/Serviços; grade de botões com preço e estoque; carrinho vazio com FINALIZAR.",
+  "destaque": {
+   "x": 46,
+   "y": 62,
+   "o_que": "Grade de produtos com preço e estoque"
+  }
+ },
+ "f-sininho-aberto.jpg": {
+  "mostra": "Visão executiva com o painel 'Avisos' do sino aberto: Financeiro '3 créditos não identificados no extrato' (botão Abrir pendências), Geral '99 títulos vencidos a receber', 'Uma NF-e foi rejeitada pela SEFAZ' (Rejeição 598), cada um com Abrir e 'Marcar como lido'; 'Marcar todos como lidos' no topo.",
+  "destaque": {
+   "x": 30,
+   "y": 18,
+   "o_que": "Aviso '3 créditos não identificados no extrato'"
+  }
+ },
+ "f-suprimentos-abc-2.jpg": {
+  "mostra": "Curva ABC de compras rolada: tabela Item, Tipo (Insumo/Revenda), Classe A, Qtd comprada, Custo médio, Valor, % do total e acumulado: Ovo caipira R$ 88.400,19 (10,6%), Carne bovina moída R$ 52.289,46, Farinha de trigo, Creme de leite... Não mostra fornecedor.",
+  "destaque": {
+   "x": 58,
+   "y": 20,
+   "o_que": "Linha Ovo caipira, classe A, R$ 88.400,19"
+  }
+ },
+ "f-suprimentos-abc.jpg": {
+  "mostra": "Resultados > Curva ABC, aba Compras (últimos 12 meses, insumos e revenda): cartões Qtd Classe A 19, Classe B 14, Classe C 14, Valor A 80,8% (R$ 673.447,04); 'Curva de Pareto (Top 20)' com barras por insumo (Ovo caipira a maior) e linha de % acumulado; início da tabela.",
+  "destaque": {
+   "x": 58,
+   "y": 62,
+   "o_que": "Gráfico de Pareto dos insumos comprados"
+  }
+ },
+ "f-suprimentos-compra-rapida.jpg": {
+  "mostra": "Compras > Compra rápida (Insumos): lista com estoque e custo médio, os primeiros com selo 'Abaixo do mínimo' (Camarão cinza limpo 0 KG, Farinha de mandioca, Farinha de milho, Sêmola); painel com Quantidade, Custo unitário, Bonificação, Fornecedor, A prazo/Pago agora e Comprar.",
+  "destaque": {
+   "x": 34,
+   "y": 34,
+   "o_que": "Selos 'Abaixo do mínimo' nos insumos"
+  }
+ },
+ "f-suprimentos-dashboard-2.jpg": {
+  "mostra": "Painel de compras rolado: Prazo médio de entrega 5,6 dias; 'Compras sobre vendas por grupo' (Laticínios e ovos R$ 22.423,85, 13,1%...), total R$ 70.160,37 = 40,9% do faturado; 'Revenda: compras × vendas' (Bebidas 68,5%, Sobremesas 57,3%, Mercearia fina 100,9%).",
+  "destaque": {
+   "x": 58,
+   "y": 90,
+   "o_que": "Tabela Revenda: compras ÷ vendas (Mercearia fina 100,9%)"
+  }
+ },
+ "f-suprimentos-dashboard.jpg": {
+  "mostra": "Painéis por área, aba Compras: faixas '2 pedidos atrasados' (Moinho Vale do São Francisco, 15 dias, R$ 808,21) e '11 insumos abaixo do ponto de pedido'; cartões Total compras R$ 70.160,37, Compras sobre vendas 40,9%, Recebidos 76, Alertas min/max 11, Prazo médio 5,6 dias.",
+  "destaque": {
+   "x": 58,
+   "y": 23,
+   "o_que": "Faixas '2 pedidos atrasados' e '11 insumos abaixo do ponto de pedido'"
+  }
+ },
+ "f-suprimentos-descoberta-2.jpg": {
+  "mostra": "Encontrar novos fornecedores rolado: busca por ramo (Hortifrúti) e cidade; tabela de empresas achadas com nota de Chance (Média 75, Baixa 50) e motivos (tem WhatsApp, aparece na web como distribuidor), ramo e local, contato, situação Novo e botões Virar fornecedor / Descartar / Pediu para sair.",
+  "destaque": {
+   "x": 40,
+   "y": 56,
+   "o_que": "Coluna Chance com selos 'Média · 75' / 'Baixa · 50'"
+  }
+ },
+ "f-suprimentos-descoberta.jpg": {
+  "mostra": "Cadastros > Fornecedores, aba Encontrar novos: 'Resultado da descoberta' (90 dias) em funil: Achadas 7, Viraram fornecedor 3, Contatadas 2, Responderam 2, Deram preço 1, Ganharam 1; texto 'compras com eles: 1 pedido, R$ 734,00'; formulário Buscar fornecedores por ramo/cidade/estado.",
+  "destaque": {
+   "x": 58,
+   "y": 35,
+   "o_que": "Contadores Achadas 7 → Ganharam 1"
+  }
+ },
+ "f-suprimentos-forecast-2.jpg": {
+  "mostra": "Previsão de compras rolada: 'Sugestões de Compra' (estoque atual, consumo diário, qtd sugerida, comprar até): Camarão cinza limpo até 02/12/2026, Peito de frango, Carne moída, Tomate; 'Quanto tempo o estoque dura': Camarão 0,0 dia em vermelho, 'acaba antes de chegar'.",
+  "destaque": {
+   "x": 80,
+   "y": 72,
+   "o_que": "Camarão cinza limpo: dura 0,0 dia(s), acaba antes de chegar"
+  }
+ },
+ "f-suprimentos-forecast.jpg": {
+  "mostra": "Relatórios, aba Previsão de compras: quadro 'Como esta previsão funciona' (vendas de 90 dias + fichas técnicas); Abóbora cabotiá / 14 dias; gráfico 'Previsão de Consumo Diário' 03/12 a 16/12 com Previsto e limites; início de 'Sugestões de Compra'.",
+  "destaque": {
+   "x": 58,
+   "y": 62,
+   "o_que": "Gráfico Previsão de Consumo Diário"
+  }
+ },
+ "f-suprimentos-nfe.jpg": {
+  "mostra": "Compras > Notas de fornecedor: área 'Arraste o XML da NF-e aqui', 'Consultar NF-e no SEFAZ' por chave de 44 dígitos e 'Buscar notas na SEFAZ'; 987 NF-e; tabela Nº NF, Chave, Fornecedor, Valor, Status (PENDENTE, PROCESSADA, DIVERGENTE em laranja), Entrada.",
+  "destaque": {
+   "x": 77,
+   "y": 78,
+   "o_que": "Selo laranja DIVERGENTE (Moinho Vale do São Francisco R$ 715,78)"
+  }
+ },
+ "f-suprimentos-pedidos.jpg": {
+  "mostra": "Compras > Pedidos de compra: tabela #, Fornecedor, Entrega prevista, Status (Cancelado em vermelho, Enviado em azul, Recebido em verde), Total, Emissão, Itens e botão Receber; alguns fornecedores com aviso laranja '1 ocorrência(s) recente(s)'; botões 'Compra com nota e frete' e '+ Novo pedido'.",
+  "destaque": {
+   "x": 59,
+   "y": 40,
+   "o_que": "Status Cancelado / Enviado e botão Receber"
+  }
+ },
+ "f-suprimentos-suppliers.jpg": {
+  "mostra": "Cadastros > Fornecedores, aba Score: 'Como este score funciona' (90 dias; pontualidade 40%, estabilidade de preço 25%, entregas completas 20%, frequência 15%); 'Ranking de Fornecedores': 1 Doces da Nonna 95, 2 Ovos Caipira 86, 3 Laticínios 85... Sem preço por fornecedor.",
+  "destaque": {
+   "x": 58,
+   "y": 56,
+   "o_que": "Ranking com selos de score (95, 86, 85...)"
+  }
+ }
+}

@@ -19,8 +19,7 @@
   "como_mostrar": "Compras > Notas de fornecedor. Arrastar o XML na área de envio; a nota aparece na lista com status (Pendente/Divergente/Processada). Abrir Ver detalhes: itens já ligados aos insumos e fator de conversão. Clicar em Processar NF-e (ou Processar sem Pedido) e mostrar o estoque e a conta a pagar criados. Opcional: digitar a chave de acesso para importar da SEFAZ.",
   "grupo": "gestao",
   "telas": [
-   "f-suprimentos-nfe.jpg",
-   "f-suprimentos-nfe-2.jpg"
+   "f-suprimentos-nfe.jpg"
   ]
  },
  {
@@ -31,8 +30,7 @@
   "como_mostrar": "Compras > Notas de fornecedor, quadro Notas emitidas para o seu CNPJ > botão Buscar notas na SEFAZ; mostrar a frase de resultado (X notas importadas) e a lista das que aguardam o XML. A busca automática de hora em hora existe, mas vem desligada.",
   "grupo": "gestao",
   "telas": [
-   "f-suprimentos-nfe.jpg",
-   "f-suprimentos-nfe-2.jpg"
+   "f-suprimentos-nfe.jpg"
   ]
  },
  {
@@ -43,8 +41,7 @@
   "como_mostrar": "Compras > Compra rápida. Clicar em Insumos, buscar o item (a linha mostra estoque, custo médio e o aviso Abaixo do mínimo), digitar a quantidade, escolher o fornecedor, marcar Pago agora e clicar em Comprar. Depois abrir Financeiro > A pagar para mostrar a conta criada.",
   "grupo": "gestao",
   "telas": [
-   "f-suprimentos-compra-rapida.jpg",
-   "f-suprimentos-compra-rapida-2.jpg"
+   "f-suprimentos-compra-rapida.jpg"
   ]
  },
  {
@@ -54,9 +51,7 @@
   "dor": "Comparar preço de fornecedor por WhatsApp e papel e acabar comprando mais caro.",
   "como_mostrar": "Compras > Cotações > + Nova cotação. Adicionar insumos e fornecedores; nos convites, Enviar pelo WhatsApp (abre o seu WhatsApp com o link pronto). Abrir o link /cotacao/... como fornecedor e preencher. Voltar e mostrar o comparativo; clicar em Finalizar: os pedidos são gerados com o menor preço.",
   "grupo": "gestao",
-  "telas": [
-   "f-suprimentos-cotacoes.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "pedidos-de-compra-e-link-do-fornecedor",
@@ -66,8 +61,7 @@
   "como_mostrar": "Compras > Pedidos de compra > + Novo pedido; enviar ao fornecedor; abrir o link /compra/... e clicar em Confirmar. Voltar e receber o pedido; mostrar estoque e conta a pagar gerados.",
   "grupo": "gestao",
   "telas": [
-   "f-suprimentos-pedidos.jpg",
-   "f-suprimentos-pedidos-2.jpg"
+   "f-suprimentos-pedidos.jpg"
   ]
  },
  {
@@ -77,9 +71,7 @@
   "dor": "Descobrir que acabou o insumo no meio do serviço.",
   "como_mostrar": "Compras > Reposição. Clicar em Repor agora, mostrar a faixa Última rodada e a lista de faltas com Quantidade e a data em que acaba. Abrir Regras para mostrar o uso da sobra de outra loja e a tolerância de peso.",
   "grupo": "gestao",
-  "telas": [
-   "f-suprimentos-reposicao.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "previsao-de-compras",
@@ -100,10 +92,7 @@
   "dor": "Compra cara ou fora do padrão feita sem ninguém ver.",
   "como_mostrar": "Compras > Aprovações de compra: Compras para aprovar, Respostas de fornecedor e Avisos. Clicar em Regras de aprovação e mostrar o valor do 2º nível, o orçamento do mês e a Autoaprovação. Opcional: abrir um link /aprovar/... no celular.",
   "grupo": "gestao",
-  "telas": [
-   "f-suprimentos-aprovacoes.jpg",
-   "f-suprimentos-aprovacoes-2.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "painel-de-compras-e-inflacao",
@@ -137,8 +126,7 @@
   "como_mostrar": "Cadastros > Fornecedores > aba Score. Clicar em Recalcular Scores e mostrar o ranking e o quadro Como este score funciona.",
   "grupo": "gestao",
   "telas": [
-   "f-suprimentos-suppliers.jpg",
-   "f-suprimentos-suppliers-2.jpg"
+   "f-suprimentos-suppliers.jpg"
   ]
  },
  {
@@ -208,9 +196,7 @@
   "dor": "Aceitar reajuste ou dar desconto sem saber quanto sobra no prato.",
   "como_mostrar": "Resultados > Preço e margem > Simulação. Escolher um produto, digitar um novo custo em Simulação de Custo e clicar em Simular; depois usar Desconto Máximo > Calcular.",
   "grupo": "custo",
-  "telas": [
-   "f-cmv-simulations.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "custo-do-produto-e-preco-sugerido",
@@ -244,8 +230,7 @@
   "como_mostrar": "Produção > Fichas técnicas > Nova ficha. Escolher o produto, definir o rendimento, adicionar insumos e mostrar o custo calculado e o quadro Utilidades (energia, gás e água).",
   "grupo": "custo",
   "telas": [
-   "f-estoque-producao-fichas.jpg",
-   "f-estoque-producao-fichas-2.jpg"
+   "f-estoque-producao-fichas.jpg"
   ]
  },
  {
@@ -256,8 +241,7 @@
   "como_mostrar": "Produção > Ordens > A produzir. Mostrar a coluna O que falta, clicar em Verificar insumos, abrir a ordem, clicar em Imprimir térmica e depois em Concluir e dar baixa.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-producao-ordens.jpg",
-   "f-estoque-producao-ordens-2.jpg"
+   "f-estoque-producao-ordens.jpg"
   ]
  },
  {
@@ -268,8 +252,7 @@
   "como_mostrar": "Produção > Ordens > Produzido > Nova produção. Escolher o destino e o produto, digitar a quantidade, mostrar a prévia dos insumos e clicar em Produzir.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-producao-producao.jpg",
-   "f-estoque-producao-producao-2.jpg"
+   "f-estoque-producao-producao.jpg"
   ]
  },
  {
@@ -280,8 +263,7 @@
   "como_mostrar": "Produção > Energia, gás e água > Lançar conta do mês; mostrar o Rateio do mês por produto e o selo Conta lançada ou Estimada.",
   "grupo": "custo",
   "telas": [
-   "f-estoque-producao-utilidades.jpg",
-   "f-estoque-producao-utilidades-2.jpg"
+   "f-estoque-producao-utilidades.jpg"
   ]
  },
  {
@@ -292,8 +274,7 @@
   "como_mostrar": "Estoque > Lotes e validade. Clicar no cartão Vencem em 7 dias, abrir um lote, mostrar as abas Para quem foi, Do que é feito e Recall, e clicar em Bloquear todos os lotes da cadeia.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-estoque-lotes.jpg",
-   "f-estoque-estoque-lotes-2.jpg"
+   "f-estoque-estoque-lotes.jpg"
   ]
  },
  {
@@ -304,8 +285,7 @@
   "como_mostrar": "Estoque > Perdas. Mostrar os cartões de valor perdido; clicar em Registrar baixa, escolher o item, o tipo Quebra e o motivo, e confirmar.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-estoque-perdas.jpg",
-   "f-estoque-estoque-perdas-2.jpg"
+   "f-estoque-estoque-perdas.jpg"
   ]
  },
  {
@@ -316,8 +296,7 @@
   "como_mostrar": "Estoque > Conferência > Nova conferência. Abrir a conferência, digitar o contado, mostrar a divergência, clicar em Apurar e depois em Aprovar e ajustar estoque.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-estoque-conferencias.jpg",
-   "f-estoque-estoque-conferencias-2.jpg"
+   "f-estoque-estoque-conferencias.jpg"
   ]
  },
  {
@@ -352,7 +331,6 @@
   "como_mostrar": "Resultados > Relatórios > Estoque. Rolar até Kardex diário, escolher um item e mostrar o Total do dia; depois o quadro Obsolescência por validade.",
   "grupo": "gestao",
   "telas": [
-   "f-estoque-estoque-relatorios.jpg",
    "f-estoque-estoque-relatorios-2.jpg"
   ]
  },
@@ -363,9 +341,7 @@
   "dor": "Não saber quanto há em cada câmara ou loja.",
   "como_mostrar": "Configurações > Locais de estoque > Novo local; na linha de um local clicar em Transferir (abre Estoque > Movimentações > Movimentar).",
   "grupo": "gestao",
-  "telas": [
-   "f-estoque-estoque-locais.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "fernanda-assistente",
@@ -410,9 +386,7 @@
   "dor": "Comprovante perdido no WhatsApp na hora de conferir um pagamento.",
   "como_mostrar": "Financeiro > Boletos e comprovantes > Enviar documento (ou o clipe no chat). Mostrar o estado Lendo e depois Rascunho, clicar em Revisar e confirmar a ligação com a conta a pagar.",
   "grupo": "gestao",
-  "telas": [
-   "f-financial-documentos.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "fernanda-delegacoes",
@@ -421,10 +395,7 @@
   "dor": "O dono vira gargalo de toda aprovação pequena.",
   "como_mostrar": "Compras > Aprovações de compra, quadro da delegação de compras: mostrar o teto por pedido, o teto mensal e o consumo do mês. Financeiro > Conciliação > Regras, quadro Delegação financeira.",
   "grupo": "gestao",
-  "telas": [
-   "f-suprimentos-aprovacoes.jpg",
-   "f-suprimentos-aprovacoes-2.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "fernanda-no-telegram",
@@ -434,8 +405,7 @@
   "como_mostrar": "Clicar no seu nome no rodapé do menu (Minha conta) e mostrar o quadro Conectar Telegram; em Configurações > Avisos, ligar Avisos urgentes também no Telegram.",
   "grupo": "gestao",
   "telas": [
-   "f-account.jpg",
-   "f-account-2.jpg"
+   "f-account.jpg"
   ]
  },
  {
@@ -627,8 +597,7 @@
   "como_mostrar": "Resultados > Lucro na Mão. Na aba Raio-X do negócio, digitar quanto quer que sobre, clicar em Recalcular e mostrar a lista de vazamentos e a margem de cada produto. Na aba Atacado x varejo, clicar em Gerar tabela de atacado.",
   "grupo": "custo",
   "telas": [
-   "f-lucro-na-mao.jpg",
-   "f-lucro-na-mao-2.jpg"
+   "f-lucro-na-mao.jpg"
   ]
  },
  {
@@ -639,8 +608,7 @@
   "como_mostrar": "Salão e delivery > Atendimento. Clicar numa mesa verde, lançar dois itens na aba Cardápio e clicar em Enviar pedido; na aba Conta, Dividir por 2, registrar o pagamento e Fechar Comanda.",
   "grupo": "gestao",
   "telas": [
-   "f-restaurant-atendimento.jpg",
-   "f-restaurant-atendimento-2.jpg"
+   "f-restaurant-atendimento.jpg"
   ]
  },
  {
@@ -651,8 +619,7 @@
   "como_mostrar": "Salão e delivery > Comandas. Clicar em Abrir balcão, depois em Fechar conta numa linha; trocar para Fechadas (7 dias).",
   "grupo": "gestao",
   "telas": [
-   "f-restaurant-comandas.jpg",
-   "f-restaurant-comandas-2.jpg"
+   "f-restaurant-comandas.jpg"
   ]
  },
  {
@@ -685,9 +652,7 @@
   "dor": "Reserva por telefone anotada em caderno e mesa dada duas vezes.",
   "como_mostrar": "Configurações > Salão > Reservas online: copiar o Link público e abri-lo como cliente, fazendo uma reserva. Voltar em Salão e delivery > Reservas e fila > Reservas e mostrar a reserva no Calendário.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-reservas.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "fila-de-espera",
@@ -707,9 +672,7 @@
   "dor": "Não ter como trazer o cliente de volta nem controlar promoção.",
   "como_mostrar": "Configurações > Salão > Cupons e pontos > Novo cupom (BEMVINDO10, 10%); salvar o programa de pontos; aplicar o cupom na aba Conta de uma comanda.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-cupons.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "cardapio-digital-qr",
@@ -719,8 +682,7 @@
   "como_mostrar": "Cadastros > Cardápio, aba QR Codes; escanear o QR com o celular e navegar no cardápio. Na aba Configuração, ligar Mostrar preços e Permitir pedidos.",
   "grupo": "gestao",
   "telas": [
-   "f-restaurant-cardapio.jpg",
-   "f-restaurant-cardapio-2.jpg"
+   "f-restaurant-cardapio.jpg"
   ]
  },
  {
@@ -754,9 +716,7 @@
   "dor": "Um tablet para cada app e pedido de app que não baixa estoque nem entra no CMV.",
   "como_mostrar": "Salão e delivery > Delivery > iFood: abas Pedidos, Loja e Cardápio, e o quadro Conexão com o iFood. Aba 99Food: Repasse da 99Food. Aba Keeta.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-ifood.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "indicadores-delivery",
@@ -777,9 +737,7 @@
   "dor": "WhatsApp da loja lotado na hora do pico e pedido sem resposta.",
   "como_mostrar": "Salão e delivery > Delivery > WhatsApp: clicar em Conectar WhatsApp e escanear o QR; ligar o robô; mandar 'quero uma pizza' de outro celular e mostrar a conversa e o pedido; clicar em Assumir conversa.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-whatsapp.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "pix-e-maquininha",
@@ -788,9 +746,7 @@
   "dor": "Erro de digitação na maquininha e Pix sem conferência.",
   "como_mostrar": "Configurações > Salão > Pix e maquininha: mostrar os cartões Efí, Mercado Pago e PayGo e clicar em Configurar; na conta de uma comanda, gerar o Pix.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-pagamentos.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "totem-autoatendimento",
@@ -799,9 +755,7 @@
   "dor": "Fila no caixa em horário de pico.",
   "como_mostrar": "Abrir /totem/{slug da empresa} num tablet, montar um pedido e finalizar.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-pagamentos.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "gorjetas",
@@ -810,9 +764,7 @@
   "dor": "Divisão da caixinha na mão, com briga no fim da noite.",
   "como_mostrar": "Salão e delivery > Gorjetas. Informar início e fim do turno, escolher Proporcional ao que vendeu, clicar em Recalcular e mostrar a tabela por garçom; clicar em Fechar turno.",
   "grupo": "gestao",
-  "telas": [
-   "f-restaurant-turno.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "notas-presas",
@@ -833,8 +785,7 @@
   "como_mostrar": "Desligar o Wi-Fi, lançar um pedido numa mesa, mostrar o selo flutuante da fila offline e religar o Wi-Fi para ver o envio.",
   "grupo": "gestao",
   "telas": [
-   "f-restaurant-atendimento.jpg",
-   "f-restaurant-atendimento-2.jpg"
+   "f-restaurant-atendimento.jpg"
   ]
  },
  {
@@ -845,8 +796,7 @@
   "como_mostrar": "Vendas > Venda rápida > Produtos: clicar em dois produtos, FINALIZAR, Dinheiro, digitar o valor recebido e mostrar o troco.",
   "grupo": "gestao",
   "telas": [
-   "f-sales-venda-rapida-produtos.jpg",
-   "f-sales-venda-rapida-produtos-2.jpg"
+   "f-sales-venda-rapida-produtos.jpg"
   ]
  },
  {
@@ -868,9 +818,7 @@
   "dor": "Não conseguir comparar uma loja com a outra.",
   "como_mostrar": "Configurações > Pontos de venda > Novo PDV, usando Clonar cardápio de; depois trocar o PDV no seletor do CMV real.",
   "grupo": "gestao",
-  "telas": [
-   "f-cadastro-pdv.jpg"
-  ]
+  "telas": []
  },
  {
   "id": "emissao-nfce-nfe",
@@ -915,8 +863,7 @@
   "como_mostrar": "Financeiro > A pagar > Contas a pagar: Nova conta com 3 parcelas e depois Pagar. Aba Recorrências > Nova Recorrência (aluguel, mensal, dia 10) e mostrar Próxima vez.",
   "grupo": "gestao",
   "telas": [
-   "f-financial-pagar.jpg",
-   "f-financial-pagar-2.jpg"
+   "f-financial-pagar.jpg"
   ]
  },
  {
@@ -985,8 +932,7 @@
   "como_mostrar": "Vendas > Agenda de entregas > 7 dias: mostrar o cabeçalho de cada dia e clicar em WhatsApp e Marcar entregue.",
   "grupo": "gestao",
   "telas": [
-   "f-sales-agenda.jpg",
-   "f-sales-agenda-2.jpg"
+   "f-sales-agenda.jpg"
   ]
  },
  {
@@ -997,8 +943,7 @@
   "como_mostrar": "Vendas > Vendas e encomendas > Vendas: abrir um orçamento e enviar o link; abrir o link e clicar em aprovar; mostrar o pedido criado.",
   "grupo": "gestao",
   "telas": [
-   "f-sales-pdv.jpg",
-   "f-sales-pdv-2.jpg"
+   "f-sales-pdv.jpg"
   ]
  },
  {
@@ -1009,8 +954,7 @@
   "como_mostrar": "Vendas > Funil de vendas: arrastar um cartão de coluna e mostrar os indicadores do topo.",
   "grupo": "gestao",
   "telas": [
-   "f-sales-funil.jpg",
-   "f-sales-funil-2.jpg"
+   "f-sales-funil.jpg"
   ]
  },
  {
@@ -1044,8 +988,7 @@
   "como_mostrar": "Vendas > Importar vendas: escolher o PDV de origem, subir o CSV, clicar em Analisar, mostrar o De-para de produtos e confirmar.",
   "grupo": "gestao",
   "telas": [
-   "f-sales-importar-pdv.jpg",
-   "f-sales-importar-pdv-2.jpg"
+   "f-sales-importar-pdv.jpg"
   ]
  },
  {

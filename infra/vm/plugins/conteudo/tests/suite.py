@@ -189,7 +189,7 @@ class Suite:
         ok((RAIZ / "story" / "telas" / "curva-abc-custos.jpg").exists(), "há tela real para o bastidor")
         # 22/10, Matheus: "usaria tema escuro e n usaria esse formato de tela ... pq menu some": tela escura e inteira
         from PIL import Image, ImageStat
-        for tela in sorted((RAIZ / "story" / "telas").iterdir()):
+        for tela in sorted((RAIZ / "story" / "telas").glob("*.jpg")):
             with Image.open(tela) as im:
                 # 02/12: a roteirização é um mapa de rua (claro por natureza); o sistema em volta dele, menu e painel, é escuro
                 limite = 95 if "roteirizacao" in tela.name else 70
@@ -786,8 +786,15 @@ class Suite:
         faltando = [t for x in cat.values() for t in x.get("telas") or [] if not (telas / t).exists()]
         ok(not faltando, f"toda tela do catálogo existe: {faltando}")
         for fid in ("descoberta-de-fornecedores", "nfe-de-entrada-xml", "engenharia-de-cardapio", "fernanda-assistente",
-                    "sininho-avisos-automaticos", "curva-abc-compras", "roteirizacao", "robo-whatsapp"):
+                    "sininho-avisos-automaticos", "curva-abc-compras", "roteirizacao"):
             ok(fid in cat and cat[fid].get("telas"), f"{fid} está no catálogo, com tela")
+        # 02/12: every screen says what it really shows (the Crítico reproved texts the chosen screen did not show), and
+        # an empty or repeated screen is not offered
+        indice = s.indice_das_telas()
+        sem = [t for x in cat.values() for t in x.get("telas") or []
+               if not (indice.get(t) or {}).get("mostra") or str(indice[t]["mostra"]).startswith("FRACA")]
+        ok(not sem, f"toda tela do catálogo diz o que mostra e nenhuma é fraca: {sem}")
+        ok(s._ficha_funcionalidade("nfe-de-entrada-xml")["o_que_cada_tela_mostra"], "o Designer recebe o que cada tela mostra")
         agora = _ts(c, "2026-10-26", "07:50")
         ids = ["descoberta-de-fornecedores", "nfe-de-entrada-xml", "roteirizacao", "fernanda-assistente"]
         feed = [dict(p, funcionalidade=f) for p, f in zip(self._feed(), ids)]
