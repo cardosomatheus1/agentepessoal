@@ -187,7 +187,9 @@ def funcionalidades_texto(dia: str = "", fora="", completo: bool = True) -> str:
             "\n(* = custo e preço, no máximo 1 por semana)"
     for x in itens.values():
         usada = f" [no feed em {recentes[x['id']]}: não use no feed]" if x["id"] in recentes else ""
-        telas = ", ".join(x.get("telas") or []) or "sem tela (sem vídeo de tela)"
+        indice = indice_das_telas() if completo else {}
+        telas = "; ".join(t + (f" ({_texto(indice[t].get('mostra'), 150)})" if indice.get(t, {}).get("mostra") else "")
+                          for t in x.get("telas") or []) or "sem tela (sem vídeo de tela)"
         grupo = 'custo e preço' if x.get('grupo') == 'custo' else 'gestão'
         linhas.append(f"- {x['id']} ({x['nome']}; {grupo}){usada}" + (
             f": {x['o_que_faz']} Dor: {x['dor']} Como mostrar: {x.get('como_mostrar', '')} Telas: {telas}" if completo else ""))
@@ -999,7 +1001,9 @@ def _desenhar_story(esp, campos: dict, saida: Path, post: dict | None = None, ct
                         "imagens": [str(saida)]}
             if post:
                 material["post_do_dia"] = {k: post[k] for k in ("tipo", "titulo", "legenda")}
-            for k in ("briefing_comum", "referencia"):  # 11/11: the Crítico reads what the creator read
+            # 11/11: the Crítico reads what the creator read; 02/12: and the feature the story shows (without it he
+            # reproved stories for "falta o campo funcionalidade" and for facts the catalog does state)
+            for k in ("briefing_comum", "referencia", "funcionalidade"):
                 if (ctx or {}).get(k):
                     material[k] = ctx[k]
             critica = _critica(esp.criticar("story", material))
@@ -1325,12 +1329,25 @@ def _briefing(formato: str, dia: str, p: dict, irmaos=()) -> dict:
             "briefing_comum": briefing_comum(fora=fora)}
 
 
+def indice_das_telas() -> dict:
+    """{arquivo: {"mostra", "destaque": {x, y, o_que}}}: o que cada tela do catálogo mostra de verdade (02/12: o Crítico
+    reprovou stories cujo texto dizia o que a tela escolhida não mostrava)."""
+    try:
+        return json.loads((Path(__file__).resolve().parents[1] / "story" / "telas" / "indice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def _ficha_funcionalidade(fid) -> dict:
-    """A funcionalidade que a peça mostra, para o Designer e o Crítico: o que faz, a dor, como mostrar e as telas dela."""
+    """A funcionalidade que a peça mostra, para o Designer e o Crítico: o que faz, a dor, como mostrar e as telas dela,
+    cada uma com o que ela mostra (o texto da peça só afirma o que a tela escolhida mostra)."""
     x = funcionalidade(fid) or {}
+    indice = indice_das_telas()
+    pasta = "/a0/usr/plugins/conteudo/story/telas/"
     return {"id": x.get("id"), "nome": x.get("nome"), "o_que_faz": x.get("o_que_faz"), "dor": x.get("dor"),
             "como_mostrar": x.get("como_mostrar"),
-            "telas": [f"/a0/usr/plugins/conteudo/story/telas/{t}" for t in x.get("telas") or []],
+            "telas": [pasta + t for t in x.get("telas") or []],
+            "o_que_cada_tela_mostra": {pasta + t: indice[t] for t in x.get("telas") or [] if t in indice},
             **({"sinais": x["sinais"]} if x.get("sinais") else {})}
 
 

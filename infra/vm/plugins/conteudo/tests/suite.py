@@ -832,6 +832,18 @@ class Suite:
            and "funcionalidade do sistema" in b["regras"], "o Designer recebe a funcionalidade com as telas dela")
         item = s._item_feed(c.especialistas(), "", "s20261026-7", 3, "REELS", "2026-10-28", feed[2])
         ok(item["funcionalidade"] == "roteirizacao", "a proposta guarda a funcionalidade (para o rodízio)")
+        # the Crítico of a story receives the feature it shows (02/12, real: "Falta o campo funcionalidade")
+        vistos = []
+
+        class EspStory:
+            def criticar(self, tipo, material):
+                vistos.append(material)
+                return {"veredito": "aprova", "motivos": []}
+        s._S["fixo"] = type("StoryFalso", (), {"renderizar": staticmethod(lambda campos, saida: saida)})
+        s._desenhar_story(EspStory(), {"layout": "numero", "manchete": "x"}, Path(tempfile.mkdtemp()) / "s.jpg",
+                          ctx={"funcionalidade": s._ficha_funcionalidade("painel-de-senhas")})
+        ok(vistos and vistos[0].get("funcionalidade", {}).get("id") == "painel-de-senhas"
+           and "20 minutos" in vistos[0]["funcionalidade"]["o_que_faz"], "o Crítico do story vê a funcionalidade")
         # the Gestor creates under the same rule (criar leva "funcionalidade")
         r = s.criar("2026-10-30", "CARROSSEL", {"titulo": "Nota de compra vira estoque", "ideia": "o XML entra"}, agora=agora)
         ok(not r["ok"] and "diga qual funcionalidade" in r["erro"], f"o Gestor também diz a funcionalidade: {r}")

@@ -107,6 +107,13 @@ def validar(esquema: dict, ficha: dict) -> list[str]:
         if TRACO.search(s): erros.append(f"{caminho}: sem travessão (— ou –)")
         if EMOJI.search(s): erros.append(f"{caminho}: sem emoji")
     origem = ficha.get("_origem", {})
+    # 02/12, real: o Designer mandou "_origem": "sistema" (texto, valendo para a ficha inteira) e o validador quebrava
+    # com AttributeError: o carrossel saía sem arte e sem motivo. Texto vale para todo dado real; outra coisa é erro dito.
+    if isinstance(origem, str):
+        origem = {nome: origem for nome in campos}
+    elif not isinstance(origem, dict):
+        erros.append("_origem: objeto {campo: dono ou sistema}")
+        origem = {}
     for nome, regra in campos.items():
         if regra.get("real") and regra.get("obrigatorio", True) and ficha.get(nome) in (None, "", []):
             erros.append(f"{nome}: dado real obrigatório; sem ele este molde não gera")

@@ -27,6 +27,10 @@ caso("travessão", any("travessão" in e for e in validar(E, {**boa, "titulo": "
 caso("meia-risca", any("travessão" in e for e in validar(E, {**boa, "titulo": "a – b"})))
 caso("emoji", any("emoji" in e for e in validar(E, {**boa, "titulo": "oi 🎂"})))
 caso("dado real sem origem", any("sem origem" in e for e in validar(E, {**boa, "_origem": {}})))
+caso("_origem em texto vale para a ficha toda (02/12: quebrava com AttributeError)",
+     not any("sem origem" in e for e in validar(E, {**boa, "_origem": "sistema"})))
+caso("_origem em texto inventado não vale", any("sem origem" in e for e in validar(E, {**boa, "_origem": "ia"})))
+caso("_origem lista é erro dito, não exceção", any("_origem" in e for e in validar(E, {**boa, "_origem": ["x"]})))
 caso("origem inventada não vale", any("sem origem" in e for e in validar(E, {**boa, "_origem": {"preco": "ia", "itens": "dono"}})))
 caso("dado real faltando", any("dado real obrigatório" in e for e in validar(E, {k: v for k, v in boa.items() if k != "preco"})))
 caso("lista curta", any("mínimo é 2" in e for e in validar(E, {**boa, "itens": boa["itens"][:1]})))

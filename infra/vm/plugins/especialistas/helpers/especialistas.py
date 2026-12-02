@@ -1068,11 +1068,21 @@ def _telas_do_catalogo() -> dict:
         lista = json.loads((PLUGINS / "conteudo" / "funcionalidades.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+    try:  # 02/12: what each screen really shows (the Crítico reproved texts the chosen screen did not show)
+        indice = json.loads((PLUGINS / "conteudo" / "story" / "telas" / "indice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        indice = {}
     telas = {}
     for x in lista:
         for t in x.get("telas") or []:
-            onde = "a mesma tela rolada para baixo" if t.endswith("-2.jpg") else "a tela como ela abre"
-            telas.setdefault(t, f"{x.get('nome')} ({onde})")
+            info = indice.get(t) or {}
+            if info.get("mostra"):
+                d = info.get("destaque") or {}
+                telas.setdefault(t, f"{x.get('nome')}: {info['mostra']}" + (
+                    f" (ponto principal: {d.get('o_que')}, x {d.get('x')}%, y {d.get('y')}%)" if d.get("o_que") else ""))
+            else:
+                onde = "a mesma tela rolada para baixo" if t.endswith("-2.jpg") else "a tela como ela abre"
+                telas.setdefault(t, f"{x.get('nome')} ({onde})")
     return telas
 
 
