@@ -164,17 +164,19 @@ p{font-weight:500;font-size:44px;line-height:1.36;color:var(--mut);margin-top:44
    03/12: a lupa redonda cortava as linhas de texto nas laterais ("dito(s) não identificado(s)..."): o cartão mostra
    o trecho inteiro, de ponta a ponta, e o retângulo na tela marca exatamente o que foi ampliado. */
 .st.zoom .area{top:400px}
-.zm-tela{position:relative;margin-top:40px;border-radius:20px;border:2px solid var(--fio);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
-.zm-tela img{display:block;width:100%;border-radius:18px}
-.zm-img{position:relative}  /* the frame may crop the screen's bottom: the mark goes by the image, not the frame */
+.zoom h1{font-size:88px;line-height:1.02}
+.zm-tela{position:relative;margin-top:32px;flex:1 1 0;min-height:170px;container-type:size;border-radius:20px;border:2px solid var(--fio);
+ box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.zm-tela img{display:block;width:100%}
+/* the frame shows the part of the screen that holds the marked stretch (it slides up as far as needed) */
+.zm-img{position:absolute;left:0;right:0}
 .zm-ponto{position:absolute;border:5px solid var(--lima);border-radius:12px;box-shadow:0 0 0 2000px rgba(16,29,24,.55)}
-.zoom .zm-baixo{position:relative;margin-top:-150px;z-index:4}
+.zoom .zm-baixo{position:relative;flex:none;padding-top:80px}
 .zm-lupa{position:relative;width:100%;border-radius:26px;border:10px solid var(--lima);background-color:#0b1410;
  background-repeat:no-repeat;box-shadow:0 30px 80px rgba(0,0,0,.65)}
-.zm-mao{position:absolute;top:-104px;right:8px;font-family:C;font-weight:700;font-size:56px;line-height:1;color:var(--lima);
- transform:rotate(-4deg);display:flex;align-items:flex-end;gap:10px;background:rgba(11,20,16,.92);padding:10px 18px 12px 24px;
- border-radius:18px}
-.zm-mao svg{display:block;width:90px;height:90px}
+.zm-mao{position:absolute;top:0;right:8px;font-family:C;font-weight:700;font-size:56px;line-height:1;color:var(--lima);
+ transform:rotate(-3deg);display:flex;align-items:flex-end;gap:10px}
+.zm-mao svg{display:block;width:80px;height:80px}
 .zoom .nota{margin-top:22px}
 
 /* foto: a foto em tela cheia, o texto sobre o degradê de baixo */
@@ -296,9 +298,9 @@ if (L === 'dica') {
   const f = C.foco || {}, x = Number(f.x ?? 50), y = Number(f.y ?? 50);
   const rw = Math.min(60, Math.max(18, Number(f.w ?? 30))), rh = Math.min(40, Math.max(10, Number(f.h ?? 26)));
   const bx = Math.min(100 - rw, Math.max(0, x - rw / 2)), by = Math.min(100 - rh, Math.max(0, y - rh / 2));
-  const W = 868, sw = 888, sh = sw / 1.6, z = W / (sw * rw / 100), H = Math.round(sh * rh / 100 * z);
+  const W = 868, sw = 888, sh = sw / 1.6, z = W / (sw * rw / 100), H = Math.min(460, Math.round(sh * rh / 100 * z));
   corpo = `<h1 class="${tam(C.manchete, 40, 64)}">${manchete(C.manchete, C.destaque)}</h1>` +
-    `<div class="zm-tela"><div class="zm-img"><img src="${esc(C.tela)}"><div class="zm-ponto" style="left:${bx}%;top:${by}%;width:${rw}%;height:${rh}%"></div></div></div>` +
+    `<div class="zm-tela"><div class="zm-img" style="top:calc((100cqh - ${sh}px) * ${by / (100 - rh)})"><img src="${esc(C.tela)}"><div class="zm-ponto" style="left:${bx}%;top:${by}%;width:${rw}%;height:${rh}%"></div></div></div>` +
     `<div class="zm-baixo"><div class="zm-mao">${esc(C.seta || 'olha aqui')}` +
     `<svg viewBox="0 0 90 90" fill="none" stroke="#c8f17a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c40 6 58 30 56 66"/><path d="M50 58l20 22 16-28"/></svg></div>` +
     `<div class="zm-lupa" style="height:${H}px;background-image:url('${esc(C.tela)}');background-size:${sw * z}px ${sh * z}px;` +
