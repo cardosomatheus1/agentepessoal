@@ -2534,6 +2534,18 @@ class Suite:
         ok(not s.criar("2026-11-11", "CARROSSEL", {"titulo": "x", "ideia": "y"}, agora=agora + 120,
                        substitui="nao-existe")["ok"], "substitui só o post daquele dia")
 
+    def t_gestor_nao_esvazia_o_dia_do_story(self):
+        # 03/12, caso real: o gestor passou o story aprovado de 03/12 (s20261202-2-5) para 10/12 "para liberar o dia
+        # para a retrospectiva"; a retrospectiva foi reprovada e 03/12 ficou sem story
+        c, g = self._gestor()
+        agora = _ts(c, "2026-11-02", "12:24")
+        _, recusadas = g.validar([{"acao": "remarcar", "item": "st-ter", "data": "2026-11-10", "hora": "09:00",
+                                   "motivo": "liberar o dia"}], c.carregar()["itens"], agora)
+        ok(recusadas and "único story" in recusadas[0]["erro"] and "substitui" in recusadas[0]["erro"], recusadas)
+        aceitas, recusadas = g.validar([{"acao": "remarcar", "item": "st-ter", "data": "2026-11-03", "hora": "12:00",
+                                         "motivo": "mais tarde no mesmo dia"}], c.carregar()["itens"], agora)
+        ok(aceitas and not recusadas, f"no mesmo dia pode: {recusadas}")
+
     def t_gestor_orientar_so_dentro_das_regras(self):
         c, s, g, _ = self._serie()
         agora = _ts(c, "2026-11-07", "08:37")

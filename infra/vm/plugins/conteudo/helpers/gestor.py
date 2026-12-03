@@ -416,7 +416,17 @@ def _erro(a, sim: dict, tocados: set, ocupado, agora: float, ja: int) -> str:
         if c()._quando({"data": a["data"], "hora": a["hora"]}) < agora + c().MARGEM_MIN * 60:
             return f"remarcar: {a['data']} {a['hora']} já passou ou está perto demais"
         outro = ocupado(a["data"], c().canal(it), {it["id"]})
-        return f"remarcar: {a['data']} já tem {c().canal(it)} ({outro['id']}): um por dia" if outro else ""
+        if outro:
+            return f"remarcar: {a['data']} já tem {c().canal(it)} ({outro['id']}): um por dia"
+        # 03/12: the Gestor moved the approved story of 03/12 to 10/12 to free the day for a new one, the new one was
+        # reproved and 03/12 went out with no story. Every day has a story: the only one of a day leaves only by trading
+        # places (trocar) or through an approved replacement (criar with "substitui").
+        if (c().canal(it) == "story" and str(a["data"]) != it["data"]
+                and c()._quando(it) > agora + semana().FOLGA_AUTO_MIN * 60
+                and not ocupado(it["data"], "story", {it["id"]})):
+            return (f"remarcar: {it['id']} é o único story de {it['data']}: não deixe o dia vazio; use trocar com o "
+                    f"story de outro dia, ou criar com \"substitui\": \"{it['id']}\" (ele só sai quando o novo for aprovado)")
+        return ""
     if nome == "refazer":
         if not isinstance(a.get("instrucao"), str) or len(a["instrucao"].strip()) < 10:
             return "refazer: sem instrução clara do que mudar"
