@@ -2723,6 +2723,7 @@ class Suite:
                 ("conversa", {"manchete": "x", "contato": "F", "mensagens": [["ele", "oi"]]}, "mensagens"),
                 ("checklist", {"manchete": "x", "itens": ["a", "b"]}, "itens"),
                 ("tela-zoom", {"manchete": "x", "tela": tela, "foco": {"x": 200, "y": 5}}, "foco"),
+                ("tela-zoom", {"manchete": "x", "tela": tela, "foco": {"x": 30, "y": 30, "w": 90}}, "foco w"),
                 ("foto", {"manchete": "x", "imagem": tela}, "banco de fotos"),
                 ("caixinha", {"manchete": "x"}, "pergunta"),
                 ("checklist", {"manchete": "x" * 51, "itens": ["a", "b", "c"]}, "50 letras"),
@@ -2756,6 +2757,16 @@ class Suite:
             ok(lima > 40, f"a chamada (lima) fica embaixo, sobre a caixa de resposta: {lima}")
             verde = rgb.getpixel((540, 330))
             ok(not (verde[1] < 120 and verde[0] < 80), f"o cabeçalho verde termina antes de 330 px: {verde}")
+        # 03/12, Matheus, on the bell story: "Ficou cortado, n ficou legal" (the round lens cut the lines of the
+        # notice at both sides): the enlarged stretch is a card as wide as the screen, so whole lines fit
+        st.renderizar(dict(bons["tela-zoom"], layout="tela-zoom"), str(pasta / "zoom.jpg"))
+        with Image.open(pasta / "zoom.jpg") as im:
+            rgb = im.convert("RGB")
+            larga = max(sum(1 for x in range(100, 980, 4) if (lambda p: p[1] > 200 and p[2] < 160)(rgb.getpixel((x, y))))
+                        for y in range(900, 1560, 2))
+            ok(larga > 200, f"o trecho ampliado vem num cartão da largura da tela, não numa lupa redonda: {larga}/220")
+        ok(st.validar({"layout": "tela-zoom", "manchete": "x", "tela": tela, "foco": {"x": 30, "y": 18, "w": 28, "h": 24}}) == "",
+           "o trecho ampliado aceita largura e altura")
         for layout, arte in artes.items():  # not "the same art with another text": far from the old dark card
             dif = ImageStat.Stat(ImageChops.difference(arte, dica)).mean[0]
             ok(dif > 12, f"{layout} tem outra cara que a dica antiga: diferença {dif:.1f}")

@@ -57,7 +57,7 @@ COMO = {
     "antes-depois": "antes = 2 a 4 linhas do caderno (até 26 letras cada, no chute), depois = 2 a 3 linhas do sistema (até 40), manchete (até 60)",
     "conversa": "print de WhatsApp com a dor do dono: contato (ex.: \"Fornecedor Queijos\"), mensagens = 2 a 4 [[\"ele\" ou \"eu\", texto até 70]], manchete = a virada (até 60); a arte já traz o selo \"conversa encenada · valores de exemplo\" (não é depoimento: não ponha \"exemplo\" nas falas nem no contato)",
     "checklist": "para printar: manchete (até 50), itens = 3 a 5 (até 52 letras cada), chamada",
-    "tela-zoom": "tela (caminho de uma tela real), foco = {\"x\", \"y\"} em % da tela (o ponto que a lupa aumenta: um percentual, um rótulo ou um gráfico, nunca um total em R$ da conta de exemplo), seta = anotação à mão (até 22), manchete (até 64)",
+    "tela-zoom": "tela (caminho de uma tela real), foco = {\"x\", \"y\"} em % da tela (o centro do trecho que o cartão de baixo amplia: um aviso, um percentual, um rótulo ou um gráfico, nunca um total em R$ da conta de exemplo) e, se o trecho for maior ou menor que o normal, \"w\" (largura, 18 a 60, normal 30) e \"h\" (altura, 10 a 40, normal 26) em % da tela; o cartão mostra o trecho inteiro, de ponta a ponta, seta = anotação à mão (até 22), manchete (até 64)",
     "foto": "imagem = caminho de uma foto real de comida/cozinha de /a0/usr/moldes/midia/fotos/, manchete (até 70), texto (até 120); chamada é opcional (sem ela sai \"Responde aqui no direct\")",
     "caixinha": "pergunta = a dúvida do dono, como ele fala (até 90), manchete = a resposta (até 70), texto (até 150)",
 }
@@ -123,6 +123,9 @@ def _do_layout(c: dict) -> str:
             return "tela-zoom precisa de uma tela real do sistema (tela)"
         if not (isinstance(f, dict) and all(isinstance(f.get(k), (int, float)) and 8 <= f[k] <= 92 for k in ("x", "y"))):
             return "tela-zoom: foco = {\"x\", \"y\"} de 8 a 92 (% da tela onde a lupa aponta)"
+        for k, lo, hi in (("w", 18, 60), ("h", 10, 40)):
+            if k in f and not (isinstance(f[k], (int, float)) and lo <= f[k] <= hi):
+                return f"tela-zoom: foco {k} de {lo} a {hi} (% da tela que o cartão amplia)"
         return ""
     if layout == "foto":
         if not c.get("imagem"):
