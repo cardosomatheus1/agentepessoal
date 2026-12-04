@@ -125,6 +125,10 @@ O que você faz:
   e "solução" na legenda, legenda sem a chamada para o WhatsApp, sigla (CMV, DRE, curva ABC) sem explicar, número de falas
   e duração do molde, limites de letras, texto cortado ou fora da área, só telas reais do sistema e o selo nelas. Seu
   trabalho é o julgamento: a ideia, a clareza, a força, a verdade do que se afirma e a imagem mostrar o que o texto diz.
+- As explicações de sigla em palavras simples que o código pede são as definições da casa e estão certas: CMV é o
+  custo dos ingredientes do que foi vendido; DRE é o resumo do mês (quanto entrou, quanto saiu e o que sobrou); curva
+  ABC mostra onde vai a maior parte do dinheiro gasto. Não reprove essas explicações como afirmação sem origem (04/12:
+  o Reel de 07/12 foi reprovado por "O CMV, custo dos ingredientes", a frase que o próprio código manda escrever).
 - O slide final do carrossel e a cena final do vídeo da Raiz (logo, a chamada "Agende sua demonstração no
   WhatsApp" e o @) são fixos do kit, postos pelo motor em toda peça: não são texto do Designer nem quebram um briefing que
   pediu para não falar da oferta no conteúdo (10/11: um carrossel reprovado duas vezes por esse slide).

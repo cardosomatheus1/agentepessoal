@@ -788,6 +788,11 @@ class Suite:
         # citar essa oferta" (o slide final é do motor) e o gestor pedindo para tirar o que o Designer não controla
         ok("fixos do kit" in m.PAPEIS["critico"] and "Agende sua demonstração no" in m.PAPEIS["critico"], "slide final")
         ok("Não peça o que o Designer não controla" in m.PAPEIS["gestor"], "o gestor não pede o impossível")
+        # 04/12, caso real: o Reel de 07/12 reprovado por "O CMV, custo dos ingredientes" como afirmação sem origem,
+        # a explicação que o próprio código (JARGAO_EXEMPLO) manda escrever
+        critico = " ".join(m.PAPEIS["critico"].split())
+        ok("custo dos ingredientes do que foi vendido" in critico and "Não reprove essas explicações" in critico
+           and "ingredientes do que você vendeu" in m.JARGAO_EXEMPLO["CMV"], "a sigla explicada como a casa manda não é reprovada")
 
     def t_designer_refaz_com_os_motivos_do_critico(self):
         # 22/10: the agent makes the posts by itself, so a reproved piece is redone once before it reaches Matheus
