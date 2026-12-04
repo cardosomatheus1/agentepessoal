@@ -567,8 +567,9 @@ REGRAS_COMUNS = (
     "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias; título em lista numerada "
     "(\"3 sinais\", \"3 passos\") ou capa com contagem (\"3 erros que custam caro\") só um a cada 14 dias; o título não "
     "começa como o de um post recente. Vídeo mostra a funcionalidade funcionando: a dor em "
-    "uma cena e depois a tela real dela (molde lanca-app no computador ou demonstracao no celular, alternando), com a "
-    "fala dizendo o que a tela mostra; o molde de vídeo não repete o do Reel anterior.\n"
+    "uma cena e depois a tela real dela (molde lanca-app, no computador: as telas do sistema são de computador e no "
+    "celular do molde demonstracao ficam ilegíveis), com a fala dizendo o que a tela daquela cena mostra; o molde de "
+    "vídeo não repete o do Reel anterior.\n"
     "- Concreto e plausível: o conteúdo da peça se apoia em número ou exemplo concreto (o produto, a quantidade, a "
     "conta), não em frase que serve para qualquer negócio; a capa, a chamada para comentar e o fecho, que são fixos do "
     "molde, não precisam de número. Valores de exemplo do tamanho de um pequeno "
@@ -1285,7 +1286,9 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
     except ValueError:
         return []
     usados, numerada = set(), False
-    for v in feed_vizinho(fora, irmaos):
+    vizinhos = feed_vizinho(fora, irmaos)
+    tour_perto = _tour_dos_reels_vizinhos(d0, vizinhos) if FOCO_FUNCIONALIDADES else None
+    for v in vizinhos:
         try:
             d = dt.date.fromisoformat(str(v.get("data")))
         except ValueError:
@@ -1295,13 +1298,37 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
             continue
         # the numbered list, in the title or on the cover, counts for 14 days; the molde itself for JANELA_MOLDE
         numerada = numerada or estrutura(v.get("titulo"))[0] == "lista numerada" or v.get("molde") in CAPA_NUMERADA
-        if v.get("molde") and longe <= janela:
+        if v.get("molde") and longe <= janela and not (tour_perto is not None and v["molde"] in TOUR):
             usados.add(v["molde"])
+    if tour_perto:
+        usados |= tour_perto
     if usados & set(TOUR) and not FOCO_FUNCIONALIDADES:  # 02/12: o vídeo mostra a funcionalidade, e a tela é a prova
         usados |= set(TOUR)
     if numerada:  # one numbered list in 14 days, in the title or on the cover
         usados |= set(CAPA_NUMERADA)
     return sorted(usados)
+
+
+def _tour_dos_reels_vizinhos(d0: dt.date, vizinhos: list) -> set:
+    """04/12: com o foco em funcionalidades, o vídeo mostra a tela real, e as telas do sistema são de computador (no
+    molde demonstracao, dentro do celular, ficam ilegíveis: o Crítico reprovou o Reel de 09/12 por isso). Os moldes de
+    tour (TOUR) não repetem o Reel anterior nem o seguinte, como a regra diz, em vez de sumir por JANELA_MOLDE dias:
+    com 4 Reels na semana (o plano do Matheus de 05 a 11/12) não sobrava molde que mostrasse a tela. Um Reel da agenda
+    que uma proposta aberta vai substituir não conta (ele sai quando ela for aprovada)."""
+    trocados = {str(p.get("substitui")) for _, p in _abertas() if p.get("substitui")}
+    reels = []
+    for v in vizinhos:
+        if v.get("tipo") != "REELS" or not v.get("molde") or v.get("id") in trocados:
+            continue
+        try:
+            d = dt.date.fromisoformat(str(v.get("data")))
+        except ValueError:
+            continue
+        if d != d0:
+            reels.append((d, v["molde"]))
+    antes = max((r for r in reels if r[0] < d0), default=None)
+    depois = min((r for r in reels if r[0] > d0), default=None)
+    return {r[1] for r in (antes, depois) if r and r[1] in TOUR and abs((r[0] - d0).days) <= JANELA_MOLDE}
 
 
 def capa_numerada(spec: dict) -> str:

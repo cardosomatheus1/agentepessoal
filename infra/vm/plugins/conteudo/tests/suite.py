@@ -2911,6 +2911,33 @@ class Suite:
         titulo = {"id": "x-2", "data": "2026-11-21", "formato_pedido": "CARROSSEL", "titulo": "3 sinais de que o preço ficou para trás", "spec": {"molde": "quiz"}}
         ok({"faca-nao-faca", "passo-a-passo"} <= set(s._moldes_vizinhos("2026-11-30", irmaos=[titulo])),
            "com um título em lista numerada por perto, os moldes de capa com contagem também ficam de fora")
+        # 04/12, o plano do Matheus com 4 Reels de 05 a 11/12: a tela do sistema só se lê no lanca-app, então o tour
+        # não repete só o Reel vizinho (antes ou depois), em vez de sumir por 9 dias; o Reel que vai ser trocado não conta
+        if s.FOCO_FUNCIONALIDADES:
+            c.carregar = lambda: {"itens": [
+                {"id": "r5", "data": "2026-12-05", "tipo": "REELS", "estado": "pendente", "origem": {"semana": sid, "n": 2}},
+                {"id": "r7", "data": "2026-12-07", "tipo": "REELS", "estado": "pendente", "origem": {"semana": sid, "n": 3}},
+                {"id": "r6", "data": "2026-12-06", "tipo": "REELS", "estado": "pendente", "origem": {"semana": sid, "n": 2}}]}
+            with s._exclusivo():
+                w = s.carregar(sid)
+                w["propostas"].append({"n": 3, "data": "2026-12-07", "estado": "agendada", "spec": {"motor": "molde", "molde": "pov"}})
+                s._gravar(w)
+            aberta = {"id": "x-3", "data": "2026-12-06", "formato_pedido": "CARROSSEL", "titulo": "t", "substitui": "r6",
+                      "spec": {"molde": "lista-cinco"}}
+            velho = s._abertas
+            s._abertas = lambda: [("x", aberta)]
+            try:
+                ok("lanca-app" not in s._moldes_vizinhos("2026-12-09"),
+                   f"o Reel vizinho de 09/12 é o pov de 07/12: o lanca-app de 05/12 não trava: {s._moldes_vizinhos('2026-12-09')}")
+                ok("lanca-app" in s._moldes_vizinhos("2026-12-04"), "o Reel seguinte (05/12) é lanca-app: o de 04/12 não repete")
+            finally:
+                s._abertas = velho
+            s._abertas = lambda: []
+            try:
+                ok("lanca-app" in s._moldes_vizinhos("2026-12-07", fora="r7"),
+                   "sem a proposta que o substitui, o Reel de 06/12 (lanca-app) é o vizinho de 07/12 e trava")
+            finally:
+                s._abertas = velho
 
     def t_referencia_declarada_e_nunca_citada(self):
         # 11/11: "não buscam tendências de outros concorrentes ... nada disso é aproveitado": each proposal says which
