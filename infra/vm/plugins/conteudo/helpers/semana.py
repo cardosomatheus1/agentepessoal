@@ -2583,6 +2583,17 @@ LEGENDA_DO_VIDEO = ("O vídeo abaixo já está pronto e NÃO muda. O Crítico re
                     "texto na tela, fala), devolva {\"legenda\": \"\"}. Responda só o JSON.")
 
 
+def _tempos_das_falas(relatorio: Path, falas: list) -> list:
+    """[{"de", "ate", "fala"}]: the exact time of each line in the finished video (the render's report), or []."""
+    try:
+        marcas = json.loads(Path(relatorio).read_text(encoding="utf-8")).get("falas_tempos") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    if len(marcas) != len(falas):
+        return []
+    return [{"de": m.get("de"), "ate": m.get("ate"), "fala": str(f)} for m, f in zip(marcas, falas)]
+
+
 def julgar_video(p: dict, video: str) -> dict | None:
     """The Crítico on the FINISHED video (frames + the narration measured on its audio), before it is scheduled.
     {"veredito", "motivos", "sugestoes"} plus "legenda" when a new caption made it pass; None when it could not be
@@ -2613,6 +2624,16 @@ def julgar_video(p: dict, video: str) -> dict | None:
             material["como_ler_a_narracao"] = ("\"falas_exatas\" é o texto que a voz leu, conferido fala por fala no "
                                                "render: vale para as palavras e os números. \"narracao\" é a transcrição "
                                                "automática do áudio e vale para os tempos; ela pode errar um número.")
+            # 04/12: the Reel of 10/12 was reproved because the transcript put the line about D0042 at 43 s, over the
+            # benefits card; the voice is laid line by line on the scenes, and at 43 s it was saying the benefits.
+            # The render writes the exact time of each line: those win over the transcript's.
+            tempos = _tempos_das_falas(Path(video).parent / "relatorio.json", ficha["falas"])
+            if tempos:
+                material["falas_com_tempo"] = tempos
+                material["como_ler_a_narracao"] += (" \"falas_com_tempo\" dá o tempo exato de cada fala no vídeo (de, "
+                                                    "até, em segundos), medido no render: cada fala toca durante a "
+                                                    "sua cena. Para saber o que a voz diz num quadro, use esses "
+                                                    "tempos, não os da transcrição.")
         r = _critica(esp.criticar("reel", material))
         if r["veredito"] == SEM_REVISAO:
             return None

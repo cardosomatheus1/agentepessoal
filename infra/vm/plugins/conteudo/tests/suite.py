@@ -3166,6 +3166,30 @@ class Suite:
         ok(c.aprovado_na_criacao(dict(item, origem={"semana": sid, "n": 4})) == "", "sem julgamento do vídeo pronto, julga")
         # julgar_video: no Crítico or a video that does not open -> None (the advance check judges, as before)
         ok(s.julgar_video(p2, str(video)) is None, "vídeo que não abre: não inventa veredito")
+        # 04/12: the Crítico reads the exact time of each line from the render's report, not the transcript's
+        pasta = Path(tempfile.mkdtemp())
+        (pasta / "video.mp4").write_bytes(b"video")
+        (pasta / "relatorio.json").write_text(json.dumps({"falas_tempos": [{"fala": 1, "de": 0, "ate": 4.2},
+                                                                           {"fala": 2, "de": 4.2, "ate": 9.0}]}))
+        vistos = []
+        antigo_mat, classe = c.material_do_post, type(c.especialistas())
+        antigo_crit = getattr(classe, "criticar", None)
+        try:
+            c.material_do_post = lambda item: (None, {"imagens": ["q1.jpg"], "narracao": "[0-5 s] oi"})
+            classe.criticar = lambda self, tipo, material: vistos.append(material) or {"veredito": "aprova", "motivos": []}
+            pv = dict(p2, video={"ficha": {"falas": ["Oi, dono.", "Veja a tela."]}})
+            ok(s.julgar_video(pv, str(pasta / "video.mp4"))["veredito"] == "aprova", vistos)
+            ok(vistos[-1].get("falas_com_tempo") == [{"de": 0, "ate": 4.2, "fala": "Oi, dono."}, {"de": 4.2, "ate": 9.0, "fala": "Veja a tela."}]
+               and "não os da transcrição" in vistos[-1]["como_ler_a_narracao"], vistos[-1])
+            (pasta / "relatorio.json").write_text(json.dumps({"falas_tempos": [{"fala": 1, "de": 0, "ate": 4.2}]}))
+            s.julgar_video(pv, str(pasta / "video.mp4"))
+            ok("falas_com_tempo" not in vistos[-1], "tempos que não batem com as falas: não manda")
+        finally:
+            c.material_do_post = antigo_mat
+            if antigo_crit is None:
+                del classe.criticar
+            else:
+                classe.criticar = antigo_crit
 
     def t_datas_e_assuntos_do_momento_no_briefing(self):
         # 19/11, Matheus, depois do reels do lançamento do GTA VI: "nosso agente de conteudo, precisa entender mais

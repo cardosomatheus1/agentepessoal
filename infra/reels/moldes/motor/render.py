@@ -303,6 +303,9 @@ def main():
                     zoom = any(q["cena"] == i + 1 for q in rel.get("quadros", []))
                     rel.setdefault("quadros", []).append({"arquivo": img.name, "cena": i + 1, "tipo": "zoom" if zoom else "cena"})
             rel["duracao"] = info["DUR"]
+            if tempos:  # 04/12: each line plays exactly during its scene; the Crítico reads these, not the transcript's
+                rel["falas_tempos"] = [{"fala": i + 1, "de": round(tempos[i], 1), "ate": round(tempos[i + 1], 1)}
+                                       for i in range(len(tempos) - 1)]
         b.close()
     vistos = set(); unicos = []
     for pr in rel["problemas"]:
