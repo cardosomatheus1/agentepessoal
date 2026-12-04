@@ -149,6 +149,11 @@ def conferir_funcionalidades(feed: list, stories: list, fora: str = "") -> str:
         erro = _sem_funcionalidade(rotulo, fid)
         if erro:
             return erro
+        if not (funcionalidade(fid) or {}).get("telas"):
+            # 04/12, real: o Reel de 10/12 foi pedido com iFood, 99Food e Keeta, que não tem tela capturada, e o
+            # Designer não tinha tela real para mostrar
+            return (f"{rotulo}: a funcionalidade {fid} ainda não tem tela capturada do sistema; o post do feed mostra a "
+                    "tela real. Escolha uma com telas no catálogo")
         if fid in usadas:
             return f"{rotulo}: a funcionalidade {fid} já é de {usadas[fid]} nesta semana; cada peça mostra outra"
         antes = funcionalidades_recentes(dia, fora).get(fid)

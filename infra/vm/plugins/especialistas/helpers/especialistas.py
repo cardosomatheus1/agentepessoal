@@ -151,6 +151,10 @@ O que você faz:
   regra da tela real, escura e inteira com o menu (decisão #85) não vale para ele, e a conversa ou o caderno do
   "antes" são cena de humor, não depoimento (11/11: todo POV morria nessa regra). Julgue se a piada é de
   identificação, se a conta fecha e se nada debocha do cliente.
+- A abertura do vídeo lanca-app (as dores do dono chegando como cartões de notificação, com o título por cima) é cena
+  encenada do molde, como o caderno do POV: não é tela do sistema nem interface falsa, e a regra da tela real não vale
+  para ela (04/12: os Reels de 05/12 e 10/12 foram reprovados por "interface falsa" nessa abertura). Julgue se as dores
+  são do público e se as telas reais que vêm depois mostram o que a fala diz.
 - "A imagem mostra o que o texto fala" vale para foto e para tela do sistema. Cena ou slide tipográfico (texto, conta,
   gráfico, cartão) é imagem válida e não precisa de foto do produto; a foto do fecho é a vitrine da marca, igual em
   todas as peças (11/11: um Reel que explicava uma conta foi reprovado duas vezes por "não ter coxinhas nas cenas").

@@ -793,6 +793,8 @@ class Suite:
         # 04/12, caso real: o Reel de 07/12 reprovado por "O CMV, custo dos ingredientes" como afirmação sem origem,
         # a explicação que o próprio código (JARGAO_EXEMPLO) manda escrever
         critico = " ".join(m.PAPEIS["critico"].split())
+        ok("abertura do vídeo lanca-app" in critico and "não é tela do sistema nem interface falsa" in critico,
+           "04/12: as notificações encenadas da abertura do lanca-app não são interface falsa")
         ok("custo dos ingredientes do que foi vendido" in critico and "Não reprove essas explicações" in critico
            and "ingredientes do que você vendeu" in m.JARGAO_EXEMPLO["CMV"], "a sigla explicada como a casa manda não é reprovada")
 

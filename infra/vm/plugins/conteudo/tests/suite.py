@@ -818,6 +818,9 @@ class Suite:
         ok("diga qual funcionalidade" in conferir(sem)["erro"], "post sem funcionalidade volta")
         ok("não existe no catálogo" in conferir([dict(feed[0], funcionalidade="teletransporte")] + feed[1:])["erro"],
            "funcionalidade inventada volta")
+        sem_tela = next(f for f, x in cat.items() if not x.get("telas"))
+        ok("ainda não tem tela capturada" in conferir([dict(feed[0], funcionalidade=sem_tela)] + feed[1:])["erro"],
+           "04/12: funcionalidade sem tela capturada não vai para o feed (o Reel de 10/12 não tinha o que mostrar)")
         dupla = feed[:1] + [dict(feed[1], funcionalidade=ids[0])] + feed[2:]
         ok("já é de" in conferir(dupla)["erro"], "a mesma funcionalidade duas vezes na semana, não")
         custo = [dict(feed[0], funcionalidade="cmv-real"), dict(feed[1], funcionalidade="ficha-tecnica")] + feed[2:]
