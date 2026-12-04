@@ -1,0 +1,14 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "_origem": {"telas": "sistema"},
+ "situacao": "A produção do dia anotada num papel que some no meio do pico.",
+ "virada": "o papel virou guardanapo",
+ "rotulo": "eu:",
+ "fundo": "fotos/manifesto_papelada_balcao.jpg",
+ "produto": "Ordens de produção",
+ "foto_produto": "../por-dentro/exemplos/telas/f-estoque-producao-fichas.jpg",
+ "solucao": "a ordem abre sozinha quando a venda fecha",
+ "foto_final": "../por-dentro/exemplos/telas/f-estoque-producao-ordens.jpg",
+ "final": "Abro a lista e vejo o que falta."
+}

@@ -98,6 +98,9 @@ Motor.molde({
     if (!F.virada) $m.erro('virada: a reação é a piada do POV (AR Board 13/10: sem ela fica sem graça)');
     $('#vir').textContent = F.virada; $('#rot').textContent = F.rotulo || '';
     $('#fimimg').src = $m.midia(F.foto_final || F.foto_produto); $('#fimT').textContent = F.final;
+    // 04/12, real: the closing line of the Reel of 07/12 sat on the lower half of a system screen (shown whole, so
+    // centred) and the Crítico read it as covered. A screen goes above the line, whole, and the line below it.
+    if (/\/telas\//.test(F.foto_final || F.foto_produto || '')) Object.assign($('#fimimg').style, { inset: 'auto', left: '0', top: '440px', width: '1080px', height: '675px' });
     // radial speed lines for the turn
     const NS = 'http://www.w3.org/2000/svg', g = $('#linhas');
     for (let i = 0; i < 70; i++) {
