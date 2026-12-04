@@ -647,7 +647,7 @@
    ],
    "duracao": "4 a 7 slides",
    "voz": "não",
-   "midia": "2 a 5 prints reais do sistema, de computador e inteiros",
+   "midia": "1 a 5 prints reais do sistema, de computador e inteiros",
    "cenas": [
     "capa: a dor e a funcionalidade, com a primeira tela inclinada",
     "uma tela inteira por slide: onde fica, o que faz, como funciona, o ponto marcado",
@@ -657,7 +657,7 @@
    "ficha": {
     "funcionalidade": "até 34",
     "capa": "até 70",
-    "telas": "2 a 5, cada uma com nome (até 28), título (até 52), explicação (até 160) e destaque opcional",
+    "telas": "1 a 5, cada uma com nome (até 28), título (até 52), explicação (até 160) e destaque opcional",
     "fecho": "até 70"
    },
    "diferencial": "A tela real é a prova: cada slide explica uma tela, sem jogo nem enquete.",

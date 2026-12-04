@@ -53,7 +53,7 @@ Motor.molde({
     mk('div', 'fn t seg', F.funcionalidade.toUpperCase(), s0);
     mk('div', 'cp tit t seg', F.capa, s0);
     const pv = mk('div', 'pv', null, s0); $m.filmagem(mk('img', null, null, pv), F.telas[0].imagem, 0);
-    mk('div', 'pe mao t seg', `arrasta e veja as ${n} telas →`, s0);
+    mk('div', 'pe mao t seg', n > 1 ? `arrasta e veja as ${n} telas →` : 'arrasta e veja como funciona →', s0);
     // one slide per screen
     F.telas.forEach((s, i) => {
       const sl = novo();
@@ -73,7 +73,7 @@ Motor.molde({
     F.telas.slice(0, 4).forEach(s => $m.filmagem(mk('img', null, null, mk('div', null, null, mi)), s.imagem, 0));
     mk('div', 'fh tit t seg', F.fecho, sf);
     const cv = mk('div', 'cv', null, sf); mk('span', 'chip t seg', F.convite || M.chamada || 'Fale com a gente', cv);
-    mk('div', 'fi t t2 seg', `${F.funcionalidade}: ${n} telas do sistema, na empresa de exemplo`, sf);
+    mk('div', 'fi t t2 seg', `${F.funcionalidade}: ${n > 1 ? n + ' telas' : 'tela'} do sistema, na empresa de exemplo`, sf);
     // the motor scales every image; the screens stay still (no slow zoom in a still slide)
     $m.$$('.slide img', palco).forEach(i => { i.style.scale = '1'; i.style.translate = '0 0'; });
   },

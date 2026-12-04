@@ -19,9 +19,9 @@
   },
   "telas": {
    "tipo": "lista",
-   "min": 2,
+   "min": 1,
    "max": 5,
-   "dica": "as telas reais da funcionalidade, na ordem em que o dono usaria; cada uma vira um slide com a tela inteira",
+   "dica": "as telas reais da funcionalidade (1 a 5), na ordem em que o dono usaria; cada uma vira um slide com a tela inteira",
    "item": {
     "imagem": {
      "tipo": "foto",
@@ -51,10 +51,26 @@
      "obrigatorio": false,
      "dica": "o ponto da tela que a explicação cita, em % da tela (x e y do canto de cima à esquerda); até 60% de largura e de altura: um botão, uma coluna, um filtro, nunca a tela quase inteira",
      "campos": {
-      "x": {"tipo": "numero", "min": 0, "max": 100},
-      "y": {"tipo": "numero", "min": 0, "max": 100},
-      "largura": {"tipo": "numero", "min": 4, "max": 60},
-      "altura": {"tipo": "numero", "min": 3, "max": 60}
+      "x": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "y": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "largura": {
+       "tipo": "numero",
+       "min": 4,
+       "max": 60
+      },
+      "altura": {
+       "tipo": "numero",
+       "min": 3,
+       "max": 60
+      }
      }
     }
    }
