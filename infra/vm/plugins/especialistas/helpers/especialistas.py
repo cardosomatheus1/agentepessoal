@@ -1244,6 +1244,13 @@ def desenhar(briefing, *, login: str = "matheus") -> dict:
               + (f"A vaga é de {pedido}: use só um molde da lista acima, com \"formato\": \"{pedido}\".\n" if pedido else "")
               + "Responda só com o JSON da ficha, com \"motor\".")
     material = {"briefing": briefing} if isinstance(briefing, str) else briefing
+    telas = _telas_citadas(material) if pedido == "carrossel" else []
+    if telas:  # 04/12: o contorno do por-dentro caía fora do ponto citado; ele mede na tela que vê
+        material = {**material, "imagens": telas}
+        tarefa += ("\nAs imagens anexas são as telas citadas no pedido, nesta ordem: "
+                   + ", ".join(Path(x).name for x in telas) + ". Escreva a explicação olhando cada uma e meça o "
+                   "\"destaque\" nela (x, y, largura e altura em % da tela inteira, do canto de cima à esquerda); se não "
+                   "tiver certeza do ponto, deixe sem destaque.")
     r = chamar("designer", tarefa, material, login=login)
     out = _volta(briefing, material, _spec(r, pedido), r, login)
     # 22/10: the Designer redoes the piece once with the Crítico's reasons before it goes to Matheus
@@ -1261,6 +1268,15 @@ def desenhar(briefing, *, login: str = "matheus") -> dict:
         out = _volta(briefing, material, novo, r, login)
         out["revisoes"] = anteriores
     return out
+
+
+def _telas_citadas(material) -> list[str]:
+    """Os caminhos (nesta máquina) das telas do sistema que o pedido cita, na ordem, sem repetir e só as conhecidas."""
+    if not isinstance(material, dict) or material.get("imagens"):
+        return []
+    pasta = PLUGINS / "conteudo" / "story" / "telas"
+    nomes = dict.fromkeys(re.findall(r"/story/telas/([\w.-]+\.jpe?g)", json.dumps(material, ensure_ascii=False)))
+    return [str(pasta / n) for n in nomes if n in TELAS and (pasta / n).is_file()][:MAX_IMAGENS]
 
 
 def julgar_ficha(briefing, spec: dict, *, login: str = "matheus") -> dict:

@@ -648,6 +648,19 @@ class Suite:
         ok("lanca-app" not in m.telas_do_sistema("carrossel") and "molde por-dentro" in m.telas_do_sistema("carrossel"),
            "no carrossel a tela vai no molde por-dentro (04/12: nada de mito nem quiz)")
         ok("lanca-app" in m.telas_do_sistema("reel"), "no vídeo, o tour com zoom")
+        # 04/12: o contorno do carrossel por-dentro caía fora do ponto que a explicação cita: o Designer recebe as
+        # telas citadas no pedido como imagens, para medir nelas
+        vistos = []
+        m.chamar = lambda papel, tarefa, material, login="matheus": vistos.append((papel, tarefa, material)) or {
+            "texto": "nada", "erro": "", "imagens": [], "sem_imagem": []}
+        m.desenhar({"formato": "CARROSSEL", "titulo": "x", "ideia": "telas /a0/usr/plugins/conteudo/story/telas/cmv-real.jpg e "
+                    "/a0/usr/plugins/conteudo/story/telas/nao-existe.jpg", "funcionalidade": {"telas": ["/a0/usr/plugins/conteudo/story/telas/cmv-real.jpg"]}})
+        ok([Path(x).name for x in vistos[0][2].get("imagens") or []] == ["cmv-real.jpg"] and "meça o \"destaque\"" in vistos[0][1],
+           f"o Designer vê as telas citadas: {vistos[0][2].get('imagens')}")
+        vistos.clear()
+        m.desenhar({"formato": "REELS", "titulo": "x", "ideia": "/a0/usr/plugins/conteudo/story/telas/cmv-real.jpg"})
+        ok(not vistos[0][2].get("imagens"), "no Reel, não")
+        m.chamar = chamar
         # 11/11: the slot's format is imposed at once (the molde makes carousels): no correction round is spent on it
         eq([papel for papel, _ in chamadas], ["designer", "critico"], "o formato da vaga é imposto, sem rodada de correção")
         eq((d["spec"]["formato"], d["falta"]), ("carrossel", []), "sai como carrossel")
