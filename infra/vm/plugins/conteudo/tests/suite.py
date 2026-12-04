@@ -2913,7 +2913,9 @@ class Suite:
            "com um título em lista numerada por perto, os moldes de capa com contagem também ficam de fora")
         # 04/12, o plano do Matheus com 4 Reels de 05 a 11/12: a tela do sistema só se lê no lanca-app, então o tour
         # não repete só o Reel vizinho (antes ou depois), em vez de sumir por 9 dias; o Reel que vai ser trocado não conta
-        if s.FOCO_FUNCIONALIDADES:
+        foco = s.FOCO_FUNCIONALIDADES
+        s.FOCO_FUNCIONALIDADES = True
+        try:
             c.carregar = lambda: {"itens": [
                 {"id": "r5", "data": "2026-12-05", "tipo": "REELS", "estado": "pendente", "origem": {"semana": sid, "n": 2}},
                 {"id": "r7", "data": "2026-12-07", "tipo": "REELS", "estado": "pendente", "origem": {"semana": sid, "n": 3}},
@@ -2938,6 +2940,23 @@ class Suite:
                    "sem a proposta que o substitui, o Reel de 06/12 (lanca-app) é o vizinho de 07/12 e trava")
             finally:
                 s._abertas = velho
+            # os carrosséis de tela inteira: o quiz do carrossel vizinho trava, o passo-a-passo de 9 dias antes não, e a
+            # capa numerada de 14 dias não tira os moldes de tela inteira
+            c.carregar = lambda: {"itens": [
+                {"id": "k1", "data": "2026-11-01", "tipo": "CARROSSEL", "estado": "publicada", "origem": {"semana": sid, "n": 1}},
+                {"id": "k2", "data": "2026-11-08", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 4}}]}
+            with s._exclusivo():
+                w = s.carregar(sid)
+                w["propostas"].append({"n": 4, "data": "2026-11-08", "estado": "agendada", "spec": {"motor": "molde", "molde": "quiz"}})
+                s._gravar(w)
+            s._abertas = lambda: []
+            try:
+                viz = s._moldes_vizinhos("2026-11-10")
+                ok("quiz" in viz and "passo-a-passo" not in viz and "faca-nao-faca" not in viz and "tipos-cliente" in viz, viz)
+            finally:
+                s._abertas = velho
+        finally:
+            s.FOCO_FUNCIONALIDADES = foco
 
     def t_referencia_declarada_e_nunca_citada(self):
         # 11/11: "não buscam tendências de outros concorrentes ... nada disso é aproveitado": each proposal says which

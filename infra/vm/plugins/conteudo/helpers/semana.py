@@ -1298,37 +1298,47 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
             continue
         # the numbered list, in the title or on the cover, counts for 14 days; the molde itself for JANELA_MOLDE
         numerada = numerada or estrutura(v.get("titulo"))[0] == "lista numerada" or v.get("molde") in CAPA_NUMERADA
-        if v.get("molde") and longe <= janela and not (tour_perto is not None and v["molde"] in TOUR):
+        inteira = tour_perto is not None and v.get("molde") in TELA_INTEIRA.get(v.get("tipo"), ())
+        if v.get("molde") and longe <= janela and not inteira:
             usados.add(v["molde"])
     if tour_perto:
         usados |= tour_perto
     if usados & set(TOUR) and not FOCO_FUNCIONALIDADES:  # 02/12: o vídeo mostra a funcionalidade, e a tela é a prova
         usados |= set(TOUR)
     if numerada:  # one numbered list in 14 days, in the title or on the cover
-        usados |= set(CAPA_NUMERADA)
+        # 04/12: com o foco em funcionalidades, o molde de tela inteira não sai por isso (o título continua conferido)
+        usados |= set(CAPA_NUMERADA) - (set(TELA_INTEIRA["CARROSSEL"]) - (tour_perto or set()) if tour_perto is not None else set())
     return sorted(usados)
 
 
+# 04/12: os moldes que mostram a tela real inteira, por tipo de post. Com o foco em funcionalidades (a tela é a prova),
+# eles não repetem só o post vizinho do mesmo tipo, em vez de sumir por JANELA_MOLDE (ou 14 dias, os de capa numerada):
+# no plano de 05 a 11/12, com 4 Reels e 4 carrosséis, não sobrava molde que mostrasse a tela e o Designer caía num que a
+# recortava (o Crítico reprovou 06, 08 e 11 por isso). O título em lista numerada continua contando 14 dias.
+TELA_INTEIRA = {"REELS": TOUR, "CARROSSEL": ("quiz", "faca-nao-faca", "passo-a-passo")}
+
+
 def _tour_dos_reels_vizinhos(d0: dt.date, vizinhos: list) -> set:
-    """04/12: com o foco em funcionalidades, o vídeo mostra a tela real, e as telas do sistema são de computador (no
-    molde demonstracao, dentro do celular, ficam ilegíveis: o Crítico reprovou o Reel de 09/12 por isso). Os moldes de
-    tour (TOUR) não repetem o Reel anterior nem o seguinte, como a regra diz, em vez de sumir por JANELA_MOLDE dias:
-    com 4 Reels na semana (o plano do Matheus de 05 a 11/12) não sobrava molde que mostrasse a tela. Um Reel da agenda
-    que uma proposta aberta vai substituir não conta (ele sai quando ela for aprovada)."""
+    """Os moldes de tela inteira (TELA_INTEIRA) do post anterior e do seguinte de cada tipo, a até JANELA_MOLDE dias. As
+    telas do sistema são de computador (no molde demonstracao, dentro do celular, ficam ilegíveis). Um post da agenda que
+    uma proposta aberta vai substituir não conta (ele sai quando ela for aprovada)."""
     trocados = {str(p.get("substitui")) for _, p in _abertas() if p.get("substitui")}
-    reels = []
-    for v in vizinhos:
-        if v.get("tipo") != "REELS" or not v.get("molde") or v.get("id") in trocados:
-            continue
-        try:
-            d = dt.date.fromisoformat(str(v.get("data")))
-        except ValueError:
-            continue
-        if d != d0:
-            reels.append((d, v["molde"]))
-    antes = max((r for r in reels if r[0] < d0), default=None)
-    depois = min((r for r in reels if r[0] > d0), default=None)
-    return {r[1] for r in (antes, depois) if r and r[1] in TOUR and abs((r[0] - d0).days) <= JANELA_MOLDE}
+    saida = set()
+    for tipo, familia in TELA_INTEIRA.items():
+        posts = []
+        for v in vizinhos:
+            if v.get("tipo") != tipo or not v.get("molde") or v.get("id") in trocados:
+                continue
+            try:
+                d = dt.date.fromisoformat(str(v.get("data")))
+            except ValueError:
+                continue
+            if d != d0:
+                posts.append((d, v["molde"]))
+        antes = max((r for r in posts if r[0] < d0), default=None)
+        depois = min((r for r in posts if r[0] > d0), default=None)
+        saida |= {r[1] for r in (antes, depois) if r and r[1] in familia and abs((r[0] - d0).days) <= JANELA_MOLDE}
+    return saida
 
 
 def capa_numerada(spec: dict) -> str:
