@@ -1303,7 +1303,9 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
             continue
         # the numbered list, in the title or on the cover, counts for 14 days; the molde itself for JANELA_MOLDE
         numerada = numerada or estrutura(v.get("titulo"))[0] == "lista numerada" or v.get("molde") in CAPA_NUMERADA
-        inteira = tour_perto is not None and v.get("molde") in TELA_INTEIRA.get(v.get("tipo"), ())
+        # 04/12: o molde de tela inteira de qualquer tipo só trava o vizinho do mesmo tipo (tour_perto); o Reel passo a
+        # passo de 29/11 tirava o único molde que sobrava ao carrossel de 08/12, entre o faca-nao-faca e o quiz
+        inteira = tour_perto is not None and any(v.get("molde") in f for f in TELA_INTEIRA.values())
         if v.get("molde") and longe <= janela and not inteira:
             usados.add(v["molde"])
     if tour_perto:

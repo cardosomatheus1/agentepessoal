@@ -2954,10 +2954,13 @@ class Suite:
             # capa numerada de 14 dias não tira os moldes de tela inteira
             c.carregar = lambda: {"itens": [
                 {"id": "k1", "data": "2026-11-01", "tipo": "CARROSSEL", "estado": "publicada", "origem": {"semana": sid, "n": 1}},
-                {"id": "k2", "data": "2026-11-08", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 4}}]}
+                {"id": "k2", "data": "2026-11-08", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 4}},
+                {"id": "k3", "data": "2026-11-01", "tipo": "REELS", "estado": "publicada", "origem": {"semana": sid, "n": 5}}]}
             with s._exclusivo():
                 w = s.carregar(sid)
                 w["propostas"].append({"n": 4, "data": "2026-11-08", "estado": "agendada", "spec": {"motor": "molde", "molde": "quiz"}})
+                # 04/12: o Reel passo a passo de 9 dias antes (29/11 no plano) não tira o molde do carrossel
+                w["propostas"].append({"n": 5, "data": "2026-11-01", "estado": "agendada", "spec": {"motor": "molde", "molde": "passo-a-passo"}})
                 s._gravar(w)
             s._abertas = lambda: []
             try:
