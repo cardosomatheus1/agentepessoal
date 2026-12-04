@@ -151,6 +151,11 @@ O que você faz:
   regra da tela real, escura e inteira com o menu (decisão #85) não vale para ele, e a conversa ou o caderno do
   "antes" são cena de humor, não depoimento (11/11: todo POV morria nessa regra). Julgue se a piada é de
   identificação, se a conta fecha e se nada debocha do cliente.
+- No carrossel por-dentro (04/12, Matheus: "tem que explorar mais o sistema, mostrar, explicar como funciona"), o
+  contorno colorido sobre a tela marca o ponto que a explicação cita: é a tela inteira com um realce, não recorte nem
+  sobreposição que esconde a tela. Julgue se a tela é real e da funcionalidade, se o contorno está no ponto citado e se
+  a explicação só diz o que a tela mostra. O formato se repete toda semana de propósito; só é mais do mesmo se repetir
+  a funcionalidade.
 - A abertura do vídeo lanca-app (as dores do dono chegando como cartões de notificação, com o título por cima) é cena
   encenada do molde, como o caderno do POV: não é tela do sistema nem interface falsa, e a regra da tela real não vale
   para ela (04/12: os Reels de 05/12 e 10/12 foram reprovados por "interface falsa" nessa abertura). Julgue se as dores
@@ -666,12 +671,16 @@ emoji, terminando no passo concreto da chamada)."""
 # 12/11: "pergunta-cliente" left the Raiz's carousels: one question and one answer of 160 letters made 4 thin slides
 # (20/11, "quando o dinheiro do app entra": a non-answer; 04/12: a six-slide plan reduced to "14 x 1,5 min = 21 min").
 MOLDES_DA_RAIZ = {
-    "carrossel": ("mito", "quiz", "time", "frases", "passo-a-passo", "faca-nao-faca", "antes-depois"),
+    # 04/12, Matheus: "extremamente sem graça esse tipo de carrossel sempre repetido de semana em semana. Mito ou
+    # verdade? Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema,
+    # mostrar, explicar como funciona". O carrossel da Raiz é a visita às telas da funcionalidade (por-dentro), e o
+    # jogo (mito, quiz, time, frases) sai também do Reel.
+    "carrossel": ("por-dentro",),
     # 12/11: "expectativa" left too: its close is a shop's product "pra você" (a pepperoni pizza "PRA VOCÊ" in the Reel
     # of 02/12), an ad to the consumer; the owner's "expectativa e realidade" is told with frases or explica
-    "reel": ("conta-mudou", "custo-escondido", "mito", "quiz", "chat", "frases", "passo-a-passo",
+    "reel": ("conta-mudou", "custo-escondido", "chat", "passo-a-passo",
              "faca-nao-faca", "explica", "glossario", "sabia-que", "lista-cinco", "piramide", "comparativo", "funil",
-             "pergunta-cliente", "time", "lanca-app", "demonstracao", "oferta-completa"),
+             "pergunta-cliente", "lanca-app", "demonstracao", "oferta-completa"),
 }
 
 
@@ -1147,8 +1156,13 @@ def telas_do_sistema(formato: str = "") -> str:
             + "\n".join(f"- /a0/usr/plugins/conteudo/story/telas/{n}: {TELAS[n]}" for n in nomes)
             + "\n" + (
                 # 22/10: told "use lanca-app to show the system", a carousel slot kept coming back as a video
-                "Num carrossel, a tela entra no campo de foto de um molde de carrossel (ex.: passo-a-passo, mito, "
-                "faca-nao-faca, antes-depois), com o caminho acima; nunca use molde de vídeo. O motor põe o selo "
+                # 04/12, Matheus: "Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que
+                # explorar mais o sistema, mostrar, explicar como funciona"
+                "Num carrossel, use o molde por-dentro: cada item de \"telas\" é uma tela acima (caminho no campo "
+                "\"imagem\"), na ordem em que o dono usaria, com \"nome\" (onde fica no menu da tela), \"titulo\" (o que "
+                "ela faz por ele), \"explicacao\" (como funciona, só o que a tela mostra) e \"destaque\" no ponto que a "
+                "explicação cita (em % da tela 1440x900: x e y do canto de cima à esquerda); nunca use molde de vídeo. "
+                "O motor põe o selo "
                 "\"Valores de exemplo\" ao lado de cada tela e \"valores de exemplo\" pequeno no pé de todo slide que "
                 "mostra R$ (12/11): não repita isso no texto dos slides; na legenda, uma vez."
                 if formato == "carrossel" else

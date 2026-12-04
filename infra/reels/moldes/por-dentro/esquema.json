@@ -1,0 +1,76 @@
+{
+ "formatos": [
+  "carrossel"
+ ],
+ "voz": "não",
+ "musica": "nenhuma",
+ "campos": {
+  "funcionalidade": {
+   "tipo": "texto",
+   "min": 3,
+   "max": 34,
+   "dica": "o nome da funcionalidade como o dono entende: Ordens de produção, Cozinha (KDS), Conciliação do cartão"
+  },
+  "capa": {
+   "tipo": "texto",
+   "min": 10,
+   "max": 70,
+   "dica": "a dor do dono que a funcionalidade resolve, em palavras dele: A cozinha só descobre o que falta na hora do pedido?"
+  },
+  "telas": {
+   "tipo": "lista",
+   "min": 2,
+   "max": 5,
+   "dica": "as telas reais da funcionalidade, na ordem em que o dono usaria; cada uma vira um slide com a tela inteira",
+   "item": {
+    "imagem": {
+     "tipo": "foto",
+     "real": true,
+     "dica": "a tela real do sistema, de computador e inteira, com o menu"
+    },
+    "nome": {
+     "tipo": "texto",
+     "min": 3,
+     "max": 28,
+     "dica": "onde fica no sistema: Produção > Ordens"
+    },
+    "titulo": {
+     "tipo": "texto",
+     "min": 6,
+     "max": 52,
+     "dica": "o que essa tela faz por ele: A ordem abre sozinha quando a venda fecha"
+    },
+    "explicacao": {
+     "tipo": "texto",
+     "min": 30,
+     "max": 160,
+     "dica": "como funciona, dizendo só o que a tela mostra: onde clicar, o que aparece, o que muda na rotina"
+    },
+    "destaque": {
+     "tipo": "objeto",
+     "obrigatorio": false,
+     "dica": "o ponto da tela que a explicação cita, em % da tela (x e y do canto de cima à esquerda); até 60% de largura e de altura: um botão, uma coluna, um filtro, nunca a tela quase inteira",
+     "campos": {
+      "x": {"tipo": "numero", "min": 0, "max": 100},
+      "y": {"tipo": "numero", "min": 0, "max": 100},
+      "largura": {"tipo": "numero", "min": 4, "max": 60},
+      "altura": {"tipo": "numero", "min": 3, "max": 60}
+     }
+    }
+   }
+  },
+  "fecho": {
+   "tipo": "texto",
+   "min": 10,
+   "max": 70,
+   "dica": "o que muda na rotina do dono com isso, sem promessa de resultado: A produção deixa de depender de alguém lembrar"
+  },
+  "convite": {
+   "tipo": "texto",
+   "max": 44,
+   "obrigatorio": false,
+   "dica": "o próximo passo concreto (sem ele, a chamada da marca): Chama no WhatsApp e veja na sua operação"
+  }
+ },
+ "publico": "dono"
+}

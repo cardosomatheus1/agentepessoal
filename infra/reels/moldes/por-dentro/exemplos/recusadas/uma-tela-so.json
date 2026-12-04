@@ -1,0 +1,18 @@
+{
+ "_marca": "raiz",
+ "_formato": "carrossel",
+ "funcionalidade": "Ordens de produção",
+ "capa": "A cozinha só descobre que falta massa quando o pedido já entrou?",
+ "telas": [
+  {
+   "imagem": "../por-dentro/exemplos/telas/f-estoque-producao-ordens.jpg",
+   "nome": "Produção > Ordens",
+   "titulo": "A ordem abre sozinha quando a venda fecha",
+   "explicacao": "Com a opção marcada, a venda que fecha sem estoque já abre a ordem de produção. Ninguém precisa lembrar de anotar."
+  }
+ ],
+ "fecho": "A produção deixa de depender de alguém lembrar",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

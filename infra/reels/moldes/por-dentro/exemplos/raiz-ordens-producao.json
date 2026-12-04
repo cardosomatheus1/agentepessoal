@@ -1,0 +1,49 @@
+{
+ "_marca": "raiz",
+ "_formato": "carrossel",
+ "funcionalidade": "Ordens de produção",
+ "capa": "A cozinha só descobre que falta massa quando o pedido já entrou?",
+ "telas": [
+  {
+   "imagem": "../por-dentro/exemplos/telas/f-estoque-producao-fichas.jpg",
+   "nome": "Produção > Fichas técnicas",
+   "titulo": "Cada produto com a sua receita",
+   "explicacao": "A ficha técnica diz os insumos e o rendimento de cada prato. É dela que o sistema tira o que precisa ser produzido.",
+   "destaque": {
+    "x": 66,
+    "y": 20,
+    "largura": 15,
+    "altura": 6
+   }
+  },
+  {
+   "imagem": "../por-dentro/exemplos/telas/f-estoque-producao-ordens.jpg",
+   "nome": "Produção > Ordens",
+   "titulo": "A ordem abre sozinha quando a venda fecha",
+   "explicacao": "Com a opção marcada, a venda que fecha sem estoque já abre a ordem de produção. Ninguém precisa lembrar de anotar.",
+   "destaque": {
+    "x": 56,
+    "y": 25,
+    "largura": 25,
+    "altura": 7
+   }
+  },
+  {
+   "imagem": "../por-dentro/exemplos/telas/cozinha-kds.jpg",
+   "nome": "Restaurante > Cozinha",
+   "titulo": "A cozinha vê a fila na tela",
+   "explicacao": "Mesa e iFood chegam na mesma tela, do mais antigo para o mais novo, e cada prato passa de preparando a pronto.",
+   "destaque": {
+    "x": 18.5,
+    "y": 30,
+    "largura": 58,
+    "altura": 27
+   }
+  }
+ ],
+ "fecho": "A produção deixa de depender de alguém lembrar",
+ "convite": "Chama no WhatsApp e veja na sua cozinha",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

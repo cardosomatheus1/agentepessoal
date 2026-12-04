@@ -636,6 +636,42 @@
    "publico": "cliente_final"
   },
   {
+   "id": "por-dentro",
+   "nome": "Por dentro do sistema",
+   "grupo": "Ensinar",
+   "onda": 3,
+   "origem": null,
+   "situacao": "Mostra como uma funcionalidade de um sistema, app ou plataforma funciona, tela por tela: a dor na capa, cada tela real inteira com o ponto marcado e a explicação, e o que muda na rotina (para quem vende software a outros negócios).",
+   "formatos": [
+    "carrossel"
+   ],
+   "duracao": "4 a 7 slides",
+   "voz": "não",
+   "midia": "2 a 5 prints reais do sistema, de computador e inteiros",
+   "cenas": [
+    "capa: a dor e a funcionalidade, com a primeira tela inclinada",
+    "uma tela inteira por slide: onde fica, o que faz, como funciona, o ponto marcado",
+    "fecho: as telas lado a lado, o que muda e o próximo passo",
+    "final"
+   ],
+   "ficha": {
+    "funcionalidade": "até 34",
+    "capa": "até 70",
+    "telas": "2 a 5, cada uma com nome (até 28), título (até 52), explicação (até 160) e destaque opcional",
+    "fecho": "até 70"
+   },
+   "diferencial": "A tela real é a prova: cada slide explica uma tela, sem jogo nem enquete.",
+   "exemplos": [
+    "Sistema de restaurante: ordens de produção",
+    "Plataforma de atendimento: o painel do dia",
+    "Contabilidade: as conversas com o cliente"
+   ],
+   "regras": [
+    "Matheus, 04/12: 'tem que explorar mais o sistema, mostrar, explicar como funciona'. A explicação só diz o que a tela mostra."
+   ],
+   "publico": "dono"
+  },
+  {
    "id": "pergunta-cliente",
    "nome": "Pergunta do cliente",
    "grupo": "Ensinar",

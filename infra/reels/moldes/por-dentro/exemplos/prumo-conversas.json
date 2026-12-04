@@ -1,0 +1,31 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "carrossel",
+ "funcionalidade": "Conversas com o cliente",
+ "capa": "Documento do cliente perdido no meio do WhatsApp pessoal?",
+ "telas": [
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-conversas.png",
+   "nome": "Conversas",
+   "titulo": "Cada cliente com a sua conversa",
+   "explicacao": "As mensagens de cada empresa ficam num lugar só, com os arquivos que ela mandou, separados do seu celular.",
+   "destaque": {
+    "x": 18,
+    "y": 12,
+    "largura": 30,
+    "altura": 50
+   }
+  },
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-sobra.png",
+   "nome": "Pendências",
+   "titulo": "O que ainda falta mandar",
+   "explicacao": "Antes do fechamento do mês, a tela lista quem ainda não mandou nota ou extrato, para a cobrança sair no dia certo."
+  }
+ ],
+ "fecho": "O fechamento do mês para de correr atrás de papel",
+ "convite": "Chama a gente no WhatsApp",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

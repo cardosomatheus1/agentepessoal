@@ -1,0 +1,44 @@
+{
+ "_marca": "nexos",
+ "_formato": "carrossel",
+ "_estilo": "vidro",
+ "funcionalidade": "Painel do dia",
+ "capa": "Você abre cinco abas para saber como está o dia da equipe?",
+ "telas": [
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-hoje.png",
+   "nome": "Hoje",
+   "titulo": "O dia inteiro em uma tela",
+   "explicacao": "Os atendimentos de hoje, quem está em cada um e o que ficou para retornar aparecem juntos, assim que você entra.",
+   "destaque": {
+    "x": 18,
+    "y": 14,
+    "largura": 50,
+    "altura": 30
+   }
+  },
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-clientes.png",
+   "nome": "Clientes",
+   "titulo": "Quem precisa de retorno primeiro",
+   "explicacao": "A lista mostra a última conversa de cada cliente, e quem está sem resposta há mais tempo sobe para o topo."
+  },
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-resultados.png",
+   "nome": "Resultados",
+   "titulo": "O que fechou na semana",
+   "explicacao": "Os resultados da semana ficam separados por pessoa da equipe, para a reunião de segunda começar pelo que importa.",
+   "destaque": {
+    "x": 20,
+    "y": 18,
+    "largura": 45,
+    "altura": 32
+   }
+  }
+ ],
+ "fecho": "A equipe sabe o que fazer sem você perguntar",
+ "convite": "Teste grátis por 14 dias",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

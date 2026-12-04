@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css">
+<style>
+/* "Por dentro do sistema": a carousel that walks through the real screens of one feature, one screen per slide */
+.slide .chipc{position:absolute;right:84px;top:58px;height:60px;line-height:60px;font-size:28px;letter-spacing:3px;padding:0 26px;white-space:nowrap}
+/* cover */
+.slide .fn{position:absolute;left:84px;width:912px;top:170px;height:56px;font-size:40px;font-weight:900;letter-spacing:2px;color:var(--destaque);white-space:nowrap}
+.slide .cp{position:absolute;left:84px;width:912px;top:240px;height:400px;font-size:88px}
+.slide .pv{position:absolute;left:130px;width:820px;top:672px;height:512px;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);transform:rotate(-2.5deg);border:4px solid var(--borda)}
+.slide .pv img,.slide .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--fundo)}
+.slide .pe{position:absolute;left:84px;right:84px;top:1218px;height:56px;font-size:38px;color:var(--destaque);white-space:nowrap}
+/* one screen */
+.slide .nm{position:absolute;left:84px;width:912px;top:150px;height:48px;font-size:32px;font-weight:900;letter-spacing:2px;color:var(--destaque);white-space:nowrap}
+.slide .tt{position:absolute;left:84px;width:912px;top:206px;height:176px;font-size:66px}
+.slide .fr{position:absolute;left:40px;width:1000px;top:404px;height:625px;border-radius:18px;overflow:hidden;box-shadow:var(--sombra);border:3px solid var(--borda)}
+.slide .dq{position:absolute;border:6px solid var(--destaque);border-radius:14px;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 34px color-mix(in srgb,var(--destaque) 70%,transparent);z-index:5}
+.slide .ex{position:absolute;left:84px;width:912px;top:1062px;height:214px;font-size:42px;font-weight:600;line-height:1.24}
+/* close */
+.slide .mi{position:absolute;left:84px;width:912px;top:170px;height:186px;display:flex;gap:18px}
+.slide .mi div{position:relative;flex:1;border-radius:12px;overflow:hidden;border:3px solid var(--borda);box-shadow:var(--sombra)}
+.slide .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.slide .fh{position:absolute;left:84px;width:912px;top:440px;height:420px;font-size:88px}
+.slide .cv{position:absolute;left:84px;right:84px;top:930px;height:100px}
+.slide .cv span{display:inline-block;max-width:912px;height:100px;line-height:100px;font-size:46px;padding:0 40px;white-space:nowrap}
+.slide .fi{position:absolute;left:84px;width:912px;top:1080px;height:120px;font-size:38px;font-weight:700}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script>
+<script>
+// "Por dentro do sistema" (Matheus, 04/12: "tem que explorar mais o sistema, mostrar, explicar como funciona"): the
+// pain on the cover with a preview of the first screen, then one slide per real screen (whole, with the menu) with
+// where it is, what it does, how it works and the exact spot marked, and a close with the routine that changes and
+// the next step. Carousel only: the video of a screen tour is lanca-app.
+const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
+function conferir(F, $m) {
+  const vistas = new Set();
+  F.telas.forEach((s, i) => {
+    if (vistas.has(s.imagem)) $m.erro(`telas[${i + 1}]: a mesma tela duas vezes (${s.imagem}); cada slide mostra outra`);
+    vistas.add(s.imagem);
+    const d = s.destaque;
+    if (d && (d.x + d.largura > 100.5 || d.y + d.altura > 100.5)) $m.erro(`telas[${i + 1}].destaque: passa da borda da tela (x + largura e y + altura até 100)`);
+  });
+  const titulos = new Set(F.telas.map(s => s.titulo.trim().toLowerCase()));
+  if (titulos.size < F.telas.length) $m.erro('há títulos de tela repetidos');
+}
+Motor.molde({
+  id: 'por-dentro', formatos: ['carrossel'],
+  slides(F, M, $m) {
+    conferir(F, $m);
+    const palco = $m.$('#palco'), n = F.telas.length, novo = () => mk('div', 'slide', null, palco);
+    // cover: the pain, the feature and the first screen tilted
+    const s0 = novo();
+    mk('div', 'chipc chip t seg', 'POR DENTRO DO SISTEMA', s0);
+    mk('div', 'fn t seg', F.funcionalidade.toUpperCase(), s0);
+    mk('div', 'cp tit t seg', F.capa, s0);
+    const pv = mk('div', 'pv', null, s0); $m.filmagem(mk('img', null, null, pv), F.telas[0].imagem, 0);
+    mk('div', 'pe mao t seg', `arrasta e veja as ${n} telas →`, s0);
+    // one slide per screen
+    F.telas.forEach((s, i) => {
+      const sl = novo();
+      mk('div', 'chipc chip t seg', `TELA ${i + 1} DE ${n}`, sl);
+      mk('div', 'nm t seg', s.nome.toUpperCase(), sl);
+      mk('div', 'tt tit t seg', s.titulo, sl);
+      const fr = mk('div', 'fr', null, sl); $m.filmagem(mk('img', null, null, fr), s.imagem, 0);
+      if (s.destaque) {
+        const d = s.destaque, q = mk('div', 'dq', null, fr);
+        Object.assign(q.style, { left: d.x + '%', top: d.y + '%', width: d.largura + '%', height: d.altura + '%' });
+      }
+      mk('div', 'ex t seg', s.explicacao, sl);
+    });
+    // close: the screens side by side, what changes in the routine and the next step
+    const sf = novo();
+    const mi = mk('div', 'mi', null, sf);
+    F.telas.slice(0, 4).forEach(s => $m.filmagem(mk('img', null, null, mk('div', null, null, mi)), s.imagem, 0));
+    mk('div', 'fh tit t seg', F.fecho, sf);
+    const cv = mk('div', 'cv', null, sf); mk('span', 'chip t seg', F.convite || M.chamada || 'Fale com a gente', cv);
+    mk('div', 'fi t t2 seg', `${F.funcionalidade}: ${n} telas do sistema, na empresa de exemplo`, sf);
+    // the motor scales every image; the screens stay still (no slow zoom in a still slide)
+    $m.$$('.slide img', palco).forEach(i => { i.style.scale = '1'; i.style.translate = '0 0'; });
+  },
+});
+</script></body></html>

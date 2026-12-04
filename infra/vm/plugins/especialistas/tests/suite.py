@@ -454,9 +454,15 @@ class Suite:
     def t_carrossel_da_raiz_sem_pergunta_cliente(self):
         # 12/11: one question + one 160-letter answer made thin carousels twice in the week's plan
         m = self._e()
-        cat = {i: {"id": i, "formatos": ["carrossel", "reel"]} for i in ("mito", "pergunta-cliente", "cardapio")}
-        ok("pergunta-cliente" not in m.moldes_da_marca(cat, "raiz", "carrossel") and "mito" in m.moldes_da_marca(cat, "raiz", "carrossel"),
+        cat = {i: {"id": i, "formatos": ["carrossel", "reel"]} for i in ("mito", "pergunta-cliente", "cardapio", "por-dentro")}
+        ok("pergunta-cliente" not in m.moldes_da_marca(cat, "raiz", "carrossel") and "por-dentro" in m.moldes_da_marca(cat, "raiz", "carrossel"),
            "carrossel da Raiz sem pergunta-cliente")
+        # 04/12, Matheus: "esse tipo de carrossel sempre repetido ... Mito ou verdade? Acerte a enquete A, B, C ou D ...
+        # tem que explorar mais o sistema": o carrossel da Raiz é a visita às telas, e o jogo sai também do Reel
+        eq(list(m.moldes_da_marca(cat, "raiz", "carrossel")), ["por-dentro"], "carrossel da Raiz: só a visita às telas")
+        ok(not {"mito", "quiz", "time", "frases"} & set(m.MOLDES_DA_RAIZ["reel"]), "nem no Reel o jogo de mito, quiz, time e frases")
+        ok("No carrossel por-dentro" in m.PAPEIS["critico"] and "não recorte" in m.PAPEIS["critico"].split("No carrossel por-dentro")[1][:400],
+           "o Crítico sabe que o contorno da visita às telas não é recorte")
         ok("pergunta-cliente" in m.moldes_da_marca(cat, "doces-da-lu", "carrossel"), "outra marca segue com ele")
         ok("expectativa" not in m.MOLDES_DA_RAIZ["reel"], "o Reel da Raiz não fecha com produto de loja \"pra você\"")
 
@@ -639,8 +645,8 @@ class Suite:
         m.PLUGINS = Path(tempfile.mkdtemp(dir=self.tmp))
         (m.PLUGINS / "conteudo" / "story" / "telas").mkdir(parents=True)
         (m.PLUGINS / "conteudo" / "story" / "telas" / "cmv-real.jpg").write_bytes(b"x")
-        ok("lanca-app" not in m.telas_do_sistema("carrossel") and "campo de foto" in m.telas_do_sistema("carrossel"),
-           "no carrossel a tela vai num molde de carrossel")
+        ok("lanca-app" not in m.telas_do_sistema("carrossel") and "molde por-dentro" in m.telas_do_sistema("carrossel"),
+           "no carrossel a tela vai no molde por-dentro (04/12: nada de mito nem quiz)")
         ok("lanca-app" in m.telas_do_sistema("reel"), "no vídeo, o tour com zoom")
         # 11/11: the slot's format is imposed at once (the molde makes carousels): no correction round is spent on it
         eq([papel for papel, _ in chamadas], ["designer", "critico"], "o formato da vaga é imposto, sem rodada de correção")
@@ -656,8 +662,8 @@ class Suite:
            chamadas[1][1][:300])
         eq((d["spec"]["molde"], d["spec"]["formato"], d["falta"]), ("frases", "carrossel", []), "corrigido para um molde de carrossel")
         # for the Raiz only the moldes that fit a brand that teaches owners are offered
-        cat = {i: {"formatos": ["carrossel"]} for i in ("mito", "combo", "cardapio", "time")}
-        eq(sorted(m.moldes_da_marca(cat, "raiz", "carrossel")), ["mito", "time"], "molde de cardápio e combo não é da Raiz")
+        cat = {i: {"formatos": ["carrossel"]} for i in ("mito", "combo", "cardapio", "time", "por-dentro")}
+        eq(sorted(m.moldes_da_marca(cat, "raiz", "carrossel")), ["por-dentro"], "molde de cardápio, combo e jogo não é da Raiz")
         eq(sorted(m.moldes_da_marca(cat, "doces-da-lu", "carrossel")), sorted(cat), "outra marca vê o catálogo inteiro")
         eq(sorted(m.moldes_da_marca({"so-teste": {}}, "raiz", "carrossel")), ["so-teste"], "sem nenhum que sirva, o catálogo fica")
         # 11/11: "ficha: produto: falta" killed a carousel twice (the Designer left the closing field out and the

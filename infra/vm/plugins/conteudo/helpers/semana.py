@@ -89,6 +89,11 @@ SEMANAS_COM_HUMOR = 2  # with 2 or more feed slots free, at least one proposal m
 # (funcionalidades.json: tirado do código do ERP, com as telas capturadas da conta de demonstração); a mesma não volta ao
 # feed em JANELA_FUNCIONALIDADE dias, e custo/preço (grupo "custo") entra no máximo CUSTO_POR_SEMANA vez por semana.
 FOCO_FUNCIONALIDADES = True
+# 04/12, Matheus: "extremamente sem graça esse tipo de carrossel sempre repetido de semana em semana. Mito ou verdade?
+# Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema, mostrar, explicar
+# como funciona". Com o foco, o carrossel é a visita às telas da funcionalidade (molde por-dentro): o formato se repete
+# de propósito, e o que não volta é a funcionalidade (JANELA_FUNCIONALIDADE).
+CARROSSEL_DO_SISTEMA = "por-dentro"
 JANELA_FUNCIONALIDADE = 28
 CUSTO_POR_SEMANA = 1
 ARQ_FUNCIONALIDADES = Path(__file__).resolve().parents[1] / "funcionalidades.json"
@@ -569,7 +574,14 @@ REGRAS_COMUNS = (
     "repasse aparece como conta a receber\") não se faz, e o que a funcionalidade faz é dito como o catálogo diz.\n"
     "- Variedade no story: o layout e o visual não se repetem em dias seguidos, e em 7 dias nenhum layout aparece mais "
     f"de {MAX_LAYOUT} vezes. Quem cria escolhe o layout pelo assunto, não pelo dia da semana.\n"
-    "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias; título em lista numerada "
+    "- Carrossel (Matheus, 04/12: \"extremamente sem graça esse tipo de carrossel sempre repetido de semana em semana. "
+    "Mito ou verdade? Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema, "
+    "mostrar, explicar como funciona\"): o carrossel é a visita às telas da funcionalidade (molde por-dentro): a dor "
+    "do dono na capa, uma tela real inteira por slide com onde fica, o que faz, como funciona e o ponto marcado, e o "
+    "que muda na rotina, fechando na chamada do WhatsApp. Nada de mito ou verdade, quiz de A, B ou C, time A ou B nem "
+    "frases. Esse formato se repete toda semana de propósito: o que não se repete é a funcionalidade.\n"
+    "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias (menos o por-dentro do "
+    "carrossel); título em lista numerada "
     "(\"3 sinais\", \"3 passos\") ou capa com contagem (\"3 erros que custam caro\") só um a cada 14 dias; o título não "
     "começa como o de um post recente. Vídeo mostra a funcionalidade funcionando: a dor em "
     "uma cena e depois a tela real dela (molde lanca-app, no computador: as telas do sistema são de computador e no "
@@ -600,6 +612,7 @@ REGRAS_COMUNS = (
     "agendou nos últimos 14 dias (lista abaixo) não sai, mesmo certa. Exceção: o POV de humor é o post de humor de "
     "toda semana (Matheus, 05/11), e o formato (POV, a conta no chute, a virada \"a Raiz já sabe\") se repete de "
     "propósito; ele só é mais do mesmo se repetir o assunto e a piada (o mesmo produto, a mesma conta, o mesmo meme). "
+    "O mesmo vale para o carrossel por-dentro: o formato é fixo, e ele só é mais do mesmo se repetir a funcionalidade. "
     "Fora isso, o Crítico só reprova por regra quebrada, "
     "informação falsa, texto ilegível ou ideia mole; gosto vai em sugestão.")
 
@@ -1312,6 +1325,8 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
         usados |= tour_perto
     if usados & set(TOUR) and not FOCO_FUNCIONALIDADES:  # 02/12: o vídeo mostra a funcionalidade, e a tela é a prova
         usados |= set(TOUR)
+    if FOCO_FUNCIONALIDADES:  # 04/12: a visita às telas é o carrossel de toda semana; o assunto é que não repete
+        usados.discard(CARROSSEL_DO_SISTEMA)
     if numerada:  # one numbered list in 14 days, in the title or on the cover
         # 04/12: com o foco em funcionalidades, o molde de tela inteira não sai por isso (o título continua conferido)
         usados |= set(CAPA_NUMERADA) - (set(TELA_INTEIRA["CARROSSEL"]) - (tour_perto or set()) if tour_perto is not None else set())
@@ -1452,6 +1467,11 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
         d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
             f"molde {molde} repetido: os posts vizinhos já usam {', '.join(briefing['evitar_moldes'])}"]
             + list(d["critica"].get("motivos") or []))
+    if FOCO_FUNCIONALIDADES and formato == "CARROSSEL" and molde and molde != CARROSSEL_DO_SISTEMA:
+        d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
+            f"molde {molde}: o carrossel da Raiz é a visita às telas da funcionalidade (molde {CARROSSEL_DO_SISTEMA}); "
+            "Matheus, 04/12: \"Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que explorar "
+            "mais o sistema, mostrar, explicar como funciona\""] + list(d["critica"].get("motivos") or []))
     if nota:
         d["critica"]["motivos"] = [nota] + d["critica"]["motivos"]
     if not briefing["titulo"]:  # a new idea from the Designer: its own title

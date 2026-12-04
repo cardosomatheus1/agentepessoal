@@ -2968,6 +2968,32 @@ class Suite:
                 ok("quiz" in viz and "passo-a-passo" not in viz and "faca-nao-faca" not in viz and "tipos-cliente" in viz, viz)
             finally:
                 s._abertas = velho
+            # 04/12, Matheus: "Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que explorar mais
+            # o sistema": o carrossel é a visita às telas (por-dentro), que não sai por repetir o molde do vizinho
+            with s._exclusivo():
+                w = s.carregar(sid)
+                w["propostas"].append({"n": 6, "data": "2026-11-09", "estado": "agendada", "spec": {"motor": "molde", "molde": "por-dentro"}})
+                s._gravar(w)
+            c.carregar = lambda: {"itens": [
+                {"id": "k6", "data": "2026-11-09", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 6}}]}
+            s._abertas = lambda: []
+            try:
+                ok("por-dentro" not in s._moldes_vizinhos("2026-11-10"), "a visita às telas do vizinho não trava o carrossel")
+            finally:
+                s._abertas = velho
+            pasta = Path(tempfile.mkdtemp(prefix="pordentro_"))
+            artes = [pasta / f"s{k}.jpg" for k in (1, 2, 3)]
+            for a in artes:
+                a.write_bytes(b"\xff\xd8\xff arte")
+            aprova = {"veredito": "aprova", "motivos": [], "sugestoes": []}
+            jogo = lambda molde: lambda: {"spec": {"motor": "molde", "molde": molde, "formato": "carrossel", "ficha": {}, "legenda": "Chama no WhatsApp."},
+                                          "arquivos": [str(a) for a in artes], "falta": [], "critica": dict(aprova)}
+            ideia = {"titulo": "Ordens de produção por dentro", "ideia": "as telas das ordens", "legenda": "Chama no WhatsApp."}
+            d = s._item_feed(object(), "", sid, 91, "CARROSSEL", "2026-11-20", ideia, desenho=jogo("mito"))
+            ok(d["critica"]["veredito"] == "reprova" and "por-dentro" in d["critica"]["motivos"][0], d["critica"])
+            d = s._item_feed(object(), "", sid, 92, "CARROSSEL", "2026-11-20", ideia, desenho=jogo("por-dentro"))
+            ok(not any("por-dentro" in m for m in d["critica"]["motivos"]), f"a visita às telas passa: {d['critica']}")
+            ok("Acerte a enquete A, B, C ou D" in s.REGRAS_COMUNS and "por-dentro" in s.REGRAS_COMUNS, "a regra está no briefing comum")
         finally:
             s.FOCO_FUNCIONALIDADES = foco
 
