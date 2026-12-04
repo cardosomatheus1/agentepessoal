@@ -539,6 +539,7 @@ class Suite:
         ok(chamadas[1][0] == "designer" and "pergunta: longo" in segunda and "Esquema do molde" in segunda
            and '"max": 20' in segunda, segunda[:300])
         # it gives up after CORRECOES tries and says what is still wrong
+        ok(m.CORRECOES >= 5, "04/12: o Designer erra a conta de letras mais de 3 vezes; a versão não morre por isso")
         respostas[:] = [json.dumps({"molde": "frases", "ficha": {"pergunta": "x" * 30}})] * (m.CORRECOES + 1)
         chamadas.clear()
         m.REVISOES = 0  # this checks the corrections only (the review round after a reproval has its own tests)

@@ -976,7 +976,9 @@ def _conferir_spec(spec: dict) -> list[str]:
     return problemas
 
 
-CORRECOES = 3
+# 04/12, o plano de 7 posts do Matheus: 3 das 7 primeiras versões morreram "sem arte para julgar" (texto acima do limite
+# de letras, ícone fora da lista) depois de 3 correções; cada correção custa uma chamada, a versão perdida custa a peça
+CORRECOES = 5
 REVISOES = 2
 
 
