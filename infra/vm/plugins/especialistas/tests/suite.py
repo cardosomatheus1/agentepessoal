@@ -786,7 +786,7 @@ class Suite:
            "só as telas do sistema conhecidas são oferecidas")
         # 10/11, caso real: "o slide 5 traz 'Lucro na Mão em 30 Dias: link na bio', embora a instrução diga para não
         # citar essa oferta" (o slide final é do motor) e o gestor pedindo para tirar o que o Designer não controla
-        ok("fixos do kit" in m.PAPEIS["critico"] and "Lucro na Mão em 30 Dias: link na" in m.PAPEIS["critico"], "slide final")
+        ok("fixos do kit" in m.PAPEIS["critico"] and "Agende sua demonstração no" in m.PAPEIS["critico"], "slide final")
         ok("Não peça o que o Designer não controla" in m.PAPEIS["gestor"], "o gestor não pede o impossível")
 
     def t_designer_refaz_com_os_motivos_do_critico(self):
@@ -888,8 +888,12 @@ class Suite:
                 "legenda": "Responder a mesma pergunta o dia todo cansa. Conheça a solução para sua operação."}
         m._validar_ficha = lambda molde, ficha: []
         ok(any("legenda usa \"Conheça\"" in f for f in m._conferir_spec(spec)), m._conferir_spec(spec))
-        spec["legenda"] = "Responder a mesma pergunta o dia todo cansa. Toque no link da bio e veja o cardápio."
+        spec["legenda"] = "Responder a mesma pergunta o dia todo cansa. Chama no WhatsApp e agenda a demonstração."
         eq([f for f in m._conferir_spec(spec) if "legenda" in f], [], "legenda com o passo concreto passa")
+        # 04/12, Matheus: trocar o "link na bio" por chamar no WhatsApp para agendar a demonstração
+        spec["legenda"] = "Responder a mesma pergunta o dia todo cansa. Toque no link da bio e veja o cardápio."
+        ok(any("link na bio" in f and "WhatsApp" in f for f in m._conferir_spec(spec)), "o link na bio volta ao Designer")
+        ok(m.VITRINE_DA_RAIZ["convite"] == "chama no WhatsApp", "a vitrine da Raiz chama no WhatsApp")
 
     def t_regras_duras_voltam_ao_designer(self):
         # 11/11, casos reais: "a tela da calculadora está cortada e não mostra o menu" (calculadora não é tela do
@@ -897,13 +901,13 @@ class Suite:
         m = self._e()
         m._validar_ficha = lambda molde, ficha: []
         base = {"marca": "raiz", "motor": "molde", "molde": "frases", "formato": "carrossel",
-                "legenda": "Qual time é você? Comenta aqui. Toque no link da bio e veja o Lucro na Mão em 30 Dias."}
+                "legenda": "Qual time é você? Comenta aqui. Chama no WhatsApp e agenda a sua demonstração."}
         spec = dict(base, ficha={"_marca": "raiz", "foto": "/a0/usr/plugins/conteudo/story/telas/calculadora-quanto-sobra.jpg"})
         ok(any("calculadora-quanto-sobra.jpg não é tela do sistema" in f for f in m._conferir_spec(spec)), m._conferir_spec(spec))
         spec = dict(base, ficha={"_marca": "raiz", "foto": "/a0/usr/plugins/conteudo/story/telas/cozinha-kds.jpg"})
         eq(m._conferir_spec(spec), [], "tela conhecida e legenda com a chamada passam")
         spec = dict(spec, legenda="Qual time é você? Comenta aqui.")
-        ok(any("link da bio" in f for f in m._conferir_spec(spec)), "legenda sem a chamada do slide final")
+        ok(any("chamar no WhatsApp" in f for f in m._conferir_spec(spec)), "legenda sem a chamada do slide final")
         # the render's own check goes back to the Designer, not to the Crítico
         reels = self._reels()
         m = self._e(reels=reels)

@@ -2513,7 +2513,7 @@ MAX_RENDERS = 2
 LEGENDA_DO_VIDEO = ("O vídeo abaixo já está pronto e NÃO muda. O Crítico reprovou a peça. Se o problema se resolve só "
                     "reescrevendo a legenda (ela promete ou afirma o que o vídeo não mostra nem diz), devolva "
                     "{\"legenda\": \"a legenda nova\"}: afirma só o que a narração diz, sem emoji, sem travessão, "
-                    "terminando no passo concreto (toque no link da bio). Se o problema está no próprio vídeo (tela, "
+                    "terminando no passo concreto (chamar no WhatsApp para agendar a demonstração). Se o problema está no próprio vídeo (tela, "
                     "texto na tela, fala), devolva {\"legenda\": \"\"}. Responda só o JSON.")
 
 

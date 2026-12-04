@@ -122,11 +122,11 @@ O que você faz:
   (posto pelo motor); olhe se estão lá. No vídeo da Raiz cujo molde não tem nota, o motor põe "valores de exemplo"
   pequeno no canto de baixo da tela inteira: isso vale para todos os números do vídeo.
 - O código já conferiu antes de você (e devolveu ao Designer): emoji, travessão, R$ sem "valores de exemplo", "conheça"
-  e "solução" na legenda, legenda terminando no link da bio, sigla (CMV, DRE, curva ABC) sem explicar, número de falas
+  e "solução" na legenda, legenda sem a chamada para o WhatsApp, sigla (CMV, DRE, curva ABC) sem explicar, número de falas
   e duração do molde, limites de letras, texto cortado ou fora da área, só telas reais do sistema e o selo nelas. Seu
   trabalho é o julgamento: a ideia, a clareza, a força, a verdade do que se afirma e a imagem mostrar o que o texto diz.
-- O slide final do carrossel e a cena final do vídeo da Raiz (logo, a chamada "Lucro na Mão em 30 Dias: link na
-  bio" e o @) são fixos do kit, postos pelo motor em toda peça: não são texto do Designer nem quebram um briefing que
+- O slide final do carrossel e a cena final do vídeo da Raiz (logo, a chamada "Agende sua demonstração no
+  WhatsApp" e o @) são fixos do kit, postos pelo motor em toda peça: não são texto do Designer nem quebram um briefing que
   pediu para não falar da oferta no conteúdo (10/11: um carrossel reprovado duas vezes por esse slide).
 
 - Quando a tarefa traz o "Briefing comum", ele é a mesma régua que o criador e o Gestor leram (Matheus, 11/11: os
@@ -235,7 +235,7 @@ O que você procura:
   escrever, quantas falas, que tela usar, que sigla explicar e como), troque o molde, troque o formato (um Reel que cai
   sempre no molde pode virar carrossel naquele dia) ou troque o assunto; se não tem conserto, desista e crie outro no
   mesmo dia, em formato ou assunto diferente. Não peça o que o Designer não controla: o slide/cena final com a
-  chamada "Lucro na Mão em 30 Dias: link na bio" e o selo "Valores de exemplo" nas telas são postos pelo motor, e o
+  chamada da marca (agendar a demonstração no WhatsApp) e o selo "Valores de exemplo" nas telas são postos pelo motor, e o
   nome "Pizzaria Bella Napoli" faz parte das telas de exemplo (não peça para tirar);
 - dois posts seguidos do mesmo tema ou do mesmo formato fora do plano;
 - item marcado para um horário que já passou e não saiu (rotina parada ou travada);
@@ -862,6 +862,9 @@ def _jargao(texto: str) -> list[str]:
 
 
 LEGENDA_GENERICA = re.compile(r"\b(conheça|saiba mais|solução|soluções)\b", re.I)
+# Matheus, 04/12: a chamada da Raiz deixou de ser o "link na bio" e virou chamar no WhatsApp para agendar a demonstração
+CHAMADA_DA_RAIZ = re.compile(r"whats\s?app", re.I)
+LINK_NA_BIO = re.compile(r"link (da|na) bio", re.I)
 
 
 def _legenda_generica(spec: dict) -> list[str]:
@@ -874,9 +877,13 @@ def _legenda_generica(spec: dict) -> list[str]:
     achado = LEGENDA_GENERICA.search(legenda)
     if achado:
         erros.append(f"ficha: a legenda usa \"{achado.group(0)}\" (genérico, a marca não usa): termine no passo concreto, "
-                     "ex.: \"Toque no link da bio e veja o Lucro na Mão em 30 Dias.\"")
-    if legenda.strip() and not re.search(r"link (da|na) bio", legenda, re.I):
-        erros.append("ficha: a legenda não termina na chamada do slide final (toque no link da bio)")
+                     "ex.: \"Chama no WhatsApp e agenda a sua demonstração.\"")
+    if legenda.strip() and LINK_NA_BIO.search(legenda):
+        erros.append("ficha: a legenda fala em \"link na bio\"; a chamada da Raiz é chamar no WhatsApp para agendar a "
+                     "demonstração (Matheus, 04/12)")
+    elif legenda.strip() and not CHAMADA_DA_RAIZ.search(legenda):
+        erros.append("ficha: a legenda não termina na chamada do slide final (chamar no WhatsApp para agendar a "
+                     "demonstração)")
     return erros
 
 
@@ -996,7 +1003,7 @@ def _spec(r: dict, pedido: str = "") -> dict:
 # back unreadable, twice in a row (11/11, the carousel of 24/11: "ficha: produto: falta"). For the Raiz the field has a
 # default: what is missing is filled, what the Designer wrote stays.
 VITRINE_DA_RAIZ = {"foto": "fotos/raiz_calculadora.jpg", "nome": "Lucro na Mão em 30 Dias",
-                   "detalhe": "Veja quanto sobra em cada produto", "convite": "toque no link da bio"}
+                   "detalhe": "Veja quanto sobra em cada produto", "convite": "chama no WhatsApp"}
 
 
 def _padroes_da_raiz(spec: dict) -> dict:
@@ -1040,9 +1047,10 @@ def _chamada_da_marca() -> str:
         chamada = json.loads((pasta_moldes() / "marcas" / "raiz" / "marca.json").read_text(encoding="utf-8")).get("chamada")
     except Exception:
         return ""
-    return (f"A cena final da Raiz mostra a chamada \"{chamada}\" (a oferta Lucro na Mão em 30 Dias: em 30 dias o dono vê "
-            "quanto sobra em cada produto). A última fala de um vídeo narrado liga a ideia da peça a essa oferta e diz a "
-            "chamada; a legenda termina com o mesmo passo concreto (toque no link da bio), nunca \"saiba mais\" ou "
+    return (f"A cena final da Raiz mostra a chamada \"{chamada}\" (Matheus, 04/12: o próximo passo é chamar no WhatsApp "
+            "e agendar a demonstração do sistema). A última fala de um vídeo narrado liga a ideia da peça a esse passo e "
+            "diz a chamada; a legenda termina com o mesmo passo concreto (chamar no WhatsApp, o contato está no perfil), "
+            "nunca \"link na bio\", \"saiba mais\" ou "
             "\"conheça\".\n\n") if chamada else ""
 
 
