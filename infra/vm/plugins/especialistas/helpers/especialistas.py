@@ -1008,8 +1008,11 @@ def _spec(r: dict, pedido: str = "") -> dict:
 # name. The Raiz sells one thing and has one picture for it; the Designer left the field out and the correction came
 # back unreadable, twice in a row (11/11, the carousel of 24/11: "ficha: produto: falta"). For the Raiz the field has a
 # default: what is missing is filled, what the Designer wrote stays.
-VITRINE_DA_RAIZ = {"foto": "fotos/raiz_calculadora.jpg", "nome": "Lucro na Mão em 30 Dias",
-                   "detalhe": "Veja quanto sobra em cada produto", "convite": "chama no WhatsApp"}
+# 04/12: the Raiz now sells the whole system with a demo on WhatsApp (Matheus's new bio); the old vitrine ("Lucro na
+# Mão em 30 Dias", "Veja quanto sobra em cada produto", a calculator) turned every piece into a pricing post and the
+# Crítico reproved the carousels of 09/12 and 11/12 for changing the subject at the end.
+VITRINE_DA_RAIZ = {"foto": "fotos/cantina_marmita.jpg", "nome": "Raiz Connect",
+                   "detalhe": "O sistema completo do seu restaurante", "convite": "chama no WhatsApp"}
 
 
 def _padroes_da_raiz(spec: dict) -> dict:

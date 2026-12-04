@@ -150,13 +150,20 @@ class Suite:
         ok(c.fim_das_falas("(tempos aproximados...)\n[0.6s] Oi", 4.0) == [], "sem tempos medidos, os quadros de sempre")
         ok(len(c.fim_das_falas("tempos medidos:\n" + "\n".join(f"[{k}.0s a {k}.9s] fala {k}" for k in range(20)), 60.0)) == c.MAX_QUADROS,
            "no máximo 8 quadros, espalhados")
-        c._TRANSCREVER = lambda caminho: "[0.0s a 1.5s] Pediu pelo iFood?\n[1.5s a 3.0s] Experimente grátis."
+        c._TRANSCREVER = lambda caminho: "[0.0s a 1.0s] Pediu pelo iFood?\n[1.0s a 2.0s] Chegou.\n[2.0s a 3.0s] Experimente grátis."
         (c.PASTA / "cache" / "reel-critico" / "narracao.mp3").unlink(missing_ok=True)
         import shutil as sh2
         sh2.rmtree(c.PASTA / "cache" / "reel-critico" / "quadros", ignore_errors=True)
         m3 = c.material_do_video(reel, [])
-        ok(len(m3["imagens"]) == 3 and "1 = segundo 1.2 (fim da fala «Pediu pelo iFood?»)" in m3["quadros"]
-           and "3 = segundo 3.4 (o fim do vídeo)" in m3["quadros"], f"um quadro no fim de cada fala e o do fim: {m3['quadros']}")
+        ok(len(m3["imagens"]) == 4 and "1 = segundo 0.8 (fim da fala «Pediu pelo iFood?»)" in m3["quadros"]
+           and "4 = segundo 3.4 (o fim do vídeo)" in m3["quadros"], f"um quadro no fim de cada fala e o do fim: {m3['quadros']}")
+        # 04/12, real: o Reel de 07/12 (música, sem voz) foi ao Crítico com 2 quadros porque a transcrição ouviu uma
+        # "fala" na música, e ele reprovou por "material insuficiente": com menos de 3 falas, os quadros de sempre
+        c._TRANSCREVER = lambda caminho: "[0.0s a 1.5s] lá lá lá"
+        (c.PASTA / "cache" / "reel-critico" / "narracao.mp3").unlink(missing_ok=True)
+        sh2.rmtree(c.PASTA / "cache" / "reel-critico" / "quadros", ignore_errors=True)
+        m4 = c.material_do_video(reel, [])
+        ok(len(m4["imagens"]) == 6 and "(fim da fala" not in m4["quadros"], f"vídeo só com música: o vídeo inteiro: {m4['quadros']}")
         c._TRANSCREVER = lambda caminho: 1 / 0
         tipo, mat = c.material_do_post(dict(ITEM, id="reel-sem-arquivo"))
         ok("video" in mat and "não pôde ser aberto" in mat["video"], "vídeo que não baixa: o Crítico é avisado")

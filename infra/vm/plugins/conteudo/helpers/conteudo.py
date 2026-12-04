@@ -783,6 +783,7 @@ def falas_da_ficha(item: dict) -> str:
 
 
 MAX_QUADROS = 8
+MIN_FALAS_QUADROS = 3  # fewer falas measured than this: the frames are spread over the video (QUADROS)
 FOLGA_FALA = 0.25  # the frame is taken this long before the fala ends (after it, the scene may already be changing)
 
 
@@ -875,6 +876,10 @@ def material_do_video(item: dict, imagens: list | None = None, baixar=None) -> d
     # video fall while a text is still coming in. With the falas measured on the audio, each frame is taken at the END
     # of a fala, when the scene has shown everything the voice said.
     falas = fim_das_falas(narracao, duracao)
+    if len(falas) < MIN_FALAS_QUADROS:
+        # 04/12, real: the Reel of 07/12 (music, no voice) went with 2 frames, because the transcription heard one
+        # "fala" in the song; the Crítico reproved it for "material insuficiente para julgar o Reel inteiro"
+        falas = []
     if falas:
         tempos = [t for t, _ in falas] + [round(max(0.0, duracao - FIM_S), 1)]
     quadros = []

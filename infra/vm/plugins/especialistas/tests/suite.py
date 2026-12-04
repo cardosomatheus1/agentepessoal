@@ -666,11 +666,12 @@ class Suite:
             "pergunta": {"tipo": "texto", "max": 20},
             "produto": {"tipo": "objeto", "campos": {"foto": {"tipo": "foto"}, "nome": {"tipo": "texto"}, "detalhe": {"tipo": "texto", "obrigatorio": False}}}}}))
         sem = m._spec({"erro": "", "texto": json.dumps({"marca": "raiz", "molde": "frases", "ficha": {"_marca": "raiz", "pergunta": "Oi"}})}, "carrossel")
-        eq(sem["ficha"]["produto"], {"foto": "fotos/raiz_calculadora.jpg", "nome": "Lucro na Mão em 30 Dias",
-                                     "detalhe": "Veja quanto sobra em cada produto"}, "a vitrine da Raiz entra quando falta")
+        eq(sem["ficha"]["produto"], {"foto": "fotos/cantina_marmita.jpg", "nome": "Raiz Connect",
+                                     "detalhe": "O sistema completo do seu restaurante"},
+           "a vitrine da Raiz entra quando falta (04/12: o sistema completo, não mais a calculadora do Lucro na Mão)")
         com = m._spec({"erro": "", "texto": json.dumps({"marca": "raiz", "molde": "frases", "ficha": {
             "_marca": "raiz", "pergunta": "Oi", "produto": {"nome": "Raiz Connect"}}})}, "carrossel")
-        eq((com["ficha"]["produto"]["nome"], com["ficha"]["produto"]["foto"]), ("Raiz Connect", "fotos/raiz_calculadora.jpg"),
+        eq((com["ficha"]["produto"]["nome"], com["ficha"]["produto"]["foto"]), ("Raiz Connect", "fotos/cantina_marmita.jpg"),
            "o que o Designer escreveu fica; só o que falta é preenchido")
         # an example sum of the Raiz gets the origin the molde asks for ("conta[1].valor: dado real sem origem", 11/11)
         m._validar_ficha = lambda molde, ficha: [] if (ficha.get("_origem") or {}).get("conta") else ["conta[1].valor: dado real sem origem (_origem: dono ou sistema)"]
