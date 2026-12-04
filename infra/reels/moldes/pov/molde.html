@@ -179,6 +179,14 @@ Motor.molde({
     $('#fimimg').style.transform = `scale(${1.08 - 0.06 * eo(p(t, B, 4))})`;
     $m.revela('#fimT', t, B + 0.3, 0.05);
     if ($('#fimP')) $m.carimbo('#fimP', t, B + 0.9);
+    // 04/12, real: the engine's closing card (the call to the WhatsApp) faded in over the closing line of 07/12 and the
+    // Crítico read both as one unreadable block. The line leaves just before the card comes in.
+    const Z = ini($m.N - 1);
+    if (Z > B) {
+      const sai = 1 - p(t, Z - 0.15, 0.25);
+      $('#fimT').style.opacity = sai;
+      if ($('#fimP')) $('#fimP').style.opacity = Math.min(+($('#fimP').style.opacity || 1), sai);
+    }
   },
 });
 </script></body></html>
