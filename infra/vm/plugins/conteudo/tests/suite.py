@@ -991,6 +991,19 @@ class Suite:
             dif = ImageStat.Stat(ImageChops.difference(q1.convert("L").crop(area), capa.convert("L").crop(area))).mean[0]
             ok(dif > 8, f"a tela vira do caderno para a Raiz (o quadro anda com o tempo): diferença {dif:.1f}")
 
+    def t_horario_da_noite_e_chamada_para_o_whatsapp(self):
+        """04/12, Matheus: postar entre 18h e 21h (35 de 55 posts tinham saído de madrugada) e trocar o "link na bio" por
+        chamar no WhatsApp para agendar a demonstração."""
+        c, s, _ = self._semana()
+        ok(s.HORA == "19:00" and s.HORA_STORY == "18:30" and s.HORA_STORY < s.HORA, "post às 19h, story às 18h30 antes dele")
+        ok("WhatsApp para agendar a demonstração" in s.REGRAS_COMUNS and "Oferta: Lucro na Mão em 30 Dias (link na bio)" not in s.REGRAS_COMUNS,
+           "a chamada é o WhatsApp, não o link na bio")
+        spec = importlib.util.spec_from_file_location("gestor_horario", RAIZ / "helpers" / "gestor.py")
+        g = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(g)
+        ok(any(h < s.HORA_STORY for h in g.HORARIOS if h >= "17:00") and max(g.HORARIOS) > s.HORA,
+           f"o Gestor confere antes do story e revisa depois do post: {g.HORARIOS}")
+
     def t_semana_propoe_4_no_feed_e_7_stories(self):
         # 22/10, Matheus: "4 por semana, 2 carrosseis e 2 videos e story sim todo dia"
         c, s, chamadas = self._semana(humor=True)
@@ -1007,11 +1020,11 @@ class Suite:
         ok(s._povs == [POV], "o Reel de humor sai do gerador de meme com o roteiro da rotina")
         ps = s.carregar("s20261026-1")["propostas"]
         feed = [(p["data"], p["tipo"], p["hora"]) for p in ps[:4]]
-        ok(feed == [("2026-10-27", "CARROSSEL", "11:45"), ("2026-10-28", "REELS", "11:45"),
-                    ("2026-10-30", "CARROSSEL", "11:45"), ("2026-11-01", "REELS", "11:45")], f"ter/sex carrossel, qua/dom vídeo: {feed}")
+        ok(feed == [("2026-10-27", "CARROSSEL", "19:00"), ("2026-10-28", "REELS", "19:00"),
+                    ("2026-10-30", "CARROSSEL", "19:00"), ("2026-11-01", "REELS", "19:00")], f"ter/sex carrossel, qua/dom vídeo: {feed}")
         st = ps[4:]
         ok([p["data"] for p in st] == [f"2026-10-{d}" for d in range(27, 32)] + ["2026-11-01", "2026-11-02"]
-           and all(p["hora"] == "09:00" and (p["n"] == 8 or (p["tipo"] == "STORY" and p["arquivos"])) for p in st), "um story por dia às 9h")
+           and all(p["hora"] == "18:30" and (p["n"] == 8 or (p["tipo"] == "STORY" and p["arquivos"])) for p in st), "um story por dia às 18h30")
         ok(ps[2]["critica"]["veredito"] == "reprova" and all(p["critica"]["veredito"] == "aprova" for p in st if p["n"] != 8),
            "a crítica vem junto de cada um, stories incluídos")
         # 11/11: the story that calls a post that is not ready waits: not drawn, not judged, not a reproval
@@ -1022,7 +1035,7 @@ class Suite:
         ok(ps[1]["capa"].endswith("r2-capa.jpg"), "a imagem junto do vídeo vira a capa do Reel")
         ok(len(enviados) == 1, "uma mensagem só")
         login, texto, botoes = enviados[0]
-        ok("4 no feed e 7 stories" in texto and "\n11. " in texto and "Story 09:00" in texto and "refazendo (Crítico: gancho fraco"
+        ok("4 no feed e 7 stories" in texto and "\n11. " in texto and "Story 18:30" in texto and "refazendo (Crítico: gancho fraco"
            in texto and "agendado" in texto, texto)
         # 04/11, Matheus: "eu não quero um agente para ficar esperando eu falar": a notice, no approval button
         ok(botoes == [], f"sem botão de aprovação: {botoes}")
@@ -1145,21 +1158,21 @@ class Suite:
             ok(c._validar_item(i) == "" and i["estado"] == "pendente", f"formato da agenda: {i}")
             ok(all(a.startswith("conteudo/semanas/s20261026-1/") for a in i["arquivos"]), i["arquivos"])
             ok("liberado" not in i and i["origem"]["semana"] == "s20261026-1", i)
-        ok(sum(1 for i in itens.values() if i["tipo"] == "STORY" and i["hora"] == "09:00") == 6, "os 6 stories na agenda")
+        ok(sum(1 for i in itens.values() if i["tipo"] == "STORY" and i["hora"] == "18:30") == 6, "os 6 stories na agenda")
         reel = itens["s20261026-1-2"]
         ok(reel["tipo"] == "REELS" and reel["capa"].endswith("r2-capa.jpg"), reel)
         ok(len(subidos) == sum(len(i["arquivos"]) + (1 if i.get("capa") else 0) for i in itens.values()), "cada arquivo subiu")
         ok((c.PASTA / "cache" / "s20261026-1-1" / "c1-1.jpg").exists(), "cópia local para o Crítico da publicação")
         # the daily publish (the gate's Crítico approves): the story that announces the carousel waits for it (03/11),
-        # so 9h passes empty, the carousel goes at 11:45 and the story right after
+        # so 18:30 passes empty, the carousel goes at 19:00 and the story right after
         aprova = type("C", (), {"criticar": lambda self, t, m: {"veredito": "aprova"}})()
         api = ApiFalsa()
-        ok(c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "09:05"), dormir=lambda x: None, critico=aprova) is None,
-           "às 9h o story que anuncia o carrossel espera")
-        pub = c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "11:50"), dormir=lambda x: None, critico=aprova)
+        ok(c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "18:35"), dormir=lambda x: None, critico=aprova) is None,
+           "às 18h30 o story que anuncia o carrossel espera")
+        pub = c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "19:05"), dormir=lambda x: None, critico=aprova)
         ok(pub["estado"] == "publicada" and any(x[2].get("media_type") == "CAROUSEL" for x in api.chamadas), "o carrossel do dia")
         api = ApiFalsa()
-        pub = c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "11:51"), dormir=lambda x: None, critico=aprova)
+        pub = c.rodar(api, lambda t: None, _ts(c, "2026-10-27", "19:06"), dormir=lambda x: None, critico=aprova)
         ok(pub and pub["estado"] == "publicada" and any(x[2].get("media_type") == "STORIES" for x in api.chamadas), pub)
         from unittest import mock
         with mock.patch("time.time", return_value=agora):  # an old message's button still works and duplicates nothing
@@ -1190,7 +1203,7 @@ class Suite:
            "a proposta refeita à mão mantém quem criou, a referência e o que ela substitui")
         ok(chamadas[-1]["titulo"] == "Reel novo" and chamadas[-1]["data"] == "2026-10-28" and len(chamadas) == 5,
            "só o Reel volta ao Designer, no mesmo dia")
-        ok(depois[2]["titulo"] == "Reel novo" and depois[2]["critica"]["veredito"] == "aprova" and depois[2]["hora"] == "11:45", depois[2])
+        ok(depois[2]["titulo"] == "Reel novo" and depois[2]["critica"]["veredito"] == "aprova" and depois[2]["hora"] == "19:00", depois[2])
         ok(depois[6]["critica"]["veredito"] == "aprova" and depois[6]["spec"]["story"]["manchete"] == "Story 2"
            and depois[6]["spec"]["story"]["imagem"].endswith("r5-capa.jpg"),
            f"o story que chama o Reel é julgado de novo, com a capa nova: {depois[6]}")
@@ -1358,7 +1371,7 @@ class Suite:
            and "liberado" not in itens["s20261026-1-3"], f"refeito e aprovado: na agenda, sem liberação de ninguém")
         ok(itens["s20261026-1-8"]["tipo"] == "STORY" and len(itens) == 11, sorted(itens))
         ok(len(avisos) == 2 and all(b is None for _, b in avisos) and avisos[0][0].startswith("🧭 Conteúdo: refiz o carrossel de sex 30/10")
-           and "agendado para sex 30/10 às 11:45" in avisos[0][0], f"só o aviso do resultado: {avisos}")
+           and "agendado para sex 30/10 às 19:00" in avisos[0][0], f"só o aviso do resultado: {avisos}")
         ok(s.carregar("s20261026-1")["estado"] == "aprovada", "a semana fecha sozinha")
         # never two steps at once (the job loop and an operator run)
         c2, s2, _ = self._semana()
@@ -1414,7 +1427,7 @@ class Suite:
         c2, s2, _ = self._semana()
         s2.propor(self._feed(), _ts(c2, "2026-10-26", "07:50"), enviar=lambda *a: "", stories=self._stories())
         av2 = []
-        self._passos(s2, _ts(c2, "2026-10-30", "10:30"), av2)
+        self._passos(s2, _ts(c2, "2026-10-30", "17:45"), av2)
         p3 = next(p for p in s2.carregar("s20261026-1")["propostas"] if p["n"] == 3)
         ok(p3["estado"] == "descartada" and "não dá tempo" in p3["decisao"] and "ficou de fora" in av2[0][0], (p3, av2))
 
@@ -1452,7 +1465,7 @@ class Suite:
         reprova = type("C", (), {"criticar": lambda self, t, m: {"veredito": "reprova", "motivos": ["tela cortada"]}})()
         # the post changed after it was approved (11/11: only then the Crítico judges it again at the hour)
         self._mexer(c, "s20261026-1-1", None, legenda="Legenda trocada depois da aprovação, com valores de exemplo.")
-        c.rodar(ApiFalsa(), lambda t, b=None: mensagens.append((t, b)), _ts(c, "2026-10-27", "11:50"),
+        c.rodar(ApiFalsa(), lambda t, b=None: mensagens.append((t, b)), _ts(c, "2026-10-27", "19:05"),
                 dormir=lambda x: None, critico=reprova)
         ok(next(i for i in c.carregar()["itens"] if i["id"] == "s20261026-1-1")["estado"] == "bloqueada", "o Crítico segurou")
         ok(len(mensagens) >= 4 and all(not b for _, b in mensagens), f"nenhum botão: {[b for _, b in mensagens if b]}")
@@ -1814,7 +1827,7 @@ class Suite:
            "o diário diz quem aprovou")
         # the gate does not block what he already decided, even if the Crítico still reproves
         reprova = type("C", (), {"criticar": lambda self, t, m: {"veredito": "reprova", "motivos": ["gancho fraco"]}})()
-        pub = c.rodar(ApiFalsa(), lambda t: None, _ts(c, "2026-10-30", "11:50"), dormir=lambda x: None, critico=reprova)
+        pub = c.rodar(ApiFalsa(), lambda t: None, _ts(c, "2026-10-30", "19:05"), dormir=lambda x: None, critico=reprova)
         ok(pub["estado"] == "publicada" and pub["portao"].startswith("liberado por matheus"), pub)
         # an old "Refazer" button: the old message's buttons stop working; the new version proposes only for free days
         ok("propor_semana" in s.botao("matheus", "cs:matheus:s20261026-1:refazer")["conversa"], "refazer pede o que mudar")
@@ -2582,8 +2595,8 @@ class Suite:
         ok(g.quando_rodar(_ts(c, "2026-11-03", "08:31")) == "horário 08:30", "08:30")
         r = g.rodar("horário 08:30", _ts(c, "2026-11-03", "08:31"), modelo=self._modelo([]), contexto={})
         ok(g.quando_rodar(_ts(c, "2026-11-03", "08:40")) == "", "o horário roda uma vez só")
-        ok(g.quando_rodar(_ts(c, "2026-11-03", "11:20")) == "horário 11:15", "11:15")
-        ok(g.quando_rodar(_ts(c, "2026-11-03", "21:30")) == "", "20:00 só até uma hora depois")
+        ok(g.quando_rodar(_ts(c, "2026-11-03", "17:50")) == "horário 17:45", "17:45")
+        ok(g.quando_rodar(_ts(c, "2026-11-03", "22:40")) == "", "21:30 só até uma hora depois")
         self._mexer(c, "car-ter", "bloqueada", bloqueio="o Crítico reprovou")
         ok(g.quando_rodar(_ts(c, "2026-11-03", "08:50")).startswith("evento: car-ter bloqueada"), "bloqueio é evento")
         g.rodar(g.quando_rodar(_ts(c, "2026-11-03", "08:50")), _ts(c, "2026-11-03", "08:50"), modelo=self._modelo([]), contexto={})

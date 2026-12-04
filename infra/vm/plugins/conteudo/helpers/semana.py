@@ -39,8 +39,10 @@ from pathlib import Path
 PLANO_FEED = (("CARROSSEL", 1), ("REELS", 2), ("CARROSSEL", 4), ("REELS", 6))
 PROPOSTAS = len(PLANO_FEED)
 STORIES = 7
-HORA = "11:45"  # the hour every post of the plan went out so far
-HORA_STORY = "09:00"
+# Matheus, 04/12/2026: postar entre 18h e 21h, quando o público dele está mais ativo (35 de 55 posts tinham saído
+# de madrugada). O story sai antes e chama o post.
+HORA = "19:00"
+HORA_STORY = "18:30"
 JANELA_DIAS = 21  # how far ahead to look for free days
 PROXY = "http://host.docker.internal:8787"  # the host holds the AWS identity; the container has none
 PONTE = Path("/a0/usr/plugins/whatsapp/helpers/ponte.py")
@@ -551,7 +553,8 @@ REGRAS_COMUNS = (
     "marmitaria, confeitaria), nunca o consumidor. Linguagem dele, sem jargão; sigla (CMV, DRE, curva ABC) só explicada.\n"
     "- Texto público: sem emoji, sem travessão, R$ só com \"valores de exemplo\", nunca \"aumente seu lucro\" nem promessa "
     "de resultado, nunca \"salve\" em story, nada de nome de cliente real nem depoimento inventado. A 99Food pode ser "
-    "citada como integração. Oferta: Lucro na Mão em 30 Dias (link na bio).\n"
+    "citada como integração. Chamada para ação (Matheus, 04/12: trocar o \"link na bio\" por um próximo passo concreto): "
+    "chamar no WhatsApp para agendar a demonstração do sistema (o contato está no perfil); nunca \"link na bio\".\n"
     "- Telas do sistema: só as telas reais da lista de cada funcionalidade (escuras e inteiras, com o menu, da "
     "empresa de exemplo). O que a peça diz da tela tem de aparecer nela.\n"
     "- Só se afirma o que se sabe: regra de app de terceiro (prazo de repasse, estorno, comissão de verdade do iFood ou "

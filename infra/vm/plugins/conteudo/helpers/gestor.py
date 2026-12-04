@@ -33,7 +33,7 @@ import re
 import time
 from pathlib import Path
 
-HORARIOS = ("08:30", "11:15", "20:00")  # before the 9h story, before the 11:45 post, and the evening review
+HORARIOS = ("08:30", "17:45", "21:30")  # morning check, before the 18:30 story and 19:00 post, and the review after them
 JANELA_HORARIO_MIN = 60  # a fixed run still happens up to this long after its hour (the VM was busy or restarting)
 INTERVALO_EVENTO_MIN = 15  # at most one run per this many minutes for events
 MAX_POR_DIA = 20  # model calls a day (fixed + events); 10/11, Matheus: teto do dia sobe com as chamadas novas
@@ -240,7 +240,7 @@ def estado(agora: float | None = None, contexto: dict | None = None) -> dict:
         "agora": momento.strftime("%Y-%m-%d %H:%M") + f" ({DIAS_SEMANA[momento.weekday()]})",
         # 11/11: the layout per weekday is gone (the Gestor cancelled stories "porque pelo plano o story de quarta
         # chama o Reel" and everything became a "dica"); the story follows the variety rule of the common briefing
-        "plano": "carrossel ter e sex, Reel qua e dom, às 11:45; 1 story por dia às 9h, com o layout escolhido pelo "
+        "plano": "carrossel ter e sex, Reel qua e dom, às 19h; 1 story por dia às 18h30 (antes do post), com o layout escolhido pelo "
                  "assunto e pela regra de variedade do Briefing comum (não há layout fixo por dia da semana). Um post e "
                  "um story por dia, no máximo.",
         "itens": [_item(i, agora) for i in itens],
