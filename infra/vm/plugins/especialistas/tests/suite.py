@@ -461,8 +461,13 @@ class Suite:
         # tem que explorar mais o sistema": o carrossel da Raiz é a visita às telas, e o jogo sai também do Reel
         eq(list(m.moldes_da_marca(cat, "raiz", "carrossel")), ["por-dentro"], "carrossel da Raiz: só a visita às telas")
         ok(not {"mito", "quiz", "time", "frases"} & set(m.MOLDES_DA_RAIZ["reel"]), "nem no Reel o jogo de mito, quiz, time e frases")
-        ok("No carrossel por-dentro" in m.PAPEIS["critico"] and "não recorte" in m.PAPEIS["critico"].split("No carrossel por-dentro")[1][:400],
-           "o Crítico sabe que o contorno da visita às telas não é recorte")
+        ok("No carrossel por-dentro" in m.PAPEIS["critico"] and "não\n  recorte" in m.PAPEIS["critico"].split("No carrossel por-dentro")[1][:400]
+           and "etapas vizinhas do mesmo fluxo" in m.PAPEIS["critico"], "o Crítico sabe que o contorno não é recorte e que o fluxo é uma funcionalidade")
+        # 04/12: o contorno caiu fora do ponto citado três vezes; na Raiz a tela vai limpa
+        spec = {"marca": "raiz", "motor": "molde", "molde": "por-dentro", "formato": "carrossel",
+                "ficha": {"_marca": "raiz", "telas": [{"imagem": "x.jpg", "destaque": {"x": 1, "y": 1, "largura": 9, "altura": 9}}]}}
+        m._conferir_spec(spec)
+        ok("destaque" not in spec["ficha"]["telas"][0], "na Raiz, a tela do por-dentro vai sem contorno")
         ok("pergunta-cliente" in m.moldes_da_marca(cat, "doces-da-lu", "carrossel"), "outra marca segue com ele")
         ok("expectativa" not in m.MOLDES_DA_RAIZ["reel"], "o Reel da Raiz não fecha com produto de loja \"pra você\"")
 
@@ -655,7 +660,7 @@ class Suite:
             "texto": "nada", "erro": "", "imagens": [], "sem_imagem": []}
         m.desenhar({"formato": "CARROSSEL", "titulo": "x", "ideia": "telas /a0/usr/plugins/conteudo/story/telas/cmv-real.jpg e "
                     "/a0/usr/plugins/conteudo/story/telas/nao-existe.jpg", "funcionalidade": {"telas": ["/a0/usr/plugins/conteudo/story/telas/cmv-real.jpg"]}})
-        ok([Path(x).name for x in vistos[0][2].get("imagens") or []] == ["cmv-real.jpg"] and "meça o \"destaque\"" in vistos[0][1],
+        ok([Path(x).name for x in vistos[0][2].get("imagens") or []] == ["cmv-real.jpg"] and "dizendo onde olhar" in vistos[0][1],
            f"o Designer vê as telas citadas: {vistos[0][2].get('imagens')}")
         vistos.clear()
         m.desenhar({"formato": "REELS", "titulo": "x", "ideia": "/a0/usr/plugins/conteudo/story/telas/cmv-real.jpg"})

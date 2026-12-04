@@ -152,10 +152,12 @@ O que você faz:
   "antes" são cena de humor, não depoimento (11/11: todo POV morria nessa regra). Julgue se a piada é de
   identificação, se a conta fecha e se nada debocha do cliente.
 - No carrossel por-dentro (04/12, Matheus: "tem que explorar mais o sistema, mostrar, explicar como funciona"), o
-  contorno colorido sobre a tela marca o ponto que a explicação cita: é a tela inteira com um realce, não recorte nem
-  sobreposição que esconde a tela. Julgue se a tela é real e da funcionalidade, se o contorno está no ponto citado e se
-  a explicação só diz o que a tela mostra. O formato se repete toda semana de propósito; só é mais do mesmo se repetir
-  a funcionalidade.
+  contorno colorido sobre a tela (quando há) marca o ponto que a explicação cita: é a tela inteira com um realce, não
+  recorte nem sobreposição que esconde a tela. Na Raiz a tela vai sem contorno e a explicação diz onde olhar. As telas
+  são da funcionalidade da peça e, para mostrar o caminho dela, das etapas vizinhas do mesmo fluxo (a ficha técnica
+  antes da ordem de produção, as perdas e o mínimo e máximo junto da visão do estoque): isso é uma funcionalidade
+  mostrada por inteiro, não várias. Julgue se a tela é real e do fluxo, e se a explicação só diz o que a tela mostra. O
+  formato se repete toda semana de propósito; só é mais do mesmo se repetir a funcionalidade.
 - A abertura do vídeo lanca-app (as dores do dono chegando como cartões de notificação, com o título por cima) é cena
   encenada do molde, como o caderno do POV: não é tela do sistema nem interface falsa, e a regra da tela real não vale
   para ela (04/12: os Reels de 05/12 e 10/12 foram reprovados por "interface falsa" nessa abertura). Julgue se as dores
@@ -975,6 +977,12 @@ def _conferir_spec(spec: dict) -> list[str]:
         else:
             if marca == "raiz" and str(spec["ficha"].get("_marca") or "raiz") != "raiz":
                 problemas.append("peça da Raiz com outra marca na ficha (_marca): o kit só vale com a marca raiz")
+            if marca == "raiz" and spec.get("molde") == "por-dentro":
+                # 04/12: o contorno caiu fora do ponto citado em 06, 08 e 06 de novo, mesmo com o Designer vendo as
+                # telas; na Raiz a tela vai limpa e a explicação diz onde olhar
+                for tela in spec["ficha"].get("telas") or []:
+                    if isinstance(tela, dict):
+                        tela.pop("destaque", None)
             if marca == "raiz":
                 problemas += _jargao(json.dumps(_texto_dito(spec["ficha"]), ensure_ascii=False))
                 problemas += _legenda_generica(spec)
@@ -1160,8 +1168,10 @@ def telas_do_sistema(formato: str = "") -> str:
                 # explorar mais o sistema, mostrar, explicar como funciona"
                 "Num carrossel, use o molde por-dentro: cada item de \"telas\" é uma tela acima (caminho no campo "
                 "\"imagem\"), na ordem em que o dono usaria, com \"nome\" (onde fica no menu da tela), \"titulo\" (o que "
-                "ela faz por ele), \"explicacao\" (como funciona, só o que a tela mostra) e \"destaque\" no ponto que a "
-                "explicação cita (em % da tela 1440x900: x e y do canto de cima à esquerda); nunca use molde de vídeo. "
+                "ela faz por ele) e \"explicacao\" (como funciona, só o que a tela mostra, dizendo onde olhar: no alto, "
+                "na coluna tal, no botão tal); sem \"destaque\" (na Raiz a tela vai limpa). As telas são da "
+                "funcionalidade da peça e, quando ajudam a mostrar o caminho dela, das etapas vizinhas do mesmo fluxo "
+                "(ex.: ficha técnica, ordem, produção registrada); nunca use molde de vídeo. "
                 "O motor põe o selo "
                 "\"Valores de exemplo\" ao lado de cada tela e \"valores de exemplo\" pequeno no pé de todo slide que "
                 "mostra R$ (12/11): não repita isso no texto dos slides; na legenda, uma vez."
@@ -1248,9 +1258,8 @@ def desenhar(briefing, *, login: str = "matheus") -> dict:
     if telas:  # 04/12: o contorno do por-dentro caía fora do ponto citado; ele mede na tela que vê
         material = {**material, "imagens": telas}
         tarefa += ("\nAs imagens anexas são as telas citadas no pedido, nesta ordem: "
-                   + ", ".join(Path(x).name for x in telas) + ". Escreva a explicação olhando cada uma e meça o "
-                   "\"destaque\" nela (x, y, largura e altura em % da tela inteira, do canto de cima à esquerda); se não "
-                   "tiver certeza do ponto, deixe sem destaque.")
+                   + ", ".join(Path(x).name for x in telas) + ". Escreva a explicação olhando cada uma: só o que "
+                   "ela mostra, dizendo onde olhar nela.")
     r = chamar("designer", tarefa, material, login=login)
     out = _volta(briefing, material, _spec(r, pedido), r, login)
     # 22/10: the Designer redoes the piece once with the Crítico's reasons before it goes to Matheus
