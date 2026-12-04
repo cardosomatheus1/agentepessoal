@@ -320,6 +320,13 @@ class Suite:
         eq(c["veredito"], "aprova", f"o briefing comum e a referência não são texto da peça: {c}")
         c = m.criticar("carrossel", {"briefing": {"titulo": "x", "briefing_comum": comum, "referencia": ref}, "ficha": {"slides": ["ok"]}})
         eq(c["veredito"], "aprova", f"nem dentro do briefing do Designer: {c}")
+        # 04/12: the pitch (with the Gestor's instruction) and the catalogue's description of the screens are context
+        tela = {"o_que_cada_tela_mostra": {"f-cmv-teorico-2.jpg": "barras 'CMV Teórico vs Real — Semanal', perdas R$ 1.057,25"}}
+        c = m.criticar("carrossel", {"briefing": {"titulo": "x", "ideia": "Instrução: sem travessão (nem — nem –)",
+                                                  "funcionalidade": tela}, "ficha": {"telas": [{"titulo": "ok"}]}})
+        eq(c["veredito"], "aprova", f"a ideia e a descrição da tela não são texto da peça: {c}")
+        c = m.criticar("carrossel", {"briefing": {"titulo": "x", "legenda": "Veja — agora", "funcionalidade": tela}, "ficha": {}})
+        eq(c["veredito"], "reprova", "a legenda do briefing continua conferida")
         c = m.criticar("story", {"legenda": "Salve para depois", "briefing_comum": comum})
         eq(c["veredito"], "reprova", "a peça continua conferida")
         limpo, tirado = m.tirar_briefing({"briefing": {"titulo": "x", "briefing_comum": comum}, "ficha": {}})

@@ -581,7 +581,11 @@ def regras_fixas(tipo: str, material) -> list[str]:
         material, _ = tirar_briefing(material)
         material = {k: v for k, v in material.items() if k not in ("post_do_dia", "referencia")}
         if isinstance(material.get("briefing"), dict):
-            material["briefing"] = {k: v for k, v in material["briefing"].items() if k != "referencia"}
+            # 04/12: the pitch (ideia, with the Gestor's instruction in it) and the catalogue's description of the
+            # screens (funcionalidade) are context too: a good carousel was reproved three times for "travessão" that
+            # was in the screen's own title ("CMV Teórico vs Real — Semanal") and in the instruction that forbade it
+            material["briefing"] = {k: v for k, v in material["briefing"].items()
+                                    if k not in ("referencia", "ideia", "funcionalidade")}
     texto, _ = _texto_material(material)
     motivos = []
     if EMOJI.search(texto):
