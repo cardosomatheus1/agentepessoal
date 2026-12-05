@@ -32,6 +32,8 @@
 // the next step. Carousel only: the video of a screen tour is lanca-app.
 const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
 function conferir(F, $m) {
+  // 05/12, real: the cover and the close said "PREVISAO-DE-COMPRAS": the Designer wrote the catalogue's id, not the name
+  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(F.funcionalidade.trim())) $m.erro(`funcionalidade: "${F.funcionalidade}" é o id do catálogo; escreva o nome como o dono fala, com acento (ex.: Previsão de compras)`);
   const vistas = new Set();
   F.telas.forEach((s, i) => {
     if (vistas.has(s.imagem)) $m.erro(`telas[${i + 1}]: a mesma tela duas vezes (${s.imagem}); cada slide mostra outra`);

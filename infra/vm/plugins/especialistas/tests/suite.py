@@ -660,6 +660,8 @@ class Suite:
         ok("lanca-app" not in m.telas_do_sistema("carrossel") and "molde por-dentro" in m.telas_do_sistema("carrossel"),
            "no carrossel a tela vai no molde por-dentro (04/12: nada de mito nem quiz)")
         ok("lanca-app" in m.telas_do_sistema("reel"), "no vídeo, o tour com zoom")
+        # 05/12: a capa e o fecho diziam "PREVISAO-DE-COMPRAS": o Designer escreve o nome, não o id
+        ok("nunca o id do catálogo" in " ".join(m.telas_do_sistema("carrossel").split()), "o nome da funcionalidade, não o id")
         # 04/12: o contorno do carrossel por-dentro caía fora do ponto que a explicação cita: o Designer recebe as
         # telas citadas no pedido como imagens, para medir nelas
         vistos = []
