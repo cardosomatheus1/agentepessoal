@@ -283,6 +283,21 @@ def _gestor_ou_operador() -> bool:
     return str(AUTOR["quem"]).startswith(("operador:", "gestor:"))
 
 
+# 07/12, Matheus ("Isso precisa ser revisado, todos!"): overnight the Gestor moved five approved posts of his plan of
+# 04/12 (daily posts between 18h and 21h) to its old weekday plan (carousel Tue/Fri, Reel Wed/Sun at 19h). A day and
+# hour set by the operator (that is, by Matheus) is fixed: the Gestor does not move or swap it; only the operator does.
+def _fixado_pelo_operador(item: dict) -> str:
+    if str(AUTOR["quem"]).startswith("gestor:") and item.get("fixado"):
+        return (f"{item['id']}: dia e hora marcados pelo operador a pedido do Matheus ({item['fixado'].get('motivo', '')[:120]}); "
+                "o gestor não muda: se precisa mudar, explique no aviso")
+    return ""
+
+
+def _fixar(item: dict, motivo: str) -> None:
+    if str(AUTOR["quem"]).startswith("operador:"):
+        item["fixado"] = {"por": AUTOR["quem"][:120], "motivo": str(motivo)[:200]}
+
+
 MARGEM_MIN = 10  # the Gestor never moves an item to (or from) less than this many minutes from now
 
 
@@ -337,6 +352,8 @@ def remarcar(item_id: str, data: str, hora: str, motivo: str, agora: float | Non
             return {"ok": False, "erro": f"{item_id}: não existe"}
         if alvo["estado"] != "pendente":
             return {"ok": False, "erro": f"{item_id}: está {alvo['estado']} (só pendente é remarcado)"}
+        if _fixado_pelo_operador(alvo):
+            return {"ok": False, "erro": _fixado_pelo_operador(alvo)}
         if _quando({"data": data, "hora": hora}) < agora + MARGEM_MIN * 60:
             return {"ok": False, "erro": f"{data} {hora} já passou ou está a menos de {MARGEM_MIN} min"}
         outro = next((i for i in d["itens"] if i is not alvo and i["data"] == data and canal(i) == canal(alvo)
@@ -348,6 +365,7 @@ def remarcar(item_id: str, data: str, hora: str, motivo: str, agora: float | Non
             _marcar_stories_do_dia(d, (de["data"], str(data)) if canal(alvo) == "feed" else (de["data"],),
                                    f"{item_id} foi de {de['data']} para {data}")
         alvo["data"], alvo["hora"] = str(data), str(hora)
+        _fixar(alvo, motivo)
         _gravar(d)
     _diario({"item": item_id, "remarcado": True, "de_data": de["data"], "de_hora": de["hora"], "para_data": data,
              "para_hora": hora, "motivo": str(motivo)[:300]})
@@ -375,6 +393,8 @@ def trocar_datas(item_a: str, item_b: str, motivo: str, agora: float | None = No
                 return {"ok": False, "erro": f"{i['id']}: está {i['estado']} (só pendente troca)"}
             if _quando(i) < agora + MARGEM_MIN * 60:
                 return {"ok": False, "erro": f"{i['id']}: sai em menos de {MARGEM_MIN} min"}
+            if _fixado_pelo_operador(i):
+                return {"ok": False, "erro": _fixado_pelo_operador(i)}
         if canal(a) != canal(b):
             return {"ok": False, "erro": "um é story e o outro é post do feed: só troca dentro do mesmo canal"}
         for i in (a, b):
@@ -383,6 +403,8 @@ def trocar_datas(item_a: str, item_b: str, motivo: str, agora: float | None = No
         if a["data"] != b["data"]:
             _marcar_stories_do_dia(d, (a["data"], b["data"]), f"{item_a} e {item_b} trocaram de dia")
         (a["data"], a["hora"]), (b["data"], b["hora"]) = (b["data"], b["hora"]), (a["data"], a["hora"])
+        _fixar(a, motivo)
+        _fixar(b, motivo)
         _gravar(d)
     _diario({"trocados": [item_a, item_b], "motivo": str(motivo)[:300],
              "agora": {item_a: f"{a['data']} {a['hora']}", item_b: f"{b['data']} {b['hora']}"}})

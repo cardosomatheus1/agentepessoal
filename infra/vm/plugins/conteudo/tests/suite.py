@@ -1516,6 +1516,23 @@ class Suite:
         return {"url": lambda chave: "https://s3/" + chave,
                 "baixar": lambda link, caminho: Path(caminho).write_bytes(b"\xff\xd8 " + link.encode())}
 
+    def t_gestor_nao_muda_data_marcada_pelo_operador(self):
+        # 07/12, Matheus: "Isso precisa ser revisado, todos!" (o gestor levou 5 posts do plano dele para ter/qua/sex/dom)
+        c = _modulo()
+        agora = _ts(c, "2026-10-13", "10:00")
+        ok(c.agendar([CARR, dict(CARR, id="sex", data="2026-10-16")], agora)["ok"], "agenda")
+        c.AUTOR["quem"] = "gestor: dia de carrossel"
+        ok(c.remarcar("sex", "2026-10-18", "19:00", "plano", agora)["ok"], "sem marca do operador, o gestor remarca")
+        c.AUTOR["quem"] = "operador: plano do Matheus"
+        ok(c.remarcar("ter-frases", "2026-10-15", "19:30", "plano do Matheus de 04/12", agora)["ok"], "o operador marca")
+        c.AUTOR["quem"] = "gestor: quarta não é dia de carrossel"
+        r = c.remarcar("ter-frases", "2026-10-20", "19:00", "plano", agora)
+        ok(not r["ok"] and "operador" in r["erro"], f"o gestor não muda o que o operador marcou: {r}")
+        r = c.trocar_datas("ter-frases", "sex", "plano", agora)
+        ok(not r["ok"] and "operador" in r["erro"], f"nem por troca: {r}")
+        c.AUTOR["quem"] = "operador: de novo"
+        ok(c.remarcar("ter-frases", "2026-10-20", "19:00", "Matheus pediu", agora)["ok"], "o operador muda")
+
     def t_story_que_chama_o_post_e_refeito_quando_o_post_muda(self):
         # 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". O story de
         # 06/12 tinha a capa do carrossel planejado ("4 erros"); o carrossel foi trocado e o story saiu igual.

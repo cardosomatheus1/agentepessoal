@@ -141,6 +141,10 @@ def _item(i: dict, agora: float) -> dict:
         linha["refeitas"] = int(i["refeitas"])
     if i.get("liberado"):
         linha["liberado_pelo_matheus"] = True
+    if i.get("fixado"):  # 07/12: day and hour set by Matheus through the operator; the Gestor does not move it
+        linha["data_fixada_pelo_matheus"] = _curto(i["fixado"].get("motivo"), 160)
+    if i.get("post_mudou"):
+        linha["story_sera_refeito"] = _curto(c().post_do_story_mudou(i), 200)
     linha["pode_refazer"] = i["tipo"] != "REELS" and c().tem_ficha(i)
     return linha
 
@@ -240,7 +244,9 @@ def estado(agora: float | None = None, contexto: dict | None = None) -> dict:
         "agora": momento.strftime("%Y-%m-%d %H:%M") + f" ({DIAS_SEMANA[momento.weekday()]})",
         # 11/11: the layout per weekday is gone (the Gestor cancelled stories "porque pelo plano o story de quarta
         # chama o Reel" and everything became a "dica"); the story follows the variety rule of the common briefing
-        "plano": "carrossel ter e sex, Reel qua e dom, às 19h; 1 story por dia às 18h30 (antes do post), com o layout escolhido pelo "
+        # 07/12: Matheus's plan of 04/12 (PDF) has a post a day between 18h and 21h; the weekday plan moved 5 of them
+        "plano": "um post no feed por dia entre 18h e 21h (plano do Matheus de 04/12); dia e hora que o operador marcou "
+                 "(campo fixado) não se mudam; 1 story por dia às 18h30 (antes do post), com o layout escolhido pelo "
                  "assunto e pela regra de variedade do Briefing comum (não há layout fixo por dia da semana). Um post e "
                  "um story por dia, no máximo.",
         "itens": [_item(i, agora) for i in itens],
