@@ -1516,6 +1516,80 @@ class Suite:
         return {"url": lambda chave: "https://s3/" + chave,
                 "baixar": lambda link, caminho: Path(caminho).write_bytes(b"\xff\xd8 " + link.encode())}
 
+    def t_story_que_chama_o_post_e_refeito_quando_o_post_muda(self):
+        # 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". O story de
+        # 06/12 tinha a capa do carrossel planejado ("4 erros"); o carrossel foi trocado e o story saiu igual.
+        c = _modulo()
+        st = {"id": "st-chama", "ficha": FICHA, "data": "2026-10-15", "hora": "18:30", "tipo": "STORY",
+              "arquivos": ["conteudo/st/chama.jpg"], "legenda": "Onde o estoque vaza",
+              "origem": {"semana": "s1", "n": 9, "titulo": "post-novo: Onde o estoque vaza"}}
+        ok(c.agendar([CARR, st], _ts(c, "2026-10-13", "10:00"))["ok"], "carrossel e story que chama ele")
+        julgados, refeitos = [], []
+
+        class Critico:
+            def criticar(self, tipo, material):
+                julgados.append(tipo)
+                return {"veredito": "aprova", "motivos": []}
+        arq, agora = self._arquivo_falso(), _ts(c, "2026-10-14", "10:00")
+        while c.conferir_antes(agora, Critico(), **arq):
+            pass
+        ok(not c.carregar()["itens"][1].get("post_mudou"), "sem troca, nada marcado")
+        c.AUTOR["quem"] = "operador: troca do carrossel"
+        ok(c.cancelar("ter-frases", "substituído por ter-novo")["ok"], "o carrossel é trocado")
+        ok(c.agendar([dict(CARR, id="ter-novo", arquivos=["conteudo/n/1.jpg", "conteudo/n/2.jpg"])], agora)["ok"], "o novo entra")
+        story = next(i for i in c.carregar()["itens"] if i["id"] == "st-chama")
+        ok(story["post_mudou"]["era"] == "ter-frases" and "conferido" not in story, f"o story fica marcado: {story}")
+        ok("ter-novo" in c.post_do_story_mudou(story), c.post_do_story_mudou(story))
+
+        def refazer(item, critica):
+            refeitos.append((item["id"], critica))
+            return c.refeito(item["id"], ["conteudo/st/chama-novo.jpg"], "com o post novo")
+        crit = Critico()
+        resultados = []
+        while True:
+            r = c.conferir_antes(agora, crit, refazer, **arq)
+            if not r:
+                break
+            resultados.append(r)
+        ok(refeitos and refeitos[0][0] == "st-chama" and refeitos[0][1]["post_mudou"] and not refeitos[0][1]["sem_post"],
+           f"o story é refeito com o post de agora, sem sorteio do Crítico na versão velha: {refeitos} {resultados}")
+        story = next(i for i in c.carregar()["itens"] if i["id"] == "st-chama")
+        ok(not story.get("post_mudou") and story["arquivos"] == ["conteudo/st/chama-novo.jpg"]
+           and story["conferido"]["veredito"] == "aprova", f"refeito, a marca sai e a versão nova é julgada: {story}")
+        # remarcar: o post sai do dia; o story que ficou não sai na hora (nem com aprovação antiga)
+        c2 = _modulo()
+        c2.AUTOR["quem"] = "operador: teste"
+        ok(c2.agendar([CARR, st], _ts(c2, "2026-10-13", "10:00"))["ok"], "agenda")
+        ok(c2.remarcar("ter-frases", "2026-10-17", "19:00", "dia de carrossel", _ts(c2, "2026-10-13", "10:00"))["ok"], "post muda de dia")
+        story = next(i for i in c2.carregar()["itens"] if i["id"] == "st-chama")
+        ok(story["post_mudou"]["era"] == "ter-frases" and "nenhum" in c2.post_do_story_mudou(story), story)
+        ok(c2.remarcar("ter-frases", "2026-10-15", "11:45", "volta", _ts(c2, "2026-10-13", "10:00"))["ok"], "post volta")
+        story = next(i for i in c2.carregar()["itens"] if i["id"] == "st-chama")
+        ok(c2.post_do_story_mudou(story) == "", "o post de volta é o mesmo: o story pode sair")
+        while c2.conferir_antes(_ts(c2, "2026-10-14", "10:00"), Critico(), **self._arquivo_falso()):
+            pass
+        story = next(i for i in c2.carregar()["itens"] if i["id"] == "st-chama")
+        ok(not story.get("post_mudou") and story["conferido"]["veredito"] == "aprova", f"a marca cai na conferência: {story}")
+        # o story que muda de dia encontra outro post lá (12/12: o story do olhômetro ficou sem o carrossel)
+        c4 = _modulo()
+        c4.AUTOR["quem"] = "operador: teste"
+        ok(c4.agendar([CARR, dict(CARR, id="sab", data="2026-10-17"), dict(st, data="2026-10-16")],
+                      _ts(c4, "2026-10-13", "10:00"))["ok"], "agenda")
+        ok(c4.remarcar("st-chama", "2026-10-17", "18:30", "junto do carrossel", _ts(c4, "2026-10-13", "10:00"))["ok"], "story muda")
+        story = next(i for i in c4.carregar()["itens"] if i["id"] == "st-chama")
+        ok(story["post_mudou"]["era"] == "" and "sab" in c4.post_do_story_mudou(story), story)
+        # na hora, story marcado nunca sai
+        c3 = _modulo()
+        c3.AUTOR["quem"] = "operador: teste"
+        ok(c3.agendar([CARR, dict(st, hora="12:00")], _ts(c3, "2026-10-13", "10:00"))["ok"], "agenda")
+        r = c3.rodar(ApiFalsa(), lambda t: None, _ts(c3, "2026-10-15", "11:46"))
+        ok(r and r["id"] == "ter-frases" and r["estado"] == "publicada", f"o carrossel sai: {r}")
+        with c3._exclusivo():
+            d = c3.carregar(); s3 = next(i for i in d["itens"] if i["id"] == "st-chama")
+            s3["post_mudou"] = {"era": "outro", "motivo": "teste"}; c3._gravar(d)
+        r = c3.rodar(ApiFalsa(), lambda t: None, _ts(c3, "2026-10-15", "12:05"))
+        ok(r and r["id"] == "st-chama" and r["estado"] == "bloqueada" and "foi feito para o post outro" in r["motivo"], r)
+
     def t_conferencia_antecipada_aprova_e_vale_na_hora(self):
         c = _modulo()
         story = {"id": "st", "ficha": FICHA, "data": "2026-10-15", "hora": "09:00", "tipo": "STORY", "arquivos": ["conteudo/st/a.jpg"],
@@ -1723,6 +1797,28 @@ class Suite:
         ok(r["ok"] and len(novo["arquivos"]) == 3 and "slide 3 cortado" in chamadas[-1]["ideia"]
            and FICHA["brief"] in chamadas[-1]["ideia"] and novo["ficha"]["spec"] == {"motor": "carrossel_raiz"},
            f"carrossel só com o brief: o Designer desenha de novo sabendo o motivo: {r} {chamadas[-1]}")
+        # 07/12: story que chama o post, refeito porque o post do dia mudou: vai com o post de AGORA (título e capa)
+        chama = {"layout": "post-novo", "manchete": "4 erros que custam caro", "imagem": "/velho/capa.jpg"}
+        st2 = dict(st, id="st-chama", data="2026-10-15", legenda="post-novo", ficha=dict(FICHA, story=chama),
+                   origem={"titulo": "post-novo: 4 erros"})
+        ok(c.agendar([st2], agora)["ok"], "story que chama o carrossel do dia 15")
+        capa = c.PASTA / "cache" / "car-ficha" / "1.jpg"
+        capa.parent.mkdir(parents=True, exist_ok=True)
+        capa.write_bytes(b"\xff\xd8 capa nova")
+        with c._exclusivo():
+            d = c.carregar(); next(i for i in d["itens"] if i["id"] == "car-ficha")["arquivos"][0] = "conteudo/n/1.jpg"; c._gravar(d)
+        vistos = []
+
+        def designer(self, papel, tarefa, material):
+            vistos.append((tarefa, dict(material["story"])))
+            return {"texto": json.dumps({"layout": "post-novo", "manchete": "Visão geral do estoque"}), "erro": ""}
+        type(esp).chamar = designer
+        r = s.refazer_item(next(i for i in c.carregar()["itens"] if i["id"] == "st-chama"),
+                           {"motivos": ["o post do dia mudou"], "post_mudou": True}, subir=lambda *a: None)
+        ok(vistos and vistos[0][1]["imagem"] == str(capa) and str(CARR["legenda"])[:30] in vistos[0][0],
+           f"o Designer refaz com a capa e o texto do post de agora: {r} {vistos[:1]}")
+        type(esp).chamar = lambda self, papel, tarefa, material: {"texto": json.dumps({"layout": "dica", "manchete": "Nova"}),
+                                                                   "erro": ""}
         so_brief = dict(st, id="st-brief", data="2026-10-16", ficha=FICHA)
         ok(c.agendar([so_brief], agora)["ok"], "agenda story só com brief")
         r = s.refazer_item(so_brief, {"motivos": ["x"]}, subir=lambda *a: None)

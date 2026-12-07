@@ -344,6 +344,9 @@ def remarcar(item_id: str, data: str, hora: str, motivo: str, agora: float | Non
         if outro:
             return {"ok": False, "erro": f"{data} já tem {canal(alvo)} ({outro['id']}, {outro['estado']}): um por dia"}
         de = {"data": alvo["data"], "hora": alvo["hora"]}
+        if de["data"] != str(data):  # a story that goes to another day meets another post there
+            _marcar_stories_do_dia(d, (de["data"], str(data)) if canal(alvo) == "feed" else (de["data"],),
+                                   f"{item_id} foi de {de['data']} para {data}")
         alvo["data"], alvo["hora"] = str(data), str(hora)
         _gravar(d)
     _diario({"item": item_id, "remarcado": True, "de_data": de["data"], "de_hora": de["hora"], "para_data": data,
@@ -377,6 +380,8 @@ def trocar_datas(item_a: str, item_b: str, motivo: str, agora: float | None = No
         for i in (a, b):
             if dia_sem_post(i["data"]):
                 return {"ok": False, "erro": f"{i['data']}: {dia_sem_post(i['data'])}"}
+        if a["data"] != b["data"]:
+            _marcar_stories_do_dia(d, (a["data"], b["data"]), f"{item_a} e {item_b} trocaram de dia")
         (a["data"], a["hora"]), (b["data"], b["hora"]) = (b["data"], b["hora"]), (a["data"], a["hora"])
         _gravar(d)
     _diario({"trocados": [item_a, item_b], "motivo": str(motivo)[:300],
@@ -395,6 +400,9 @@ def cancelar(item_id: str, motivo: str = "") -> dict:
         alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
         if not alvo:
             return {"ok": False, "erro": f"{item_id}: não existe"}
+        if canal(alvo) == "feed" and alvo["estado"] in ("pendente", "bloqueada"):
+            _marcar_stories_do_dia(d, (alvo["data"],), f"{item_id} foi cancelado: {str(motivo)[:120]}",
+                                   era={alvo["data"]: item_id})
         try:
             _mudar(alvo, "cancelada", motivo=str(motivo)[:200])
         except TransicaoInvalida as exc:
@@ -474,6 +482,10 @@ def replanejar(mudancas: list, agora: float | None = None) -> dict:
                                              f"{dias[vaga]} e {i['id']}"}
             dias[vaga] = i["id"]
         for i in d["itens"]:
+            if i["id"] in novo and canal(i) == "feed" and novo[i["id"]]["data"] != i["data"]:
+                _marcar_stories_do_dia(d, (i["data"], novo[i["id"]]["data"]), f"{i['id']} foi de {i['data']} para "
+                                       f"{novo[i['id']]['data']}")
+        for i in d["itens"]:
             if i["id"] not in novo:
                 continue
             antes = dict(i)
@@ -512,6 +524,9 @@ def trocar_formato(item_id: str, tipo: str, arquivos: list, capa: str = "", agor
         copia = PASTA / f"agenda.backup-formato-{item_id}-{time.strftime('%Y%m%d-%H%M%S', time.localtime(agora))}.json"
         copia.write_bytes(bruto)
         antes = {k: alvo.get(k) for k in ("tipo", "arquivos", "capa", "capa_ms") if k in alvo}
+        if canal(alvo) == "feed":
+            _marcar_stories_do_dia(d, (alvo["data"],), f"{item_id} mudou de formato ({alvo['tipo']} para {tipo})",
+                                   era={alvo["data"]: f"{item_id} como {alvo['tipo']}"})
         alvo.clear()
         alvo.update(novo)
         _gravar(d)
@@ -534,6 +549,43 @@ def chama_post(it: dict) -> bool:
 
 
 NAO_SAI = ("bloqueada", "cancelada", "falhou")
+
+
+# 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". The story of 06/12
+# was drawn with the cover of the carousel planned for that day ("4 erros que custam caro"); that carousel was
+# replaced by another (Visão geral do estoque) and the story, approved when it was made, went out with the old cover.
+# Now any change to a day's feed post (cancelled, moved, swapped, format changed) marks the pending stories of that
+# day that announce the post: `post_mudou` keeps the post they were made for. The advance check redoes them with the
+# post that is there now, and none goes out with the mark.
+def _feed_do_dia(d: dict, data: str) -> dict | None:
+    return next((i for i in d["itens"] if i["data"] == data and canal(i) == "feed" and i["estado"] not in NAO_SAI), None)
+
+
+def _marcar_stories_do_dia(d: dict, dias, motivo: str, era: dict | None = None) -> list[str]:
+    """Marks (inside the caller's lock, before it changes anything) the pending stories of `dias` that announce the
+    day's feed post: the id of the post each was made for ({data: post id} in `era`, else the current one)."""
+    marcados = []
+    for st in d["itens"]:
+        if st["data"] in set(dias) and st["estado"] == "pendente" and chama_post(st) and not st.get("post_mudou"):
+            feed = (era or {}).get(st["data"], (_feed_do_dia(d, st["data"]) or {}).get("id", ""))
+            st["post_mudou"] = {"era": feed, "motivo": str(motivo)[:200]}
+            st.pop("conferido", None)
+            marcados.append(st["id"])
+            _diario({"item": st["id"], "post_mudou": True, "era": feed, "motivo": str(motivo)[:200]})
+    return marcados
+
+
+def post_do_story_mudou(st: dict, d: dict | None = None) -> str:
+    """Why this story cannot go out as it is ("" when it can): it was made for a feed post that is no longer the
+    day's post. The mark is dropped when the day's post is again the one it was made for."""
+    marca = st.get("post_mudou")
+    if not marca:
+        return ""
+    agora_e = (_feed_do_dia(d or carregar(), st["data"]) or {}).get("id", "")
+    if agora_e and agora_e == marca.get("era"):
+        return ""
+    return (f"o story foi feito para o post {marca.get('era') or '(nenhum)'} e o post do dia agora é "
+            f"{agora_e or 'nenhum'} ({marca.get('motivo')})")
 
 
 def segurar_stories_sem_post(agora: float | None = None, avisar=lambda texto: None) -> list[str]:
@@ -1077,6 +1129,7 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
         if ficha is not None:
             alvo["ficha"] = ficha
         alvo.pop("conferido", None)
+        alvo.pop("post_mudou", None)  # redone with the day's post as it is now
         _gravar(d)
     _diario({"item": item_id, "refeito": True, "de": antes, "para": list(arquivos), "motivo": str(motivo)[:300]})
     return {"ok": True, "id": item_id, "arquivos": list(arquivos)}
@@ -1176,10 +1229,19 @@ def conferir_antes(agora: float | None = None, critico=_PADRAO, refazer=None, av
             print(f"conteudo: conferir {item['id']}: arquivo não baixou ({exc})", flush=True)
             continue
         marca = impressao(item)
-        if not marca or (item.get("conferido") or {}).get("impressao") == marca:
+        mudou = post_do_story_mudou(item) if item.get("post_mudou") else ""
+        if item.get("post_mudou") and not mudou:  # the day's post is again the one it was made for
+            _anotar(item["id"], {"post_mudou": "voltou"}, post_mudou=None)
+            item = dict(item, post_mudou=None)
+        visto = (item.get("conferido") or {}).get("impressao") == marca
+        if not marca or (visto and (not mudou or item["conferido"].get("veredito") == "reprova")):
             continue
         estavel = aprovado_na_criacao(item)
-        if estavel:  # approved when made and unchanged: only what code can check, never another draw of the Crítico
+        if mudou:  # no draw of the Crítico on the old version: it is redone with the post of the day as it is now
+            novo = (_feed_do_dia(carregar(), item["data"]) or {}).get("id")
+            gate = {"publicar": False, "motivo": mudou,
+                    "critica": {"veredito": "reprova", "motivos": [mudou], "post_mudou": True, "sem_post": not novo}}
+        elif estavel:  # approved when made and unchanged: only what code can check, never another draw of the Crítico
             fixa = regras_fixas_do_post(item)
             gate = ({"publicar": False, "motivo": f"regra fixa: {fixa}", "critica": {"veredito": "reprova", "motivos": [fixa]}}
                     if fixa else {"publicar": True, "motivo": estavel})
@@ -1226,7 +1288,10 @@ def rodar(api, avisar=lambda texto: None, agora: float | None = None, dormir=tim
     if not previsto:
         return None
     conf = previsto.get("conferido") or {}
-    if (not previsto.get("liberado") and conf.get("veredito") == "aprova" and conf.get("impressao")
+    mudou = post_do_story_mudou(previsto)
+    if mudou:  # 07/12: never a story with the cover and text of a post that is not the day's post
+        gate = {"publicar": False, "motivo": mudou}
+    elif (not previsto.get("liberado") and conf.get("veredito") == "aprova" and conf.get("impressao")
             and conf["impressao"] == impressao(previsto)):  # the same files and caption the Crítico approved before
         gate = {"publicar": True, "motivo": "o Crítico aprovou na conferência antecipada"}
     elif not previsto.get("liberado") and aprovado_na_criacao(previsto) and not regras_fixas_do_post(previsto):

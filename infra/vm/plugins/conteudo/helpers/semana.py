@@ -1169,9 +1169,16 @@ def refazer_item(item: dict, critica: dict, subir=None) -> dict:
         # a story with only the brief: the Designer writes its fields from it (the kit draws them)
         atuais = spec.get("story") or {"sobre": ideia, "titulo": titulo}
         ctx = {"briefing_comum": briefing_comum(fora=item["id"])}
-        feito = _refazer_story(esp, atuais, critica, local / f"story-{item['id']}-a{k}.jpg", dia=item["data"],
-                               vizinhos=stories_vizinhos(fora=item["id"]), ctx=ctx,
-                               sem_post=bool(critica.get("sem_post")))
+        # 07/12: a story that announces the day's post is redone with the post that is there NOW (its title, caption
+        # and cover), never with the one it was first made for (the 06/12 story showed a carousel that did not go out)
+        post, sem_post = None, bool(critica.get("sem_post"))
+        if atuais.get("layout") in CHAMA and not sem_post:
+            post, _ = _post_do_dia(atuais, item["data"], [])
+            sem_post = post is None
+            if post and post.get("imagem"):
+                atuais = {**atuais, "imagem": post["imagem"]}
+        feito = _refazer_story(esp, atuais, critica, local / f"story-{item['id']}-a{k}.jpg", post=post, dia=item["data"],
+                               vizinhos=stories_vizinhos(fora=item["id"]), ctx=ctx, sem_post=sem_post)
         if not feito:
             return {"ok": False, "erro": "o Designer não devolveu campos válidos para o story"}
         campos, d = feito
