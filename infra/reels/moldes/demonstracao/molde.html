@@ -6,7 +6,6 @@
 #c0p{position:absolute;left:100px;right:180px;top:640px;height:420px;font-size:104px;line-height:1.04}
 #c0k{position:absolute;left:100px;top:540px;font-size:40px}
 #c0i{position:absolute;left:100px;top:420px;font-size:100px;color:var(--ruim)}
-#fant{position:absolute;left:300px;top:1260px;width:400px;height:820px;border-radius:70px;border:14px solid var(--texto);opacity:.12}
 /* step caption */
 #passo{position:absolute;left:90px;right:180px;top:388px;height:160px;display:flex;gap:24px;align-items:flex-start}
 #pN{flex:none;width:96px;height:96px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);font-family:var(--ft);font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra)}
@@ -31,7 +30,6 @@ body.f-reel #nota{bottom:auto;top:1400px;left:60px;right:auto;width:180px;text-a
 <div class="cena" id="cA"><div class="cam full">
  <div id="c0i"></div><div class="chip t seg" id="c0k"></div>
  <div class="tit t seg rv" id="c0p"></div>
- <div id="fant"></div>
  <div id="passo"><div id="pN"></div><div class="tit t seg rv" id="pT"></div></div>
  <div id="cel"><div class="bt"></div><div class="bt2"></div><div class="corpo"></div><div class="tela" id="tela"><div class="ilha"></div></div><div id="dedo"></div><div id="onda"></div></div>
  <div class="chip t seg" id="app"></div>
@@ -70,7 +68,6 @@ Motor.molde({
     const o0 = 1 - eo(p(t, ini(1) - 0.15, 0.4));
     const iq = el(p(t, 0.05, 0.9)); $('#c0i').style.transform = `scale(${iq}) rotate(${(1 - iq) * 30}deg)`; $('#c0i').style.opacity = cl(iq * 3) * o0;
     $('#c0k').style.opacity = eo(p(t, 0.2, 0.4)) * o0; $m.revela('#c0p', t, 0.3, 0.07); $('#c0p').style.opacity = o0;
-    $('#fant').style.transform = `translateY(${-90 * eo(p(t, ini(1) - 0.9, 0.9))}px)`; $('#fant').style.opacity = 0.12 * eo(p(t, ini(1) - 1, 0.6)) * o0;
     // phone: flies in on scene 1, leans into each tap, steps back for the result
     const a1 = ini(1), ent = eo5(p(t, a1 - 0.1, 0.9));
     const aR = ini(R), sai = eio(p(t, aR + 0.45, 0.8));
@@ -87,9 +84,12 @@ Motor.molde({
     } else { $('#dedo').style.opacity = 0; $('#onda').style.opacity = 0; }
     const cel = $('#cel');
     cel.style.transformOrigin = `${ox}px ${oy}px`;
-    cel.style.opacity = cl(ent * 2);
-    const tilt = 1 - ent;
-    cel.style.transform = `translate(${lerp(0, -10, sai)}px, ${(1 - ent) * 1200 + lerp(0, -330, sai)}px) perspective(1800px) rotateX(${tilt * 38}deg) rotate(${tilt * -14 + sai * -6}deg) scale(${zoom * lerp(1, 0.6, sai)})`;
+    // opening (criterion 15: nothing empty on screen): instead of a ghost outline, the real phone already peeks from
+    // the bottom with its first screen on, and rises when the demonstration starts
+    const espia = eo5(p(t, 0.5, 0.9));
+    cel.style.opacity = Math.max(cl(espia * 2), cl(ent * 2));
+    const tilt = (1 - ent) * (1 - 0.75 * espia);
+    cel.style.transform = `translate(${lerp(0, -10, sai)}px, ${(1 - ent) * lerp(1200, 790, espia) + lerp(0, -330, sai)}px) perspective(1800px) rotateX(${tilt * 38}deg) rotate(${tilt * -14 + sai * -6}deg) scale(${zoom * lerp(1, 0.6, sai)})`;
     // screens: each slides in from the right at its scene's tap, the previous one moves left and dims
     $$('#tela img').forEach(i => { const k = +i.dataset.k; const a = k === 0 ? -1 : ini(k + 1) + 0.55, q = k === 0 ? 1 : eio(p(t, a, 0.45));
       const nx = k + 1 < n ? eio(p(t, ini(k + 2) + 0.55, 0.45)) : 0;

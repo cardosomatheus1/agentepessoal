@@ -146,7 +146,7 @@ function bloco(F, it, i, pai, $m) {
 const letras = s => s.length / 28;
 let IT = [], V = null;
 Motor.molde({
-  id: 'mito', formatos: ['reel', 'carrossel'],
+  id: 'mito', centrar: true, formatos: ['reel', 'carrossel'],
   montar(F, M, $m) {
     const { $ } = $m; checar(F, $m); if (M.fonte === 'anton') document.body.classList.add('anton');
     $('#tema0').textContent = F.tema;

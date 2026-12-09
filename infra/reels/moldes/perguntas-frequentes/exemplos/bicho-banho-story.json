@@ -1,0 +1,22 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "tema": "Banho e tosa: o que mais perguntam",
+ "perguntas": [
+  {
+   "pergunta": "Precisa marcar horário?",
+   "resposta": "Sim. Atendemos com hora marcada para o seu pet não ficar esperando na gaiola."
+  },
+  {
+   "pergunta": "Vocês buscam em casa?",
+   "resposta": "Buscamos e levamos de volta num raio de 5 km da loja."
+  },
+  {
+   "pergunta": "Quanto tempo demora?",
+   "resposta": "Banho leva cerca de 1 hora. Com tosa, até 2 horas, conforme o porte."
+  }
+ ],
+ "_origem": {
+  "perguntas": "dono"
+ }
+}

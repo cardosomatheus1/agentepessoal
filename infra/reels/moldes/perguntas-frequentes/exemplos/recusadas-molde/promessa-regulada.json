@@ -1,0 +1,22 @@
+{
+ "_marca": "sorriso-odonto",
+ "tema": "Dúvidas sobre clareamento",
+ "regulada": true,
+ "perguntas": [
+  {
+   "pergunta": "Funciona mesmo?",
+   "resposta": "Sim, resultado garantido em uma sessão para qualquer pessoa."
+  },
+  {
+   "pergunta": "Dói?",
+   "resposta": "Pode dar sensibilidade nos primeiros dias."
+  },
+  {
+   "pergunta": "Quanto tempo dura?",
+   "resposta": "Depende dos hábitos de cada pessoa."
+  }
+ ],
+ "_origem": {
+  "perguntas": "dono"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "_marca": "linho-norte",
+ "produto": "Camisa de linho cru",
+ "cuidados": [
+  {
+   "simbolo": "agua",
+   "texto": "Lave em água fria"
+  },
+  {
+   "simbolo": "varal",
+   "texto": "Seque à sombra"
+  },
+  {
+   "simbolo": "ferro",
+   "texto": "Passe ainda úmida"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "inspiradora",
+ "nota": "Apresenta o profissional: nome, profissão, número de registro no conselho, formação e áreas de atuação. Feito para profissão regulada (saúde, direito, contabilidade, engenharia): não aceita promessa de resultado, superlativo nem antes e depois. Foto só da própria pessoa, com permissão.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: Quem atende você"},
+  "nome": {"tipo": "texto", "min": 5, "max": 30, "real": true, "dica": "como a pessoa assina: Dra. Helena Prado"},
+  "profissao": {"tipo": "texto", "min": 4, "max": 28, "dica": "Cirurgiã-dentista, Advogado, Contadora"},
+  "registro": {"tipo": "texto", "min": 5, "max": 22, "real": true, "dica": "conselho e número: CRO-BA 12345, OAB/BA 54.321, CRC-BA 012345"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto da própria pessoa, com permissão; sem foto entram as iniciais"},
+  "formacao": {"tipo": "lista", "min": 1, "max": 3, "real": true, "item": {"tipo": "texto", "max": 64}, "dica": "curso, instituição e ano; só o que a pessoa comprova"},
+  "especialidades": {"tipo": "lista", "min": 1, "max": 4, "item": {"tipo": "texto", "max": 22}, "dica": "áreas de atuação; especialidade só a registrada no conselho"},
+  "atende": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "como e onde atende: Atende no Cabula, com hora marcada"}
+ },
+ "publico": "cliente_final"
+}

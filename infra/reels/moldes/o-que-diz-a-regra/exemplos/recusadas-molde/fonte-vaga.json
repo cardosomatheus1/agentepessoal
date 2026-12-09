@@ -1,0 +1,11 @@
+{
+ "_marca": "alves-advocacia",
+ "crenca": "A empresa tem 30 dias pra pagar a rescisão",
+ "regra": "O pagamento deve ser feito em até dez dias contados do término do contrato.",
+ "fonte": "a lei trabalhista",
+ "pratica": "Passou do prazo? Procure orientação.",
+ "_origem": {
+  "regra": "dono",
+  "fonte": "dono"
+ }
+}

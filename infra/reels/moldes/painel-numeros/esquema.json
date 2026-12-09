@@ -1,0 +1,21 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "inspiradora",
+ "nota": "De 2 a 4 números do negócio num período, com a fonte: atendimentos, alunos, pedidos, anos de casa. Para um número só, use numero-grande; para comemorar um marco, marco. Profissão regulada (regulada: true) não mostra taxa de sucesso nem percentual de resultado.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Em números"},
+  "titulo": {"tipo": "texto", "min": 6, "max": 40},
+  "periodo": {"tipo": "texto", "min": 4, "max": 36, "real": true, "dica": "de quando são: Janeiro a outubro de 2026"},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "numeros": {"tipo": "lista", "min": 2, "max": 4, "real": true, "dica": "o primeiro é o principal", "item": {"valor": {"tipo": "numero", "min": 0}, "prefixo": {"tipo": "texto", "max": 3, "obrigatorio": false, "dica": "R$ ou +"}, "sufixo": {"tipo": "texto", "max": 5, "obrigatorio": false, "dica": "%, mil, anos"}, "rotulo": {"tipo": "texto", "max": 34}, "icone": {"tipo": "escolha", "obrigatorio": false, "opcoes": ["pessoas", "pessoa", "calendario", "relogio", "estrela", "coracao", "caixa", "carro", "pata", "dente", "capelo", "livro", "documento", "casa", "haltere", "local", "check", "trofeu", "moto", "tesoura"]}}},
+  "fonte": {"tipo": "texto", "min": 6, "max": 80, "real": true, "dica": "de onde saem: sistema de agenda da clínica, 2026"},
+  "recado_olho": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: O que isso quer dizer"},
+  "recado": {"tipo": "texto", "max": 100, "obrigatorio": false},
+  "servico": {"tipo": "texto", "max": 30, "obrigatorio": false},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "fecho_olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: faça parte"},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

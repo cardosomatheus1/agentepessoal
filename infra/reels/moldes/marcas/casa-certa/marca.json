@@ -1,0 +1,19 @@
+{
+ "nome": "Casa Certa",
+ "perfil": "@casacertaimoveis",
+ "cores": [
+  "#e0672b",
+  "#ffd3b0"
+ ],
+ "fonte": "bricolage",
+ "estilo": "vidro",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Agende uma visita",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "imobiliária de bairro: venda e aluguel",
+ "_teste": "marca fictícia para testar os moldes"
+}

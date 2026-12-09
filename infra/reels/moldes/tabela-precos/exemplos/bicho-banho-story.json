@@ -1,0 +1,54 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "_hoje": "2026-11-17",
+ "titulo": "Quanto custa cuidar do seu pet",
+ "validade": "2026-12-31",
+ "grupos": [
+  {
+   "nome": "Banho",
+   "itens": [
+    {
+     "nome": "Porte pequeno",
+     "detalhe": "até 10 kg",
+     "preco": 45
+    },
+    {
+     "nome": "Porte médio",
+     "detalhe": "de 10 a 25 kg",
+     "preco": 60
+    },
+    {
+     "nome": "Porte grande",
+     "detalhe": "acima de 25 kg",
+     "preco": 85
+    }
+   ]
+  },
+  {
+   "nome": "Tosa",
+   "itens": [
+    {
+     "nome": "Tosa higiênica",
+     "preco": 35
+    },
+    {
+     "nome": "Tosa na máquina",
+     "preco": 70,
+     "desde": true
+    },
+    {
+     "nome": "Tosa na tesoura",
+     "preco": 110,
+     "desde": true
+    }
+   ]
+  }
+ ],
+ "como": "Marque pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono",
+  "validade": "dono"
+ }
+}

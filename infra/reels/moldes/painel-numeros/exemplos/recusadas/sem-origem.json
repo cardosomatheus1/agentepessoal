@@ -1,0 +1,16 @@
+{
+ "_marca": "ponto-idiomas",
+ "titulo": "O ano da Ponto em números",
+ "periodo": "Janeiro a outubro de 2026",
+ "numeros": [
+  {
+   "valor": 312,
+   "rotulo": "alunos"
+  },
+  {
+   "valor": 26,
+   "rotulo": "turmas"
+  }
+ ],
+ "fonte": "Sistema de matrículas, 2026"
+}

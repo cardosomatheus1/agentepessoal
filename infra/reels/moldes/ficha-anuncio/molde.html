@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a ficha do anúncio: os números que decidem (quartos, m², ano, km) numa grade, depois o preço contando */
+.fa-grade{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fa-c{position:relative;height:232px;padding:24px 30px}
+.fa-c.larga{grid-column:span 2}
+.fa-c .i{position:absolute;right:26px;top:24px;font-size:62px;color:var(--destaque)}
+.fa-c .v{height:108px;margin-top:22px;font-size:92px;line-height:108px}
+.fa-c .r{height:44px;font-size:32px;font-weight:800;line-height:44px;white-space:nowrap;color:var(--texto2)}
+.fa-preco{height:176px;font-size:150px;line-height:176px}
+.fa-loc{height:60px;font-size:40px;font-weight:800;line-height:60px;white-space:nowrap}
+.fa-loc .ico{color:var(--destaque);margin-right:10px}
+.fa-risco{height:8px;width:160px;border-radius:4px;background:var(--destaque);transform-origin:0 50%}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Ficha do anúncio: imóvel, veículo ou máquina. Capa com a foto e o tipo, a ficha de números e o preço.
+const fmt = ($m, v) => $m.brl(v, v % 1 ? 2 : 0);
+Bl.molde({
+  id: 'ficha-anuncio', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, cs = F.caracteristicas;
+    if (new Set(cs.map(c => c.rotulo.trim().toLowerCase())).size < cs.length) $m.erro('caracteristicas: rótulo repetido');
+    if (!(F.preco > 0)) $m.erro('preco: precisa ser maior que zero');
+    K.exemplo(true);
+    K.capa({ foto: F.foto, icone: cs[0].icone, olho: F.tipo, titulo: F.titulo, sub: F.local });
+    const b = K.tela('ficha'); K.cab(b, F.tipo, F.ficha_titulo || 'Em números');
+    const g = el('div', 'fa-grade', null, b);
+    cs.forEach(c => { const d = el('div', 'cartao fa-c', null, g); el('div', 'i', null, d).innerHTML = ic(c.icone); txt(d, 'v k-num', c.valor); txt(d, 'r', c.rotulo); });
+    if (cs.length % 2) g.lastChild.classList.add('larga');
+    const p = K.tela('preco'); txt(p, 'k-olho', F.preco_rotulo || 'Valor');
+    txt(p, 'fa-preco k-num dest', fmt($m, F.preco)).id = 'faP';
+    el('div', 'fa-risco', null, p).dataset.k = 'livre';
+    const loc = txt(p, 'fa-loc', ''); loc.innerHTML = ic('local'); loc.append(F.local);
+    if (F.condicao) txt(p, 'k-sub', F.condicao, Bl.linhas(F.condicao, 36, 3) * 54 + 4);
+    if (F.codigo) { const w = el('div', '', null, p); txt(w, 'k-pilula oca', 'código ' + F.codigo); }
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('ficha'); K.cascata($m.$$('.fa-c'), t, a + 0.45, 0.13);
+    $m.$$('.fa-c .i').forEach((e, k) => { const q = $m.eb($m.p(t, a + 0.6 + k * 0.13, 0.4)); e.style.transform = `scale(${q}) rotate(${(1 - q) * -40}deg)`; });
+    const b = K.ini('preco'); $m.conta('#faP', t, b + 0.25, 1.1, F.preco, v => fmt($m, F.preco % 1 ? v : Math.round(v)), F.preco * 0.6);
+    $m.$('.fa-risco').style.transform = `scaleX(${$m.eo5($m.p(t, b + 1.2, 0.5))})`;
+  },
+});
+</script></body></html>

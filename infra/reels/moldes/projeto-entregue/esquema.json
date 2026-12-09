@@ -1,0 +1,16 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "inspiradora",
+ "nota": "Portfólio: um trabalho pronto com 2 a 5 fotos reais (com legenda) e a ficha do projeto: área, prazo, lugar, quantidade. Só com fotos do próprio trabalho e autorização do cliente. Para duas fotos do mesmo ângulo, use antes-depois; saúde e estética regulada não usam.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Projeto entregue"},
+  "nome": {"tipo": "texto", "min": 4, "max": 40, "dica": "nome do trabalho, sem o nome do cliente"},
+  "fotos": {"tipo": "lista", "min": 2, "max": 5, "real": true, "dica": "fotos reais do trabalho, com autorização", "item": {"foto": {"tipo": "foto"}, "legenda": {"tipo": "texto", "max": 56, "dica": "o que a foto mostra"}}},
+  "ficha_olho": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: A ficha do projeto"},
+  "ficha": {"tipo": "lista", "min": 2, "max": 4, "real": true, "item": {"rotulo": {"tipo": "texto", "max": 14}, "valor": {"tipo": "texto", "max": 12}}},
+  "como": {"tipo": "texto", "max": 40, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

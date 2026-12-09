@@ -1,0 +1,30 @@
+{
+ "_marca": "norte-arquitetura",
+ "_formato": "carrossel",
+ "olho": "Primeira visita",
+ "titulo": "O que acontece na visita técnica",
+ "foto": "fotos/manifesto_planta_mesa.jpg",
+ "rotulo": "Na sua casa",
+ "momentos": [
+  {
+   "minutos": 20,
+   "o_que": "Você conta como usa a casa"
+  },
+  {
+   "minutos": 40,
+   "o_que": "Medição e fotos do ambiente"
+  },
+  {
+   "minutos": 30,
+   "o_que": "Referências e orçamento do projeto"
+  }
+ ],
+ "servico": "Visita técnica",
+ "servico_detalhe": "O valor é abatido se você fechar o projeto",
+ "preco": 250,
+ "nota": "valores de exemplo",
+ "_origem": {
+  "momentos": "dono",
+  "preco": "dono"
+ }
+}

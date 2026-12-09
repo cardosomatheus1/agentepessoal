@@ -40,5 +40,8 @@
    "dica": "foto real do produto ou serviço que aparece com o fechamento (registrada em midia/fotos/indice.json)"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: comenta o número"
+ },
  "publico": "cliente_final"
 }

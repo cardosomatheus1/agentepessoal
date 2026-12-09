@@ -1,0 +1,26 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "olho": "Garantia da loja",
+ "titulo": "Comprou e deu problema?",
+ "rotulo": "A partir da compra",
+ "prazos": [
+  {
+   "dias": 7,
+   "rotulo": "troca",
+   "o_que": "Ração fechada que o pet não aceitou"
+  },
+  {
+   "dias": 365,
+   "rotulo": "garantia",
+   "o_que": "Casinhas e caixas de transporte com defeito"
+  }
+ ],
+ "como": [
+  "Traga o produto e a nota",
+  "A troca sai na hora"
+ ],
+ "_origem": {
+  "prazos": "dono"
+ }
+}

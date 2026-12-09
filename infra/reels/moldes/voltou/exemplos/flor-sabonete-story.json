@@ -1,0 +1,25 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "story",
+ "produto": "Sabonete de argila rosa",
+ "foto": "fotos/lanca-produto_fds_sabonete.jpg",
+ "rotulo": "Aromas",
+ "variacoes": [
+  {
+   "nome": "Rosa",
+   "disponivel": true
+  },
+  {
+   "nome": "Lima",
+   "disponivel": true
+  },
+  {
+   "nome": "Mel",
+   "disponivel": true
+  }
+ ],
+ "como": "Peça pelo site",
+ "_origem": {
+  "variacoes": "dono"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "_marca": "rota-viagens",
+ "_hoje": "2026-11-17",
+ "titulo": "Chapada Diamantina no feriado",
+ "saida": "2026-12-05",
+ "dias": [
+  {
+   "titulo": "Lençóis",
+   "o_que": "Saída às 6h"
+  },
+  {
+   "titulo": "Volta",
+   "o_que": "Chegada às 20h"
+  }
+ ],
+ "incluso": [
+  "Transporte",
+  "Guia"
+ ],
+ "como": "Peça o roteiro"
+}

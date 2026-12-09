@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o quadro de preços: um grupo por tela, cada serviço ligado ao preço por um pontilhado que se desenha */
+.pq{padding:40px 44px 34px;display:flex;flex-direction:column}
+.pq .gt{font-size:62px;line-height:70px;height:76px;white-space:nowrap}
+.pq .ln{display:flex;align-items:flex-end;gap:16px;height:104px;padding-bottom:16px}
+.pq .ln .a{flex:none;max-width:470px}
+.pq .ln .nm{height:48px;font-size:38px;font-weight:800;line-height:48px;white-space:nowrap}
+.pq .ln .dt{height:38px;font-size:30px;font-weight:600;line-height:38px;white-space:nowrap;color:var(--texto2)}
+.pq .ln .pt{flex:1;min-width:30px;height:0;margin-bottom:12px;border-bottom:5px dotted var(--texto2);transform-origin:0 50%;opacity:.7}
+.pq .ln .v{flex:none;text-align:right}
+.pq .ln .de{height:32px;font-size:26px;font-weight:700;line-height:32px;color:var(--texto2);white-space:nowrap}
+.pq .ln .pr{height:56px;font-size:50px;line-height:56px;color:var(--destaque)}
+.pq-n{height:44px;font-size:30px;font-weight:800;line-height:44px;letter-spacing:.12em;color:var(--texto2);white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Tabela de preços: serviços por grupo, com preço, sem foto de cada um. Um grupo por tela.
+Bl.molde({
+  id: 'tabela-precos', formatos: ['story', 'reel', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, gs = F.grupos;
+    if (F.regulada) $m.erro('profissão regulada: tabela de preços em anúncio não é permitida; use credencial ou perguntas-frequentes');
+    const hoje = F._hoje ? Bl.data(F._hoje) : new Date(), val = F.validade ? Bl.data(F.validade) : null;
+    if (val && Bl.dias(hoje, val) < 0) $m.erro('validade: a data já passou');
+    K.exemplo(true);
+    K.capa({ foto: F.foto, icone: 'etiqueta', olho: 'Tabela de preços', titulo: F.titulo, sub: val ? 'Valores até ' + Bl.ddmm(val) : F.subtitulo });
+    gs.forEach((g, k) => {
+      const b = K.tela('g' + k); txt(b, 'pq-n', gs.length > 1 ? `${k + 1} de ${gs.length}` : 'serviços e valores');
+      const q = el('div', 'cartao pq', null, b); txt(q, 'tit gt', g.nome);
+      g.itens.forEach(it => { const l = el('div', 'ln', null, q), a = el('div', 'a', null, l);
+        txt(a, 'nm', it.nome); if (it.detalhe) txt(a, 'dt', it.detalhe);
+        el('div', 'pt', null, l); const v = el('div', 'v', null, l);
+        if (it.desde) el('div', 'de', 'a partir de', v); txt(v, 'pr k-num', $m.brl(it.preco, it.preco % 1 ? 2 : 0)); });
+    });
+    K.fecho({ foto: F.foto, icone: 'calendario', olho: 'pra marcar', nome: F.como, detalhe: val ? 'Valores até ' + Bl.SEM[val.getDay()] + ', ' + Bl.ddmm(val) : F.subtitulo });
+  },
+  quadro(t, F, $m, K) {
+    F.grupos.forEach((g, k) => { const a = K.ini('g' + k), ls = $m.$$('#g' + k + ' .ln');
+      K.cascata(ls, t, a + 0.5, 0.16, 30);
+      ls.forEach((l, j) => { const t0 = a + 0.6 + j * 0.16; l.querySelector('.pt').style.transform = `scaleX(${$m.eo($m.p(t, t0, 0.45))})`;
+        const q = $m.eb($m.p(t, t0 + 0.35, 0.35)), pr = l.querySelector('.pr'); pr.style.transform = `scale(${0.5 + 0.5 * q})`; pr.style.opacity = Math.min(1, q * 3); }); });
+  },
+});
+</script></body></html>

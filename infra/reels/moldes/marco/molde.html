@@ -124,7 +124,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'marco', formatos: ['reel', 'carrossel'],
+  id: 'marco', centrar: true, formatos: ['reel', 'carrossel'],
   montar(F, M, $m) {
     const { $ } = $m, E = exibido(F, $m);
     if (F.falas && F.falas.length !== 4) $m.erro('falas: 4 (número, comemoração, obrigado, chamada)');

@@ -73,5 +73,8 @@
    "dica": "carimbo pequeno no fechamento; padrão: Toda semana é assim"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Toda semana é assim"
+ },
  "publico": "cliente_final"
 }

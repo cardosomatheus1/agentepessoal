@@ -90,7 +90,7 @@ function regras(F, $m) {
 // the phrase in quotes (the ficha comes without them)
 const aspas = s => s.replace(/^["“”']+|["“”']+$/g, '');
 Motor.molde({
-  id: 'frases', formatos: ['carrossel', 'reel'],
+  id: 'frases', centrar: true, formatos: ['carrossel', 'reel'],
   montar(F, M, $m) {
     const { $, icone } = $m, n = F.frases.length;
     regras(F, $m);

@@ -1,0 +1,21 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "story",
+ "para_que": "O que levar no dia da matrícula",
+ "aba": "Matrícula",
+ "documentos": [
+  {
+   "nome": "Documento com foto"
+  },
+  {
+   "nome": "CPF de quem vai pagar"
+  },
+  {
+   "nome": "Comprovante de endereço"
+  }
+ ],
+ "servico": "Matrícula em 15 minutos",
+ "_origem": {
+  "documentos": "dono"
+ }
+}

@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Lançamento ou troca de identidade de uma marca de serviço, B2B ou institucional (agência, consultoria, contabilidade, advocacia, tecnologia, clínica, arquitetura). Fala com o cliente que a marca quer atrair. O símbolo se monta a partir do logo PNG da marca (as partes do próprio desenho; sem partes separadas, recortes em faixas); sem logo, a foto de assinatura ou o nome.",
  "formatos": [
   "reel"
@@ -7,6 +6,7 @@
  "voz": "sim",
  "musica": "inspiradora",
  "musica_sob_voz": true,
+ "pausa_fala": 0.6,
  "campos": {
   "manifesto": {
    "tipo": "lista",
@@ -235,5 +235,8 @@
    "obrigatorio": false
   }
  },
- "pausa_fala": 0.6
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Em números | No que acreditamos | Nossas cores | Nova identidade"
+ },
+ "publico": "cliente_final"
 }

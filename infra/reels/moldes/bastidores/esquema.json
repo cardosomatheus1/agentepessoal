@@ -5,7 +5,6 @@
  ],
  "voz": "opcional",
  "musica": "leve",
- "publico": "cliente_final",
  "campos": {
   "modo": {
    "tipo": "escolha",
@@ -159,5 +158,9 @@
    "max": 40,
    "obrigatorio": false
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: nossa história | o fim da história"
+ },
+ "publico": "cliente_final"
 }

@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a matriz: recursos nas linhas, planos nas colunas; a coluna mais escolhida ganha uma faixa atrás e a etiqueta */
+.tp{position:relative;display:grid;row-gap:0;padding-top:52px}
+.tp .cb{height:84px;display:flex;align-items:center;justify-content:center}
+.tp .cb .nm{width:100%;height:46px;font-size:36px;font-weight:900;line-height:46px;text-align:center;white-space:nowrap}
+.tp .rc{height:84px;display:flex;align-items:center;border-top:3px solid var(--borda)}
+.tp .rc .nm{width:100%;height:76px;font-size:32px;font-weight:800;line-height:38px;display:flex;align-items:center}
+.tp .ce{height:84px;display:flex;align-items:center;justify-content:center;border-top:3px solid var(--borda)}
+.tp .ce i{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-style:normal}
+.tp .ce i.s{background:var(--bom);color:var(--sobre-bom)}
+.tp .ce i.n{width:26px;height:6px;border-radius:3px;background:var(--texto2);opacity:.45}
+.tp .pr{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:6px double var(--texto)}
+.tp .pr .rs{height:34px;font-size:28px;font-weight:800;line-height:34px;color:var(--texto2)}
+.tp .pr .vl{width:100%;height:60px;font-size:50px;line-height:60px;text-align:center}
+.tp .pr .pe{width:100%;height:36px;font-size:30px;font-weight:700;line-height:36px;text-align:center;color:var(--texto2);white-space:nowrap}
+.tp .rp{height:150px;display:flex;align-items:center;border-top:6px double var(--texto);font-size:34px;font-weight:900}
+.tp-faixa{position:absolute;top:44px;bottom:-10px;border-radius:26px;border:5px solid var(--destaque);background:color-mix(in srgb,var(--destaque) 14%,transparent);transform-origin:50% 0}
+.tp-tag{position:absolute;top:0;height:52px;display:flex;justify-content:center}
+.tp-tag span{height:52px;line-height:52px;padding:0 20px;border-radius:999px;background:var(--destaque);color:var(--sobre-destaque);font-size:30px;font-weight:900;white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Planos lado a lado: o que cada plano inclui, linha por linha, e o preço de cada um.
+Bl.molde({
+  id: 'tabela-planos', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, ps = F.planos, rs = F.recursos, n = ps.length;
+    rs.forEach((r, k) => { if (r.planos.some(x => x > n || x % 1)) $m.erro(`recursos[${k + 1}].planos: use o número do plano, de 1 a ${n}`); });
+    if (rs.every(r => new Set(r.planos).size === n)) $m.erro('recursos: todos os planos têm tudo; mostre o que muda de um para o outro');
+    if (F.destaque != null && F.destaque > n) $m.erro('destaque: número do plano mais escolhido, de 1 a ' + n);
+    K.exemplo(true);
+    K.capa({ icone: 'grafico', olho: 'Planos', titulo: F.titulo, sub: `${n} planos, linha por linha` });
+    const b = K.tela('tab'); K.cab(b, 'O que cada um tem', F.subtitulo || 'Compare antes de escolher', 60);
+    const c1 = n === 2 ? 340 : 292, cw = (820 - c1) / n, g = el('div', 'tp', null, b);
+    g.style.gridTemplateColumns = `${c1}px repeat(${n}, ${cw}px)`;
+    if (F.destaque) { const x = c1 + (F.destaque - 1) * cw; const fx = el('div', 'tp-faixa', null, g); fx.style.left = x + 4 + 'px'; fx.style.width = cw - 8 + 'px';
+      const tg = el('div', 'tp-tag', null, g); tg.style.left = x - 60 + 'px'; tg.style.width = cw + 120 + 'px'; el('span', 't', F.destaque_rotulo || 'mais escolhido', tg); }
+    el('div', 'cb', null, g); ps.forEach(p => txt(el('div', 'cb', null, g), 'nm tit', p.nome));
+    rs.forEach(r => { txt(el('div', 'rc', null, g), 'nm', r.nome); ps.forEach((_, j) => { const tem = r.planos.includes(j + 1), i = el('i', tem ? 's' : 'n', null, el('div', 'ce', null, g)); if (tem) i.innerHTML = ic('check'); }); });
+    el('div', 'rp t', 'Preço', g);
+    ps.forEach(p => { const d = el('div', 'pr', null, g); el('div', 'rs', 'R$', d); txt(d, 'vl k-num', $m.num(p.preco, p.preco % 1 ? 2 : 0)); txt(d, 'pe', p.periodo || 'por mês'); });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('tab'), n = F.planos.length;
+    $m.$$('.tp .ce i').forEach((e, k) => { const col = k % n, lin = Math.floor(k / n), q = $m.eb($m.p(t, a + 0.7 + lin * 0.14 + col * 0.07, 0.35)); e.style.transform = `scale(${q})`; });
+    const fx = $m.$('.tp-faixa'), tg = $m.$('.tp-tag span'), t1 = a + 0.9 + F.recursos.length * 0.14;
+    if (fx) { const q = $m.eo5($m.p(t, t1, 0.6)); fx.style.transform = `scaleY(${q})`; fx.style.opacity = q; const s = $m.eb($m.p(t, t1 + 0.4, 0.4)); tg.style.transform = `scale(${s})`; tg.style.opacity = Math.min(1, s * 3); }
+    $m.$$('.tp .pr .vl').forEach((e, k) => { const q = $m.eb($m.p(t, t1 + 0.2 + k * 0.12, 0.4)); e.style.transform = `scale(${0.6 + 0.4 * q})`; e.style.opacity = Math.min(1, q * 3); });
+  },
+});
+</script></body></html>

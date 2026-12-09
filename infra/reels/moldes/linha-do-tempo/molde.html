@@ -135,7 +135,7 @@ const CONV = 'venha conhecer';
 const anosTxt = a => a === 1 ? 'ano de história' : 'anos de história';
 
 Motor.molde({
-  id: 'linha-do-tempo', formatos: ['reel', 'story'],
+  id: 'linha-do-tempo', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m; H = checar(F, $m); aura($m);
     const n = H.length;

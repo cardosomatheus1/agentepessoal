@@ -1,0 +1,22 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "carrossel",
+ "colecao": "Festa e casamento",
+ "estacao": "Sob medida",
+ "pecas": [
+  {
+   "foto": "fotos/atelie_vestido.jpg",
+   "nome": "Vestido de festa",
+   "detalhe": "Ajustado no corpo, em três provas"
+  },
+  {
+   "foto": "fotos/atelie_noiva.jpg",
+   "nome": "Vestido de noiva",
+   "detalhe": "Feito do zero no ateliê"
+  }
+ ],
+ "como": "Marque a prova pelo direct",
+ "_origem": {
+  "pecas": "dono"
+ }
+}

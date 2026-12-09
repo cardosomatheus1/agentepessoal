@@ -1,0 +1,31 @@
+{
+ "_marca": "pulso-academia",
+ "_formato": "story",
+ "_hoje": "2026-11-17",
+ "curso": "Funcional ao ar livre: turmas novas",
+ "turmas": [
+  {
+   "nome": "Cedinho",
+   "dias": "seg, qua e sex",
+   "horario": "6h às 7h",
+   "inicio": "2026-12-01",
+   "vagas": 1
+  },
+  {
+   "nome": "Fim de tarde",
+   "dias": "ter e qui",
+   "horario": "18h às 19h",
+   "inicio": "2026-12-01",
+   "vagas": 10
+  }
+ ],
+ "investimento": 129.9,
+ "ate": "2026-11-28",
+ "como": "Na recepção ou pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "turmas": "dono",
+  "investimento": "dono",
+  "ate": "dono"
+ }
+}

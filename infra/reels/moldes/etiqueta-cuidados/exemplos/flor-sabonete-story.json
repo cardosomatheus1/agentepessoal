@@ -1,0 +1,26 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "story",
+ "olho": "Rende o dobro",
+ "titulo": "Cuide do seu sabonete",
+ "produto": "Sabonete artesanal",
+ "foto": "fotos/lanca-produto_fds_sabonete.jpg",
+ "rotulo": "Modo de usar",
+ "cuidados": [
+  {
+   "simbolo": "agua",
+   "texto": "Deixe escorrer numa saboneteira vazada"
+  },
+  {
+   "simbolo": "sol",
+   "texto": "Guarde longe do sol e do vapor"
+  },
+  {
+   "simbolo": "relogio",
+   "texto": "Use em até 12 meses"
+  }
+ ],
+ "_origem": {
+  "cuidados": "dono"
+ }
+}

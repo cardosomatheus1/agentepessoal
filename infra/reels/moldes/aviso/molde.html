@@ -114,7 +114,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'aviso', formatos: ['story', 'reel'],
+  id: 'aviso', centrar: true, formatos: ['story', 'reel'],
   montar(F, M, $m) {
     const { $ } = $m, T = TIPOS[F.tipo], vaga = F.tipo === 'vaga';
     const hoje = F._hoje || iso(new Date());

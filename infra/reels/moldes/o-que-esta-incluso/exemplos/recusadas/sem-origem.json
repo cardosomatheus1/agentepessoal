@@ -1,0 +1,15 @@
+{
+ "_marca": "oficina-do-ze",
+ "servico": "Revisão completa",
+ "partes": [
+  {
+   "nome": "Mão de obra",
+   "valor": 180
+  },
+  {
+   "nome": "Óleo e filtro",
+   "valor": 149.9
+  }
+ ],
+ "nota": "valores de exemplo"
+}

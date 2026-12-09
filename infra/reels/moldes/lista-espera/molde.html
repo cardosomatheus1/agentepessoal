@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a senha da fila: um papel com picote e o número girando; depois o que ganha quem entra e a data de abertura */
+.le-s{position:relative;margin:0 90px;padding:34px 30px 30px;text-align:center;border-radius:20px 20px 0 0;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 20px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/40px 20px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 20px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/40px 20px repeat-x}
+body.e-vidro .le-s,body.e-noite .le-s{background:color-mix(in srgb,var(--texto) 12%,var(--fundo));border:0}
+body.e-papel .le-s{transform:none}
+.le-s .r{height:44px;font-size:32px;font-weight:900;line-height:44px;letter-spacing:.2em;text-transform:uppercase;color:var(--texto2);white-space:nowrap}
+.le-s .n{height:230px;font-size:210px;line-height:230px;color:var(--destaque)}
+.le-s .o{height:50px;font-size:36px;font-weight:800;line-height:50px;white-space:nowrap}
+.le-v{display:flex;align-items:center;gap:24px;min-height:116px;padding:10px 28px}
+.le-v .i{flex:none;width:76px;height:76px;border-radius:22px;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-size:46px}
+.le-v .x{flex:1;min-width:0;height:92px;font-size:38px;font-weight:800;line-height:46px;display:flex;align-items:center}
+body.e-papel .le-v{transform:none}
+.le-d{display:flex;align-items:baseline;gap:22px;height:210px}
+.le-d .v{height:210px;font-size:200px;line-height:210px}
+.le-d .u{height:70px;font-size:52px;font-weight:900;line-height:70px;white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Lista de espera: juntar interessados antes de abrir. A data e os dias que faltam saem do código.
+Bl.molde({
+  id: 'lista-espera', formatos: ['reel', 'story'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, hoje = F._hoje ? Bl.data(F._hoje) : new Date(), d = Bl.data(F.abre), falta = Bl.dias(hoje, d);
+    if (falta < 1) $m.erro('abre: a abertura já chegou; lista de espera é para antes');
+    if (falta > 120) $m.erro('abre: mais de 120 dias; cedo demais para abrir lista');
+    if (F.na_fila != null && F.na_fila < 1) $m.erro('na_fila: sem ninguém na fila, não mostre o número');
+    const a = K.tela('senha'); txt(a, 'k-olho', F.olho || 'Lista de espera');
+    const s = el('div', 'cartao le-s', null, a); s.dataset.k = 'livre'; txt(s, 'r', F.senha_rotulo || 'A sua senha'); txt(s, 'n k-num', F.na_fila != null ? $m.num(F.na_fila + 1) : '?').id = 'leN';
+    txt(s, 'o', F.na_fila != null ? `${$m.num(F.na_fila)} já entraram` : 'entre e garanta o lugar');
+    txt(a, 'tit k-h2 rv', F.o_que, linhas(F.o_que, 22, 3) * 72 + 6, 64);
+    const v = K.tela('vant'); K.cab(v, F.vantagens_olho || 'Quem entra na lista', F.vantagens_titulo || 'Sai na frente', 62);
+    F.vantagens.forEach(x => { const l = el('div', 'cartao le-v', null, v); el('div', 'i', null, l).innerHTML = ic('estrela'); txt(l, 'x', x); });
+    const q = K.tela('quando'); txt(q, 'k-olho', F.quando_olho || 'Abre em');
+    const dd = el('div', 'le-d', null, q); txt(dd, 'v k-num dest', String(falta)); txt(dd, 'u', falta === 1 ? 'dia' : 'dias');
+    txt(q, 'tit k-h2', `${Bl.SEM[d.getDay()]}, ${d.getDate()} de ${Bl.MES[d.getMonth()]}`, 76, 60);
+    txt(q, 'k-txt', F.como, linhas(F.como, 36, 2) * 50 + 4);
+  },
+  quadro(t, F, $m, K) {
+    const s = $m.$('.le-s'), q = $m.eb($m.p(t, 0.15, 0.6)); s.style.opacity = Math.min(1, q * 3); if ($m.ESTILO !== 'papel') s.style.transform = `translateY(${(1 - q) * -160}px) rotate(${(1 - q) * -6}deg)`; else s.style.opacity = Math.min(1, q * 3);
+    if (F.na_fila != null) $m.conta('#leN', t, 0.5, 1.2, F.na_fila + 1, v => $m.num(Math.round(v)), Math.max(1, F.na_fila - 40));
+    const a = K.ini('vant'); $m.$$('.le-v .i').forEach((e, k) => { const i = $m.eb($m.p(t, a + 0.55 + k * 0.15, 0.4)); e.style.transform = `scale(${i}) rotate(${(1 - i) * 72}deg)`; });
+  },
+});
+</script></body></html>

@@ -1,0 +1,30 @@
+{
+ "_marca": "nexos",
+ "_formato": "carrossel",
+ "titulo": "Em quanto tempo fica no ar",
+ "servico": "Implantação do NEXOS",
+ "etapas": [
+  {
+   "nome": "Cadastro da loja",
+   "dias": 1
+  },
+  {
+   "nome": "Importar o cardápio",
+   "dias": 2
+  },
+  {
+   "nome": "Treino da equipe",
+   "o_que": "uma hora por vídeo",
+   "dias": 1
+  },
+  {
+   "nome": "Primeira semana",
+   "o_que": "com acompanhamento",
+   "dias": 7
+  }
+ ],
+ "conta_de": "contados a partir do contrato",
+ "_origem": {
+  "etapas": "dono"
+ }
+}

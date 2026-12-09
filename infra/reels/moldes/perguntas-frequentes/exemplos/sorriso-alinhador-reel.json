@@ -1,0 +1,25 @@
+{
+ "_marca": "sorriso-odonto",
+ "_formato": "reel",
+ "tema": "Dúvidas sobre o alinhador transparente",
+ "regulada": true,
+ "perguntas": [
+  {
+   "pergunta": "Preciso usar o dia todo?",
+   "resposta": "O indicado é usar cerca de 22 horas por dia e tirar só para comer e escovar os dentes."
+  },
+  {
+   "pergunta": "Dói para colocar?",
+   "resposta": "Nos primeiros dias de cada placa é comum sentir pressão. Se incomodar muito, avise a dentista."
+  },
+  {
+   "pergunta": "Quanto tempo dura o tratamento?",
+   "resposta": "Depende de cada caso. O prazo só é dado depois da avaliação e do planejamento."
+  }
+ ],
+ "servico": "Avaliação com a dentista",
+ "servico_detalhe": "CRO-BA 12345. Cada caso é avaliado antes de qualquer indicação",
+ "_origem": {
+  "perguntas": "dono"
+ }
+}

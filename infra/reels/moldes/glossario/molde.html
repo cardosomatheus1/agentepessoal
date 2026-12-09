@@ -113,7 +113,7 @@ function vitrineQuadro(v, F, $m, t, a) {
 
 let PV = null, L = {};
 Motor.molde({
-  id: 'glossario', formatos: ['reel', 'story'],
+  id: 'glossario', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     const rot = F.rotulo || 'Glossário';

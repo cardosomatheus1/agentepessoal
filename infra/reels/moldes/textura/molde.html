@@ -74,7 +74,7 @@ const PATCH = ['30% 40%', '70% 60%', '45% 75%', '60% 25%', '20% 65%'];
 let Q = {};
 
 Motor.molde({
-  id: 'textura', formatos: ['reel', 'story'],
+  id: 'textura', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     let qd = null;

@@ -1,0 +1,22 @@
+{
+ "_marca": "casa-certa",
+ "_formato": "reel",
+ "_estilo": "claro",
+ "titulo": "Fiador ou seguro fiança?",
+ "caso": "Aluguel de R$ 2.000 com caução de três meses",
+ "caso_curto": "Na entrada",
+ "hoje": 6000,
+ "depois": 2400,
+ "hoje_rotulo": "Caução",
+ "depois_rotulo": "Seguro",
+ "periodo": "na entrada",
+ "base": "Caução de três aluguéis contra o seguro fiança de 12 parcelas de R$ 200",
+ "servico": "Aluguel com seguro fiança",
+ "nota": "valores de exemplo; o seguro depende de análise",
+ "_origem": {
+  "caso": "dono",
+  "hoje": "dono",
+  "depois": "dono",
+  "base": "dono"
+ }
+}

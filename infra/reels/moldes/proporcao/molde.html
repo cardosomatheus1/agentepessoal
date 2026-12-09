@@ -145,7 +145,7 @@ function checar(F, $m) {
 }
 
 Motor.molde({
-  id: 'proporcao', formatos: ['reel', 'story'],
+  id: 'proporcao', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $, num } = $m;
     D = checar(F, $m);

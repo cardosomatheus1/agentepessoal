@@ -1,0 +1,50 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "carrossel",
+ "titulo": "Preço na parede, sem surpresa",
+ "grupos": [
+  {
+   "nome": "Revisão",
+   "itens": [
+    {
+     "nome": "Troca de óleo",
+     "detalhe": "com filtro",
+     "preco": 149.9
+    },
+    {
+     "nome": "Alinhamento",
+     "preco": 90
+    },
+    {
+     "nome": "Balanceamento",
+     "detalhe": "as quatro rodas",
+     "preco": 80
+    },
+    {
+     "nome": "Revisão completa",
+     "detalhe": "40 itens",
+     "preco": 390
+    }
+   ]
+  },
+  {
+   "nome": "Ar-condicionado",
+   "itens": [
+    {
+     "nome": "Higienização",
+     "preco": 120
+    },
+    {
+     "nome": "Carga de gás",
+     "preco": 180,
+     "desde": true
+    }
+   ]
+  }
+ ],
+ "como": "Agende pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "_marca": "rota-viagens",
+ "_formato": "story",
+ "_estilo": "claro",
+ "_hoje": "2026-11-17",
+ "olho": "Fim de semana",
+ "titulo": "Dois dias em Morro de São Paulo",
+ "icone": "sol",
+ "saida": "2026-11-28",
+ "dias": [
+  {
+   "titulo": "Travessia e praias",
+   "o_que": "Catamarã às 8h e tarde na Segunda Praia"
+  },
+  {
+   "titulo": "Volta à ilha",
+   "o_que": "Passeio de lancha e retorno às 15h"
+  }
+ ],
+ "incluso": [
+  "Catamarã ida e volta",
+  "Uma noite com café"
+ ],
+ "como": "Chame no WhatsApp",
+ "_origem": {
+  "saida": "dono",
+  "dias": "dono",
+  "incluso": "dono"
+ }
+}

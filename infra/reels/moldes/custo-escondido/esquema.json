@@ -1,10 +1,10 @@
 {
- "publico": "dono_de_negocio",
  "formatos": [
   "reel"
  ],
  "voz": "sim",
  "musica": null,
+ "nota": "Molde para quem vende para outros negócios (software de gestão como a Raiz, consultoria, fornecedor, oficina de frota): o texto fala com o DONO de um negócio sobre o custo dele. Um negócio que vende ao público (doceria, salão, hamburgueria) não usa este molde (AR Board 13/10).",
  "campos": {
   "produto": {
    "tipo": "texto",
@@ -106,5 +106,8 @@
    "dica": "fecho de anúncio: o que o post vende ao dono (a calculadora, o plano de manutenção), com foto real"
   }
  },
- "nota": "Molde para quem vende para outros negócios (software de gestão como a Raiz, consultoria, fornecedor, oficina de frota): o texto fala com o DONO de um negócio sobre o custo dele. Um negócio que vende ao público (doceria, salão, hamburgueria) não usa este molde (AR Board 13/10)."
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: O QUE TODO MUNDO LEMBRA | preço de venda"
+ },
+ "publico": "dono_de_negocio"
 }

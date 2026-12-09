@@ -91,7 +91,7 @@ function dobra(e, t, a0, b, ang = -100, dur = 0.9) {
 const p2 = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
 
 Motor.molde({
-  id: 'papel', formatos: ['reel', 'story'],
+  id: 'papel', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     let qd = null;

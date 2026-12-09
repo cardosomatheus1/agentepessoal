@@ -1,0 +1,34 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "reel",
+ "_hoje": "2026-11-30",
+ "mes": "2026-12",
+ "para_quem": "Para quem é MEI ou está no Simples",
+ "prazos": [
+  {
+   "data": "2026-12-07",
+   "o_que": "FGTS dos funcionários",
+   "para_quem": "quem tem empregado"
+  },
+  {
+   "data": "2026-12-18",
+   "o_que": "Segunda parcela do 13º",
+   "para_quem": "quem tem empregado"
+  },
+  {
+   "data": "2026-12-21",
+   "o_que": "Guia do MEI (DAS)",
+   "para_quem": "todo MEI"
+  },
+  {
+   "data": "2026-12-21",
+   "o_que": "Guia do Simples",
+   "para_quem": "empresas do Simples"
+  }
+ ],
+ "fonte": "Agenda tributária da Receita Federal e calendário do eSocial, 2026",
+ "_origem": {
+  "prazos": "dono",
+  "fonte": "dono"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "titulo": "Não serviu? A gente troca",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "prazos": [
+  {
+   "dias": 7,
+   "rotulo": "desistência",
+   "o_que": "Devolve e recebe o dinheiro de volta"
+  },
+  {
+   "dias": 30,
+   "rotulo": "troca",
+   "o_que": "Troca de tamanho ou cor, o primeiro frete é nosso"
+  },
+  {
+   "dias": 90,
+   "rotulo": "garantia",
+   "o_que": "Defeito de costura a gente conserta ou troca"
+  }
+ ],
+ "como": [
+  "Chame no WhatsApp com o número do pedido",
+  "Poste a peça com a etiqueta que enviamos",
+  "Receba a nova em casa"
+ ],
+ "observacao": "A peça precisa estar sem uso e com a etiqueta.",
+ "_origem": {
+  "prazos": "dono",
+  "observacao": "dono"
+ }
+}

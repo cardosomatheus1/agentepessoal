@@ -1,0 +1,48 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "reel",
+ "titulo": "Clubes de conversação",
+ "periodo": "Grade de dezembro",
+ "dias": [
+  {
+   "dia": "Terça",
+   "aulas": [
+    {
+     "hora": "12h30",
+     "nome": "Básico"
+    },
+    {
+     "hora": "19h",
+     "nome": "Avançado"
+    }
+   ]
+  },
+  {
+   "dia": "Quinta",
+   "aulas": [
+    {
+     "hora": "12h30",
+     "nome": "Avançado"
+    },
+    {
+     "hora": "19h",
+     "nome": "Básico"
+    }
+   ]
+  },
+  {
+   "dia": "Sábado",
+   "aulas": [
+    {
+     "hora": "10h",
+     "nome": "Todos"
+    }
+   ]
+  }
+ ],
+ "como": "Abertos a qualquer aluno",
+ "detalhe": "Chegue dez minutos antes e escolha a mesa",
+ "_origem": {
+  "dias": "dono"
+ }
+}

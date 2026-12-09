@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* uma turma por cartão: o canhoto colorido com o dia do início, ao lado os dias, o horário e as vagas */
+.mt-ls{display:flex;flex-direction:column;gap:20px}
+.mt-c{display:flex;height:200px;padding:0;overflow:hidden}
+.mt-c .dt{flex:none;width:176px;background:var(--destaque);color:var(--sobre-destaque);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:5px dashed var(--fundo)}
+.mt-c .dt u{font-size:26px;font-weight:800;line-height:30px;text-decoration:none;letter-spacing:.1em;text-transform:uppercase}
+.mt-c .dt b{font-family:var(--ft),sans-serif;font-weight:900;font-size:76px;line-height:78px}
+.mt-c .dt s{font-size:30px;font-weight:900;line-height:34px;text-decoration:none;text-transform:uppercase}
+.mt-c .c{flex:1;min-width:0;padding:20px 28px;display:flex;flex-direction:column;gap:6px}
+.mt-c .nm{height:56px;font-size:46px;line-height:56px;white-space:nowrap}
+.mt-c .ln{height:44px;font-size:34px;font-weight:700;line-height:44px;white-space:nowrap}
+.mt-c .ln .ico{color:var(--destaque);margin-right:10px}
+.mt-c .vg{align-self:flex-start;height:46px;line-height:46px;padding:0 20px;border-radius:999px;font-size:30px;font-weight:900;white-space:nowrap;background:color-mix(in srgb,var(--destaque) 18%,transparent)}
+body.e-papel .mt-c{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Matrículas abertas: as turmas com dia, horário, início e vagas; até quando dá para se matricular.
+Bl.molde({
+  id: 'matriculas', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, hoje = F._hoje ? Bl.data(F._hoje) : new Date(), ate = Bl.data(F.ate), falta = Bl.dias(hoje, ate);
+    if (falta < 0) $m.erro('ate: o prazo de matrícula já passou');
+    F.turmas.forEach((x, k) => { if (x.vagas != null && x.vagas < 1) $m.erro(`turmas[${k + 1}]: turma sem vaga sai da lista`);
+      if (Bl.dias(hoje, Bl.data(x.inicio)) < 0) $m.erro(`turmas[${k + 1}].inicio: a turma já começou`); });
+    K.exemplo(F.investimento != null);
+    const quando = Bl.SEM[ate.getDay()] + ', ' + Bl.ddmm(ate);
+    K.capa({ foto: F.foto, icone: 'capelo', olho: 'Matrículas abertas', titulo: F.curso, sub: 'Até ' + quando });
+    const b = K.tela('turmas'); txt(b, 'k-olho', F.turmas.length > 1 ? `${F.turmas.length} turmas` : 'A turma');
+    const ls = el('div', 'mt-ls', null, b);
+    F.turmas.forEach(x => { const d = Bl.data(x.inicio), c = el('div', 'cartao mt-c', null, ls), dt = el('div', 'dt', null, c);
+      el('u', '', 'início', dt); el('b', '', String(d.getDate()).padStart(2, '0'), dt); el('s', '', Bl.MES[d.getMonth()].slice(0, 3), dt);
+      const r = el('div', 'c', null, c); txt(r, 'nm tit', x.nome);
+      const l = txt(r, 'ln', ''); l.innerHTML = ic('relogio'); l.append(x.dias + ', ' + x.horario);
+      if (x.vagas != null) txt(r, 'vg', x.vagas === 1 ? 'última vaga' : x.vagas + ' vagas'); });
+    if (F.investimento != null) txt(b, 'k-txt', 'Mensalidade de ' + $m.brl(F.investimento, F.investimento % 1 ? 2 : 0), 54);
+    K.fecho({ foto: F.foto, icone: 'calendario', olho: falta === 0 ? 'último dia' : falta === 1 ? 'só até amanhã' : `faltam ${falta} dias`, nome: 'Matrícula até ' + quando, detalhe: F.como });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('turmas'); $m.$$('.mt-c').forEach((c, k) => { const q = $m.eo5($m.p(t, a + 0.35 + k * 0.16, 0.55)); c.style.opacity = q; c.style.transform = `translateX(${(1 - q) * 260}px)`;
+      const s = $m.eb($m.p(t, a + 0.6 + k * 0.16, 0.4)); c.querySelector('.dt b').style.transform = `scale(${s})`; });
+  },
+});
+</script></body></html>

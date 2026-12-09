@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Abertura em capítulos para um vídeo ou série mais longa de qualquer negócio (cuidados depois do serviço, como conservar, como escolher, o que vem na manutenção). Cada capítulo ganha um cartão de seção diferente; a numeração e o 'capítulo X de N' saem da lista, pelo código.",
  "formatos": [
   "reel",
@@ -75,5 +74,9 @@
    },
    "dica": "fecho de anúncio: o produto ou serviço de que o vídeo fala, com foto real"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: # capítulos | CAPÍTULO # DE # | NESTE VÍDEO"
+ },
+ "publico": "cliente_final"
 }

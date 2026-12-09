@@ -1,0 +1,25 @@
+{
+ "_marca": "sorriso-odonto",
+ "titulo": "Tabela de procedimentos",
+ "regulada": true,
+ "grupos": [
+  {
+   "nome": "Consultório",
+   "itens": [
+    {
+     "nome": "Limpeza",
+     "preco": 150
+    },
+    {
+     "nome": "Clareamento",
+     "preco": 600
+    }
+   ]
+  }
+ ],
+ "como": "Agende sua avaliação",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono"
+ }
+}

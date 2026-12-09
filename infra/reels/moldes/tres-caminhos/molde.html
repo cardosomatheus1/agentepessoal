@@ -133,7 +133,7 @@ const porUn = o => `${Motor.brl(o.preco / o.rende, 2)} por ${singular(o.unidade)
 const FECHO = 'Qual é o seu? Comenta aqui.';
 
 Motor.molde({
-  id: 'tres-caminhos', formatos: ['reel', 'story'],
+  id: 'tres-caminhos', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m; Q = checar(F, $m); aura($m);
     kick($('#k0'), 'Três caminhos');

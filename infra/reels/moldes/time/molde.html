@@ -77,12 +77,12 @@ body.e-pop #bB,body.e-papel #bB{border:6px solid var(--texto)}
 .slide .split .tb{position:absolute;left:560px;top:390px;width:436px;height:260px;text-align:right}
 .slide .split .ld{height:216px;font-size:58px;margin-top:8px}
 .slide .split .vs{left:435px;top:235px}
-.slide .pe{position:absolute;left:84px;right:84px;top:1196px;height:70px;font-size:52px;color:var(--destaque);white-space:nowrap}
+.slide .pe{position:absolute;left:84px;right:84px;top:1196px;height:70px;padding:0 14px;font-size:52px;color:var(--destaque);white-space:nowrap}
 .slide .tela .big{top:150px;font-size:140px;height:150px;width:912px;left:84px}
 .slide .tela .ld{top:320px;height:230px;font-size:84px;width:912px;left:84px}
 .slide .tela .arg{top:660px;left:84px;width:912px}
 .slide .tela .arg .tx{height:340px;font-size:60px}
-.slide .tela .pe2{position:absolute;left:84px;right:84px;top:1196px;height:60px;font-size:50px;white-space:nowrap}
+.slide .tela .pe2{position:absolute;left:84px;right:84px;top:1196px;height:60px;padding:0 14px;font-size:50px;white-space:nowrap}
 .slide .t4{position:absolute;left:84px;width:912px;top:150px;height:250px;font-size:96px}
 .slide .cartA,.slide .cartB{top:440px;width:440px;height:270px}
 .slide .cartA{left:84px}.slide .cartB{left:556px}
@@ -190,7 +190,7 @@ function checar(F, $m) {
 }
 
 Motor.molde({
-  id: 'time', formatos: ['reel', 'carrossel'], duracaoFinal: 2.6,
+  id: 'time', centrar: true, formatos: ['reel', 'carrossel'], duracaoFinal: 2.6,
   montar(F, M, $m) {
     const { $ } = $m; checar(F, $m);
     if (F.midia) $('#c0').classList.add('foto'); else $('#topo').remove();

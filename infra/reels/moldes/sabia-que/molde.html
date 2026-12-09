@@ -85,7 +85,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'sabia-que', formatos: ['reel', 'story'],
+  id: 'sabia-que', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m, T = $m.T;
     if (!/\?\s*$/.test(F.pergunta)) $m.erro('pergunta: termina com ponto de interrogação');

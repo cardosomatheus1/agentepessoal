@@ -1,0 +1,21 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Divulga um evento com data marcada: aula aberta, palestra, feira, workshop, show, dia de adoção, lançamento na loja. Data, hora, lugar, programação e ingresso. Para datas do comércio (Dia das Mães, Natal), use data-especial; para abertura de loja narrada, inauguracao.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Anota na agenda"},
+  "evento": {"tipo": "texto", "min": 4, "max": 44, "dica": "nome do evento"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do lugar ou de uma edição anterior (fotos/x.jpg)"},
+  "data": {"tipo": "data", "real": true},
+  "hora": {"tipo": "hora", "real": true},
+  "local": {"tipo": "texto", "min": 4, "max": 40, "real": true},
+  "programacao": {"tipo": "lista", "min": 2, "max": 5, "real": true, "item": {"hora": {"tipo": "texto", "max": 5, "dica": "9h, 14h30"}, "o_que": {"tipo": "texto", "max": 44}}},
+  "preco": {"tipo": "dinheiro", "obrigatorio": false, "real": true},
+  "gratuito": {"tipo": "booleano", "obrigatorio": false, "real": true},
+  "lote": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "Primeiro lote, Vagas limitadas a 30"},
+  "como": {"tipo": "texto", "min": 6, "max": 60, "dica": "como garantir o lugar"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje. Os dias que faltam são contados a partir dela; evento passado é recusado."},
+ "publico": "cliente_final"
+}

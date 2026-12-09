@@ -1,0 +1,15 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "As datas de um mês que o cliente do negócio não pode perder: imposto, matrícula, rematrícula, vencimento, vistoria. Para uma data só com contagem, use contagem; para horários livres de atendimento, agenda.",
+ "campos": {
+  "mes": {"tipo": "texto", "min": 7, "max": 7, "dica": "AAAA-MM"},
+  "titulo": {"tipo": "texto", "max": 40, "obrigatorio": false, "dica": "padrão: O que vence em <mês>"},
+  "para_quem": {"tipo": "texto", "max": 60, "obrigatorio": false, "dica": "quem precisa olhar: Para quem é MEI ou está no Simples"},
+  "prazos": {"tipo": "lista", "min": 2, "max": 6, "real": true, "dica": "datas oficiais ou do próprio negócio, conferidas", "item": {"data": {"tipo": "data"}, "o_que": {"tipo": "texto", "max": 30, "dica": "o que vence: Guia do MEI (DAS)"}, "para_quem": {"tipo": "texto", "max": 34, "obrigatorio": false}}},
+  "fonte": {"tipo": "texto", "max": 70, "obrigatorio": false, "real": true, "dica": "de onde vêm as datas (órgão e ano); obrigatória na prática para imposto e lei"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje. Datas passadas aparecem apagadas; se todas passaram, o molde recusa."},
+ "publico": "cliente_final"
+}

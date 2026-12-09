@@ -1,0 +1,25 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "story",
+ "pergunta": "Qual formato de aula é o seu?",
+ "entao_rotulo": "O seu é",
+ "caminhos": [
+  {
+   "se": "aprende melhor conversando com gente",
+   "entao": "Turma"
+  },
+  {
+   "se": "tem horário apertado e quer avançar rápido",
+   "entao": "Individual"
+  },
+  {
+   "se": "vai viajar em poucos meses",
+   "entao": "Intensivo de viagem"
+  },
+  {
+   "se": "quer estudar com um amigo",
+   "entao": "Dupla"
+  }
+ ],
+ "como": "O teste de nível é grátis"
+}

@@ -1,0 +1,36 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "titulo": "Em quanto tempo a ração chega?",
+ "envio": "Pedidos até as 16h saem no mesmo dia",
+ "regioes": [
+  {
+   "nome": "Pituba e Itaigara",
+   "prazo": "em até 2 horas",
+   "gratis": true
+  },
+  {
+   "nome": "Barra e Graça",
+   "prazo": "no mesmo dia",
+   "frete": 8
+  },
+  {
+   "nome": "Cabula e Imbuí",
+   "prazo": "no mesmo dia",
+   "frete": 12
+  },
+  {
+   "nome": "Lauro de Freitas",
+   "prazo": "no dia seguinte",
+   "frete": 20
+  }
+ ],
+ "gratis_acima": 150,
+ "como": "Peça pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "envio": "dono",
+  "regioes": "dono",
+  "gratis_acima": "dono"
+ }
+}

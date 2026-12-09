@@ -95,5 +95,8 @@
    "dica": "narração opcional: uma fala para o título, uma por tipo, uma para a pergunta e a chamada no fim (número de tipos + 3)"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Comenta o número | Os # tipos de cliente de | Qual desses é você?"
+ },
  "publico": "cliente_final"
 }

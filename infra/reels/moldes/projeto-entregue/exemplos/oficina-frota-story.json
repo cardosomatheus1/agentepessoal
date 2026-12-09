@@ -1,0 +1,31 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "story",
+ "olho": "Serviço entregue",
+ "nome": "Revisão da frota de entregas",
+ "fotos": [
+  {
+   "foto": "fotos/oficina_frota.jpg",
+   "legenda": "A van da empresa no elevador"
+  },
+  {
+   "foto": "fotos/oficina_entrega_chave.jpg",
+   "legenda": "Chave devolvida no mesmo dia"
+  }
+ ],
+ "ficha_olho": "A ficha do serviço",
+ "ficha": [
+  {
+   "rotulo": "Veículos",
+   "valor": "6"
+  },
+  {
+   "rotulo": "Prazo",
+   "valor": "2 dias"
+  }
+ ],
+ "_origem": {
+  "fotos": "dono",
+  "ficha": "dono"
+ }
+}

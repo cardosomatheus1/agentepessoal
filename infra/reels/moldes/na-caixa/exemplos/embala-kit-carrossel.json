@@ -1,0 +1,30 @@
+{
+ "_marca": "embala-ja",
+ "_formato": "carrossel",
+ "olho": "O que vem no kit",
+ "produto": "Kit para começar no delivery",
+ "foto": "fotos/embala_delivery.jpg",
+ "itens": [
+  {
+   "nome": "100 marmitas de alumínio",
+   "detalhe": "com tampa"
+  },
+  {
+   "nome": "100 sacos kraft"
+  },
+  {
+   "nome": "100 etiquetas de lacre"
+  },
+  {
+   "nome": "Rolo de fita adesiva"
+  },
+  {
+   "nome": "50 potes de 250 ml",
+   "detalhe": "para sobremesa"
+  }
+ ],
+ "como": "Peça pelo WhatsApp e retire no mesmo dia",
+ "_origem": {
+  "itens": "dono"
+ }
+}

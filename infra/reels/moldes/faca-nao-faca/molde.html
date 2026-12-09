@@ -42,7 +42,7 @@ body.e-pop .pn .lb,body.e-claro .pn .lb,body.e-papel .pn .lb{color:var(--texto)}
 .slide #k0{left:84px;width:912px;top:540px}
 .slide #t0{left:84px;width:912px;top:620px;height:360px;font-size:120px}
 .slide #m0{left:84px;width:912px;top:1010px}
-.slide .pe{position:absolute;left:84px;right:84px;top:1196px;height:70px;font-size:52px;color:var(--destaque);white-space:nowrap}
+.slide .pe{position:absolute;left:84px;right:84px;top:1196px;height:70px;padding:0 14px;font-size:52px;color:var(--destaque);white-space:nowrap}
 .slide.par .hd{top:150px;left:84px;width:912px}
 .slide.par .pn{left:84px;width:912px;height:420px}.slide.par .pn.ruim{top:255px}.slide.par .pn.bom{top:745px}.slide.par .seta{top:665px;left:490px}.slide.par .pn .tx{font-size:66px;top:104px}
 .slide .pft{left:84px;width:912px;top:240px;height:250px}
@@ -135,7 +135,7 @@ let PS = [], VD = null;
 const KICK = 'faz certo com a gente';
 const $m0 = () => Motor;
 Motor.molde({
-  id: 'faca-nao-faca', formatos: ['carrossel', 'reel'],
+  id: 'faca-nao-faca', centrar: true, formatos: ['carrossel', 'reel'],
   montar(F, M, $m) {
     const { $ } = $m; checar(F, $m);
     if (F.midia) $('#c0').classList.add('foto'); else $('#bg').remove();

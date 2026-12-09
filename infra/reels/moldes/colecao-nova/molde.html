@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* catálogo: uma peça por tela, foto alta à direita, o número grande da peça invadindo a foto, a tira lateral em pé */
+.cl-w{position:relative;height:700px}
+.cl-w .k-foto{position:absolute;left:150px;top:0;width:670px;height:700px}
+.cl-tira{position:absolute;left:0;top:0;width:70px;height:700px;display:flex;align-items:center;justify-content:center}
+.cl-tira span{display:block;transform:rotate(-90deg);white-space:nowrap;font-size:30px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--texto2)}
+.cl-n{position:absolute;left:0;bottom:-18px;width:300px;height:190px;font-size:190px;line-height:190px;color:var(--destaque);text-shadow:0 6px 30px var(--fundo)}
+.cl-nm{height:78px;font-size:66px;line-height:78px;white-space:nowrap}
+.cl-g{display:grid;gap:18px}
+.cl-g .m{position:relative;height:300px;border-radius:26px;overflow:hidden}
+.cl-g .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cl-g .m b{position:absolute;left:14px;top:14px;min-width:60px;height:60px;padding:0 12px;border-radius:30px;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:32px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Coleção nova: as peças de uma coleção ou linha, uma por tela, como num catálogo. Só com foto real de cada peça.
+Bl.molde({
+  id: 'colecao-nova', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, ps = F.pecas, n = ps.length, dd = k => String(k + 1).padStart(2, '0');
+    if (new Set(ps.map(p => p.foto)).size < n) $m.erro('pecas: cada peça precisa da sua própria foto');
+    K.exemplo(ps.some(p => p.preco != null));
+    K.capa({ foto: ps[0].foto, olho: F.estacao || 'Coleção nova', titulo: F.colecao, sub: `${n} peças para conhecer` });
+    ps.forEach((p, k) => {
+      const b = K.tela('pc' + k), w = el('div', 'cl-w', null, b); w.dataset.k = 'livre';
+      el('span', '', `peça ${dd(k)} de ${dd(n - 1)}`, el('div', 'cl-tira', null, w));
+      const f = K.foto(w, p.foto, 700); el('div', 'cl-n k-num', dd(k), w);
+      txt(b, 'cl-nm tit', p.nome); if (p.detalhe) txt(b, 'k-sub', p.detalhe, 58);
+      if (p.preco != null) txt(el('div', '', null, b), 'k-pilula', $m.brl(p.preco, p.preco % 1 ? 2 : 0));
+    });
+    const r = K.tela('todas'); K.cab(r, F.estacao || 'Coleção nova', F.colecao, 62);
+    const g = el('div', 'cl-g', null, r); g.style.gridTemplateColumns = `repeat(${n > 4 ? 3 : 2}, 1fr)`;
+    ps.forEach((p, k) => { const m = el('div', 'm', null, g), i = el('img', '', null, m); i.alt = ''; i.src = $m.midia(p.foto); el('b', '', dd(k), m); if (n === 3 && k === 2) m.style.gridColumn = 'span 2'; });
+    if (n > 2) g.querySelectorAll('.m').forEach(m => { m.style.height = '250px'; });
+    if (F.como) txt(r, 'k-txt', F.como, 58);
+  },
+  quadro(t, F, $m, K) {
+    F.pecas.forEach((p, k) => { const a = K.ini('pc' + k), b = $m.fim(K.i('pc' + k)), w = $m.$('#pc' + k + ' .cl-w'), f = w.querySelector('.k-foto'), q = $m.eo5($m.p(t, a + 0.05, 0.7));
+      f.style.clipPath = `inset(${(1 - q) * 100}% 0 0 0 round var(--raio))`; f.style.opacity = 1; f.style.transform = 'none'; f.querySelector('img').style.scale = String(1.16 - 0.1 * $m.p(t, a, b - a));
+      const s = $m.eb($m.p(t, a + 0.45, 0.5)), nn = w.querySelector('.cl-n'); nn.style.opacity = Math.min(1, s * 3); nn.style.transform = `translateX(${(1 - s) * -120}px)`;
+      w.querySelector('.cl-tira').style.opacity = $m.p(t, a + 0.6, 0.4); });
+    K.cascata($m.$$('.cl-g .m'), t, K.ini('todas') + 0.4, 0.12);
+  },
+});
+</script></body></html>

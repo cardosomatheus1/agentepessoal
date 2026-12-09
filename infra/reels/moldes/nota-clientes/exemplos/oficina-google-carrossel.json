@@ -1,0 +1,25 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "carrossel",
+ "titulo": "A nota que vocês deram",
+ "foto": "fotos/oficina_fachada.jpg",
+ "media": 4.9,
+ "total": 87,
+ "fonte": "Google, em 05/11/2026",
+ "falas": [
+  {
+   "texto": "Passaram o orçamento antes de mexer e devolveram a peça velha.",
+   "autor": "Carlos, Cabula"
+  },
+  {
+   "texto": "Carro pronto no mesmo dia, como combinado.",
+   "autor": "Rita, Pernambués"
+  }
+ ],
+ "_origem": {
+  "media": "sistema",
+  "total": "sistema",
+  "fonte": "sistema",
+  "falas": "dono"
+ }
+}

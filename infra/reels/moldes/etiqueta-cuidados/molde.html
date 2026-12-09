@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a etiqueta costurada: pesponto em volta, os cuidados em símbolo e texto; o que evitar vem com o símbolo de proibido */
+.ec-et{position:relative;padding:44px 40px 40px;border-radius:14px}
+.ec-et:before{content:'';position:absolute;inset:16px;border:4px dashed var(--borda);border-radius:8px;pointer-events:none}
+.ec-et:after{content:'';position:absolute;left:50%;top:-34px;width:130px;height:46px;margin-left:-65px;background:var(--destaque);border-radius:6px 6px 0 0;opacity:.85}
+.ec-et .tt{height:50px;font-size:34px;font-weight:900;line-height:50px;letter-spacing:.16em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.ec-l{display:flex;align-items:center;gap:26px;min-height:112px;padding:8px 6px;border-top:3px solid var(--borda)}
+.ec-l .s{flex:none;width:86px;height:86px;border-radius:18px;box-shadow:inset 0 0 0 5px var(--texto);display:flex;align-items:center;justify-content:center;font-size:54px}
+.ec-l .x{flex:1;min-width:0;height:92px;font-size:38px;font-weight:800;line-height:46px;display:flex;align-items:center}
+body.e-papel .ec-et{transform:none}
+.ec-n{display:flex;align-items:center;gap:24px;min-height:112px;padding:12px 28px}
+.ec-n .s{flex:none;font-size:68px;color:var(--ruim)}
+.ec-n .x{flex:1;min-width:0;height:92px;font-size:38px;font-weight:800;line-height:46px;display:flex;align-items:center}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Etiqueta de cuidados: como cuidar do produto para durar, numa etiqueta para salvar.
+Bl.molde({
+  id: 'etiqueta-cuidados', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, cs = F.cuidados;
+    if (new Set(cs.map(c => c.texto.trim().toLowerCase())).size < cs.length) $m.erro('cuidados: cuidado repetido');
+    K.capa({ foto: F.foto, icone: 'etiqueta', olho: F.olho || 'Para durar mais', titulo: F.titulo || 'Como cuidar', sub: F.produto });
+    const b = K.tela('etq'); txt(b, 'k-olho', F.produto);
+    const et = el('div', 'cartao ec-et', null, b); et.dataset.k = 'livre'; txt(et, 'tt', F.rotulo || 'Modo de cuidar');
+    cs.forEach(c => { const l = el('div', 'ec-l', null, et); el('div', 's', null, l).innerHTML = ic(c.simbolo); txt(l, 'x', c.texto); });
+    if (F.evite && F.evite.length) { const n = K.tela('evite'); K.cab(n, F.evite_olho || 'Melhor evitar', F.evite_titulo || 'O que estraga mais rápido', 58);
+      F.evite.forEach(x => { const l = el('div', 'cartao ec-n', null, n); el('div', 's', null, l).innerHTML = ic('proibido'); txt(l, 'x', x); }); }
+    K.fecho({ foto: F.foto, icone: 'coracao', olho: F.fecho_olho || 'cuidando, dura anos', nome: F.produto, detalhe: F.fecho });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('etq'), et = $m.$('.ec-et'), q = $m.eo5($m.p(t, a + 0.15, 0.5)), x = $m.p(t, a + 0.2, 1.6);
+    et.style.opacity = q; et.style.transformOrigin = '50% -30px'; if ($m.ESTILO !== 'papel') et.style.transform = `translateY(${(1 - q) * -80}px) rotate(${5 * Math.exp(-3 * x) * Math.cos(8 * x) * (x < 1 ? 1 : 0)}deg)`;
+    $m.$$('.ec-l').forEach((l, k) => { const s = $m.eo5($m.p(t, a + 0.6 + k * 0.2, 0.4)); l.style.opacity = s; const i = $m.eb($m.p(t, a + 0.7 + k * 0.2, 0.4)); l.querySelector('.s').style.transform = `scale(${i})`; });
+    if (K.i('evite') >= 0) { const e = K.ini('evite'); $m.$$('.ec-n .s').forEach((s, k) => { const i = $m.eb($m.p(t, e + 0.6 + k * 0.15, 0.4)); s.style.transform = `scale(${i}) rotate(${(1 - i) * -60}deg)`; }); }
+  },
+});
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "produto": "Camisa de linho cru",
+ "detalhe": "Linho que fica melhor a cada lavagem",
+ "foto": "fotos/lanca-produto_linho_detalhe.jpg",
+ "preco": 389,
+ "usos": 150,
+ "base": "Usando uma vez por semana durante três anos",
+ "comparacao": "menos que um café na rua",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "usos": "dono",
+  "base": "dono"
+ }
+}

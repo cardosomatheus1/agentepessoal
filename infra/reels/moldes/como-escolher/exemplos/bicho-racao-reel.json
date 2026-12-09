@@ -1,0 +1,24 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "pergunta": "Qual ração é a do seu cachorro?",
+ "se_rotulo": "Se o seu cachorro",
+ "caminhos": [
+  {
+   "se": "tem menos de um ano",
+   "entao": "Ração filhote",
+   "porque": "Mais proteína e grão pequeno para a fase de crescimento"
+  },
+  {
+   "se": "é adulto e castrado",
+   "entao": "Ração light",
+   "porque": "Menos caloria para segurar o peso"
+  },
+  {
+   "se": "passou dos sete anos",
+   "entao": "Ração sênior",
+   "porque": "Grão mais macio e cuidado com as juntas"
+  }
+ ],
+ "como": "Na dúvida, chame no WhatsApp"
+}

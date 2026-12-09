@@ -151,7 +151,7 @@ function checar(F, $m) {
 const fmt = (F, x) => F.tipo === 'dinheiro' ? Motor.brl(x, Number.isInteger(x) || x >= 1000 ? 0 : 2) : Motor.num(x, Number.isInteger(x) ? 0 : 1);
 
 Motor.molde({
-  id: 'tendencia', formatos: ['reel', 'story'],
+  id: 'tendencia', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $, num } = $m;
     D = checar(F, $m);

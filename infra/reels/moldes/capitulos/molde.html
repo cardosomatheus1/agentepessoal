@@ -144,7 +144,7 @@ function capitulo(c, i, n, $m) {
 }
 
 Motor.molde({
-  id: 'capitulos', formatos: ['reel', 'story'],
+  id: 'capitulos', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     const n = F.capitulos.length;

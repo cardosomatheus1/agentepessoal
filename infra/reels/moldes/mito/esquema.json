@@ -104,5 +104,8 @@
    "dica": "fecho de anúncio: o produto ou serviço que o post vende, com foto real"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: chuta antes de arrastar → | chuta antes do carimbo | você acredita nisso?"
+ },
  "publico": "cliente_final"
 }

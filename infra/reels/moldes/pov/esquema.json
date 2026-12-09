@@ -4,7 +4,6 @@
  ],
  "voz": "nao",
  "musica": "animada",
- "publico": "cliente_final",
  "campos": {
   "situacao": {
    "tipo": "texto",
@@ -65,5 +64,9 @@
    "obrigatorio": false,
    "dica": "foto do resultado (o depois); sem ela, usa a foto do produto"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: POV: | GRAVA | PAUSA | FOCO"
+ },
+ "publico": "cliente_final"
 }

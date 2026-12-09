@@ -76,5 +76,8 @@
    "obrigatorio": false
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Avaliou, ganhou: | Escreva sua opinião sincera | Indicou, ganhou: | Vale | assim: | qualquer nota vale o prêmio"
+ },
  "publico": "cliente_final"
 }

@@ -1,0 +1,28 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "reel",
+ "para_que": "O que trazer para abrir o seu MEI",
+ "documentos": [
+  {
+   "nome": "RG e CPF",
+   "detalhe": "ou a CNH"
+  },
+  {
+   "nome": "Comprovante de endereço",
+   "detalhe": "dos últimos 3 meses"
+  },
+  {
+   "nome": "Título de eleitor",
+   "detalhe": "ou o recibo do imposto de renda"
+  },
+  {
+   "nome": "Senha do gov.br",
+   "detalhe": "nível prata ou ouro"
+  }
+ ],
+ "observacao": "Pode mandar tudo por foto no WhatsApp antes de vir.",
+ "servico": "Abertura de MEI",
+ "_origem": {
+  "documentos": "dono"
+ }
+}

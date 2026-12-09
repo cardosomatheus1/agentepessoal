@@ -6,6 +6,11 @@
  ],
  "voz": "opcional",
  "musica": "leve",
+ "regras": [
+  "a data tem de combinar com o ramo do negócio (AR Board 13/10); o molde confere pelo ramo da marca",
+  "prazo real de encomenda; o post não sai depois dele",
+  "cada foto mostra exatamente o produto do item"
+ ],
  "campos": {
   "data": {
    "tipo": "escolha",
@@ -115,10 +120,8 @@
    "obrigatorio": false
   }
  },
- "publico": "cliente_final",
- "regras": [
-  "a data tem de combinar com o ramo do negócio (AR Board 13/10); o molde confere pelo ramo da marca",
-  "prazo real de encomenda; o post não sai depois dele",
-  "cada foto mostra exatamente o produto do item"
- ]
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Encomendas até | faltam # dias"
+ },
+ "publico": "cliente_final"
 }

@@ -1,0 +1,31 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "story",
+ "titulo": "Do desenho ao vestido pronto",
+ "servico": "Vestido de noiva sob medida",
+ "foto": "fotos/atelie_noiva.jpg",
+ "etapas": [
+  {
+   "nome": "Desenho e tecido",
+   "dias": 14
+  },
+  {
+   "nome": "Primeira prova",
+   "o_que": "no molde de algodão",
+   "dias": 28
+  },
+  {
+   "nome": "Segunda prova",
+   "dias": 28
+  },
+  {
+   "nome": "Acabamento",
+   "o_que": "bordado e barra",
+   "dias": 21
+  }
+ ],
+ "conta_de": "contados a partir do sinal",
+ "_origem": {
+  "etapas": "dono"
+ }
+}

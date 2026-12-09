@@ -1,0 +1,18 @@
+{
+ "_marca": "sorriso-odonto",
+ "titulo": "Sinais de que a sua gengiva pede atenção",
+ "saude": true,
+ "sinais": [
+  {
+   "texto": "Sangra quando você escova"
+  },
+  {
+   "texto": "Está inchada ou mais vermelha"
+  },
+  {
+   "texto": "Mau hálito que não passa"
+  }
+ ],
+ "conclusao": "Vale marcar uma avaliação",
+ "servico": "Avaliação com a dentista"
+}

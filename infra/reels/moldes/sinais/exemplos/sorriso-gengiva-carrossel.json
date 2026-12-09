@@ -1,0 +1,27 @@
+{
+ "_marca": "sorriso-odonto",
+ "_formato": "carrossel",
+ "titulo": "Sinais de que a sua gengiva pede atenção",
+ "saude": true,
+ "sinais": [
+  {
+   "texto": "Sangra quando você escova",
+   "icone": "agua"
+  },
+  {
+   "texto": "Está inchada ou mais vermelha",
+   "icone": "alerta"
+  },
+  {
+   "texto": "Mau hálito que não passa",
+   "icone": "info"
+  }
+ ],
+ "conclusao": "Vale marcar uma avaliação com a dentista",
+ "fonte": "Ministério da Saúde, Biblioteca Virtual em Saúde, doença periodontal, 2023",
+ "servico": "Avaliação com a dentista",
+ "servico_detalhe": "CRO-BA 12345",
+ "_origem": {
+  "fonte": "dono"
+ }
+}

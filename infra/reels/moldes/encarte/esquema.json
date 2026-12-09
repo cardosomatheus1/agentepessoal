@@ -1,0 +1,15 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Lista de ofertas com preço e validade, sem foto de cada item (mercado, farmácia, material de construção, pet shop). Com foto de cada produto, use cardapio; para uma oferta só, com preço 'de' e 'por', use oferta.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 6, "max": 30, "dica": "Ofertas da semana no Bicho Bom"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real da loja ou dos produtos (fotos/x.jpg)"},
+  "validade": {"tipo": "data", "real": true, "dica": "último dia da oferta (AAAA-MM-DD); passada ou a mais de 31 dias é recusada"},
+  "itens": {"tipo": "lista", "min": 4, "max": 12, "real": true, "dica": "até 6 por tela; preço que está valendo na loja", "item": {"nome": {"tipo": "texto", "max": 22}, "unidade": {"tipo": "texto", "max": 14, "obrigatorio": false, "dica": "pacote 10 kg, o litro, cada"}, "preco": {"tipo": "dinheiro"}}},
+  "condicao": {"tipo": "texto", "max": 60, "obrigatorio": false, "real": true, "dica": "limite por cliente, só na loja, enquanto durar o estoque"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje"},
+ "publico": "cliente_final"
+}

@@ -1,0 +1,31 @@
+{
+ "_marca": "norte-arquitetura",
+ "_formato": "carrossel",
+ "titulo": "O que vem no projeto",
+ "servico": "Projeto de interiores da sala",
+ "foto": "fotos/manifesto_planta_mesa.jpg",
+ "partes": [
+  {
+   "nome": "Visita e medição",
+   "valor": 400
+  },
+  {
+   "nome": "Planta e imagens 3D",
+   "valor": 2200
+  },
+  {
+   "nome": "Lista de compras",
+   "valor": 400
+  },
+  {
+   "nome": "Duas visitas na obra",
+   "valor": 600
+  }
+ ],
+ "nao_incluso": "móveis, mão de obra da reforma e taxas do condomínio",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "partes": "dono",
+  "nao_incluso": "dono"
+ }
+}

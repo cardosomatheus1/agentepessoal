@@ -1,0 +1,19 @@
+{
+ "nome": "Pulso",
+ "perfil": "@pulsoacademia",
+ "cores": [
+  "#c6ff3d",
+  "#3df0ff"
+ ],
+ "fonte": "anton",
+ "estilo": "noite",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Faça uma aula grátis",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "academia de musculação e aulas coletivas",
+ "_teste": "marca fictícia para testar os moldes"
+}

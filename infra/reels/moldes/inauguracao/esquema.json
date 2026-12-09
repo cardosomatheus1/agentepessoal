@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Inauguração de um ponto físico (restaurante, hamburgueria, salão, barbearia, clínica, academia, oficina, loja de bairro): fala com os vizinhos e clientes da região. Os dias que faltam, o dia da semana e a validade da condição são do código; data passada ou condição vencida, o molde recusa.",
  "formatos": [
   "reel",
@@ -8,9 +7,7 @@
  "voz": "sim",
  "musica": "amanhecer",
  "musica_sob_voz": true,
- "especiais": {
-  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje. Os dias que faltam saem dela."
- },
+ "pausa_fala": 0.6,
  "campos": {
   "data": {
    "tipo": "data",
@@ -166,5 +163,9 @@
    "obrigatorio": false
   }
  },
- "pausa_fala": 0.6
+ "especiais": {
+  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje. Os dias que faltam saem dela.",
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Abertura às #h | Conheça o espaço | O espaço | Só na inauguração | terça-feira"
+ },
+ "publico": "cliente_final"
 }

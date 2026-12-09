@@ -1,0 +1,35 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "story",
+ "tipo": "Seminovo revisado",
+ "titulo": "Hatch 1.0 completo, único dono",
+ "local": "Na Oficina do Zé, Cabula",
+ "foto": "fotos/oficina_pronto.jpg",
+ "ficha_titulo": "A ficha dele",
+ "caracteristicas": [
+  {
+   "icone": "calendario",
+   "valor": "2021",
+   "rotulo": "ano"
+  },
+  {
+   "icone": "carro",
+   "valor": "38 mil",
+   "rotulo": "km rodados"
+  },
+  {
+   "icone": "check",
+   "valor": "40",
+   "rotulo": "itens revisados"
+  }
+ ],
+ "preco": 58900,
+ "condicao": "Revisão feita aqui, com laudo",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "local": "dono",
+  "caracteristicas": "dono",
+  "preco": "dono",
+  "condicao": "dono"
+ }
+}

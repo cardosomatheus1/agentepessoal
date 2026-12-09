@@ -31,7 +31,7 @@ body.f-story #rp0{height:620px}
 .slide .cm.g{top:260px;height:620px}.slide .cm.g .pq{top:170px;height:400px;font-size:84px}
 .slide .cm.p{top:140px;height:330px}.slide .cm.p .pq{top:140px;height:150px;font-size:44px}
 .slide .rp{left:84px;width:912px;top:510px;height:690px}.slide .rp .rs{font-size:58px;top:160px}
-.slide .pe{position:absolute;left:84px;right:84px;top:1000px;height:80px;font-size:58px;color:var(--destaque);white-space:nowrap}
+.slide .pe{position:absolute;left:84px;right:84px;top:1000px;height:80px;padding:0 14px;font-size:58px;color:var(--destaque);white-space:nowrap}
 .slide #fio{top:470px;height:40px;left:148px}
 /* ad close: the product or service with its real photo (every post ends selling, AR Board 13/10) */
 .vend{position:absolute;inset:0}
@@ -123,7 +123,7 @@ function encher(F, M, $m, raiz) {
   }
 }
 Motor.molde({
-  id: 'pergunta-cliente', formatos: ['reel', 'story', 'carrossel'],
+  id: 'pergunta-cliente', centrar: true, formatos: ['reel', 'story', 'carrossel'],
   montar(F, M, $m) {
     checar(F, $m); encher(F, M, $m, document);
     // cards sized by the text they hold, so a short question is not lost in an empty box
@@ -146,11 +146,12 @@ Motor.molde({
     $m.entra('#k0', t, 0.05, 0.4, 20, 0.2);
     const c = eb(p(t, 0.15, 0.7)), sobe = eio(p(t, a1, 0.7));
     const cm = $('#cm0'); cm.style.opacity = cl(c * 2);
-    cm.style.transform = `translateY(${(1 - c) * -500 - sobe * 150}px) rotate(${(1 - c) * -4}deg) scale(${1 - 0.22 * sobe})`;
+    const desce = (1 - sobe) * 120;  // the question alone sits in the middle of the free area; it rises when the reply comes
+    cm.style.transform = `translateY(${(1 - c) * -500 - sobe * 150 + desce}px) rotate(${(1 - c) * -4}deg) scale(${1 - 0.22 * sobe})`;
     const pg = p(t, 0.75, 0.9); $('#cm0 .ping').style.opacity = pg > 0 && pg < 1 ? 1 - pg : 0; $('#cm0 .ping').style.transform = `scale(${1 + pg * 0.8})`;
     $m.revela('#cm0 .pq', t, 0.5, 0.06);
     const co = el(p(t, 1.6, 0.8)); $('#cm0 .co').style.transform = `scale(${co})`;
-    $m.entra('#m0', t, 1.9, 0.5, 20); $('#m0').style.opacity = eo5(p(t, 1.9, 0.5)) * (1 - eo(p(t, a1 - 0.2, 0.3)));
+    $m.entra('#m0', t, 1.9, 0.5, 20); $('#m0').style.translate = `0 ${desce}px`; $('#k0').style.translate = `0 ${desce}px`; $('#m0').style.opacity = eo5(p(t, 1.9, 0.5)) * (1 - eo(p(t, a1 - 0.2, 0.3)));
     $('#k0').style.opacity = eo5(p(t, 0.05, 0.4)) * (1 - eo(p(t, a1, 0.3)));
     // the reply hangs from a thread line, typing dots, then the answer word by word
     const f = eio(p(t, a1 + 0.3, 0.4)); $('#fio').style.transform = `scaleY(${f})`;

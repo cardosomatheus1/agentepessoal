@@ -1,0 +1,20 @@
+{
+ "_marca": "bicho-bom",
+ "titulo": "A gente busca o seu pet",
+ "base": "Pituba",
+ "faixas": [
+  {
+   "nome": "Pertinho",
+   "lugares": "Pituba, Itaigara"
+  },
+  {
+   "nome": "pertinho",
+   "lugares": "Barra, Graça"
+  }
+ ],
+ "como": "Chame no WhatsApp",
+ "_origem": {
+  "base": "dono",
+  "faixas": "dono"
+ }
+}

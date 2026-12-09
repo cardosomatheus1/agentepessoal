@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o carimbo VOLTOU bate na capa; depois a grade de tamanhos ou cores: o que tem aceso, o que acabou riscado */
+.vt-car{position:relative;z-index:3;align-self:flex-end;margin:0 -4px -86px 0;height:112px;line-height:96px;padding:0 30px;border:8px solid var(--destaque);border-radius:16px;font-family:var(--ft),sans-serif;font-weight:900;font-size:68px;letter-spacing:.06em;color:var(--destaque);background:var(--fundo);transform:rotate(-8deg);white-space:nowrap}
+.vt-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vt-t{position:relative;height:150px;border-radius:26px;display:flex;align-items:center;justify-content:center;background:var(--destaque);color:var(--sobre-destaque)}
+.vt-t .n{width:100%;height:76px;font-size:58px;line-height:76px;text-align:center;white-space:nowrap}
+.vt-t.fora{background:transparent;color:var(--texto2);box-shadow:inset 0 0 0 4px var(--borda)}
+.vt-t.fora:after{content:'';position:absolute;left:14%;right:14%;top:50%;height:6px;border-radius:3px;background:var(--texto2);transform:rotate(-18deg)}
+.vt-q{display:flex;align-items:baseline;gap:20px;height:132px}
+.vt-q .v{height:132px;font-size:120px;line-height:132px}
+.vt-q .u{height:60px;font-size:42px;font-weight:800;line-height:60px;white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Voltou ao estoque: o produto esgotado que chegou de novo, com o que há de cada tamanho ou cor.
+Bl.molde({
+  id: 'voltou', formatos: ['reel', 'story'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, vs = F.variacoes, tem = vs.filter(v => v.disponivel).length;
+    if (!tem) $m.erro('variacoes: nada disponível; sem estoque este molde não serve');
+    if (new Set(vs.map(v => v.nome.trim().toLowerCase())).size < vs.length) $m.erro('variacoes: nome repetido');
+    K.exemplo(F.preco != null);
+    const capa = K.capa({ foto: F.foto, icone: 'caixa', olho: 'Reposição', titulo: F.produto, sub: F.detalhe });
+    const car = el('div', 'vt-car', 'VOLTOU'); car.dataset.k = 'livre'; capa.insertBefore(car, capa.firstChild);
+    const b = K.tela('grade'); K.cab(b, F.rotulo || 'O que chegou', tem === vs.length ? 'Tem de todos' : `Tem ${tem} de ${vs.length}`, 62);
+    const g = el('div', 'vt-g', null, b); g.dataset.k = 'livre'; if (vs.length <= 3) g.style.gridTemplateColumns = `repeat(${vs.length}, 1fr)`;
+    vs.forEach(v => txt(el('div', 'vt-t' + (v.disponivel ? '' : ' fora'), null, g), 'n k-num', v.nome));
+    if (tem < vs.length) txt(b, 'k-mini', 'Riscado: ainda não chegou.', 42);
+    if (F.quantidade != null) { const q = el('div', 'vt-q', null, b); txt(q, 'v k-num dest', $m.num(F.quantidade)); txt(q, 'u', (F.unidade || 'unidades') + ' no estoque'); }
+    K.fecho({ foto: F.foto, icone: 'carrinho', olho: 'chegou pouco', nome: F.como, detalhe: F.produto, preco: F.preco });
+  },
+  quadro(t, F, $m, K) {
+    $m.carimbo('.vt-car', t, 0.9);
+    const a = K.ini('grade'); $m.$('.vt-g').style.opacity = 1;
+    $m.$$('.vt-t').forEach((e, k) => { const q = $m.eb($m.p(t, a + 0.5 + k * 0.1, 0.4)); e.style.opacity = Math.min(1, q * 3); e.style.transform = `scale(${q})`; });
+  },
+});
+</script></body></html>

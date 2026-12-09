@@ -5,7 +5,6 @@
  ],
  "voz": "nao",
  "musica": "animada",
- "publico": "cliente_final",
  "campos": {
   "rotulo": {
    "tipo": "texto",
@@ -75,5 +74,9 @@
    },
    "dica": "fecho de anúncio: em geral o primeiro lugar, com foto real"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: # a mais que o segundo lugar | Quem será o primeiro? | OS #"
+ },
+ "publico": "cliente_final"
 }

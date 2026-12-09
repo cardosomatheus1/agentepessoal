@@ -55,5 +55,8 @@
    "dica": "padrão: Conta nos comentários (Reel) ou Vota na enquete (story, que deixa a faixa de baixo livre para a enquete)"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: # rodadas, sem pensar muito | Conta nos comentários | Escolhe"
+ },
  "publico": "cliente_final"
 }

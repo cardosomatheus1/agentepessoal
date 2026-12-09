@@ -1,0 +1,18 @@
+{
+ "_marca": "linho-norte",
+ "titulo": "Não serviu? A gente troca",
+ "prazos": [
+  {
+   "dias": 7,
+   "o_que": "Devolve e recebe o dinheiro"
+  },
+  {
+   "dias": 30,
+   "o_que": "Troca de tamanho"
+  }
+ ],
+ "como": [
+  "Chame no WhatsApp",
+  "Poste a peça"
+ ]
+}

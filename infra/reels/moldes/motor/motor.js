@@ -164,6 +164,26 @@ const Motor = {
       if (getComputedStyle(el).color === cor) el.classList.add('kit-it');
     }
   },
+  // rótulos fixos (17/11): todo texto que o molde escreve sozinho ("CHECKLIST", "Como pedir", "PASSO 1 DE 3") pode ser
+  // trocado pela ficha em _rotulos: {"Checklist": "Lista para conferir", "Passo # de #": "Etapa # de #"}. A comparação
+  // ignora maiúsculas e trata número como #; o texto novo entra na mesma caixa (o ajuste e a conferência valem igual).
+  _rot: null,
+  _rotulos(raiz) {
+    const R = (Motor.F || {})._rotulos; if (!R || typeof R !== 'object') return;
+    if (!Motor._rot) { Motor._rot = new Map();
+      for (const [k, v] of Object.entries(R)) {
+        if (typeof v !== 'string' || !v.trim()) { Motor.erro(`_rotulos: "${k}" precisa de um texto`); continue; }
+        if (/[\u2014\u2013]/.test(v) || /[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u.test(v)) Motor.erro(`_rotulos: "${k}" sem travessão e sem emoji`);
+        if (v.length > Math.max(24, k.length * 2)) Motor.erro(`_rotulos: "${k}" aceita até ${Math.max(24, k.length * 2)} letras (a caixa é a do texto original)`);
+        Motor._rot.set(k.trim().toLowerCase().replace(/\d+([.,]\d+)?/g, '#'), v); } Motor._rotUsados = new Set(); }
+    const w = document.createTreeWalker(raiz || $('#palco'), NodeFilter.SHOW_TEXT); let n; const nos = [];
+    while ((n = w.nextNode())) nos.push(n);
+    for (const no of nos) { const cru = no.textContent, s = cru.trim(); if (s.length < 2 || no.parentElement.closest('.final,#marca,.marca-slide,script,style')) continue;
+      const nums = s.match(/\d+([.,]\d+)?/g) || [], chave = s.toLowerCase().replace(/\d+([.,]\d+)?/g, '#'), v = Motor._rot.get(chave); if (v == null) continue;
+      let i = 0; const novo = v.replace(/#/g, () => nums[i++] ?? '');
+      const maius = s === s.toUpperCase() && s !== s.toLowerCase() && getComputedStyle(no.parentElement).textTransform !== 'uppercase';
+      no.textContent = cru.replace(s, maius ? novo.toUpperCase() : novo); Motor._rotUsados.add(chave); }
+  },
   midia(caminho) { if (!caminho) return ''; if (/^(https?:|file:|data:|\/)/.test(caminho)) return caminho; return (window.MIDIA || '../midia/') + caminho; },
   logoSrc(caminho) { if (!caminho) return ''; if (/^(https?:|file:|data:|\/)/.test(caminho)) return caminho; return (window.MARCA_BASE || '') + caminho; },
 
@@ -204,10 +224,16 @@ const Motor = {
       // fonts used only on later slides or scenes are not loaded yet: load them all before fitting text
       await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
       await Promise.all($$('img').map(i => i.complete ? (i.decode ? i.decode().catch(() => {}) : 0) : new Promise(ok => { i.onload = i.onerror = ok; })));
+      Motor._rotulos();
       $$('.rv').forEach(Motor.palavras);
       if (Motor.ESTILO === 'kit') { Motor._serifNoDestaque(); Motor._telasInteiras(); Motor._notaDeExemplo(); Motor._notaNosSlides(); }
       Motor._caberTudo();
+      Motor._centrar();
       if (Motor.FORMATO !== 'carrossel') await window.render(0);
+      // um rótulo de _rotulos que não existe neste molde é erro de quem preencheu: avisa em vez de ignorar calado
+      if (Motor._rot) { if (Motor.FORMATO !== 'carrossel') for (let k = 0; k < Motor.N; k++) { Motor.def.quadro && Motor.def.quadro(Math.max(Motor.S[k], Motor.S[k + 1] - 0.08), F, Motor); Motor._rotulos(); }
+        for (const k of Motor._rot.keys()) if (!Motor._rotUsados.has(k)) Motor.erro(`_rotulos: este molde não tem o rótulo "${k}"`);
+        if (Motor.FORMATO !== 'carrossel') await window.render(0); }
       // a photo of the ficha that did not load (wrong path) refuses the template instead of rendering a hole
       for (const i of $$('img')) if (i.getAttribute('src') && i.complete && !i.naturalWidth) Motor.erro('foto não encontrada: ' + i.getAttribute('src').split('/').slice(-2).join('/'));
       window.MOTOR_PRONTO = true;
@@ -306,6 +332,54 @@ const Motor = {
     if (img.getAttribute('src') !== src) { img.setAttribute('src', src); Motor._espera.push(img.decode().catch(() => {})); }
   },
 
+  // ambiente (bloco novo): a foto desfocada preenche a parte de baixo da tela. No vídeo, chame a cada quadro com a foto
+  // da cena (ou null para apagar) e a força de 0 a 1; no carrossel, ambienteSlide(slide, foto) uma vez.
+  ambiente(t, caminho, forca = 1) {
+    let a = $('#amb'); if (!a) { a = document.createElement('div'); a.id = 'amb'; $('#fundo').after(a); }
+    const src = caminho ? Motor.midia(caminho) : null; let achou = false;
+    for (const i of a.children) { const on = i.dataset.src === src; achou = achou || on; i.style.opacity = on ? 0.55 * cl(forca) : 0; }
+    if (src && !achou) { const i = document.createElement('img'); i.alt = ''; i.dataset.src = src; i.src = src; i.style.opacity = 0.55 * cl(forca); a.appendChild(i); Motor._espera.push(i.decode().catch(() => {})); }
+  },
+  ambienteSlide(slide, caminho) {
+    if (!caminho || slide.querySelector(':scope > .amb')) return;
+    const a = document.createElement('div'); a.className = 'amb'; const i = document.createElement('img'); i.alt = ''; i.src = Motor.midia(caminho); a.appendChild(i); slide.insertBefore(a, slide.firstChild);
+  },
+  // centrar (bloco novo, 17/11): molde com `centrar: true` tem cada cena de vídeo centralizada na área livre. Muitos
+  // moldes foram desenhados com o conteúdo a partir do topo; com ficha curta sobrava a metade de baixo vazia. O motor
+  // mede o que a cena desenha (no fim de cada cena da linha do tempo) e desce o bloco inteiro até o meio da área
+  // livre. Não mexe em cena com imagem de tela cheia, e desfaz se a conferência passar a acusar algo.
+  _centrar() {
+    const def = Motor.def; if (!def.centrar || Motor.FORMATO === 'carrossel' || !def.quadro) return;
+    const y0 = 370, y1 = SEGURO[Motor.FORMATO].y1 - 20, H = Motor.H, lim = new Map();
+    const amostra = i => Math.max(Motor.S[i], Motor.S[i + 1] - 0.08);
+    for (let i = 0; i < Motor.N - (def.final !== false ? 1 : 0); i++) {
+      def.quadro(amostra(i), Motor.F, Motor);
+      for (const c of $$('#palco > .cena')) {
+        if (getComputedStyle(c).visibility === 'hidden' || +getComputedStyle(c).opacity < 0.5) continue;
+        let L = lim.get(c) || { top: 1e9, bot: -1e9, cheia: false };
+        for (const e of c.querySelectorAll('*')) {
+          if (e.tagName === 'svg' || e.closest('svg')) { const b = e.getBoundingClientRect(); if (e.tagName !== 'svg' || b.height >= H * 0.75) continue; }
+          const eh = e.classList.contains('t');
+          if (e.children.length && !eh) { const cs = getComputedStyle(e); if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none' && cs.borderTopWidth === '0px' && e.tagName !== 'IMG') continue; }
+          if (!Motor._visivel(e)) continue;
+          const b = eh && e.textContent.trim() && !e.querySelector('.t') ? Motor._caixa(e) : e.getBoundingClientRect(), w = b.right - b.left, h = b.bottom - b.top;
+          if (w < 8 || h < 8) continue;
+          if (w >= 1000 && h >= H * 0.7) { if (e.tagName === 'IMG' || getComputedStyle(e).backgroundImage !== 'none' || e.querySelector('img')) L.cheia = true; continue; }
+          if (b.bottom < 0 || b.top > H) continue;
+          L.top = Math.min(L.top, b.top); L.bot = Math.max(L.bot, b.bottom);
+        }
+        lim.set(c, L);
+      }
+    }
+    const antes = new Set(); for (let i = 0; i < Motor.N - 1; i++) { def.quadro(amostra(i), Motor.F, Motor); Motor.conferir().forEach(x => antes.add(x.replace(/\(.*?\)/, ''))); }
+    const mexidos = [];
+    for (const [c, L] of lim) { if (L.cheia || L.bot < 0) continue;
+      const dy = Math.round(((y1 - L.bot) - (Math.max(L.top, 0) - y0)) / 2); if (dy < 50) continue;
+      c.style.translate = `0 ${Math.min(dy, 420)}px`; mexidos.push(c); }
+    if (!mexidos.length) return;
+    let pior = false; for (let i = 0; i < Motor.N - 1 && !pior; i++) { def.quadro(amostra(i), Motor.F, Motor); pior = Motor.conferir().some(x => !antes.has(x.replace(/\(.*?\)/, ''))); }
+    if (pior) mexidos.forEach(c => { c.style.translate = ''; });
+  },
   // text fitting: every .t shrinks until it fits its box (down to data-min or the format minimum)
   caber(e) {
     const min = +(e.dataset.min || MIN_FONTE[Motor.FORMATO]);
@@ -333,7 +407,7 @@ const Motor = {
       for (let i = 0; i < 16; i++) { const s = 40 + rnd(i) * 180; h += `<div class="bok" data-i="${i}" style="width:${s}px;height:${s}px;background:${[T.c1, T.c2, '#ffffff'][i % 3]};filter:blur(${8 + rnd(i * 3) * 26}px);opacity:${.06 + rnd(i * 7) * .2}"></div>`; } }
     else if (est === 'claro') { f.style.background = `radial-gradient(900px 700px at 85% 10%, ${mix(T.fundo, T.c1, .12)} 0%, transparent 70%), radial-gradient(800px 800px at 10% 95%, ${mix(T.fundo, T.c2, .14)} 0%, transparent 70%), ${T.fundo}`; }
     else if (est === 'pop') { f.style.background = T.fundo;
-      h = `<div class="forma" data-r="1" style="left:-160px;top:180px;width:520px;height:520px;border-radius:50%;background:${T.c2};opacity:.55"></div>
+      h = `<div class="forma" data-r="1" style="left:-160px;top:180px;width:520px;height:520px;border-radius:50%;background:${T.c2};opacity:.26"></div>
            <div class="forma" data-r="-1" style="right:-120px;bottom:${Motor.H * .18}px;width:420px;height:420px;border-radius:60px;background:${T.texto};opacity:.08"></div>
            <div class="forma" data-r=".5" style="right:120px;top:120px;width:160px;height:160px;border:22px solid ${T.c2};border-radius:50%;opacity:.7"></div>`; }
     else if (est === 'papel') { f.style.background = `repeating-linear-gradient(0deg, rgba(90,60,30,.035) 0 2px, transparent 2px 6px), radial-gradient(1000px 900px at 50% 40%, #f8f0e1, ${T.fundo})`;
@@ -361,7 +435,9 @@ const Motor = {
     }
     if (certo || outro) { const img = document.createElement('img'); img.src = Motor.logoSrc(certo || outro); img.alt = M.nome || ''; d.appendChild(img);
       if (!certo) { d.classList.add('selo'); d.style.setProperty('--selo', escuro ? '#ffffff' : '#111114'); } }
-    else { const n = document.createElement('div'); n.className = 'nome'; n.textContent = M.nome || ''; d.appendChild(n); }
+    else { const n = document.createElement('div'); n.className = 'nome'; n.textContent = M.nome || ''; d.appendChild(n);
+      // NEXOS 03/12/2026: closing signed by the name (no logo) — a long name shrinks instead of spreading under the Instagram buttons
+      if (grande) { const L = [...(M.nome || '')].length; if (L > 11) n.style.fontSize = (L <= 14 ? 92 : L <= 18 ? 78 : L <= 30 ? 68 : 56) + 'px'; } }
     return d;
   },
   _marca(onde) {
@@ -384,7 +460,12 @@ const Motor = {
   },
   _finalQuadro(t) {
     const f = Motor._fin; if (!f) return; const a = Motor.ini(Motor.N - 1);
-    const q = eo5(p(t, a + 0.1, 0.7)); f.style.opacity = q; f.style.transform = `translateY(${(1 - q) * 80}px)`;
+    // the closing enters in steps (logo grows in, then each line rises), not as one block: reads as a signature
+    f.style.opacity = eo5(p(t, a + 0.05, 0.3)); f.style.transform = 'none';
+    [...f.children].forEach((k, i) => {
+      const q = eo5(p(t, a + 0.1 + i * 0.16, 0.6)); k.style.opacity = q;
+      k.style.transform = i === 0 ? `scale(${0.86 + 0.14 * eb(p(t, a + 0.1, 0.6))})` : `translateY(${(1 - q) * 46}px)`;
+    });
     const mk = $('#marca'); if (mk) mk.style.opacity = 1 - p(t, a, 0.3);
     Motor.brilho(f.querySelector('.chamada'), t, a + 0.9);
   },
@@ -450,6 +531,7 @@ window.render = async function (t) {
   Motor._espera = [];
   Motor._fundoMove(t);
   if (Motor.def && Motor.def.quadro) Motor.def.quadro(t, Motor.F, Motor);
+  if (Motor._rot) Motor._rotulos();  // rótulo que o molde reescreve a cada quadro
   Motor._finalQuadro(t);
   await Promise.all(Motor._espera);
 };

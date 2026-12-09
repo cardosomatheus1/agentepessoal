@@ -1,0 +1,30 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "titulo": "A gente busca o seu pet",
+ "base": "Pituba",
+ "icone": "pata",
+ "faixas": [
+  {
+   "nome": "Pertinho",
+   "lugares": "Pituba, Itaigara, Caminho das Árvores",
+   "condicao": "sem taxa"
+  },
+  {
+   "nome": "Até 8 km",
+   "lugares": "Rio Vermelho, Barra, Graça, Imbuí, Stiep",
+   "condicao": "taxa R$ 15"
+  },
+  {
+   "nome": "Mais longe",
+   "lugares": "Cabula, Brotas, Paralela",
+   "condicao": "taxa R$ 25"
+  }
+ ],
+ "como": "Chame no WhatsApp e confirme",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "base": "dono",
+  "faixas": "dono"
+ }
+}

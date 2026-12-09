@@ -1,0 +1,20 @@
+{
+ "_marca": "ponto-idiomas",
+ "_hoje": "2027-02-15",
+ "curso": "Inglês para adultos: turmas de março",
+ "turmas": [
+  {
+   "nome": "Noite",
+   "dias": "seg e qua",
+   "horario": "19h às 20h30",
+   "inicio": "2027-03-01",
+   "vagas": 0
+  }
+ ],
+ "ate": "2027-02-26",
+ "como": "Pelo link da bio",
+ "_origem": {
+  "turmas": "dono",
+  "ate": "dono"
+ }
+}

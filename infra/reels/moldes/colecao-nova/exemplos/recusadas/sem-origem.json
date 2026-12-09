@@ -1,0 +1,14 @@
+{
+ "_marca": "flor-de-sal",
+ "colecao": "Linha Banho",
+ "pecas": [
+  {
+   "foto": "fotos/lanca-produto_fds_sabonete.jpg",
+   "nome": "Sabonete de argila"
+  },
+  {
+   "foto": "fotos/lanca-produto_fds_oleo_corporal.jpg",
+   "nome": "Óleo corporal"
+  }
+ ]
+}

@@ -82,7 +82,7 @@ function tempoDeLer($m, F, base) {
 const EXT = ['', 'uma', 'duas', 'três', 'quatro', 'cinco'];
 let D = {};
 Motor.molde({
-  id: 'lista-cinco', formatos: ['reel', 'story'],
+  id: 'lista-cinco', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m, n = F.itens.length;
     const vistos = new Set(F.itens.map(i => i.texto.trim().toLowerCase()));

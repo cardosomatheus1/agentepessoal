@@ -201,7 +201,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'data-especial', formatos: ['reel', 'story', 'carrossel'],
+  id: 'data-especial', centrar: true, formatos: ['reel', 'story', 'carrossel'],
   montar(F, M, $m) {
     const { $, $$ } = $m, C = D = calcular(F, $m), reel = $m.FORMATO === 'reel';
     if (F.falas && F.falas.length !== 5) $m.erro('falas: 5 (data, produtos, prazo, como pedir, chamada)');

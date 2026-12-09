@@ -1,0 +1,90 @@
+{
+ "_marca": "pulso-academia",
+ "_formato": "story",
+ "titulo": "Aulas coletivas da semana",
+ "subtitulo": "Incluídas nos planos Plus e Livre",
+ "dias": [
+  {
+   "dia": "Segunda",
+   "aulas": [
+    {
+     "hora": "6h",
+     "nome": "Funcional"
+    },
+    {
+     "hora": "19h",
+     "nome": "Spinning"
+    }
+   ]
+  },
+  {
+   "dia": "Terça",
+   "aulas": [
+    {
+     "hora": "7h",
+     "nome": "Pilates"
+    },
+    {
+     "hora": "18h",
+     "nome": "Funcional"
+    },
+    {
+     "hora": "20h",
+     "nome": "Dança"
+    }
+   ]
+  },
+  {
+   "dia": "Quarta",
+   "aulas": [
+    {
+     "hora": "6h",
+     "nome": "Funcional"
+    },
+    {
+     "hora": "19h",
+     "nome": "Spinning"
+    }
+   ]
+  },
+  {
+   "dia": "Quinta",
+   "aulas": [
+    {
+     "hora": "7h",
+     "nome": "Pilates"
+    },
+    {
+     "hora": "20h",
+     "nome": "Dança"
+    }
+   ]
+  },
+  {
+   "dia": "Sexta",
+   "aulas": [
+    {
+     "hora": "6h",
+     "nome": "Funcional"
+    },
+    {
+     "hora": "18h",
+     "nome": "Spinning"
+    }
+   ]
+  },
+  {
+   "dia": "Sábado",
+   "aulas": [
+    {
+     "hora": "9h",
+     "nome": "Funcional"
+    }
+   ]
+  }
+ ],
+ "como": "Reserve a vaga na recepção",
+ "_origem": {
+  "dias": "dono"
+ }
+}

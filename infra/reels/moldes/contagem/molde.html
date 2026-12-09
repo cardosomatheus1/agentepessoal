@@ -167,7 +167,7 @@ function checar(F, $m) {
 }
 
 Motor.molde({
-  id: 'contagem', formatos: ['reel', 'story'],
+  id: 'contagem', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     D = checar(F, $m); if (!D.fim) return { duracoes: [3] };

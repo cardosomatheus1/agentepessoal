@@ -1,0 +1,43 @@
+{
+ "_marca": "rota-viagens",
+ "_formato": "reel",
+ "_hoje": "2026-11-17",
+ "titulo": "Chapada Diamantina no feriado",
+ "saida": "2026-12-05",
+ "dias": [
+  {
+   "titulo": "Saída e Lençóis",
+   "o_que": "Saída de Salvador às 6h, tarde livre no centro histórico"
+  },
+  {
+   "titulo": "Poço Azul",
+   "o_que": "Flutuação e almoço na fazenda"
+  },
+  {
+   "titulo": "Morro do Pai Inácio",
+   "o_que": "Pôr do sol no alto e jantar na vila"
+  },
+  {
+   "titulo": "Volta",
+   "o_que": "Banho de rio pela manhã e chegada às 20h"
+  }
+ ],
+ "incluso": [
+  "Transporte ida e volta",
+  "Três noites com café",
+  "Guia credenciado",
+  "Seguro viagem"
+ ],
+ "preco": 1290,
+ "vagas": 8,
+ "como": "Peça o roteiro completo",
+ "observacao": "Em até 6 vezes no cartão",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "saida": "dono",
+  "dias": "dono",
+  "incluso": "dono",
+  "preco": "dono",
+  "vagas": "sistema"
+ }
+}

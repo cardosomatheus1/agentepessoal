@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a caixa embaixo abre as abas e os itens sobem dela, um a um, para a pilha de cima */
+.cx-ls{display:flex;flex-direction:column;gap:12px}
+.cx-l{display:flex;align-items:center;gap:22px;height:98px;padding:0 24px}
+.cx-l .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:32px}
+.cx-l .c{flex:1;min-width:0}
+.cx-l .a{height:46px;font-size:38px;font-weight:800;line-height:46px;white-space:nowrap}
+.cx-l .b{height:38px;font-size:30px;font-weight:600;line-height:38px;white-space:nowrap;color:var(--texto2)}
+.cx-l.br{box-shadow:0 0 0 5px var(--destaque),var(--sombra)}
+body.e-papel .cx-l{transform:none}
+.cx{position:relative;height:170px;margin:26px 110px 0}
+.cx .co{position:absolute;left:0;right:0;bottom:0;height:128px;border-radius:0 0 18px 18px;background:var(--destaque)}
+.cx .co:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:70px;margin-left:-35px;background:var(--sobre-destaque);opacity:.22}
+.cx .ab{position:absolute;top:22px;width:34%;height:24px;background:color-mix(in srgb,var(--destaque) 70%,var(--texto))}
+.cx .ab.e{left:0;transform-origin:0 100%;border-radius:8px;transform:rotate(-125deg)}
+.cx .ab.d{right:0;transform-origin:100% 100%;border-radius:8px;transform:rotate(125deg)}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// O que vem na caixa: tudo o que chega quando o cliente abre o pacote.
+Bl.molde({
+  id: 'na-caixa', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, its = F.itens;
+    if (new Set(its.map(i => i.nome.trim().toLowerCase())).size < its.length) $m.erro('itens: item repetido');
+    K.exemplo(F.preco != null);
+    K.capa({ foto: F.foto, icone: 'caixa', olho: F.olho || 'O que vem na caixa', titulo: F.produto, sub: `${its.length + (F.brinde ? 1 : 0)} coisas quando você abre` });
+    const b = K.tela('abre'); txt(b, 'k-olho', F.rotulo || 'Abrindo');
+    const ls = el('div', 'cx-ls', null, b); ls.dataset.k = 'livre';
+    its.forEach((it, k) => { const l = el('div', 'cartao cx-l', null, ls); el('div', 'n', k + 1, l); const c = el('div', 'c', null, l); txt(c, 'a', it.nome); if (it.detalhe) txt(c, 'b', it.detalhe); });
+    if (F.brinde) { const l = el('div', 'cartao cx-l br', null, ls); el('div', 'n', null, l).innerHTML = ic('presente'); const c = el('div', 'c', null, l); txt(c, 'a', F.brinde); txt(c, 'b', F.brinde_rotulo || 'vai de presente'); }
+    const cx = el('div', 'cx', null, b); cx.dataset.k = 'livre'; el('div', 'ab e', null, cx); el('div', 'ab d', null, cx); el('div', 'co', null, cx);
+    K.fecho({ foto: F.foto, icone: 'carrinho', olho: F.fecho_olho || 'chega assim na sua casa', nome: F.produto, detalhe: F.como, preco: F.preco });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('abre'), ls = $m.$$('.cx-l'), n = ls.length, cx = $m.$('.cx'), q0 = $m.eb($m.p(t, a + 0.15, 0.5));
+    cx.style.opacity = Math.min(1, q0 * 3); cx.style.transform = `translateY(${(1 - q0) * 80}px)`;
+    const ab = $m.eo5($m.p(t, a + 0.55, 0.5)); $m.$('.cx .ab.e').style.transform = `rotate(${-125 * ab}deg)`; $m.$('.cx .ab.d').style.transform = `rotate(${125 * ab}deg)`;
+    ls.forEach((l, k) => { const j = n - 1 - k, q = $m.eo5($m.p(t, a + 0.95 + j * 0.2, 0.55)), dist = (n - k) * 110 + 60;
+      l.style.opacity = Math.min(1, q * 2.5); l.style.transform = `translateY(${(1 - q) * dist}px) scale(${0.55 + 0.45 * q})`; });
+  },
+});
+</script></body></html>

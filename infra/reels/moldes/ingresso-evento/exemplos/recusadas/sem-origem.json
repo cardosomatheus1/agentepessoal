@@ -1,0 +1,19 @@
+{
+ "_marca": "bicho-bom",
+ "_hoje": "2026-11-17",
+ "evento": "Feira de adoção",
+ "data": "2026-11-28",
+ "hora": "09:00",
+ "local": "Na loja",
+ "programacao": [
+  {
+   "hora": "9h",
+   "o_que": "Abertura"
+  },
+  {
+   "hora": "10h",
+   "o_que": "Conversa"
+  }
+ ],
+ "como": "É só chegar"
+}

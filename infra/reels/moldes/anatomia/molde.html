@@ -76,7 +76,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const GAP = 34;          // space between slices in the exploded view
 let D = {};
 Motor.molde({
-  id: 'anatomia', formatos: ['reel', 'story'],
+  id: 'anatomia', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m, P = F.partes, n = P.length;
     // the bands are checked by the code: inside the photo, top to bottom, not overlapping, not too thin to see

@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a nota média contando, as estrelas enchendo até a fração certa e as barras de quantas avaliações há por estrela */
+.nc-top{display:flex;align-items:center;gap:34px;height:230px}
+.nc-n{flex:none;width:330px;height:230px;font-size:220px;line-height:230px}
+.nc-es{position:relative;flex:none;width:430px;height:86px;font-size:86px;line-height:86px;white-space:nowrap;color:color-mix(in srgb,var(--texto) 18%,transparent)}
+.nc-es .ch{position:absolute;left:0;top:0;height:86px;overflow:hidden;color:var(--destaque);white-space:nowrap}
+.nc-bs{display:flex;flex-direction:column;gap:12px}
+.nc-b{display:flex;align-items:center;gap:18px;height:44px}
+.nc-b u{flex:none;width:70px;font-size:32px;font-weight:900;text-decoration:none;white-space:nowrap}
+.nc-b u .ico{color:var(--destaque);font-size:28px}
+.nc-b .tr{flex:1;height:22px;border-radius:11px;background:color-mix(in srgb,var(--texto) 12%,transparent);overflow:hidden}
+.nc-b .tr i{display:block;height:100%;border-radius:11px;background:var(--destaque);transform-origin:0 50%}
+.nc-b b{flex:none;width:90px;text-align:right;font-size:32px;font-weight:800;color:var(--texto2)}
+.nc-f{padding:34px 38px 30px;border-radius:36px 36px 36px 8px}
+.nc-f .x{font-size:44px;font-weight:700;line-height:54px}
+.nc-f .a{height:44px;margin-top:12px;font-size:32px;font-weight:800;line-height:44px;color:var(--texto2);white-space:nowrap}
+body.e-papel .nc-f{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Nota dos clientes: a nota média, quantas avaliações e de onde vem. Só com a fonte e a data da consulta.
+Bl.molde({
+  id: 'nota-clientes', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, ds = F.distribuicao;
+    if (F.regulada) $m.erro('profissão regulada: avaliação de cliente ou paciente como propaganda não é permitida');
+    if (ds && ds.reduce((s, x) => s + x, 0) !== F.total) $m.erro('distribuicao: a soma das cinco faixas precisa dar o total de avaliações');
+    if (!/\d{4}|\d\d\/\d\d/.test(F.fonte)) $m.erro('fonte: diga onde está a nota e quando foi consultada (ex.: Google, em 10/11/2026)');
+    K.capa({ foto: F.foto, icone: 'estrela', olho: 'Nota dos clientes', titulo: F.titulo || 'O que dizem de nós', sub: F.fonte });
+    const b = K.tela('nota'); txt(b, 'k-olho', F.fonte);
+    const top = el('div', 'nc-top', null, b); txt(top, 'nc-n k-num', $m.num(F.media, 1)).id = 'ncN';
+    const es = el('div', 'nc-es', null, top); es.innerHTML = ic('estrela').repeat(5) + '<div class="ch">' + ic('estrela').repeat(5) + '</div>'; es.querySelector('.ch').style.width = (F.media / 5 * 100) + '%';
+    txt(b, 'k-txt', `média de ${$m.num(F.total)} ${F.total === 1 ? 'avaliação' : 'avaliações'}`, 54);
+    if (ds) { const bs = el('div', 'nc-bs', null, b); bs.dataset.leitura = 'nao'; const mx = Math.max(...ds);
+      ds.forEach((q, k) => { const l = el('div', 'nc-b', null, bs); el('u', '', null, l).innerHTML = (5 - k) + ' ' + ic('estrela'); el('i', '', null, el('div', 'tr', null, l)).style.width = (q / mx * 100) + '%'; el('b', '', $m.num(q), l); }); }
+    if (F.falas && F.falas.length) { const f = K.tela('falas'); txt(f, 'k-olho', 'Nas palavras deles');
+      F.falas.forEach(x => { const c = el('div', 'cartao nc-f', null, f); txt(c, 'x', x.texto, linhas(x.texto, 30, 5) * 54 + 4); txt(c, 'a', x.autor); }); }
+    if (F.servico) K.fecho({ foto: F.foto, icone: 'coracao', olho: 'vem conhecer', nome: F.servico, detalhe: F.servico_detalhe });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('nota'); $m.conta('#ncN', t, a + 0.3, 1.1, F.media, v => $m.num(v, 1), 0);
+    $m.$('.nc-es .ch').style.width = (F.media / 5 * 100 * $m.eo5($m.p(t, a + 0.3, 1.2))) + '%';
+    $m.$$('.nc-b .tr i').forEach((e, k) => { e.style.transform = `scaleX(${$m.eo5($m.p(t, a + 1.1 + k * 0.1, 0.6))})`; });
+  },
+});
+</script></body></html>

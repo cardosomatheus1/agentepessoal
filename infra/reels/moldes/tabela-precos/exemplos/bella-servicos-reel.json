@@ -1,0 +1,37 @@
+{
+ "_marca": "studio-bella",
+ "_formato": "reel",
+ "titulo": "Tabela do Studio",
+ "subtitulo": "Com avaliação do fio antes",
+ "foto": "fotos/salao_interior.jpg",
+ "grupos": [
+  {
+   "nome": "Cabelo",
+   "itens": [
+    {
+     "nome": "Corte feminino",
+     "preco": 90
+    },
+    {
+     "nome": "Escova modelada",
+     "preco": 60
+    },
+    {
+     "nome": "Hidratação profunda",
+     "preco": 80
+    },
+    {
+     "nome": "Mechas",
+     "detalhe": "conforme o comprimento",
+     "preco": 290,
+     "desde": true
+    }
+   ]
+  }
+ ],
+ "como": "Agende pelo direct",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono"
+ }
+}

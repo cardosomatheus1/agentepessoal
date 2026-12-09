@@ -1,0 +1,47 @@
+{
+ "_marca": "studio-bella",
+ "_formato": "carrossel",
+ "olho": "Dia da noiva",
+ "nome": "Produção completa no Studio",
+ "fotos": [
+  {
+   "foto": "fotos/salao_mechas.jpg",
+   "legenda": "Cor feita quinze dias antes"
+  },
+  {
+   "foto": "fotos/salao_escova.jpg",
+   "legenda": "Escova e penteado no dia"
+  },
+  {
+   "foto": "fotos/salao_unhas.jpg",
+   "legenda": "Unhas na véspera"
+  },
+  {
+   "foto": "fotos/salao_interior.jpg",
+   "legenda": "O salão reservado para ela"
+  }
+ ],
+ "ficha": [
+  {
+   "rotulo": "Horas no dia",
+   "valor": "4"
+  },
+  {
+   "rotulo": "Profissionais",
+   "valor": "3"
+  },
+  {
+   "rotulo": "Testes antes",
+   "valor": "1"
+  },
+  {
+   "rotulo": "Bairro",
+   "valor": "Graça"
+  }
+ ],
+ "como": "Agende o teste pelo direct",
+ "_origem": {
+  "fotos": "dono",
+  "ficha": "dono"
+ }
+}

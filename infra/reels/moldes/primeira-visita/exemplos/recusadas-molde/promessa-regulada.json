@@ -1,0 +1,19 @@
+{
+ "_marca": "sorriso-odonto",
+ "regulada": true,
+ "titulo": "Como é a primeira consulta",
+ "momentos": [
+  {
+   "minutos": 10,
+   "o_que": "Conversa"
+  },
+  {
+   "minutos": 15,
+   "o_que": "Tratamento 100% sem dor"
+  }
+ ],
+ "servico": "Avaliação com a dentista",
+ "_origem": {
+  "momentos": "dono"
+ }
+}

@@ -56,7 +56,7 @@ function tempoDeLer($m, F, base) {
 }
 let D = {};
 Motor.molde({
-  id: 'seis-motivos', formatos: ['reel', 'story'],
+  id: 'seis-motivos', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     if (new Set(F.motivos.map(x => x.texto.trim().toLowerCase())).size < 6) $m.erro('motivos: há motivo repetido');

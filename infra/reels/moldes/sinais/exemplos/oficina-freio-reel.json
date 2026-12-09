@@ -1,0 +1,28 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "reel",
+ "titulo": "Sinais de que o freio pede revisão",
+ "foto": "fotos/oficina_freio.jpg",
+ "sinais": [
+  {
+   "texto": "Chiado agudo quando você freia",
+   "icone": "alerta"
+  },
+  {
+   "texto": "Pedal mais baixo ou mole",
+   "icone": "carro"
+  },
+  {
+   "texto": "Volante tremendo na frenagem",
+   "icone": "raio"
+  },
+  {
+   "texto": "Luz do freio acesa no painel",
+   "icone": "info"
+  }
+ ],
+ "quantos": 1,
+ "conclusao": "Um sinal já basta para olhar: freio não espera",
+ "servico": "Revisão de freios",
+ "servico_detalhe": "Orçamento antes de mexer, no mesmo dia"
+}

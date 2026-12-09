@@ -1,0 +1,16 @@
+{
+ "_marca": "prumo-contabil",
+ "para_que": "O que trazer para abrir o seu MEI",
+ "documentos": [
+  {
+   "nome": "RG e CPF"
+  },
+  {
+   "nome": "Comprovante de endereço"
+  },
+  {
+   "nome": "Título de eleitor"
+  }
+ ],
+ "servico": "Abertura de MEI"
+}

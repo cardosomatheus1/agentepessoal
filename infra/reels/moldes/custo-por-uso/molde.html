@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a conta de dividir, como no caderno: o preço em cima, o traço da fração se desenha, os usos embaixo; depois o resultado */
+.cu-a{height:150px;font-size:132px;line-height:150px}
+.cu-tr{height:10px;border-radius:5px;background:var(--texto);transform-origin:0 50%}
+.cu-b{display:flex;align-items:baseline;gap:22px;height:120px}
+.cu-b u{font-family:var(--ft),sans-serif;font-weight:900;font-size:96px;line-height:120px;text-decoration:none;color:var(--destaque)}
+.cu-b .n{height:120px;font-size:104px;line-height:120px;max-width:420px}
+.cu-b .un{height:60px;font-size:44px;font-weight:800;line-height:60px;white-space:nowrap;color:var(--texto2)}
+.cu-r{height:210px;font-size:190px;line-height:210px}
+.cu-ig{font-family:var(--ft),sans-serif;font-weight:900;font-size:110px;line-height:100px;height:100px;color:var(--texto2)}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Quanto sai por uso: o preço dividido pelos usos, com a conta na tela. Quem divide é o código.
+let C = 0;
+Bl.molde({
+  id: 'custo-por-uso', formatos: ['reel', 'story'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, un = F.unidade || 'uso', uns = F.unidade_plural || un + 's';
+    C = Math.round(F.preco / F.usos * 100) / 100;
+    if (C < 0.01) $m.erro('usos: a conta deu menos de um centavo');
+    K.exemplo(true);
+    K.capa({ foto: F.foto, icone: 'dinheiro', olho: 'Faz a conta', titulo: F.titulo || `Quanto sai cada ${un}?`, sub: F.produto });
+    const a = K.tela('conta'); txt(a, 'k-olho', 'A conta');
+    txt(a, 'cu-a k-num', $m.brl(F.preco, F.preco % 1 ? 2 : 0));
+    el('div', 'cu-tr', null, a).dataset.k = 'livre';
+    const b = el('div', 'cu-b', null, a); el('u', '', '÷', b); txt(b, 'n k-num', $m.num(F.usos)); txt(b, 'un', uns);
+    txt(a, 'k-sub', F.base, linhas(F.base, 36, 3) * 54 + 4);
+    const r = K.tela('resultado'); txt(r, 'k-olho', `Cada ${un} sai por`);
+    el('div', 'cu-ig', '=', r); txt(r, 'cu-r k-num dest', $m.brl(C, 2)).id = 'cuR';
+    if (F.comparacao) txt(r, 'k-mao', F.comparacao, 76);
+    txt(r, 'k-mini', `Conta: ${$m.brl(F.preco, F.preco % 1 ? 2 : 0)} dividido por ${$m.num(F.usos)} ${uns}. O uso de cada pessoa muda o resultado.`, 84);
+    K.fecho({ foto: F.foto, icone: 'etiqueta', olho: 'vale cada ' + un, nome: F.produto, detalhe: F.detalhe, preco: F.preco });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('conta'); $m.$('.cu-tr').style.transform = `scaleX(${$m.eo5($m.p(t, a + 0.7, 0.6))})`;
+    const b = K.ini('resultado'); $m.conta('#cuR', t, b + 0.4, 1.0, C, v => $m.brl(v, 2), C * 4);
+    const q = $m.eb($m.p(t, b + 0.2, 0.4)), ig = $m.$('.cu-ig'); ig.style.transform = `scale(${q})`; ig.style.transformOrigin = '0 50%';
+  },
+});
+</script></body></html>

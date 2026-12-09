@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a semana em linhas: o dia à esquerda, as aulas do dia em fichas com a hora; cada modalidade tem o seu tom */
+.gh-ls{display:flex;flex-direction:column;gap:14px}
+.gh-l{display:flex;align-items:center;gap:16px;height:92px}
+.gh-d{flex:none;width:118px;height:92px;border-radius:20px;background:var(--texto);color:var(--fundo);display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:38px;text-transform:uppercase}
+.gh-a{flex:1 1 0;min-width:0;max-width:330px;height:92px;border-radius:20px;padding:8px 16px;display:flex;flex-direction:column;justify-content:center}
+.gh-a .h{height:38px;font-size:30px;font-weight:800;line-height:38px;white-space:nowrap;opacity:.85}
+.gh-a .n{height:42px;font-size:34px;font-weight:900;line-height:42px;white-space:nowrap}
+.gh-m0{background:var(--destaque);color:var(--sobre-destaque)}
+.gh-m1{background:color-mix(in srgb,var(--destaque) 34%,var(--fundo));color:var(--texto)}
+.gh-m2{background:var(--cartao);color:var(--texto);box-shadow:inset 0 0 0 4px var(--destaque)}
+.gh-m3{background:color-mix(in srgb,var(--texto) 14%,var(--fundo));color:var(--texto)}
+.gh-lg{display:flex;flex-wrap:wrap;gap:12px 14px}
+.gh-lg span{height:52px;line-height:52px;padding:0 20px;border-radius:999px;font-size:30px;font-weight:900;white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Grade de horários: as aulas da semana, dia por dia, com cada modalidade num tom.
+Bl.molde({
+  id: 'grade-horarios', formatos: ['story', 'reel', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, mods = [...new Set(F.dias.flatMap(d => d.aulas.map(a => a.nome.trim())))];
+    if (mods.length > 4) $m.erro('aulas: no máximo 4 modalidades diferentes numa grade (são ' + mods.length + ')');
+    if (new Set(F.dias.map(d => d.dia.trim().toLowerCase())).size < F.dias.length) $m.erro('dias: dia repetido');
+    K.capa({ foto: F.foto, icone: 'calendario', olho: 'Grade de horários', titulo: F.titulo, sub: F.subtitulo });
+    const b = K.tela('grade'); txt(b, 'k-olho', F.periodo || 'A semana');
+    const ls = el('div', 'gh-ls', null, b);
+    F.dias.forEach(d => { const l = el('div', 'gh-l', null, ls); el('div', 'gh-d', d.dia.trim().slice(0, 3), l);
+      d.aulas.forEach(a => { const c = el('div', 'gh-a gh-m' + mods.indexOf(a.nome.trim()), null, l); txt(c, 'h', a.hora); txt(c, 'n', a.nome); }); });
+    const lg = el('div', 'gh-lg', null, b); lg.dataset.leitura = 'nao'; mods.forEach((m, k) => el('span', 'gh-m' + k, m, lg));
+    K.fecho({ foto: F.foto, icone: 'haltere', olho: 'escolha o seu horário', nome: F.como, detalhe: F.detalhe });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('grade');
+    $m.$$('.gh-l').forEach((l, k) => { const q = $m.eb($m.p(t, a + 0.35 + k * 0.14, 0.4)); l.querySelector('.gh-d').style.transform = `scale(${q})`;
+      l.querySelectorAll('.gh-a').forEach((c, j) => { const s = $m.eo5($m.p(t, a + 0.45 + k * 0.14 + j * 0.08, 0.45)); c.style.opacity = s; c.style.transform = `translateX(${(1 - s) * 60}px)`; }); });
+  },
+});
+</script></body></html>

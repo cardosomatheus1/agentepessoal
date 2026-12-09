@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o painel: um quadro por número, contando; o primeiro ocupa a linha inteira e é o maior */
+.pn-g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pn-c{position:relative;height:286px;padding:30px 30px 24px;overflow:hidden}
+.pn-c.g{grid-column:span 2;height:330px}
+.pn-c .i{position:absolute;right:26px;top:26px;font-size:60px;color:var(--destaque)}
+.pn-c .v{height:120px;margin-top:38px;font-size:104px;line-height:120px}
+.pn-c.g .v{height:160px;font-size:150px;line-height:160px;margin-top:18px;color:var(--destaque)}
+.pn-c .r{height:84px;font-size:34px;font-weight:800;line-height:42px;color:var(--texto2)}
+.pn-c .br{position:absolute;left:0;bottom:0;height:10px;width:100%;background:var(--destaque);transform-origin:0 50%}
+body.e-papel .pn-c{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Números do período: de 2 a 4 números do negócio, com período e fonte. Sem promessa: conta o que aconteceu.
+const fmt = ($m, n, v) => (n.prefixo || '') + $m.num(v, n.valor % 1 ? 1 : 0) + (n.sufixo || '');
+Bl.molde({
+  id: 'painel-numeros', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, ns = F.numeros;
+    if (!/\d/.test(F.periodo)) $m.erro('periodo: diga de quando são os números (mês e ano, ou o ano)');
+    if (F.regulada) { K.semPromessa(); if (ns.some(n => /%|sucesso|ganh|cura/i.test((n.sufixo || '') + n.rotulo))) $m.erro('profissão regulada: sem taxa de sucesso, causas ganhas ou percentual de resultado'); }
+    K.exemplo(ns.some(n => /R\$/.test(n.prefixo || '')));
+    K.capa({ foto: F.foto, icone: 'grafico', olho: F.olho || 'Em números', titulo: F.titulo, sub: F.periodo });
+    const b = K.tela('painel'); txt(b, 'k-olho', F.periodo);
+    const g = el('div', 'pn-g', null, b); g.dataset.k = 'livre';
+    ns.forEach((n, k) => { const c = el('div', 'cartao pn-c' + (k === 0 || (ns.length === 2) ? ' g' : ''), null, g); if (n.icone) el('div', 'i', null, c).innerHTML = ic(n.icone);
+      txt(c, 'v k-num', fmt($m, n, n.valor)); txt(c, 'r', n.rotulo); el('div', 'br', null, c); });
+    if (ns.length === 3) { /* 1 grande + 2 */ } else if (ns.length === 4) g.children[3].classList.add('g'), g.children[3].style.height = '286px';
+    txt(b, 'k-mini', 'Fonte: ' + F.fonte, linhas(F.fonte, 44, 2) * 38 + 4);
+    if (F.recado) { const r = K.tela('recado'); txt(r, 'k-olho', F.recado_olho || 'O que isso quer dizer'); txt(r, 'tit k-h2 rv', F.recado, linhas(F.recado, 22, 5) * 74 + 6, 66); }
+    if (F.servico) K.fecho({ foto: F.foto, icone: 'coracao', olho: F.fecho_olho || 'faça parte', nome: F.servico, detalhe: F.servico_detalhe });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('painel'); $m.$('.pn-g').style.opacity = 1;
+    $m.$$('.pn-c').forEach((c, k) => { const n = F.numeros[k], t0 = a + 0.3 + k * 0.28, q = $m.eb($m.p(t, t0, 0.5)); c.style.opacity = Math.min(1, q * 3); c.style.transform = `translateY(${(1 - q) * 50}px) scale(${0.92 + 0.08 * q})`;
+      $m.conta(c.querySelector('.v'), t, t0 + 0.1, 1.0, n.valor, v => fmt($m, n, n.valor % 1 ? v : Math.round(v)), 0); c.querySelector('.br').style.transform = `scaleX(${$m.eo($m.p(t, t0 + 0.1, 1.0))})`; });
+  },
+});
+</script></body></html>

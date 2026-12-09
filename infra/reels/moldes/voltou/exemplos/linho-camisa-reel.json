@@ -1,0 +1,36 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "produto": "Camisa de linho cru",
+ "detalhe": "A mais pedida do ateliê",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "rotulo": "Tamanhos",
+ "variacoes": [
+  {
+   "nome": "P",
+   "disponivel": true
+  },
+  {
+   "nome": "M",
+   "disponivel": true
+  },
+  {
+   "nome": "G",
+   "disponivel": true
+  },
+  {
+   "nome": "GG",
+   "disponivel": false
+  }
+ ],
+ "quantidade": 24,
+ "unidade": "peças",
+ "preco": 389,
+ "como": "Garanta a sua no site",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "variacoes": "sistema",
+  "quantidade": "sistema",
+  "preco": "dono"
+ }
+}

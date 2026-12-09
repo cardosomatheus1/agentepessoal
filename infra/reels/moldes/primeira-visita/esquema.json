@@ -1,0 +1,22 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Tira o medo da primeira vez: o que acontece na primeira consulta, aula, avaliação ou visita, com os minutos de cada parte e o total somado pelo código. Para um tutorial que o cliente executa, use passo-a-passo.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: A primeira vez"},
+  "titulo": {"tipo": "texto", "min": 8, "max": 40, "dica": "Como é a primeira consulta"},
+  "subtitulo": {"tipo": "texto", "max": 50, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "rotulo": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Minuto a minuto"},
+  "momentos": {"tipo": "lista", "min": 2, "max": 5, "real": true, "dica": "na ordem em que acontecem", "item": {"minutos": {"tipo": "numero", "min": 1, "max": 240}, "o_que": {"tipo": "texto", "max": 46}}},
+  "resumo": {"tipo": "texto", "max": 50, "obrigatorio": false, "dica": "frase ao lado do relógio; padrão: Do começo ao fim, cerca de X minutos"},
+  "aviso": {"tipo": "texto", "max": 110, "obrigatorio": false, "dica": "o que levar ou saber antes"},
+  "servico": {"tipo": "texto", "min": 4, "max": 30},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "preco": {"tipo": "dinheiro", "obrigatorio": false, "real": true},
+  "fecho_olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: sem surpresa"},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

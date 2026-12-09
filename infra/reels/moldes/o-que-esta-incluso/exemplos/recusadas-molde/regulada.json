@@ -1,0 +1,19 @@
+{
+ "_marca": "alves-advocacia",
+ "servico": "Ação trabalhista",
+ "regulada": true,
+ "partes": [
+  {
+   "nome": "Honorários",
+   "valor": 3000
+  },
+  {
+   "nome": "Custas",
+   "valor": 400
+  }
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "partes": "dono"
+ }
+}

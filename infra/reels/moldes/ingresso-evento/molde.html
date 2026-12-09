@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o ingresso: canhoto com o dia, picote e o corpo com o evento, a hora e o lugar; depois a programação em linha do tempo */
+.ie-tk{position:relative;display:flex;height:380px;padding:0;overflow:hidden;transform-origin:50% 50%}
+.ie-tk .cn{flex:none;width:210px;background:var(--destaque);color:var(--sobre-destaque);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:6px dashed var(--fundo)}
+.ie-tk .cn u{font-size:30px;font-weight:900;line-height:36px;text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
+.ie-tk .cn b{font-family:var(--ft),sans-serif;font-weight:900;font-size:120px;line-height:118px}
+.ie-tk .c{flex:1;min-width:0;padding:30px 30px 26px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ie-tk .ev{font-size:54px;line-height:60px}
+.ie-tk .ln{height:46px;font-size:34px;font-weight:700;line-height:46px;white-space:nowrap}
+.ie-tk .ln .ico{color:var(--destaque);margin-right:10px}
+.ie-tk:before,.ie-tk:after{content:'';position:absolute;left:186px;width:54px;height:54px;border-radius:50%;background:var(--fundo);z-index:2}
+.ie-tk:before{top:-30px}.ie-tk:after{bottom:-30px}
+body.e-papel .ie-tk{transform:none}
+.ie-pg{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:44px}
+.ie-pg:before{content:'';position:absolute;left:12px;top:26px;bottom:26px;width:6px;border-radius:3px;background:var(--borda)}
+.ie-p{position:relative;display:flex;align-items:center;gap:24px;height:86px}
+.ie-p:before{content:'';position:absolute;left:-44px;top:28px;width:30px;height:30px;border-radius:50%;background:var(--destaque);box-shadow:0 0 0 6px var(--fundo)}
+.ie-p .h{flex:none;width:140px;height:60px;font-size:50px;line-height:60px;color:var(--destaque)}
+.ie-p .q{flex:1;min-width:0;height:84px;font-size:38px;font-weight:800;line-height:42px;display:flex;align-items:center}
+.ie-v{height:150px;font-size:126px;line-height:150px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Ingresso do evento: data, hora, lugar, programação e ingresso. O dia da semana e os dias que faltam saem do código.
+Bl.molde({
+  id: 'ingresso-evento', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, hoje = F._hoje ? Bl.data(F._hoje) : new Date(), d = Bl.data(F.data), falta = Bl.dias(hoje, d);
+    if (falta < 0) $m.erro('data: o evento já passou');
+    if (F.gratuito && F.preco != null) $m.erro('preco: evento gratuito não tem preço');
+    K.exemplo(F.preco != null);
+    const quando = falta === 0 ? 'é hoje' : falta === 1 ? 'é amanhã' : `faltam ${falta} dias`, h = F.hora.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
+    const a = K.tela('ing'); txt(a, 'k-olho', F.olho || 'Anota na agenda');
+    const tk = el('div', 'cartao ie-tk', null, a); tk.dataset.k = 'livre';
+    const cn = el('div', 'cn', null, tk); el('u', '', Bl.SEM[d.getDay()].slice(0, 3), cn); el('b', '', String(d.getDate()).padStart(2, '0'), cn); el('u', '', Bl.MES[d.getMonth()].slice(0, 3), cn);
+    const c = el('div', 'c', null, tk); txt(c, 'ev tit', F.evento, linhas(F.evento, 17, 3) * 60 + 4);
+    const l1 = txt(c, 'ln', ''); l1.innerHTML = ic('relogio'); l1.append('às ' + h); const l2 = txt(c, 'ln', ''); l2.innerHTML = ic('local'); l2.append(F.local);
+    txt(el('div', '', null, a), 'k-pilula', quando);
+    if (F.foto) K.foto(a, F.foto, K.video ? 330 : 240);
+    const p = K.tela('prog'); K.cab(p, 'Programação', F.evento, 56);
+    const pg = el('div', 'ie-pg', null, p); F.programacao.forEach(x => { const r = el('div', 'ie-p', null, pg); txt(r, 'h k-num', x.hora); txt(r, 'q', x.o_que); });
+    const i = K.tela('entrada'); txt(i, 'k-olho', F.lote || 'Ingresso');
+    txt(i, 'ie-v k-num dest', F.gratuito ? 'Entrada livre' : F.preco != null ? $m.brl(F.preco, F.preco % 1 ? 2 : 0) : 'Garanta o seu');
+    txt(i, 'k-txt', F.como, linhas(F.como, 36, 2) * 50 + 4);
+    txt(i, 'k-sub', `${Bl.SEM[d.getDay()]}, ${Bl.ddmm(d)}, às ${h}. ${F.local}`, linhas(F.local, 30, 2) * 54 + 58);
+  },
+  quadro(t, F, $m, K) {
+    const x = $m.p(t, 0.2, 1.6), q = $m.eo5($m.p(t, 0.15, 0.5)), tk = $m.$('.ie-tk');
+    tk.style.opacity = q; if ($m.ESTILO !== 'papel') tk.style.transform = `translateY(${(1 - q) * 120}px) rotate(${-7 * Math.exp(-3 * x) * Math.cos(7 * x) * (x < 1 ? 1 : 0)}deg)`;
+    K.cascata($m.$$('.ie-p'), t, K.ini('prog') + 0.45, 0.18, 30);
+    const s = $m.eb($m.p(t, K.ini('entrada') + 0.3, 0.45)), v = $m.$('.ie-v'); v.style.transform = `scale(${0.7 + 0.3 * s})`; v.style.transformOrigin = '0 50%';
+  },
+});
+</script></body></html>

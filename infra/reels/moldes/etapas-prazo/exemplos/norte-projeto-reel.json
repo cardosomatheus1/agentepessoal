@@ -1,0 +1,31 @@
+{
+ "_marca": "norte-arquitetura",
+ "_formato": "reel",
+ "servico": "Projeto de interiores",
+ "foto": "fotos/manifesto_planta_mesa.jpg",
+ "etapas": [
+  {
+   "nome": "Visita e medição",
+   "o_que": "na sua casa",
+   "dias": 3
+  },
+  {
+   "nome": "Estudo de planta",
+   "o_que": "duas opções para escolher",
+   "dias": 14
+  },
+  {
+   "nome": "Imagens em 3D",
+   "dias": 14
+  },
+  {
+   "nome": "Detalhamento",
+   "o_que": "pronto para a obra",
+   "dias": 21
+  }
+ ],
+ "observacao": "O prazo de cada etapa conta depois da sua aprovação da etapa anterior.",
+ "_origem": {
+  "etapas": "dono"
+ }
+}

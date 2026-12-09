@@ -1,0 +1,17 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "reel",
+ "produto": "Óleo corporal de 100 ml",
+ "foto": "fotos/lanca-produto_fds_oleo_corporal.jpg",
+ "preco": 64,
+ "usos": 60,
+ "unidade": "banho",
+ "base": "O frasco rende cerca de 60 aplicações depois do banho",
+ "comparacao": "um agrado por dia",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "usos": "dono",
+  "base": "dono"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "_marca": "bicho-bom",
+ "pergunta": "Qual ração é a do seu cachorro?",
+ "caminhos": [
+  {
+   "se": "tem menos de um ano",
+   "entao": "Ração filhote — a melhor"
+  },
+  {
+   "se": "é adulto",
+   "entao": "Ração light"
+  }
+ ]
+}

@@ -99,7 +99,7 @@ function glifos(e, txt) { e.textContent = ''; txt.split(/\s+/).forEach((w, i) =>
 let Q = {};
 
 Motor.molde({
-  id: 'vagas', formatos: ['reel', 'story'],
+  id: 'vagas', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     const un = F.unidade || 'vagas', um = F.unidade_um || 'vaga';
@@ -148,6 +148,8 @@ Motor.molde({
     return { duracoes: [Math.max(2.8, ler(F.oferta, F.detalhe)), Math.max(4.4, 2.4 + ler(`${livres} ${un} livres de ${T}`, 'Contagem de 00/00')), Math.max(3.0, ler(head, ate, F.detalhe)),
       Math.max(3.8, 0.6 + 0.045 * F.como.length + ler(F.preco_rotulo, preco, F.como, F.nota))] };
   },
+  // the picture of the board scene is taken before the camera dives into the number (the last moment is the dive)
+  foto(i) { return i === 1 ? 0.7 : null; },
   quadro(t, F, $m) {
     const { $, $$, ini, fim, cl, lerp } = $m;
     for (let i = 0; i < 4; i++) { $m.cena('#c' + i, t, i, i, { trans: 'corte' }); if (i !== 1) voo($('#c' + i + ' .voo'), t, ini(i), fim(i)); }

@@ -155,7 +155,7 @@ const alto = (txt, porLinha, lh, min, max) => Math.max(min, Math.min(max, Math.c
 
 let PV = null;
 Motor.molde({
-  id: 'explica', formatos: ['reel'],
+  id: 'explica', centrar: true, formatos: ['reel'],
   montar(F, M, $m) {
     const { $ } = $m;
     const S = F.partes;

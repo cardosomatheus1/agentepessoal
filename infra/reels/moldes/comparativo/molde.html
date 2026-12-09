@@ -147,7 +147,7 @@ const placar = (x, n) => `${x} de ${n}`;
 const CONV = 'experimente';
 
 Motor.molde({
-  id: 'comparativo', formatos: ['reel', 'story'],
+  id: 'comparativo', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m; G = checar(F, $m); aura($m);
     kick($('#k0'), 'Comparativo');

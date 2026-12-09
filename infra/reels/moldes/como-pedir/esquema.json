@@ -143,6 +143,27 @@
     "max": 140
    },
    "dica": "narração opcional: 4 falas (é fácil pedir, passos, canal, chamada) ou 5 quando há prazo, pagamento, entrega ou endereço"
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "max": 20,
+   "obrigatorio": false,
+   "dica": "linha sob o título da capa do carrossel; padrão: em 3 passos"
+  },
+  "passos_titulo": {
+   "tipo": "texto",
+   "max": 20,
+   "obrigatorio": false,
+   "dica": "título do slide dos passos; padrão: Como pedir"
+  },
+  "canal_rotulo": {
+   "tipo": "texto",
+   "max": 22,
+   "obrigatorio": false,
+   "dica": "frase em cima do canal; padrão conforme o tipo (Pelo link, Chama no direct...)"
   }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Cartão | Chama | Endereço | Pagamento"
  }
 }

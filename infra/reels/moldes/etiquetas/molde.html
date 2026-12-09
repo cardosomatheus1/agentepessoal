@@ -61,7 +61,7 @@ function tempoDeLer($m, F, base) {
 }
 let D = {};
 Motor.molde({
-  id: 'etiquetas', formatos: ['reel', 'story'],
+  id: 'etiquetas', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m, T = $m.T, n = F.etiquetas.length;
     if (new Set(F.etiquetas.map(e => e.texto.trim().toLowerCase())).size < n) $m.erro('etiquetas: há etiqueta repetida');

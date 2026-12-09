@@ -1,0 +1,22 @@
+{
+ "_marca": "alves-advocacia",
+ "servico": "Ação trabalhista",
+ "regulada": true,
+ "etapas": [
+  {
+   "nome": "Análise",
+   "dias": 7
+  },
+  {
+   "nome": "Entrada",
+   "dias": 7
+  },
+  {
+   "nome": "Causa ganha",
+   "dias": 180
+  }
+ ],
+ "_origem": {
+  "etapas": "dono"
+ }
+}

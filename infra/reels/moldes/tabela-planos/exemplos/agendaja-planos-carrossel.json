@@ -1,0 +1,49 @@
+{
+ "_marca": "agendaja",
+ "_formato": "carrossel",
+ "titulo": "Dois planos, sem letra miúda",
+ "subtitulo": "O que muda de um pro outro",
+ "planos": [
+  {
+   "nome": "Solo",
+   "preco": 49
+  },
+  {
+   "nome": "Equipe",
+   "preco": 119
+  }
+ ],
+ "recursos": [
+  {
+   "nome": "Agenda online",
+   "planos": [
+    1,
+    2
+   ]
+  },
+  {
+   "nome": "Lembrete por mensagem",
+   "planos": [
+    1,
+    2
+   ]
+  },
+  {
+   "nome": "Mais de um profissional",
+   "planos": [
+    2
+   ]
+  },
+  {
+   "nome": "Relatório de faltas",
+   "planos": [
+    2
+   ]
+  }
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "planos": "dono",
+  "recursos": "dono"
+ }
+}

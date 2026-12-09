@@ -1,0 +1,35 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "reel",
+ "_hoje": "2027-02-15",
+ "curso": "Inglês para adultos: turmas de março",
+ "turmas": [
+  {
+   "nome": "Manhã",
+   "dias": "ter e qui",
+   "horario": "7h30 às 9h",
+   "inicio": "2027-03-02",
+   "vagas": 6
+  },
+  {
+   "nome": "Noite",
+   "dias": "seg e qua",
+   "horario": "19h às 20h30",
+   "inicio": "2027-03-01",
+   "vagas": 3
+  },
+  {
+   "nome": "Sábado",
+   "dias": "sábado",
+   "horario": "9h às 12h",
+   "inicio": "2027-03-06",
+   "vagas": 8
+  }
+ ],
+ "ate": "2027-02-26",
+ "como": "Pelo link da bio, com teste de nível grátis",
+ "_origem": {
+  "turmas": "sistema",
+  "ate": "dono"
+ }
+}

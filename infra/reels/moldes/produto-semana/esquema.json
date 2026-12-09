@@ -74,5 +74,8 @@
    },
    "dica": "narração opcional: 3 falas (foto e nome, detalhes, chamada) ou 4 com preço"
   }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa)"
  }
 }

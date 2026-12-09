@@ -86,5 +86,8 @@
    "dica": "fecho de anúncio: o produto ou serviço de que a pergunta fala (ou, com a ponte, o que a resposta torna possível), com foto real"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: PERGUNTA DE CLIENTE | Pergunta de cliente | comentou no post"
+ },
  "publico": "cliente_final"
 }

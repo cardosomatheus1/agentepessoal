@@ -1,0 +1,33 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "produto": "Camisa de linho",
+ "detalhe": "A mesma modelagem, quatro tons",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "variacoes": [
+  {
+   "nome": "Cru",
+   "cor": "#d8c9ae",
+   "foto": "fotos/lanca-produto_linho_detalhe.jpg"
+  },
+  {
+   "nome": "Areia",
+   "cor": "#c2a57e"
+  },
+  {
+   "nome": "Azul índigo",
+   "cor": "#3c5a7d"
+  },
+  {
+   "nome": "Terracota",
+   "cor": "#b5623f"
+  }
+ ],
+ "preco": 389,
+ "como": "Garanta a sua no site",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "variacoes": "dono",
+  "preco": "dono"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "reel",
+ "olho": "Vestido entregue",
+ "nome": "Vestido de noiva sob medida",
+ "fotos": [
+  {
+   "foto": "fotos/atelie_noiva.jpg",
+   "legenda": "Última prova, uma semana antes do casamento"
+  },
+  {
+   "foto": "fotos/atelie_tecidos.jpg",
+   "legenda": "O tecido escolhido junto com a noiva"
+  },
+  {
+   "foto": "fotos/atelie_maquina.jpg",
+   "legenda": "Costura feita peça por peça no ateliê"
+  }
+ ],
+ "ficha": [
+  {
+   "rotulo": "Provas",
+   "valor": "3"
+  },
+  {
+   "rotulo": "Do desenho",
+   "valor": "13 semanas"
+  },
+  {
+   "rotulo": "Feito em",
+   "valor": "Salvador"
+  }
+ ],
+ "como": "Marque a sua primeira conversa",
+ "_origem": {
+  "fotos": "dono",
+  "ficha": "dono"
+ }
+}

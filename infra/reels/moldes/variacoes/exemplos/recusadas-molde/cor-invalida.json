@@ -1,0 +1,18 @@
+{
+ "_marca": "linho-norte",
+ "produto": "Camisa de linho",
+ "variacoes": [
+  {
+   "nome": "Cru",
+   "cor": "bege cl"
+  },
+  {
+   "nome": "Areia",
+   "cor": "#c2a57e"
+  }
+ ],
+ "como": "Garanta a sua no site",
+ "_origem": {
+  "variacoes": "dono"
+ }
+}

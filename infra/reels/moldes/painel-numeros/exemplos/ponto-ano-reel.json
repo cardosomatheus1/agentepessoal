@@ -1,0 +1,32 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "reel",
+ "titulo": "O ano da Ponto em números",
+ "periodo": "Janeiro a outubro de 2026",
+ "numeros": [
+  {
+   "valor": 312,
+   "rotulo": "alunos em aula toda semana",
+   "icone": "pessoas"
+  },
+  {
+   "valor": 26,
+   "rotulo": "turmas abertas",
+   "icone": "capelo"
+  },
+  {
+   "valor": 94,
+   "sufixo": "%",
+   "rotulo": "renovaram a matrícula",
+   "icone": "coracao"
+  }
+ ],
+ "fonte": "Sistema de matrículas da escola, outubro de 2026",
+ "recado": "Quem começa com a gente costuma ficar. Vem conhecer.",
+ "servico": "Aula experimental grátis",
+ "_origem": {
+  "periodo": "sistema",
+  "numeros": "sistema",
+  "fonte": "sistema"
+ }
+}

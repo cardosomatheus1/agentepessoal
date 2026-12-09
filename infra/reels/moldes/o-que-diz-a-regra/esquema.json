@@ -1,0 +1,17 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Para profissão regulada e para quem explica regra (advogado, contador, corretor de seguros, síndico, RH): uma crença comum, o que a norma diz e o que muda na prática, sempre com a fonte. Informa; não promete resultado nem dá parecer sobre caso concreto.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Dizem por aí"},
+  "crenca": {"tipo": "texto", "min": 10, "max": 80, "dica": "o que as pessoas acreditam, do jeito que falam"},
+  "regra": {"tipo": "texto", "min": 20, "max": 170, "real": true, "dica": "o que a norma diz, em palavras simples e fiéis ao texto"},
+  "destaque": {"tipo": "texto", "max": 40, "obrigatorio": false, "dica": "trecho da regra para marcar, igual ao escrito"},
+  "fonte": {"tipo": "texto", "min": 6, "max": 44, "real": true, "dica": "norma e artigo: CLT, art. 477, § 6º"},
+  "pratica": {"tipo": "texto", "min": 10, "max": 110, "dica": "o que isso muda no dia a dia, sem prometer resultado"},
+  "servico": {"tipo": "texto", "max": 30, "obrigatorio": false},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

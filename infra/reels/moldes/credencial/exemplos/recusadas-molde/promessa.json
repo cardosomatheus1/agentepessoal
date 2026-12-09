@@ -1,0 +1,18 @@
+{
+ "_marca": "alves-advocacia",
+ "nome": "Dr. Marcos Alves",
+ "profissao": "Advogado",
+ "registro": "OAB/BA 54.321",
+ "formacao": [
+  "Direito pela UCSal, 2009"
+ ],
+ "especialidades": [
+  "Causa ganha",
+  "Trabalhista"
+ ],
+ "_origem": {
+  "nome": "dono",
+  "registro": "dono",
+  "formacao": "dono"
+ }
+}

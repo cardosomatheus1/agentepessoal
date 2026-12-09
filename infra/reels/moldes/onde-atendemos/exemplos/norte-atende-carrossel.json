@@ -1,0 +1,23 @@
+{
+ "_marca": "norte-arquitetura",
+ "_formato": "carrossel",
+ "titulo": "Onde a gente projeta",
+ "base": "Salvador",
+ "foto": "fotos/manifesto_planta_mesa.jpg",
+ "faixas": [
+  {
+   "nome": "Presencial",
+   "lugares": "Salvador, Lauro de Freitas e Camaçari, com visita na obra"
+  },
+  {
+   "nome": "À distância",
+   "lugares": "Qualquer cidade: projeto por vídeo e medição guiada"
+  }
+ ],
+ "como": "Conte onde é a sua casa",
+ "fecho_olho": "mora em outra cidade?",
+ "_origem": {
+  "base": "dono",
+  "faixas": "dono"
+ }
+}

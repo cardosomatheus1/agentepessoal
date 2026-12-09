@@ -1,0 +1,16 @@
+{
+ "_marca": "norte-arquitetura",
+ "_formato": "carrossel",
+ "produto": "Projeto de interiores da sala",
+ "foto": "fotos/manifesto_planta_mesa.jpg",
+ "preco": 3600,
+ "parcelas": 6,
+ "sem_juros": true,
+ "avista_rotulo": "na assinatura",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "parcelas": "dono",
+  "sem_juros": "dono"
+ }
+}

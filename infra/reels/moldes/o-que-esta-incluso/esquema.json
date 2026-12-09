@@ -1,0 +1,16 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Abre o orçamento de um serviço para o cliente: as partes do preço, cada uma com o seu valor, e o total somado pelo código. Fala com quem compra (transparência), não com dono de negócio. Profissão regulada que não pode anunciar preço não usa.",
+ "campos": {
+  "titulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: Do que é feito o preço"},
+  "servico": {"tipo": "texto", "min": 4, "max": 34, "dica": "o serviço orçado: Revisão completa de 40 itens"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do serviço (fotos/x.jpg)"},
+  "partes": {"tipo": "lista", "min": 2, "max": 5, "real": true, "dica": "do que o preço é feito; o total é a soma", "item": {"nome": {"tipo": "texto", "max": 24}, "valor": {"tipo": "dinheiro"}}},
+  "nao_incluso": {"tipo": "texto", "max": 100, "obrigatorio": false, "real": true, "dica": "o que fica de fora e é cobrado à parte"},
+  "fecho": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

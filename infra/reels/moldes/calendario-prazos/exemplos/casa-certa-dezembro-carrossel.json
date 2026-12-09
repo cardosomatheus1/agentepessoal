@@ -1,0 +1,26 @@
+{
+ "_marca": "casa-certa",
+ "_formato": "carrossel",
+ "_hoje": "2026-12-01",
+ "mes": "2026-12",
+ "titulo": "Dezembro de quem aluga com a gente",
+ "para_quem": "Inquilinos e proprietários",
+ "prazos": [
+  {
+   "data": "2026-12-05",
+   "o_que": "Vencimento do aluguel"
+  },
+  {
+   "data": "2026-12-10",
+   "o_que": "Repasse ao proprietário"
+  },
+  {
+   "data": "2026-12-23",
+   "o_que": "Último dia de atendimento",
+   "para_quem": "voltamos em 04/01"
+  }
+ ],
+ "_origem": {
+  "prazos": "dono"
+ }
+}

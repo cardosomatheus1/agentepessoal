@@ -1,0 +1,40 @@
+{
+ "_marca": "casa-certa",
+ "_formato": "reel",
+ "tipo": "Apartamento à venda",
+ "titulo": "3 quartos com varanda e sol da manhã",
+ "local": "Jardim das Flores, Salvador",
+ "foto": "fotos/manifesto_sala_luz.jpg",
+ "caracteristicas": [
+  {
+   "icone": "cama",
+   "valor": "3",
+   "rotulo": "quartos"
+  },
+  {
+   "icone": "regua",
+   "valor": "82 m²",
+   "rotulo": "área útil"
+  },
+  {
+   "icone": "agua",
+   "valor": "2",
+   "rotulo": "banheiros"
+  },
+  {
+   "icone": "carro",
+   "valor": "1",
+   "rotulo": "vaga coberta"
+  }
+ ],
+ "preco": 480000,
+ "condicao": "Aceita financiamento e FGTS",
+ "codigo": "CC-1042",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "local": "dono",
+  "caracteristicas": "dono",
+  "preco": "dono",
+  "condicao": "dono"
+ }
+}

@@ -129,7 +129,7 @@ function contas(F, $m) {
 }
 
 Motor.molde({
-  id: 'grafico-meses', formatos: ['reel'],
+  id: 'grafico-meses', centrar: true, formatos: ['reel'],
   montar(F, M, $m) {
     const { $ } = $m;
     G = contas(F, $m); const rot = F.rotulo || 'Mês a mês', n = F.meses.length;

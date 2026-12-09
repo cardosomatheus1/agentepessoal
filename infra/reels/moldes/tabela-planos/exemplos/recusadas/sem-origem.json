@@ -1,0 +1,36 @@
+{
+ "_marca": "agendaja",
+ "titulo": "Dois planos, sem letra miúda",
+ "planos": [
+  {
+   "nome": "Solo",
+   "preco": 49
+  },
+  {
+   "nome": "Equipe",
+   "preco": 119
+  }
+ ],
+ "recursos": [
+  {
+   "nome": "Agenda online",
+   "planos": [
+    1,
+    2
+   ]
+  },
+  {
+   "nome": "Mais de um profissional",
+   "planos": [
+    2
+   ]
+  },
+  {
+   "nome": "Relatório de faltas",
+   "planos": [
+    2
+   ]
+  }
+ ],
+ "nota": "valores de exemplo"
+}

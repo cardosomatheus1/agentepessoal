@@ -88,5 +88,8 @@
    "dica": "o convite: Agora só falta o seu carro aqui"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa)"
+ },
  "publico": "cliente_final"
 }

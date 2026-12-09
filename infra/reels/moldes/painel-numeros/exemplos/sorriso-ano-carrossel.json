@@ -1,0 +1,27 @@
+{
+ "_marca": "sorriso-odonto",
+ "_formato": "carrossel",
+ "regulada": true,
+ "titulo": "Um ano de consultório aberto",
+ "periodo": "Novembro de 2025 a outubro de 2026",
+ "numeros": [
+  {
+   "valor": 1840,
+   "rotulo": "consultas realizadas",
+   "icone": "dente"
+  },
+  {
+   "valor": 6,
+   "rotulo": "dias por semana de atendimento",
+   "icone": "calendario"
+  }
+ ],
+ "fonte": "Agenda do consultório, outubro de 2026",
+ "servico": "Avaliação com a dentista",
+ "servico_detalhe": "CRO-BA 12345",
+ "_origem": {
+  "periodo": "sistema",
+  "numeros": "sistema",
+  "fonte": "sistema"
+ }
+}

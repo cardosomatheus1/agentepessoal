@@ -1,0 +1,25 @@
+{
+ "_marca": "pulso-academia",
+ "titulo": "Aulas coletivas da semana",
+ "dias": [
+  {
+   "dia": "Segunda",
+   "aulas": [
+    {
+     "hora": "6h",
+     "nome": "Funcional"
+    }
+   ]
+  },
+  {
+   "dia": "Terça",
+   "aulas": [
+    {
+     "hora": "7h",
+     "nome": "Dança"
+    }
+   ]
+  }
+ ],
+ "como": "Reserve a vaga na recepção"
+}

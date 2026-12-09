@@ -1,0 +1,20 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "produto": "Camisa de linho cru",
+ "detalhe": "Feita no ateliê, do P ao GG",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "preco": 389,
+ "parcelas": 4,
+ "sem_juros": true,
+ "desconto_pix": 8,
+ "condicao": "Parcela mínima de R$ 50 no site",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "parcelas": "dono",
+  "sem_juros": "dono",
+  "desconto_pix": "dono",
+  "condicao": "dono"
+ }
+}

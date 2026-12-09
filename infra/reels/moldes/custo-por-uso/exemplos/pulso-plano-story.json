@@ -1,0 +1,16 @@
+{
+ "_marca": "pulso-academia",
+ "_formato": "story",
+ "titulo": "Quanto custa cada treino?",
+ "produto": "Plano Plus da Pulso",
+ "preco": 129.9,
+ "usos": 16,
+ "unidade": "treino",
+ "base": "Treinando quatro vezes por semana, num mês",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "usos": "dono",
+  "base": "dono"
+ }
+}

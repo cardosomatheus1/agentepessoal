@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a pasta: aba no alto e, dentro, cada documento numa linha; entram um a um e ganham o visto */
+.qt-p{position:relative;margin-top:52px;padding:34px 34px 30px;border-radius:6px 26px 26px 26px}
+.qt-p:before{content:'';position:absolute;left:-1.5px;top:-52px;width:300px;height:54px;border-radius:20px 20px 0 0;background:var(--destaque)}
+.qt-aba{position:absolute;left:0;top:-52px;width:300px;height:52px;line-height:52px;text-align:center;font-size:30px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--sobre-destaque);white-space:nowrap}
+.qt-l{display:flex;align-items:center;gap:22px;height:104px;border-bottom:3px dashed var(--borda)}
+.qt-l:last-child{border-bottom:0}
+.qt-l .i{flex:none;font-size:54px;color:var(--destaque)}
+.qt-l .c{flex:1;min-width:0}
+.qt-l .n{height:48px;font-size:38px;font-weight:800;line-height:48px;white-space:nowrap}
+.qt-l .d{height:40px;font-size:30px;font-weight:600;line-height:40px;white-space:nowrap;color:var(--texto2)}
+.qt-l .ok{flex:none;width:54px;height:54px;border-radius:50%;background:var(--bom);color:var(--sobre-bom);display:flex;align-items:center;justify-content:center;font-size:34px}
+body.e-papel .qt-p{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// O que trazer: a lista de documentos para a consulta, a matrícula ou o contrato, numa pasta.
+Bl.molde({
+  id: 'o-que-trazer', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, ds = F.documentos;
+    if (new Set(ds.map(d => d.nome.trim().toLowerCase())).size < ds.length) $m.erro('documentos: documento repetido');
+    if (F.regulada) K.semPromessa();
+    K.capa({ foto: F.foto, icone: 'pasta', olho: 'O que trazer', titulo: F.para_que, sub: `${ds.length} itens para separar antes` });
+    const b = K.tela('pasta'); txt(b, 'k-olho', 'Separe antes de vir');
+    const p = el('div', 'cartao qt-p', null, b); p.dataset.k = 'livre'; el('div', 'qt-aba t', F.aba || 'Documentos', p);
+    ds.forEach(d => { const l = el('div', 'qt-l', null, p); el('div', 'i', null, l).innerHTML = ic('documento'); const c = el('div', 'c', null, l); txt(c, 'n', d.nome); if (d.detalhe) txt(c, 'd', d.detalhe); el('div', 'ok', null, l).innerHTML = ic('check'); });
+    if (F.observacao && ds.length <= 5) txt(b, 'k-mini', F.observacao, linhas(F.observacao, 46, 3) * 38 + 4);
+    K.fecho({ foto: F.foto, icone: 'check', olho: 'tudo em mãos?', nome: F.servico, detalhe: F.fecho || (ds.length > 5 ? F.observacao : null) || 'Com tudo separado, resolve numa visita só' });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('pasta'), p = $m.$('.qt-p'), q = $m.eo5($m.p(t, a + 0.15, 0.5)); p.style.opacity = q; p.style.transform = `translateY(${(1 - q) * 60}px)`;
+    $m.$$('.qt-l').forEach((l, k) => { const s = $m.eo5($m.p(t, a + 0.5 + k * 0.22, 0.4)); l.style.opacity = s; l.style.transform = `translateX(${(1 - s) * -50}px)`;
+      const o = $m.eb($m.p(t, a + 0.75 + k * 0.22, 0.35)); l.querySelector('.ok').style.transform = `scale(${o})`; });
+  },
+});
+</script></body></html>

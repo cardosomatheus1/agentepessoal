@@ -65,7 +65,7 @@ body.f-story #fimL .fa,body.f-story #fimL .fb{width:300px}
 // answer in the comments (Reel) or in the native poll (story keeps the bottom band empty for the poll sticker).
 let D = {};
 Motor.molde({
-  id: 'escolha', formatos: ['reel', 'story'],
+  id: 'escolha', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $, midia, icone } = $m, n = F.pares.length, story = $m.FORMATO === 'story';
     F.pares.forEach((q, i) => { if (q.foto_a === q.foto_b) $m.erro(`pares[${i + 1}]: as duas fotos são a mesma`); if (q.nome_a.trim().toLowerCase() === q.nome_b.trim().toLowerCase()) $m.erro(`pares[${i + 1}]: os dois nomes são iguais`); });

@@ -62,5 +62,8 @@
    "dica": "sem preço: Encomende até quinta"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa)"
+ },
  "publico": "cliente_final"
 }

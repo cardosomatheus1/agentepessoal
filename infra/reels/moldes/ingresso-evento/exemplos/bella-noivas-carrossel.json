@@ -1,0 +1,35 @@
+{
+ "_marca": "studio-bella",
+ "_formato": "carrossel",
+ "_hoje": "2026-11-17",
+ "evento": "Tarde das noivas no Studio",
+ "foto": "fotos/salao_interior.jpg",
+ "data": "2026-12-05",
+ "hora": "14:30",
+ "local": "Studio Bella, Graça",
+ "programacao": [
+  {
+   "hora": "14h30",
+   "o_que": "Teste de penteado ao vivo"
+  },
+  {
+   "hora": "15h30",
+   "o_que": "Maquiagem que dura a festa"
+  },
+  {
+   "hora": "16h30",
+   "o_que": "Tire dúvidas e monte o seu dia"
+  }
+ ],
+ "preco": 60,
+ "lote": "Primeiro lote",
+ "como": "Garanta pelo direct; o valor vira crédito",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "data": "dono",
+  "hora": "dono",
+  "local": "dono",
+  "programacao": "dono",
+  "preco": "dono"
+ }
+}

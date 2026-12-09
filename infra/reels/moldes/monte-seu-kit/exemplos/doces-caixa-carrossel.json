@@ -1,0 +1,43 @@
+{
+ "_marca": "doces-da-lu",
+ "_formato": "carrossel",
+ "titulo": "Monte a sua caixa de docinhos",
+ "foto": "fotos/doce_brigadeiros_caixa.jpg",
+ "grupos": [
+  {
+   "nome": "Escolha o tamanho",
+   "curto": "Tamanho",
+   "opcoes": [
+    "12 docinhos",
+    "24 docinhos",
+    "50 docinhos"
+   ]
+  },
+  {
+   "nome": "Escolha três sabores",
+   "curto": "Sabores",
+   "opcoes": [
+    "Brigadeiro",
+    "Beijinho",
+    "Ninho",
+    "Churros",
+    "Limão"
+   ]
+  },
+  {
+   "nome": "Escolha a caixa",
+   "curto": "Caixa",
+   "opcoes": [
+    "Kraft",
+    "Com laço"
+   ]
+  }
+ ],
+ "preco_desde": 36,
+ "como": "Encomende pelo link com dois dias",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono",
+  "preco_desde": "dono"
+ }
+}

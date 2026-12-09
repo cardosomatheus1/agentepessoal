@@ -4,7 +4,6 @@
  ],
  "voz": "nao",
  "musica": "leve",
- "publico": "cliente_final",
  "campos": {
   "pergunta": {
    "tipo": "texto",
@@ -79,5 +78,9 @@
    },
    "dica": "fecho de anúncio: o produto ou serviço do assunto, com foto real"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Ficha # de # | Parte # | Por que isso acontece? | Resumindo | explicado em três partes"
+ },
+ "publico": "cliente_final"
 }

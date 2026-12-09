@@ -87,7 +87,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'agenda', formatos: ['story'],
+  id: 'agenda', centrar: true, formatos: ['story'],
   montar(F, M, $m) {
     const { $, $$ } = $m, hoje = F._hoje || iso(new Date()), sem = F.periodo === 'semana';
     if (F.confirmado_em !== hoje) $m.erro('horários confirmados em ' + ddmm(F.confirmado_em) + ': a agenda tem de ser lida ou confirmada hoje');

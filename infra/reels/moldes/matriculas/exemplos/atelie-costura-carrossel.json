@@ -1,0 +1,22 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "carrossel",
+ "_hoje": "2026-11-17",
+ "curso": "Curso de costura para iniciantes",
+ "foto": "fotos/atelie_maquina.jpg",
+ "turmas": [
+  {
+   "nome": "Turma única",
+   "dias": "sábados",
+   "horario": "14h às 17h",
+   "inicio": "2026-12-05",
+   "vagas": 4
+  }
+ ],
+ "ate": "2026-12-02",
+ "como": "Chame no direct para reservar",
+ "_origem": {
+  "turmas": "dono",
+  "ate": "dono"
+ }
+}

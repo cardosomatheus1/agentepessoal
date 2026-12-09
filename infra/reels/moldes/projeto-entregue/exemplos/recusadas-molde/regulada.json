@@ -1,0 +1,29 @@
+{
+ "_marca": "sorriso-odonto",
+ "regulada": true,
+ "nome": "Sorriso novo",
+ "fotos": [
+  {
+   "foto": "fotos/salao_antes.jpg",
+   "legenda": "Antes"
+  },
+  {
+   "foto": "fotos/salao_depois.jpg",
+   "legenda": "Depois"
+  }
+ ],
+ "ficha": [
+  {
+   "rotulo": "Sessões",
+   "valor": "3"
+  },
+  {
+   "rotulo": "Prazo",
+   "valor": "2 meses"
+  }
+ ],
+ "_origem": {
+  "fotos": "dono",
+  "ficha": "dono"
+ }
+}

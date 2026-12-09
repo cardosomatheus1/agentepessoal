@@ -1,0 +1,54 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "titulo": "Coleira no tamanho certo",
+ "produto": "Coleira de nylon com fivela",
+ "medir_titulo": "Meça o pescoço do pet",
+ "como_medir": [
+  {
+   "parte": "Pescoço",
+   "como": "Passe a fita onde a coleira fica e deixe dois dedos de folga"
+  },
+  {
+   "parte": "Peso",
+   "como": "Confira o peso do pet na última consulta"
+  }
+ ],
+ "colunas": [
+  "Pescoço",
+  "Peso (kg)"
+ ],
+ "tamanhos": [
+  {
+   "rotulo": "PP",
+   "medidas": [
+    "20 a 28",
+    "até 4"
+   ]
+  },
+  {
+   "rotulo": "P",
+   "medidas": [
+    "28 a 38",
+    "4 a 10"
+   ]
+  },
+  {
+   "rotulo": "M",
+   "medidas": [
+    "38 a 50",
+    "10 a 25"
+   ]
+  },
+  {
+   "rotulo": "G",
+   "medidas": [
+    "50 a 65",
+    "mais de 25"
+   ]
+  }
+ ],
+ "_origem": {
+  "tamanhos": "dono"
+ }
+}

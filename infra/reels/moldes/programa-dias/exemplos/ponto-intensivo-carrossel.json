@@ -1,0 +1,49 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "carrossel",
+ "_hoje": "2027-01-04",
+ "olho": "Intensivo de férias",
+ "titulo": "Inglês para viajar em cinco dias",
+ "icone": "capelo",
+ "rotulo": "O programa",
+ "dia_rotulo": "aula",
+ "saida": "2027-01-18",
+ "dias": [
+  {
+   "titulo": "Aeroporto",
+   "o_que": "Embarque, imigração e bagagem"
+  },
+  {
+   "titulo": "Hotel",
+   "o_que": "Reserva, entrada e pedidos no quarto"
+  },
+  {
+   "titulo": "Restaurante",
+   "o_que": "Ler o cardápio e pedir sem travar"
+  },
+  {
+   "titulo": "Na rua",
+   "o_que": "Pedir informação, transporte e compras"
+  },
+  {
+   "titulo": "Imprevistos",
+   "o_que": "Farmácia, perda de documento e ajuda"
+  }
+ ],
+ "incluso_olho": "Vem junto",
+ "incluso": [
+  "Material impresso",
+  "Áudios para treinar",
+  "Certificado"
+ ],
+ "preco": 480,
+ "preco_rotulo": "O curso inteiro",
+ "como": "Matricule-se pelo link",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "saida": "dono",
+  "dias": "dono",
+  "incluso": "dono",
+  "preco": "dono"
+ }
+}

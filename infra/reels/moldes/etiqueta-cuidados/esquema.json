@@ -1,0 +1,20 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Como cuidar do produto para ele durar: de 3 a 6 cuidados em símbolo e texto, numa etiqueta para salvar, e o que evitar. Para erros e acertos lado a lado, use faca-nao-faca.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Para durar mais"},
+  "titulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: Como cuidar"},
+  "produto": {"tipo": "texto", "min": 4, "max": 30},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do produto (fotos/x.jpg)"},
+  "rotulo": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "título da etiqueta; padrão: Modo de cuidar"},
+  "cuidados": {"tipo": "lista", "min": 3, "max": 6, "real": true, "dica": "orientação do fabricante ou de quem faz", "item": {"simbolo": {"tipo": "escolha", "opcoes": ["agua", "sol", "ferro", "varal", "relogio", "folha", "caixa", "brilho", "coracao", "alerta", "check", "tesoura", "fogo", "casa", "pata"]}, "texto": {"tipo": "texto", "max": 46}}},
+  "evite_olho": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "padrão: Melhor evitar"},
+  "evite_titulo": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "padrão: O que estraga mais rápido"},
+  "evite": {"tipo": "lista", "min": 1, "max": 4, "obrigatorio": false, "item": {"tipo": "texto", "max": 44}},
+  "fecho": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "fecho_olho": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: cuidando, dura anos"}
+ },
+ "publico": "cliente_final"
+}

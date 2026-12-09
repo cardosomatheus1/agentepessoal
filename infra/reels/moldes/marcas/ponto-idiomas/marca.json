@@ -1,0 +1,19 @@
+{
+ "nome": "Ponto Idiomas",
+ "perfil": "@pontoidiomas",
+ "cores": [
+  "#5b4bdb",
+  "#ffd166"
+ ],
+ "fonte": "bricolage",
+ "estilo": "claro",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Matricule-se pelo link",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "escola de inglês para adultos",
+ "_teste": "marca fictícia para testar os moldes"
+}

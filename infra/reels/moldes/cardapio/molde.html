@@ -17,7 +17,13 @@ body.f-reel #capaT{left:130px;right:190px;font-size:120px}body.f-reel #capaS{lef
 .item .pr{display:inline-block;margin-top:6px;font-size:32px;padding:6px 16px}
 .item .esg{position:absolute;left:50%;top:38%;margin-left:-150px;width:300px;text-align:center;font-family:var(--ft);font-weight:900;font-size:46px;padding:10px 0;border:6px solid var(--ruim);color:var(--ruim);background:rgba(255,255,255,.9);border-radius:14px;opacity:0}
 .item.fora img{filter:grayscale(1) brightness(.7)}
-#pedir{left:120px;right:160px;top:620px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}
+/* how to order: the products of the day stay on screen as a row of round photos, so the scene is not an icon in a void */
+#pedirFotos{position:absolute;left:0;right:0;top:500px;height:250px;display:flex;justify-content:center}
+#pedirFotos .rd{flex:none;width:250px;height:250px;margin:0 -22px;border-radius:50%;overflow:hidden;border:10px solid var(--cartao);box-shadow:var(--sombra)}
+body.e-pop #pedirFotos .rd{border-color:var(--texto)}
+#pedirFotos .rd img{width:100%;height:100%;object-fit:cover}
+.item.larga{grid-column:span 2}
+#pedir{left:120px;right:160px;top:800px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}
 #pedir .ic{font-size:150px;color:var(--destaque)}
 #pedir .tx{font-size:68px;line-height:1.1;height:240px;width:100%}
 /* carousel slides (1080x1350) */
@@ -37,6 +43,7 @@ body.f-reel #capaT{left:130px;right:190px;font-size:120px}body.f-reel #capaS{lef
  <div class="ctr t t2 seg" id="capaS"></div>
 </div></div>
 <div class="cena" id="pedirC"><div class="cam full">
+ <div id="pedirFotos"></div>
  <div class="ctr seg" id="pedir"><div class="ic" id="pedirIc"></div><div class="tx tit t rv" id="pedirTx"></div></div>
 </div></div>
 </div>
@@ -71,10 +78,12 @@ Motor.molde({
       c.innerHTML = '<div class="cam full"><div class="tt tit t seg"></div><div class="grade"></div></div>';
       c.querySelector('.tt').textContent = PAGS.length > 1 ? `${F.titulo} (${k + 1}/${PAGS.length})` : F.titulo;
       pg.forEach(it => c.querySelector('.grade').appendChild(cartao(it, $m)));
+      if (pg.length % 2) c.querySelector('.grade').lastChild.classList.add('larga');  // an odd last product takes the whole row, no hole beside it
       const linhas = Math.ceil(pg.length / 2), h = Math.min(440, Math.floor((($m.FORMATO === 'story' ? 1060 : 940) - 28 * (linhas - 1)) / linhas));
       c.querySelectorAll('.item').forEach(d => { d.style.height = h + 'px'; });
       pedir.before(c);
     });
+    F.itens.filter(i => !i.esgotado).slice(0, 4).forEach(it => { const d = document.createElement('div'); d.className = 'rd'; const img = document.createElement('img'); img.src = $m.midia(it.foto); img.alt = ''; d.appendChild(img); $('#pedirFotos').appendChild(d); });
     $('#pedirIc').innerHTML = $m.icone(F.icone || 'carrinho');
     $('#pedirTx').textContent = F.como_pedir;
     // reading time (AR Board 13/10): 0.8 s + 0.25 s per new word on screen, plus a little air
@@ -93,7 +102,8 @@ Motor.molde({
       $$('#pag' + k + ' .item').forEach((d, j) => { const q = eb(p(t, a + 0.3 + j * 0.3, 0.55)); d.style.opacity = Math.min(1, q * 2); d.style.transform = `translateY(${(1 - q) * 120}px) scale(${0.85 + 0.15 * q})`;
         const e = d.querySelector('.esg'); if (e) $m.carimbo(e, t, a + 0.9 + j * 0.3); });
     });
-    const ip = PAGS.length + 1; $m.cena('#pedirC', t, ip); $m.entra('#pedirIc', t, ini(ip) + 0.1, 0.5, 40, 0.4); $m.revela('#pedirTx', t, ini(ip) + 0.3);
+    const ip = PAGS.length + 1; $m.cena('#pedirC', t, ip);
+    $$('#pedirFotos .rd').forEach((d, k) => { const q = eb(p(t, ini(ip) + 0.05 + k * 0.09, 0.5)); d.style.opacity = Math.min(1, q * 2); d.style.transform = `translateY(${(1 - q) * 70}px) scale(${0.6 + 0.4 * q})`; }); $m.entra('#pedirIc', t, ini(ip) + 0.1, 0.5, 40, 0.4); $m.revela('#pedirTx', t, ini(ip) + 0.3);
   },
   slides(F, M, $m) {
     PAGS = paginas(F.itens);
@@ -109,6 +119,7 @@ Motor.molde({
       s.innerHTML = '<div class="tt tit t seg"></div><div class="grade"></div><div class="pe t2"><span class="t"></span><span></span></div>';
       s.querySelector('.tt').textContent = PAGS.length > 1 ? `${F.titulo} (${k + 1}/${PAGS.length})` : F.titulo;
       pg.forEach(it => { const c = cartao(it, $m); const e = c.querySelector('.esg'); if (e) { e.style.opacity = 1; e.style.transform = 'rotate(-8deg)'; } s.querySelector('.grade').appendChild(c); });
+      if (pg.length % 2) s.querySelector('.grade').lastChild.classList.add('larga');
       s.querySelector('.pe span').textContent = F.como_pedir;
       palco.appendChild(s);
     });

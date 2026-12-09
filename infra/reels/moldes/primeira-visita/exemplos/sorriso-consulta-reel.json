@@ -1,0 +1,31 @@
+{
+ "_marca": "sorriso-odonto",
+ "_formato": "reel",
+ "regulada": true,
+ "titulo": "Como é a primeira consulta",
+ "subtitulo": "Para quem tem receio de dentista",
+ "momentos": [
+  {
+   "minutos": 10,
+   "o_que": "Conversa sobre o que incomoda você"
+  },
+  {
+   "minutos": 15,
+   "o_que": "Exame da boca, sem procedimento"
+  },
+  {
+   "minutos": 10,
+   "o_que": "Radiografia, se for preciso"
+  },
+  {
+   "minutos": 10,
+   "o_que": "A dentista explica as opções"
+  }
+ ],
+ "aviso": "Nada é feito sem você entender e concordar antes.",
+ "servico": "Avaliação com a dentista",
+ "servico_detalhe": "CRO-BA 12345",
+ "_origem": {
+  "momentos": "dono"
+ }
+}

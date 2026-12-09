@@ -1,0 +1,18 @@
+{
+ "_marca": "norte-arquitetura",
+ "servico": "Projeto de interiores",
+ "etapas": [
+  {
+   "nome": "Visita",
+   "dias": 3
+  },
+  {
+   "nome": "Estudo",
+   "dias": 14
+  },
+  {
+   "nome": "Detalhamento",
+   "dias": 21
+  }
+ ]
+}

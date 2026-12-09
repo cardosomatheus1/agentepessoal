@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "As formas de pagar um produto ou serviço de valor mais alto: Pix com desconto, à vista e parcelado. A parcela (sem juros), o valor no Pix e o total a prazo são calculados pelo código. Não é promoção: para preço 'de' e 'por', use oferta.",
+ "campos": {
+  "produto": {"tipo": "texto", "min": 4, "max": 34, "dica": "o que se paga: Óculos com lente antirreflexo"},
+  "detalhe": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do produto (fotos/x.jpg)"},
+  "preco": {"tipo": "dinheiro", "real": true, "dica": "preço à vista"},
+  "parcelas": {"tipo": "numero", "min": 2, "max": 24, "real": true},
+  "sem_juros": {"tipo": "booleano", "real": true, "dica": "true: o código divide o preço; false: informe a parcela"},
+  "parcela": {"tipo": "dinheiro", "obrigatorio": false, "real": true, "dica": "só com juros: valor da parcela dado pelo sistema; o código mostra o total a prazo"},
+  "desconto_pix": {"tipo": "porcentagem", "min": 1, "max": 50, "obrigatorio": false, "real": true},
+  "avista_rotulo": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: débito ou dinheiro"},
+  "condicao": {"tipo": "texto", "max": 90, "obrigatorio": false, "real": true, "dica": "bandeiras aceitas, parcela mínima"}
+ },
+ "publico": "cliente_final"
+}

@@ -1,0 +1,13 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "inspiradora",
+ "nota": "Apresenta de 2 a 5 peças de uma coleção ou linha nova, uma por tela, como num catálogo. Só serve com foto real de cada peça. Para um produto só com suspense, use lancamento; para a grade do dia com preço, cardapio.",
+ "campos": {
+  "colecao": {"tipo": "texto", "min": 4, "max": 30, "dica": "nome da coleção ou linha: Linha Banho"},
+  "estacao": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "Verão 2027, Natal, Edição limitada; padrão: Coleção nova"},
+  "pecas": {"tipo": "lista", "min": 2, "max": 5, "real": true, "dica": "cada peça com a sua foto real", "item": {"foto": {"tipo": "foto"}, "nome": {"tipo": "texto", "max": 24}, "detalhe": {"tipo": "texto", "max": 38, "obrigatorio": false}, "preco": {"tipo": "dinheiro", "obrigatorio": false}}},
+  "como": {"tipo": "texto", "max": 40, "obrigatorio": false, "dica": "onde encontrar: No site e na loja a partir de sexta"}
+ },
+ "publico": "cliente_final"
+}

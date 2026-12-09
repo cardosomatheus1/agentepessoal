@@ -9,9 +9,9 @@
 #grade i.v{top:0;bottom:0;width:2px;transform-origin:50% 0}
 .lab{font-size:30px;font-weight:800;letter-spacing:.2em;white-space:nowrap}
 /* 0: lockup */
-#kick{position:absolute;left:90px;width:810px;top:720px;height:60px;text-align:center}
+#kick{position:absolute;left:90px;width:810px;top:660px;height:60px;text-align:center}
 #kick>span{display:inline-block;font-size:34px;letter-spacing:.16em;padding:12px 30px;white-space:nowrap}
-#rec{position:absolute;left:90px;width:810px;top:810px;height:330px;font-size:112px;line-height:1.02;text-align:center}
+#rec{position:absolute;left:90px;width:810px;top:760px;height:440px;font-size:138px;line-height:1.02;text-align:center}
 /* 1: the feature card */
 #card{position:absolute;left:110px;width:780px;top:400px;height:1060px;overflow:hidden;padding:0}
 #card .ph{position:absolute;left:0;right:0;top:0;height:400px;overflow:hidden}
@@ -112,7 +112,7 @@ function voo(e, t, a, b, sai = 0.3) {
 let Q = {};
 
 Motor.molde({
-  id: 'novidade-recurso', formatos: ['reel', 'story'],
+  id: 'novidade-recurso', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     const h = dia(F._hoje) || new Date(), h0 = new Date(h.getFullYear(), h.getMonth(), h.getDate()), d = dia(F.a_partir), n = Math.round((d - h0) / 864e5);

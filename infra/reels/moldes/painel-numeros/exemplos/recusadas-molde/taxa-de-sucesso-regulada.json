@@ -1,0 +1,23 @@
+{
+ "_marca": "alves-advocacia",
+ "regulada": true,
+ "titulo": "O escritório em números",
+ "periodo": "Ano de 2026",
+ "numeros": [
+  {
+   "valor": 97,
+   "sufixo": "%",
+   "rotulo": "de causas ganhas"
+  },
+  {
+   "valor": 240,
+   "rotulo": "clientes atendidos"
+  }
+ ],
+ "fonte": "Controle do escritório, 2026",
+ "_origem": {
+  "periodo": "dono",
+  "numeros": "dono",
+  "fonte": "dono"
+ }
+}

@@ -48,7 +48,8 @@
   "midia_do_cliente": "Fotos e vídeos do próprio negócio têm preferência em todo molde: todo campo de imagem de fundo (tipo filmagem) aceita uma foto do cliente (ganha zoom lento) ou um vídeo do cliente (motor/video_cliente.py); o banco de filmagens é só reserva. Foto que não carrega recusa o molde.",
   "publico": "cada molde diz para quem fala: cliente_final (quem compra do negócio) ou dono_de_negocio (quem vende para empresas, como a Raiz e o NEXOS). Para um negócio que vende ao público, o agente só usa moldes de cliente_final (AR Board 13/10).",
   "imagem": "foto real do produto ou serviço em todo molde que mostra produto; cada foto tem registro do que mostra (midia/fotos/indice.json) e só entra onde o texto fala exatamente daquilo; logo e marca são do negócio do post (AR Board 13/10)",
-  "anuncio": "todo post divulga o negócio: termina levando ao produto ou serviço, com foto e chamada; piada sozinha não serve (AR Board 13/10)"
+  "anuncio": "todo post divulga o negócio: termina levando ao produto ou serviço, com foto e chamada; piada sozinha não serve (AR Board 13/10)",
+  "rotulos_fixos": "todo texto que o molde escreve sozinho (ex.: \"Para conferir\", \"Como pedir\", \"Passo 1 de 3\") pode ser trocado pela ficha em _rotulos: {\"texto fixo\": \"texto novo\"}; número vira #. A lista de cada molde antigo está em especiais._rotulos do esquema.json. Rótulo que não existe no molde é recusado."
  },
  "estilos": [
   {
@@ -2711,6 +2712,1732 @@
     "Prazo passado é recusado; em marca de teste o preço exige 'valores de exemplo'."
    ],
    "publico": "cliente_final"
+  },
+  {
+   "id": "ficha-anuncio",
+   "nome": "Ficha do anúncio",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Anunciar um imóvel, veículo ou máquina: foto, tipo, lugar, os números que decidem (quartos, m², ano, km) e o preço.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 16 s",
+   "voz": "não (música)",
+   "midia": "1 foto do próprio imóvel ou veículo (opcional)",
+   "cenas": [
+    "capa com a foto, o tipo e o lugar",
+    "ficha: de 3 a 6 características em ícone, número e rótulo",
+    "preço contando, condição e código do anúncio",
+    "final"
+   ],
+   "ficha": {
+    "tipo": "até 28",
+    "titulo": "até 48",
+    "local": "até 38 (real)",
+    "foto": "opcional",
+    "caracteristicas": "3 a 6 (ícone, valor até 9, rótulo até 16), reais",
+    "preco": "R$ real",
+    "condicao": "opcional, até 70 (real)",
+    "codigo": "opcional"
+   },
+   "diferencial": "A ficha de números em grade e o preço que conta até o valor; serve para qualquer bem anunciado um a um.",
+   "exemplos": [
+    "Imobiliária: apartamento de 3 quartos à venda",
+    "Imobiliária: casa para alugar",
+    "Oficina ou loja de carros: seminovo revisado"
+   ],
+   "regras": [
+    "Lugar, características, preço e condição só com origem (dono ou sistema).",
+    "Rótulo repetido é recusado; em marca de teste o preço exige a nota 'valores de exemplo'.",
+    "A foto é do próprio bem anunciado; sem ela o molde abre com ícone, nunca com foto de outro imóvel ou carro."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "imobiliária",
+    "corretor de imóveis",
+    "loja de carros e motos",
+    "máquinas e equipamentos"
+   ]
+  },
+  {
+   "id": "perguntas-frequentes",
+   "nome": "Perguntas frequentes",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "De 3 a 5 dúvidas que os clientes fazem de verdade, respondidas de uma vez: prazo, troca, como funciona, o que precisa.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "20 a 40 s",
+   "voz": "não (música)",
+   "midia": "1 foto do negócio (opcional)",
+   "cenas": [
+    "capa com o tema e quantas dúvidas",
+    "uma pergunta por tela: fileira de números, cartão da pergunta e a resposta palavra por palavra",
+    "fecho com o serviço (opcional)",
+    "final"
+   ],
+   "ficha": {
+    "tema": "até 44",
+    "foto": "opcional",
+    "perguntas": "3 a 5 (pergunta até 70, resposta até 170), reais",
+    "servico": "opcional, até 30",
+    "regulada": "true para profissão regulada"
+   },
+   "diferencial": "Várias dúvidas numa peça para salvar; a fileira de números mostra o andamento.",
+   "exemplos": [
+    "Dentista: dúvidas sobre o alinhador",
+    "Loja de roupa: troca, prazo e lavagem",
+    "Pet shop: banho e tosa"
+   ],
+   "regras": [
+    "Perguntas e respostas vêm do dono (dúvidas reais), com origem.",
+    "Toda pergunta termina com interrogação; pergunta repetida é recusada.",
+    "Com regulada: true a resposta não pode prometer resultado nem usar superlativo."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "clínica e dentista",
+    "loja virtual",
+    "escola e curso",
+    "pet shop",
+    "qualquer serviço"
+   ]
+  },
+  {
+   "id": "tabela-planos",
+   "nome": "Planos lado a lado",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Comparar dois ou três planos linha por linha: o que cada um inclui e quanto custa, com o mais escolhido marcado.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "nenhuma (tabela)",
+   "cenas": [
+    "capa com a pergunta",
+    "matriz: recursos nas linhas, planos nas colunas; os certos entram coluna por coluna, a faixa do mais escolhido cresce e os preços batem",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 40",
+    "planos": "2 ou 3 (nome até 9, preço real, período)",
+    "recursos": "3 a 6 (nome até 30 e os planos que têm)",
+    "destaque": "opcional, real"
+   },
+   "diferencial": "A matriz de recursos com a coluna do plano mais escolhido em destaque.",
+   "exemplos": [
+    "Academia: Básico, Plus e Livre",
+    "Software de agenda: Solo e Equipe",
+    "Escola de inglês: turma, dupla ou individual"
+   ],
+   "regras": [
+    "Preço, recursos e o plano mais escolhido só com origem.",
+    "Se todos os planos têm tudo, o molde recusa: a tabela mostra o que muda.",
+    "Não serve a profissão regulada que não pode anunciar preço."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "software e aplicativo",
+    "academia",
+    "escola e idiomas",
+    "clínica com plano",
+    "internet e assinatura"
+   ]
+  },
+  {
+   "id": "tabela-precos",
+   "nome": "Tabela de preços",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "A tabela de serviços com preço, por grupo, para quem vende serviço e não tem foto de cada um.",
+   "formatos": [
+    "story",
+    "reel",
+    "carrossel"
+   ],
+   "duracao": "12 a 22 s",
+   "voz": "não (música)",
+   "midia": "1 foto do negócio (opcional)",
+   "cenas": [
+    "capa com o título e a validade",
+    "um grupo por tela: quadro de preços, o pontilhado liga cada serviço ao valor e o preço bate",
+    "fecho com como marcar",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "foto": "opcional",
+    "grupos": "1 a 3 (nome até 20; 2 a 6 itens: nome até 22, detalhe, preço real, 'a partir de')",
+    "validade": "opcional, real",
+    "como": "até 40"
+   },
+   "diferencial": "Quadro de preços com pontilhado, legível de relance; aceita 'a partir de'.",
+   "exemplos": [
+    "Pet shop: banho e tosa por porte",
+    "Salão: serviços de cabelo",
+    "Oficina: revisão e ar-condicionado"
+   ],
+   "regras": [
+    "Preços só com origem; validade passada é recusada.",
+    "Profissão regulada que não pode anunciar preço (regulada: true) é recusada pelo molde.",
+    "Em marca de teste, exige a nota 'valores de exemplo'."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "barbearia",
+    "estética",
+    "pet shop",
+    "limpeza e lavanderia",
+    "oficina",
+    "fotógrafo"
+   ]
+  },
+  {
+   "id": "encarte",
+   "nome": "Ofertas da semana",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Encarte: de 4 a 12 ofertas com preço e a validade, para quem não tem foto de cada item.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 20 s",
+   "voz": "não (música)",
+   "midia": "1 foto da loja ou dos produtos (opcional)",
+   "cenas": [
+    "capa com o título e até quando vale",
+    "etiquetas de preço penduradas, até 6 por tela, balançando ao entrar",
+    "fecho com a validade e a condição",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 30",
+    "foto": "opcional",
+    "validade": "data real",
+    "itens": "4 a 12 (nome até 22, unidade, preço real)",
+    "condicao": "opcional, até 60 (real)"
+   },
+   "diferencial": "Etiquetas penduradas que balançam; a validade aparece na capa e no fecho, com o dia da semana calculado.",
+   "exemplos": [
+    "Pet shop: ofertas da semana",
+    "Marmitaria: marmitas da semana",
+    "Distribuidora: atacado da quinzena"
+   ],
+   "regras": [
+    "Preço, validade e condição só com origem.",
+    "Validade passada ou a mais de 31 dias é recusada; o post não sai depois dela.",
+    "Item repetido é recusado; sem preço 'de' riscado (para isso, use oferta)."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "mercado e mercearia",
+    "farmácia",
+    "material de construção",
+    "pet shop",
+    "papelaria",
+    "atacado"
+   ]
+  },
+  {
+   "id": "credencial",
+   "nome": "Quem atende você",
+   "grupo": "Institucional",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Apresentar o profissional que atende: nome, registro no conselho, formação e áreas, sem prometer resultado.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "10 a 16 s",
+   "voz": "não (música)",
+   "midia": "foto da própria pessoa (opcional)",
+   "cenas": [
+    "crachá pendurado balança ao chegar: foto ou iniciais, nome, profissão e registro",
+    "formação em linhas e áreas de atuação em pílulas",
+    "fecho com como atende (opcional)",
+    "final"
+   ],
+   "ficha": {
+    "nome": "até 30 (real)",
+    "profissao": "até 28",
+    "registro": "até 22, com número (real)",
+    "foto": "opcional",
+    "formacao": "1 a 3, até 64 (real)",
+    "especialidades": "1 a 4, até 22",
+    "atende": "opcional, até 34"
+   },
+   "diferencial": "O crachá com o número de registro em destaque; o molde recusa promessa, superlativo e antes e depois.",
+   "exemplos": [
+    "Dentista: a doutora e o CRO",
+    "Advogado: OAB e áreas de atuação",
+    "Contadora: CRC e o que ela faz"
+   ],
+   "regras": [
+    "Nome, registro e formação só com origem; o registro precisa ter o número.",
+    "Recusa promessa de resultado ('garantido', '100%', 'causa ganha', 'cura'), superlativo ('o melhor') e antes e depois.",
+    "Não mostra preço. Foto só da própria pessoa, com permissão."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "dentista e médico",
+    "advogado",
+    "contador",
+    "psicólogo",
+    "fisioterapeuta",
+    "engenheiro e arquiteto",
+    "personal"
+   ]
+  },
+  {
+   "id": "calendario-prazos",
+   "nome": "Calendário de prazos",
+   "grupo": "Institucional",
+   "onda": 7,
+   "origem": null,
+   "situacao": "As datas do mês que o cliente não pode perder: imposto, matrícula, vencimento, vistoria.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "nenhuma (calendário)",
+   "cenas": [
+    "capa com o mês",
+    "calendário do mês: os dias de prazo acendem um a um",
+    "lista: dia, dia da semana, o que vence e para quem",
+    "final"
+   ],
+   "ficha": {
+    "mes": "AAAA-MM",
+    "titulo": "opcional, até 40",
+    "para_quem": "opcional, até 60",
+    "prazos": "2 a 6 (data real, o que vence até 30, para quem até 34)",
+    "fonte": "opcional, até 70 (real)"
+   },
+   "diferencial": "O calendário do mês desenhado pelo código, com o dia da semana calculado; datas passadas ficam apagadas.",
+   "exemplos": [
+    "Contador: o que vence em dezembro para MEI e Simples",
+    "Escola: teste de nível, rematrícula e início das aulas",
+    "Imobiliária: vencimento, repasse e recesso"
+   ],
+   "regras": [
+    "Datas só com origem; para imposto e lei, com a fonte (órgão e ano).",
+    "Data fora do mês é recusada; se todas já passaram, o molde recusa.",
+    "O dia da semana sai do código, nunca da ficha."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "contador",
+    "despachante",
+    "escola e curso",
+    "imobiliária e condomínio",
+    "corretor de seguros"
+   ]
+  },
+  {
+   "id": "o-que-diz-a-regra",
+   "nome": "O que diz a regra",
+   "grupo": "Engajar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Uma crença comum sobre direito, imposto ou contrato e o que a lei ou a norma diz de verdade, com o artigo citado.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 22 s",
+   "voz": "não (música)",
+   "midia": "nenhuma",
+   "cenas": [
+    "a crença num balão, com o ponto de interrogação",
+    "página da norma: referência do artigo e o texto, com o trecho que importa marcado",
+    "o que muda na prática e o aviso de que cada caso é um caso",
+    "fecho com o serviço (opcional)",
+    "final"
+   ],
+   "ficha": {
+    "crenca": "até 80",
+    "regra": "até 170 (real)",
+    "destaque": "opcional: trecho da regra",
+    "fonte": "até 44, com número (real)",
+    "pratica": "até 110",
+    "servico": "opcional"
+   },
+   "diferencial": "A página da norma com o marca-texto no trecho que desfaz a crença; a fonte é obrigatória.",
+   "exemplos": [
+    "Advogado: prazo para pagar a rescisão",
+    "Contador: declaração anual do MEI",
+    "Imobiliária: uma garantia só no aluguel"
+   ],
+   "regras": [
+    "Regra e fonte só com origem; a fonte precisa citar a norma com número.",
+    "Recusa promessa de resultado, superlativo e antes e depois.",
+    "O texto informa e não dá parecer sobre caso concreto; o aviso aparece na cena da prática."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "advogado",
+    "contador",
+    "corretor de seguros",
+    "imobiliária",
+    "síndico e condomínio",
+    "RH"
+   ]
+  },
+  {
+   "id": "matriculas",
+   "nome": "Matrículas abertas",
+   "grupo": "Lançar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Turmas abertas com dias, horário, início e vagas de cada uma, e até quando dá para se matricular.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto da escola ou da aula (opcional)",
+   "cenas": [
+    "capa com o curso e o prazo",
+    "uma turma por cartão: canhoto com o dia do início, dias, horário e vagas",
+    "fecho: prazo com os dias que faltam e como se matricular",
+    "final"
+   ],
+   "ficha": {
+    "curso": "até 36",
+    "foto": "opcional",
+    "turmas": "1 a 4 (nome até 18, dias, horário, início, vagas reais)",
+    "investimento": "opcional, real",
+    "ate": "data real",
+    "como": "até 60"
+   },
+   "diferencial": "Cartão de turma com canhoto de data; dia da semana e dias que faltam calculados pelo código.",
+   "exemplos": [
+    "Escola de inglês: turmas de março",
+    "Academia: funcional ao ar livre",
+    "Ateliê: curso de costura para iniciantes"
+   ],
+   "regras": [
+    "Turmas, vagas e prazo só com origem.",
+    "Prazo vencido, turma já começada ou turma sem vaga são recusados.",
+    "Sem 'últimas vagas' inventado: o número é o real, e 'última vaga' só aparece quando resta uma."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "escola e curso",
+    "idiomas",
+    "academia e estúdio",
+    "autoescola",
+    "ateliê e oficina de curso"
+   ]
+  },
+  {
+   "id": "guia-tamanhos",
+   "nome": "Guia de tamanhos",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "A dúvida que mais devolve compra: qual é o meu tamanho. Como medir e a tabela de medidas do próprio produto.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 22 s",
+   "voz": "não (música)",
+   "midia": "1 foto da peça (opcional)",
+   "cenas": [
+    "capa",
+    "fita métrica correndo e de 2 a 3 passos de como medir",
+    "tabela de medidas, com a linha do exemplo acesa e a frase de como ler",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "produto": "até 34",
+    "foto": "opcional",
+    "como_medir": "2 ou 3 (parte até 16, como até 70)",
+    "colunas": "1 a 3 nomes de medida",
+    "tamanhos": "2 a 6 (rótulo e uma medida por coluna), reais",
+    "exemplo": "opcional (tamanho e texto até 80)",
+    "dica": "opcional"
+   },
+   "diferencial": "A tabela de medidas com a linha do exemplo acesa; serve para salvar e consultar na hora da compra.",
+   "exemplos": [
+    "Loja de roupa: camisa do P ao GG",
+    "Pet shop: coleira por pescoço e peso",
+    "Ateliê: vestido sob medida"
+   ],
+   "regras": [
+    "As medidas são as da peça do negócio, com origem; nunca uma tabela genérica.",
+    "Cada tamanho precisa de uma medida por coluna; o exemplo tem de ser um tamanho da tabela."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e ateliê",
+    "calçados",
+    "joias e alianças",
+    "pet shop",
+    "colchões e enxoval"
+   ]
+  },
+  {
+   "id": "parcelado",
+   "nome": "Como pagar",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar as formas de pagar um produto de valor mais alto: Pix com desconto, à vista e parcelado.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 16 s",
+   "voz": "não (música)",
+   "midia": "1 foto do produto (opcional)",
+   "cenas": [
+    "capa com o produto e o preço à vista",
+    "cartões de pagamento: Pix, à vista e o parcelado em destaque, com os tijolinhos das parcelas enchendo",
+    "fecho com o produto e a parcela",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 34",
+    "foto": "opcional",
+    "preco": "R$ real",
+    "parcelas": "2 a 24 (real)",
+    "sem_juros": "sim ou não (real)",
+    "parcela": "só com juros (real)",
+    "desconto_pix": "opcional, % real",
+    "condicao": "opcional"
+   },
+   "diferencial": "A parcela contando e os tijolinhos das parcelas; com juros, o total a prazo aparece sempre.",
+   "exemplos": [
+    "Loja de roupa: 4 vezes sem juros e desconto no Pix",
+    "Arquiteto: projeto em 6 vezes",
+    "Pet shop: casinha em 10 vezes com juros"
+   ],
+   "regras": [
+    "Preço, parcelas, juros e desconto só com origem.",
+    "Sem juros, a parcela é a divisão feita pelo código; com juros, a parcela vem do sistema e o total a prazo aparece na tela.",
+    "Total a prazo menor que o preço à vista é recusado. Não serve a profissão regulada que não pode anunciar preço."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "móveis e colchões",
+    "ótica",
+    "eletrônicos",
+    "material de construção",
+    "moda",
+    "cursos",
+    "arquitetura e reforma"
+   ]
+  },
+  {
+   "id": "custo-por-uso",
+   "nome": "Quanto sai por uso",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Quebrar a objeção de preço: o valor dividido pela quantidade de usos, com a conta na tela.",
+   "formatos": [
+    "reel",
+    "story"
+   ],
+   "duracao": "14 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto do produto (opcional)",
+   "cenas": [
+    "capa com a pergunta",
+    "a conta: preço, o traço da fração se desenha, os usos e de onde vem esse número",
+    "o resultado contando, com a comparação e o aviso de que o uso de cada um muda a conta",
+    "fecho com o produto e o preço",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 34",
+    "foto": "opcional",
+    "preco": "R$ real",
+    "usos": "número real",
+    "unidade": "opcional (uso, dia, treino)",
+    "base": "até 90: de onde vem o número de usos (real)",
+    "comparacao": "opcional, até 34"
+   },
+   "diferencial": "A conta de dividir desenhada como no caderno; o resultado é do código e a base do cálculo fica na tela.",
+   "exemplos": [
+    "Loja de roupa: camisa de linho por uso",
+    "Academia: quanto sai cada treino",
+    "Cosméticos: óleo corporal por banho"
+   ],
+   "regras": [
+    "Preço, usos e a base do cálculo só com origem.",
+    "A divisão é do código; a tela diz que o uso de cada pessoa muda o resultado.",
+    "Não serve a saúde nem a profissão regulada."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e calçados",
+    "ótica",
+    "móveis e colchões",
+    "cosméticos",
+    "academia",
+    "cursos"
+   ]
+  },
+  {
+   "id": "colecao-nova",
+   "nome": "Coleção nova",
+   "grupo": "Lançar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar as peças de uma coleção ou linha nova, uma por tela, como um catálogo.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "16 a 26 s",
+   "voz": "não (música)",
+   "midia": "1 foto real de cada peça (2 a 5)",
+   "cenas": [
+    "capa com a foto da primeira peça e o nome da coleção",
+    "uma peça por tela: a foto sobe como persiana, o número da peça invade a foto, nome, detalhe e preço",
+    "a coleção inteira em miniaturas numeradas",
+    "final"
+   ],
+   "ficha": {
+    "colecao": "até 30",
+    "estacao": "opcional, até 22",
+    "pecas": "2 a 5 (foto, nome até 24, detalhe até 38, preço opcional), reais",
+    "como": "opcional, até 40"
+   },
+   "diferencial": "Linguagem de catálogo: foto alta, número grande da peça e a tira lateral em pé; fecha com a coleção inteira.",
+   "exemplos": [
+    "Cosméticos: linha de banho",
+    "Ateliê: festa e casamento",
+    "Confeitaria: doces de Natal"
+   ],
+   "regras": [
+    "Cada peça precisa da sua própria foto real; foto repetida é recusada.",
+    "Preço só com origem; em marca de teste exige a nota 'valores de exemplo'."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e ateliê",
+    "calçados",
+    "joias e acessórios",
+    "cosméticos",
+    "decoração",
+    "papelaria",
+    "confeitaria em data especial"
+   ]
+  },
+  {
+   "id": "o-que-esta-incluso",
+   "nome": "O que está incluso",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Abrir o orçamento para o cliente: do que é feito o preço de um serviço e o que fica de fora.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto do serviço (opcional)",
+   "cenas": [
+    "capa",
+    "a barra do orçamento se divide em partes do tamanho de cada valor; cada parte entra com o preço e o total é somado",
+    "fecho com o serviço e o total",
+    "final"
+   ],
+   "ficha": {
+    "servico": "até 34",
+    "foto": "opcional",
+    "partes": "2 a 5 (nome até 24 e valor), reais",
+    "nao_incluso": "opcional, até 100 (real)"
+   },
+   "diferencial": "A barra proporcional do orçamento; o total é a soma do código, nunca um número da ficha.",
+   "exemplos": [
+    "Oficina: do que é feita a revisão",
+    "Arquiteto: o que vem no projeto",
+    "Salão: dia da noiva"
+   ],
+   "regras": [
+    "Partes e valores só com origem; o total é sempre a soma feita pelo código.",
+    "Fala com o cliente final (transparência do preço), não com dono de negócio.",
+    "Profissão regulada (regulada: true) é recusada."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "oficina",
+    "arquiteto e reforma",
+    "eventos",
+    "limpeza",
+    "fotógrafo",
+    "salão e estética",
+    "agência"
+   ]
+  },
+  {
+   "id": "etapas-prazo",
+   "nome": "Do contrato à entrega",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Quanto tempo leva um serviço longo: cada etapa com o seu prazo e o total do contrato à entrega.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 20 s",
+   "voz": "não (música)",
+   "midia": "1 foto do serviço (opcional)",
+   "cenas": [
+    "capa",
+    "cronograma em escada: cada etapa é uma barra do tamanho do seu prazo",
+    "o total somado pelo código e a partir de quando conta",
+    "fecho com o serviço",
+    "final"
+   ],
+   "ficha": {
+    "servico": "até 34",
+    "foto": "opcional",
+    "etapas": "3 a 6 (nome até 22, o que acontece até 30, dias), reais",
+    "conta_de": "opcional",
+    "observacao": "opcional, até 110"
+   },
+   "diferencial": "O cronograma em escada, proporcional aos dias; total e conversão em semanas feitos pelo código.",
+   "exemplos": [
+    "Arquiteto: projeto de interiores",
+    "Ateliê: vestido de noiva sob medida",
+    "Software: implantação em dias"
+   ],
+   "regras": [
+    "Etapas e prazos só com origem; o total é a soma do código.",
+    "Com regulada: true não aceita promessa de resultado (prazo de processo não é promessa de ganho)."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "arquiteto e reforma",
+    "marcenaria e planejados",
+    "ateliê sob medida",
+    "energia solar",
+    "software sob medida",
+    "eventos"
+   ]
+  },
+  {
+   "id": "grade-horarios",
+   "nome": "Grade de horários",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "A grade fixa da semana: que aula tem em cada dia e a que horas.",
+   "formatos": [
+    "story",
+    "reel",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto do espaço ou da aula (opcional)",
+   "cenas": [
+    "capa",
+    "a semana em linhas: o dia e as aulas em fichas com a hora, cada modalidade num tom, e a legenda",
+    "fecho com como entrar na aula",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "foto": "opcional",
+    "dias": "2 a 6 (dia e de 1 a 3 aulas: hora e modalidade até 10), reais",
+    "como": "até 40"
+   },
+   "diferencial": "Cada modalidade ganha um tom e aparece na legenda; lê-se a semana de relance.",
+   "exemplos": [
+    "Academia: aulas coletivas",
+    "Escola de inglês: clubes de conversação",
+    "Ateliê: oficinas de costura"
+   ],
+   "regras": [
+    "A grade só com origem (a que está valendo).",
+    "Mais de 4 modalidades ou dia repetido é recusado."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "academia",
+    "estúdio de pilates e ioga",
+    "escola de dança e natação",
+    "idiomas e cursos",
+    "ateliê com oficinas"
+   ]
+  },
+  {
+   "id": "nota-clientes",
+   "nome": "Nota dos clientes",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar a nota média do negócio, quantas avaliações tem e de onde vem o número.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 20 s",
+   "voz": "não (música)",
+   "midia": "1 foto do negócio (opcional)",
+   "cenas": [
+    "capa",
+    "a nota conta até o valor, as estrelas enchem até a fração certa e as barras mostram quantas há por estrela",
+    "até duas falas curtas (opcional)",
+    "fecho com o serviço (opcional)",
+    "final"
+   ],
+   "ficha": {
+    "media": "1 a 5 (real)",
+    "total": "número real",
+    "fonte": "onde e quando (real)",
+    "distribuicao": "opcional: 5 números que somam o total",
+    "falas": "opcional: até 2 (texto até 110, autor)",
+    "servico": "opcional"
+   },
+   "diferencial": "A nota com a fonte e a data da consulta na tela; a distribuição só entra se a soma fechar com o total.",
+   "exemplos": [
+    "Pet shop: nota no Google",
+    "Oficina: nota e duas falas",
+    "Loja virtual: avaliações do site"
+   ],
+   "regras": [
+    "Nota, total, fonte e distribuição só com origem; a fonte diz onde e quando foi consultada.",
+    "Falas copiadas da avaliação, com permissão, sem editar.",
+    "Profissão regulada (regulada: true) é recusada; nunca arredondar a nota para cima."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "qualquer negócio com avaliação pública: loja, restaurante, oficina, pet shop, e-commerce"
+   ]
+  },
+  {
+   "id": "simulacao-economia",
+   "nome": "Simulação de economia",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar com um caso de exemplo quanto se paga hoje e quanto passaria a pagar, sem prometer o mesmo a todo mundo.",
+   "formatos": [
+    "reel",
+    "story"
+   ],
+   "duracao": "14 a 20 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa com a pergunta e o caso",
+    "duas contas lado a lado: a de depois encolhe até o valor novo; de onde vêm os números",
+    "a diferença contando, em porcentagem e em um ano, com o aviso de simulação",
+    "fecho com o serviço",
+    "final"
+   ],
+   "ficha": {
+    "caso": "até 70 (real)",
+    "hoje": "R$ real",
+    "depois": "R$ real",
+    "periodo": "opcional (padrão por mês)",
+    "base": "até 100: de onde vêm os valores (real)",
+    "servico": "até 30",
+    "nota": "obrigatória: dizer que é simulação ou exemplo"
+   },
+   "diferencial": "As duas contas como boletos, a segunda encolhendo; diferença, porcentagem e valor do ano calculados pelo código.",
+   "exemplos": [
+    "Contador: mudança de regime tributário",
+    "Software de pedidos: taxas do aplicativo",
+    "Imobiliária: caução ou seguro fiança"
+   ],
+   "regras": [
+    "Caso, valores e base só com origem; a nota de simulação é obrigatória.",
+    "Recusa promessa de resultado ('garantido', '100%') e valor de depois maior ou igual ao de hoje.",
+    "A tela sempre diz que o resultado de cada caso varia."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "energia solar",
+    "corretor de seguros",
+    "contador",
+    "software",
+    "consórcio e financiamento",
+    "imobiliária"
+   ]
+  },
+  {
+   "id": "ingresso-evento",
+   "nome": "Ingresso do evento",
+   "grupo": "Lançar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Divulgar um evento com data marcada: quando, onde, a programação e como garantir o lugar.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 22 s",
+   "voz": "não (música)",
+   "midia": "1 foto do lugar (opcional)",
+   "cenas": [
+    "o ingresso balança ao chegar: canhoto com o dia, o evento, a hora e o lugar; quantos dias faltam",
+    "programação em linha do tempo",
+    "ingresso: preço, lote ou entrada livre, e como garantir",
+    "final"
+   ],
+   "ficha": {
+    "evento": "até 44",
+    "foto": "opcional",
+    "data": "real",
+    "hora": "HH:MM (real)",
+    "local": "até 40 (real)",
+    "programacao": "2 a 5 (hora e o quê até 44)",
+    "preco": "opcional (real)",
+    "gratuito": "opcional",
+    "lote": "opcional",
+    "como": "até 60"
+   },
+   "diferencial": "O ingresso com canhoto e picote; dia da semana e dias que faltam calculados pelo código.",
+   "exemplos": [
+    "Pet shop: feira de adoção",
+    "Escola de inglês: aula aberta",
+    "Salão: tarde das noivas"
+   ],
+   "regras": [
+    "Data, hora, lugar, programação e preço só com origem.",
+    "Evento passado é recusado; gratuito e preço juntos também.",
+    "Sem 'últimos ingressos' inventado: o lote é o que o dono informa."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "eventos e workshops",
+    "escola e curso (aula aberta)",
+    "loja (dia especial)",
+    "pet shop",
+    "salão e estética",
+    "academia"
+   ]
+  },
+  {
+   "id": "sinais",
+   "nome": "Sinais de que está na hora",
+   "grupo": "Atrair",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar de 3 a 5 sinais de que a pessoa precisa do serviço, para ela se reconhecer e procurar.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 22 s",
+   "voz": "não (música)",
+   "midia": "1 foto do serviço (opcional)",
+   "cenas": [
+    "capa",
+    "painel de avisos: cada sinal é uma luz que acende",
+    "a contagem ('2 ou mais sinais') e o que fazer",
+    "fecho com o serviço",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 52",
+    "foto": "opcional",
+    "sinais": "3 a 5 (texto até 48 e ícone)",
+    "quantos": "opcional, padrão 2",
+    "conclusao": "até 80",
+    "saude": "true para saúde",
+    "fonte": "obrigatória em saúde (real)",
+    "servico": "até 30"
+   },
+   "diferencial": "O painel de luzes que acendem uma a uma, como no carro; em saúde, fonte e aviso de que não é diagnóstico.",
+   "exemplos": [
+    "Oficina: sinais de freio gasto",
+    "Dentista: sinais na gengiva",
+    "Contador: quando o MEI precisa de ajuda"
+   ],
+   "regras": [
+    "Tema de saúde (de gente ou de bicho) só com fonte, sem promessa e com o aviso de que não é diagnóstico.",
+    "Sinal repetido é recusado; não assustar: o texto descreve o sinal, não a doença."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "oficina",
+    "dentista e clínica",
+    "ótica",
+    "veterinário",
+    "contador",
+    "fisioterapia",
+    "dedetização e manutenção"
+   ]
+  },
+  {
+   "id": "voltou",
+   "nome": "Voltou ao estoque",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Avisar que um produto esgotado voltou, com o que há de cada tamanho, cor ou sabor.",
+   "formatos": [
+    "reel",
+    "story"
+   ],
+   "duracao": "10 a 14 s",
+   "voz": "não (música)",
+   "midia": "1 foto do produto (opcional)",
+   "cenas": [
+    "capa com o produto e o carimbo VOLTOU batendo",
+    "grade de tamanhos ou cores: o que tem aceso, o que não chegou riscado; quantidade real",
+    "fecho com como garantir e o preço",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 30",
+    "foto": "opcional",
+    "rotulo": "opcional",
+    "variacoes": "2 a 8 (nome até 5 e se tem), reais",
+    "quantidade": "opcional, real",
+    "preco": "opcional, real",
+    "como": "até 36"
+   },
+   "diferencial": "O carimbo VOLTOU e a grade do que há de cada variação; a quantidade só aparece se for a real.",
+   "exemplos": [
+    "Loja de roupa: camisa de volta do P ao G",
+    "Cosméticos: sabonete em três aromas",
+    "Pet shop: ração em vários pacotes"
+   ],
+   "regras": [
+    "Variações e quantidade só com origem (o que há no estoque agora).",
+    "Sem nada disponível o molde recusa; sem 'últimas unidades' inventado."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e calçados",
+    "cosméticos",
+    "pet shop",
+    "papelaria",
+    "qualquer loja com estoque"
+   ]
+  },
+  {
+   "id": "o-que-trazer",
+   "nome": "O que trazer",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "A lista de documentos para a consulta, a matrícula, o aluguel ou a abertura de empresa.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa",
+    "a pasta abre: cada documento entra numa linha e ganha o visto",
+    "fecho com o serviço",
+    "final"
+   ],
+   "ficha": {
+    "para_que": "até 44",
+    "aba": "opcional",
+    "documentos": "3 a 7 (nome até 30, detalhe até 40), reais",
+    "observacao": "opcional, até 110",
+    "servico": "até 30"
+   },
+   "diferencial": "A pasta com aba e os documentos entrando um a um; feito para salvar e conferir antes de sair de casa.",
+   "exemplos": [
+    "Contador: abrir o MEI",
+    "Imobiliária: documentos do aluguel",
+    "Escola: dia da matrícula"
+   ],
+   "regras": [
+    "A lista é a que o negócio exige de verdade, com origem.",
+    "Documento repetido é recusado; com regulada: true não aceita promessa de resultado."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "contador",
+    "advogado",
+    "imobiliária",
+    "despachante",
+    "escola e curso",
+    "clínica"
+   ]
+  },
+  {
+   "id": "monte-seu-kit",
+   "nome": "Monte o seu",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Kit que o cliente monta escolhendo uma opção de cada grupo.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 24 s",
+   "voz": "não (música)",
+   "midia": "1 foto de um kit montado (opcional)",
+   "cenas": [
+    "capa",
+    "um grupo por tela: as casas do kit no alto, a do grupo acende e as opções entram",
+    "pronto: todas as casas marcadas, preço a partir de e como pedir",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "foto": "opcional",
+    "grupos": "2 a 4 (nome até 24, palavra curta, 2 a 6 opções até 18), reais",
+    "preco_desde": "opcional, real",
+    "como": "até 50"
+   },
+   "diferencial": "As casas do kit que vão sendo marcadas a cada escolha.",
+   "exemplos": [
+    "Cosméticos: kit de presente",
+    "Pet shop: kit do filhote",
+    "Confeitaria: caixa de docinhos"
+   ],
+   "regras": [
+    "Grupos, opções e preço só com origem (o que existe para escolher).",
+    "Opção repetida é recusada; para kit fechado com economia, use combo."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "cosméticos e presentes",
+    "pet shop",
+    "confeitaria",
+    "papelaria",
+    "mercado e empório"
+   ]
+  },
+  {
+   "id": "na-caixa",
+   "nome": "O que vem na caixa",
+   "grupo": "Atrair",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar tudo o que chega quando o cliente abre o pacote, inclusive o brinde.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto do kit ou da embalagem (opcional)",
+   "cenas": [
+    "capa",
+    "a caixa abre as abas e os itens sobem dela um a um; o brinde entra com destaque",
+    "fecho com o produto, como pedir e o preço",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 34",
+    "foto": "opcional",
+    "itens": "3 a 6 (nome até 26, detalhe até 34), reais",
+    "brinde": "opcional, até 26 (real)",
+    "preco": "opcional, real",
+    "como": "opcional, até 60"
+   },
+   "diferencial": "A caixa que abre e solta os itens; o brinde ganha contorno próprio.",
+   "exemplos": [
+    "Cosméticos: kit banho",
+    "Distribuidora: kit para começar no delivery",
+    "Confeitaria: kit festa"
+   ],
+   "regras": [
+    "Itens, brinde e preço só com origem (o que vai dentro de verdade).",
+    "Brinde só se vai em todo pedido; item repetido é recusado."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "loja virtual",
+    "cosméticos e presentes",
+    "assinatura e clube",
+    "confeitaria (kit festa)",
+    "atacado e distribuidora",
+    "eletrônicos"
+   ]
+  },
+  {
+   "id": "prazo-entrega",
+   "nome": "Prazo de entrega",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Em quanto tempo o pedido chega em cada região e quanto custa o frete.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto do pedido ou da entrega (opcional)",
+   "cenas": [
+    "capa",
+    "a rota: o veículo desce a estrada e cada região acende com prazo e frete",
+    "frete grátis acima de um valor (opcional)",
+    "fecho com como pedir",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "foto": "opcional",
+    "envio": "opcional, até 50 (real)",
+    "regioes": "2 a 5 (nome até 20, prazo até 18, frete ou grátis), reais",
+    "gratis_acima": "opcional, real",
+    "como": "até 40"
+   },
+   "diferencial": "A rota com paradas; cada região com o seu prazo e o seu frete.",
+   "exemplos": [
+    "Pet shop: entrega por bairro",
+    "Loja de roupa: prazo dos Correios por região",
+    "Marmitaria: entrega do almoço"
+   ],
+   "regras": [
+    "Regiões, prazos, frete e valor do frete grátis só com origem.",
+    "Região repetida é recusada; frete grátis não leva valor."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "loja virtual",
+    "delivery",
+    "pet shop",
+    "farmácia",
+    "móveis e material de construção"
+   ]
+  },
+  {
+   "id": "troca-facil",
+   "nome": "Troca e garantia",
+   "grupo": "Institucional",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Explicar a troca, a devolução e a garantia sem letra miúda: os prazos em dias e como pedir.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 20 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa com o escudo",
+    "régua dos dias enchendo, com um marco por prazo, e o que vale em cada um",
+    "como pedir em 2 ou 3 passos",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "foto": "opcional",
+    "prazos": "2 a 4 (dias, uma palavra, o que vale até 62), reais",
+    "como": "2 ou 3 passos até 46",
+    "observacao": "opcional (real)"
+   },
+   "diferencial": "A régua dos dias: os prazos em ordem, cada um com o seu marco.",
+   "exemplos": [
+    "Loja de roupa: desistência, troca e garantia",
+    "Pet shop: garantia da loja",
+    "Oficina: garantia do serviço"
+   ],
+   "regras": [
+    "Prazos e condições só com origem (o que a loja cumpre).",
+    "Dois prazos com o mesmo número de dias são recusados."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e calçados",
+    "loja virtual",
+    "eletrônicos",
+    "móveis",
+    "ótica",
+    "oficina",
+    "pet shop"
+   ]
+  },
+  {
+   "id": "variacoes",
+   "nome": "Em todas as cores",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar um produto em todas as cores ou versões que existem para vender.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "10 a 16 s",
+   "voz": "não (música)",
+   "midia": "1 foto do produto e, se houver, 1 de cada cor (opcionais)",
+   "cenas": [
+    "capa",
+    "amostras: um cartão por cor, com o nome; o anel passa de uma em uma",
+    "fecho com como comprar e o preço",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 30",
+    "foto": "opcional",
+    "variacoes": "2 a 6 (nome até 14, cor em hexadecimal, foto opcional), reais",
+    "preco": "opcional, real",
+    "como": "até 36"
+   },
+   "diferencial": "Amostras com a cor real do produto (único lugar em que a cor vem da ficha, não da marca).",
+   "exemplos": [
+    "Loja de roupa: camisa em quatro tons",
+    "Cosméticos: sabonete em três aromas",
+    "Pet shop: coleira em seis cores"
+   ],
+   "regras": [
+    "Só as cores que existem para vender, com origem; cor fora do formato #rrggbb é recusada.",
+    "A foto de cada cor, quando houver, é a daquela cor."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e calçados",
+    "cosméticos",
+    "pet shop",
+    "decoração",
+    "papelaria",
+    "tintas"
+   ]
+  },
+  {
+   "id": "como-escolher",
+   "nome": "Como escolher",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Ajudar a escolher entre os produtos da loja pela necessidade: de 2 a 4 casos 'se você..., vá de...'.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "16 a 28 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa com a pergunta",
+    "um caso por tela: a condição num balão, a seta desce e chega no produto indicado, com o porquê",
+    "resumo com todos os casos lado a lado",
+    "final"
+   ],
+   "ficha": {
+    "pergunta": "até 44",
+    "foto": "opcional",
+    "caminhos": "2 a 4 (se até 56, então até 30, porquê até 84)",
+    "resumo": "opcional",
+    "como": "opcional"
+   },
+   "diferencial": "A seta que liga a situação da pessoa ao produto; o resumo vira tabela para salvar.",
+   "exemplos": [
+    "Pet shop: qual ração",
+    "Loja de roupa: qual modelagem",
+    "Escola de inglês: qual formato de aula"
+   ],
+   "regras": [
+    "Dois casos levando ao mesmo produto são recusados.",
+    "Em saúde (saude: true) não aceita promessa de resultado; não indicar remédio nem tratamento."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "pet shop",
+    "ótica",
+    "moda",
+    "colchões",
+    "tintas e material de construção",
+    "eletrônicos",
+    "cursos"
+   ]
+  },
+  {
+   "id": "etiqueta-cuidados",
+   "nome": "Etiqueta de cuidados",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Ensinar a cuidar do produto para ele durar, numa etiqueta para salvar.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 22 s",
+   "voz": "não (música)",
+   "midia": "1 foto do produto (opcional)",
+   "cenas": [
+    "capa",
+    "a etiqueta costurada balança ao chegar: cada cuidado com o seu símbolo",
+    "o que evitar, com o símbolo de proibido (opcional)",
+    "fecho com o produto",
+    "final"
+   ],
+   "ficha": {
+    "produto": "até 30",
+    "foto": "opcional",
+    "cuidados": "3 a 6 (símbolo e texto até 46), reais",
+    "evite": "opcional: 1 a 4, até 44",
+    "fecho": "opcional"
+   },
+   "diferencial": "A etiqueta de roupa com pesponto e símbolos; todo rótulo fixo pode ser trocado na ficha.",
+   "exemplos": [
+    "Loja de roupa: como cuidar do linho",
+    "Cosméticos: fazer o sabonete render",
+    "Pet shop: lavar a caminha"
+   ],
+   "regras": [
+    "Os cuidados vêm do fabricante ou de quem faz o produto, com origem.",
+    "Cuidado repetido é recusado."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "moda e calçados",
+    "cosméticos artesanais",
+    "joias",
+    "móveis e decoração",
+    "pet shop",
+    "óculos",
+    "plantas"
+   ]
+  },
+  {
+   "id": "lista-espera",
+   "nome": "Lista de espera",
+   "grupo": "Lançar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Juntar interessados antes de abrir: o que vem, o que ganha quem entra na lista e quando abre.",
+   "formatos": [
+    "reel",
+    "story"
+   ],
+   "duracao": "12 a 16 s",
+   "voz": "não (música)",
+   "midia": "nenhuma",
+   "cenas": [
+    "a senha da fila cai na tela com o número girando; o que vem aí",
+    "o que ganha quem entra",
+    "em quantos dias abre, com a data por extenso, e como entrar",
+    "final"
+   ],
+   "ficha": {
+    "o_que": "até 60",
+    "na_fila": "opcional, real",
+    "vantagens": "2 ou 3, até 46 (reais)",
+    "abre": "data real",
+    "como": "até 60"
+   },
+   "diferencial": "A senha de fila com picote; dias que faltam e data por extenso calculados pelo código.",
+   "exemplos": [
+    "Escola de inglês: intensivo de viagem",
+    "Cosméticos: linha nova de velas",
+    "Academia: unidade nova"
+   ],
+   "regras": [
+    "Vantagens, data e número da fila só com origem.",
+    "Abertura já passada ou a mais de 120 dias é recusada; número de fila zerado não aparece.",
+    "As vantagens têm de ser cumpridas para quem entrou."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "curso e escola",
+    "academia e estúdio",
+    "loja antes de abrir",
+    "produto antes do lançamento",
+    "software",
+    "clínica com agenda nova"
+   ]
+  },
+  {
+   "id": "onde-atendemos",
+   "nome": "Onde atendemos",
+   "grupo": "Institucional",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Dizer em que bairros e cidades o negócio atende e o que muda conforme a distância.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa",
+    "o radar: anéis de distância acendem de dentro para fora e cada faixa mostra os lugares e a condição",
+    "fecho com como chamar",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 36",
+    "base": "até 22 (real)",
+    "foto": "opcional",
+    "faixas": "1 a 3 (nome até 20, lugares até 84, condição até 14), reais",
+    "como": "até 40"
+   },
+   "diferencial": "Os anéis de distância em volta da base; não é um mapa (não inventa geografia), é a lista por faixa.",
+   "exemplos": [
+    "Pet shop: leva e traz por bairro",
+    "Oficina: socorro na rua",
+    "Arquiteto: presencial e à distância"
+   ],
+   "regras": [
+    "Base, lugares e condições só com origem.",
+    "Faixa repetida é recusada; não desenha mapa nem distância que a ficha não deu."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "limpeza e manutenção",
+    "veterinário e pet shop com leva e traz",
+    "oficina com socorro",
+    "arquiteto e reforma",
+    "montador",
+    "corretor"
+   ]
+  },
+  {
+   "id": "painel-numeros",
+   "nome": "Números do período",
+   "grupo": "Institucional",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar de 2 a 4 números do negócio num período, com a fonte.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa com o período",
+    "painel: um quadro por número, contando, o principal maior; a fonte embaixo",
+    "recado (opcional)",
+    "fecho com o serviço (opcional)",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 40",
+    "periodo": "até 36, com data (real)",
+    "foto": "opcional",
+    "numeros": "2 a 4 (valor, prefixo, sufixo, rótulo até 34, ícone), reais",
+    "fonte": "até 80 (real)",
+    "recado": "opcional, até 100",
+    "servico": "opcional"
+   },
+   "diferencial": "Vários números contando ao mesmo tempo, com período e fonte sempre na tela.",
+   "exemplos": [
+    "Escola de inglês: o ano em números",
+    "Dentista: um ano de consultório",
+    "Pet shop: o mês em quatro números"
+   ],
+   "regras": [
+    "Números, período e fonte só com origem; nunca arredondar para cima.",
+    "Com regulada: true recusa taxa de sucesso, causas ganhas e percentual de resultado.",
+    "Valor em reais numa marca de teste exige a nota 'valores de exemplo'."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "escola e curso",
+    "clínica",
+    "pet shop",
+    "software",
+    "academia",
+    "escritório"
+   ]
+  },
+  {
+   "id": "primeira-visita",
+   "nome": "Como é a primeira vez",
+   "grupo": "Ensinar",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar o que acontece na primeira consulta, aula ou visita, com o tempo de cada parte.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "12 a 18 s",
+   "voz": "não (música)",
+   "midia": "1 foto (opcional)",
+   "cenas": [
+    "capa",
+    "o relógio enche fatia por fatia em volta do total de minutos; cada parte com o seu tempo",
+    "fecho com o serviço",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 40",
+    "foto": "opcional",
+    "momentos": "2 a 5 (minutos e o que acontece até 46), reais",
+    "aviso": "opcional, até 110",
+    "servico": "até 30",
+    "preco": "opcional, real"
+   },
+   "diferencial": "O relógio em fatias proporcionais; o total é a soma do código.",
+   "exemplos": [
+    "Dentista: a primeira consulta",
+    "Academia: o primeiro treino",
+    "Arquiteto: a visita técnica"
+   ],
+   "regras": [
+    "Os tempos vêm de quem atende, com origem; o total é somado pelo código.",
+    "Com regulada: true não aceita promessa de resultado ('sem dor', '100%')."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "dentista e clínica",
+    "psicólogo e fisioterapia",
+    "academia e personal",
+    "escola e curso",
+    "arquiteto",
+    "estética",
+    "consultoria"
+   ]
+  },
+  {
+   "id": "projeto-entregue",
+   "nome": "Projeto entregue",
+   "grupo": "Atrair",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Mostrar um trabalho pronto: as fotos com legenda e a ficha (área, prazo, lugar, quantidade).",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "14 a 24 s",
+   "voz": "não (música)",
+   "midia": "2 a 5 fotos reais do trabalho",
+   "cenas": [
+    "a foto principal abre como cortina, com o nome do projeto",
+    "uma foto por tela, com a legenda numa etiqueta",
+    "ficha do projeto ao lado das miniaturas",
+    "final"
+   ],
+   "ficha": {
+    "nome": "até 40",
+    "fotos": "2 a 5 (foto e legenda até 56), reais",
+    "ficha": "2 a 4 (rótulo até 14, valor até 12), reais",
+    "como": "opcional"
+   },
+   "diferencial": "Linguagem de portfólio: foto grande, legenda em etiqueta e ficha técnica.",
+   "exemplos": [
+    "Ateliê: vestido de noiva entregue",
+    "Oficina: revisão de frota",
+    "Salão: produção do dia da noiva"
+   ],
+   "regras": [
+    "Só fotos do próprio trabalho, com autorização e origem; foto repetida é recusada.",
+    "Sem nome do cliente. Profissão regulada (regulada: true) é recusada: não se mostra resultado de paciente nem de caso."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "arquiteto e reforma",
+    "marcenaria",
+    "ateliê",
+    "fotógrafo e eventos",
+    "paisagismo",
+    "oficina",
+    "salão (produção)"
+   ]
+  },
+  {
+   "id": "programa-dias",
+   "nome": "Programa dia a dia",
+   "grupo": "Vender",
+   "onda": 7,
+   "origem": null,
+   "situacao": "Vender um pacote de vários dias com data marcada: o que acontece em cada dia, o que está incluso e o preço.",
+   "formatos": [
+    "reel",
+    "story",
+    "carrossel"
+   ],
+   "duracao": "16 a 26 s",
+   "voz": "não (música)",
+   "midia": "1 foto do destino (opcional)",
+   "cenas": [
+    "capa com o destino e o período",
+    "o roteiro: um carimbo de passaporte por dia, batendo um a um (até 4 por tela)",
+    "o que está incluso, preço por pessoa e vagas",
+    "fecho com como reservar",
+    "final"
+   ],
+   "ficha": {
+    "titulo": "até 40",
+    "foto": "opcional",
+    "saida": "data real",
+    "dias": "2 a 6 (título até 26, o que tem até 80), reais",
+    "incluso": "2 a 5, até 34 (reais)",
+    "preco": "opcional, real",
+    "vagas": "opcional, real",
+    "como": "até 40"
+   },
+   "diferencial": "Carimbos de passaporte por dia; dia da semana de cada dia e data da volta calculados pelo código.",
+   "exemplos": [
+    "Agência: Chapada no feriado",
+    "Agência: fim de semana na praia",
+    "Escola de inglês: intensivo de cinco aulas"
+   ],
+   "regras": [
+    "Saída, roteiro, incluso, preço e vagas só com origem.",
+    "Saída já passada ou pacote sem vaga é recusado.",
+    "Não prometer clima nem atração que depende de terceiros como garantida."
+   ],
+   "publico": "cliente_final",
+   "ramos": [
+    "agência de viagem e excursão",
+    "retiro e imersão",
+    "curso intensivo",
+    "evento de vários dias"
+   ]
   }
  ],
  "nota_duracao": "Durações medidas nas fichas de teste da rodada 2 (13/10), já com o tempo mínimo de leitura: 0,8 s + 0,25 s por palavra nova em cada cena sem narração."

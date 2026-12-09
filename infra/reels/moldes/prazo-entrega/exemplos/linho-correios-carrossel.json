@@ -1,0 +1,35 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "carrossel",
+ "titulo": "Do ateliê até a sua casa",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "envio": "Postamos em até 2 dias úteis",
+ "veiculo": "caixa",
+ "rotulo": "Depois de postado",
+ "regioes": [
+  {
+   "nome": "Nordeste",
+   "prazo": "3 a 5 dias úteis"
+  },
+  {
+   "nome": "Sudeste",
+   "prazo": "5 a 8 dias úteis"
+  },
+  {
+   "nome": "Sul e Centro-Oeste",
+   "prazo": "6 a 10 dias úteis"
+  },
+  {
+   "nome": "Norte",
+   "prazo": "8 a 12 dias úteis"
+  }
+ ],
+ "gratis_acima": 400,
+ "como": "O frete aparece antes de pagar",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "envio": "dono",
+  "regioes": "dono",
+  "gratis_acima": "dono"
+ }
+}

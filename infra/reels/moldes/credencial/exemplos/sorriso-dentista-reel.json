@@ -1,0 +1,22 @@
+{
+ "_marca": "sorriso-odonto",
+ "_formato": "reel",
+ "nome": "Dra. Helena Prado",
+ "profissao": "Cirurgiã-dentista",
+ "registro": "CRO-BA 12345",
+ "formacao": [
+  "Odontologia pela UFBA, turma de 2012",
+  "Especialização em Ortodontia, 2016"
+ ],
+ "especialidades": [
+  "Ortodontia",
+  "Clínica geral",
+  "Atende crianças"
+ ],
+ "atende": "Atende no Cabula, com hora marcada",
+ "_origem": {
+  "nome": "dono",
+  "registro": "dono",
+  "formacao": "dono"
+ }
+}

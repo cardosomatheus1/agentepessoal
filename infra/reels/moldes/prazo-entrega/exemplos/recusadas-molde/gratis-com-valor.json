@@ -1,0 +1,21 @@
+{
+ "_marca": "bicho-bom",
+ "titulo": "Em quanto tempo a ração chega?",
+ "regioes": [
+  {
+   "nome": "Pituba",
+   "prazo": "em até 2 horas",
+   "gratis": true,
+   "frete": 5
+  },
+  {
+   "nome": "Barra",
+   "prazo": "no mesmo dia"
+  }
+ ],
+ "como": "Peça pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "regioes": "dono"
+ }
+}

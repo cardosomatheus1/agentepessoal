@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* cronograma: cada etapa é uma barra do tamanho do seu prazo, uma começando onde a outra termina (em escada) */
+.ep-ls{display:flex;flex-direction:column;gap:16px}
+.ep-l{position:relative;height:132px}
+.ep-l .tr{position:absolute;left:0;right:0;top:104px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--texto) 12%,transparent)}
+.ep-l .b{position:absolute;top:104px;height:22px;border-radius:11px;background:var(--destaque);transform-origin:0 50%}
+.ep-l .n{position:absolute;left:0;top:0;width:560px;height:50px;font-size:38px;font-weight:900;line-height:50px;white-space:nowrap}
+.ep-l .o{position:absolute;left:0;top:52px;width:560px;height:42px;font-size:30px;font-weight:700;line-height:42px;white-space:nowrap;color:var(--texto2)}
+.ep-l .d{position:absolute;right:0;top:18px;width:230px;height:66px;font-size:50px;line-height:66px;text-align:right;color:var(--destaque)}
+.ep-tot{height:150px;font-size:128px;line-height:150px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Do contrato à entrega: quanto tempo leva cada etapa de um serviço longo. O total é somado pelo código.
+let TOT = 0;
+const dur = d => d % 7 === 0 && d >= 14 ? d / 7 + ' semanas' : d === 1 ? '1 dia' : d + ' dias';
+Bl.molde({
+  id: 'etapas-prazo', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, es = F.etapas;
+    TOT = es.reduce((s, e) => s + e.dias, 0);
+    if (F.regulada) K.semPromessa();
+    K.capa({ foto: F.foto, icone: 'relogio', olho: 'Do contrato à entrega', titulo: F.titulo || 'Quanto tempo leva', sub: F.servico });
+    const b = K.tela('crono'); txt(b, 'k-olho', F.servico);
+    const ls = el('div', 'ep-ls', null, b); ls.dataset.k = 'livre'; let ac = 0;
+    es.forEach(e => { const l = el('div', 'ep-l', null, ls); el('div', 'tr', null, l); const bb = el('div', 'b', null, l);
+      bb.style.left = (ac / TOT * 100) + '%'; bb.style.width = Math.max(4, e.dias / TOT * 100) + '%'; ac += e.dias;
+      txt(l, 'n', e.nome); if (e.o_que) txt(l, 'o', e.o_que); txt(l, 'd k-num', dur(e.dias)); });
+    const r = K.tela('total'); txt(r, 'k-olho', 'Somando tudo');
+    txt(r, 'ep-tot k-num dest', dur(TOT)); txt(r, 'k-txt', F.conta_de || 'contados a partir da assinatura', 54);
+    if (F.observacao) txt(r, 'k-mini', F.observacao, linhas(F.observacao, 46, 3) * 38 + 4);
+    K.fecho({ foto: F.foto, icone: 'calendario', olho: 'vamos começar?', nome: F.servico, detalhe: F.fecho });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('crono');
+    $m.$$('.ep-l').forEach((l, k) => { const q = $m.eo5($m.p(t, a + 0.3 + k * 0.3, 0.45)); l.style.opacity = q; l.style.transform = `translateY(${(1 - q) * 30}px)`;
+      l.querySelector('.b').style.transform = `scaleX(${$m.eo5($m.p(t, a + 0.5 + k * 0.3, 0.6))})`; });
+  },
+});
+</script></body></html>

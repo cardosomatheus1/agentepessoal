@@ -1,0 +1,36 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "carrossel",
+ "titulo": "A caminha limpa por mais tempo",
+ "produto": "Caminha com capa removível",
+ "rotulo": "Modo de lavar",
+ "cuidados": [
+  {
+   "simbolo": "tesoura",
+   "texto": "Tire a capa pelo zíper"
+  },
+  {
+   "simbolo": "agua",
+   "texto": "Lave a capa na máquina, água fria"
+  },
+  {
+   "simbolo": "varal",
+   "texto": "Seque no varal, à sombra"
+  },
+  {
+   "simbolo": "sol",
+   "texto": "Deixe a espuma arejar uma vez por mês"
+  },
+  {
+   "simbolo": "pata",
+   "texto": "Escove os pelos antes de lavar"
+  }
+ ],
+ "evite": [
+  "Amaciante: irrita a pele do pet",
+  "Lavar a espuma na máquina"
+ ],
+ "_origem": {
+  "cuidados": "dono"
+ }
+}

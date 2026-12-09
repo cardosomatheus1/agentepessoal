@@ -127,7 +127,7 @@ function fator(F, $m) {
 }
 
 Motor.molde({
-  id: 'multiplicador', formatos: ['reel'],
+  id: 'multiplicador', centrar: true, formatos: ['reel'],
   montar(F, M, $m) {
     const { $ } = $m;
     X = fator(F, $m); const rot = F.rotulo || 'Antes e agora';

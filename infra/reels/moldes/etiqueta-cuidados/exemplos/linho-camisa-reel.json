@@ -1,0 +1,33 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "titulo": "Como cuidar do seu linho",
+ "produto": "Camisa de linho cru",
+ "foto": "fotos/lanca-produto_linho_detalhe.jpg",
+ "cuidados": [
+  {
+   "simbolo": "agua",
+   "texto": "Lave em água fria, à mão ou no ciclo delicado"
+  },
+  {
+   "simbolo": "varal",
+   "texto": "Seque à sombra, no cabide"
+  },
+  {
+   "simbolo": "ferro",
+   "texto": "Passe ainda úmida, em temperatura média"
+  },
+  {
+   "simbolo": "caixa",
+   "texto": "Guarde pendurada, sem apertar"
+  }
+ ],
+ "evite": [
+  "Secadora: encolhe e marca a peça",
+  "Alvejante e sabão com cloro"
+ ],
+ "fecho": "Linho bem cuidado fica mais macio a cada lavagem",
+ "_origem": {
+  "cuidados": "dono"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "_marca": "sem-logo",
+ "nome": "Vestido de noiva sob medida",
+ "fotos": [
+  {
+   "foto": "fotos/atelie_noiva.jpg",
+   "legenda": "Última prova"
+  },
+  {
+   "foto": "fotos/atelie_tecidos.jpg",
+   "legenda": "O tecido"
+  }
+ ],
+ "ficha": [
+  {
+   "rotulo": "Provas",
+   "valor": "3"
+  },
+  {
+   "rotulo": "Prazo",
+   "valor": "13 semanas"
+  }
+ ]
+}

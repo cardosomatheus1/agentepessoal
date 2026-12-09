@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* as formas de pagar em cartões; no parcelado, os tijolinhos das parcelas enchem um a um */
+.pc-c{display:flex;align-items:center;gap:26px;padding:26px 30px;min-height:164px}
+.pc-c .i{flex:none;width:92px;height:92px;border-radius:26px;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-size:56px}
+.pc-c .c{flex:1;min-width:0}
+.pc-c .a{height:48px;font-size:38px;font-weight:900;line-height:48px;white-space:nowrap}
+.pc-c .b{height:40px;font-size:30px;font-weight:700;line-height:40px;white-space:nowrap;color:var(--texto2)}
+.pc-c .v{flex:none;max-width:330px;height:76px;font-size:60px;line-height:76px;text-align:right}
+.pc-p{padding:30px 34px 34px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 6px var(--destaque),var(--sombra)}
+.pc-p .a{height:48px;font-size:38px;font-weight:900;line-height:48px;white-space:nowrap}
+.pc-p .g{display:flex;align-items:baseline;gap:18px;height:130px;color:var(--destaque)}
+.pc-p .g u{font-family:var(--ft),sans-serif;font-weight:900;font-size:64px;text-decoration:none;color:var(--texto)}
+.pc-p .g .v{height:130px;font-size:118px;line-height:130px}
+.pc-p .tj{display:flex;gap:8px;height:34px}
+.pc-p .tj i{flex:1;border-radius:8px;background:var(--destaque);transform-origin:50% 100%}
+.pc-p .b{height:42px;font-size:32px;font-weight:700;line-height:42px;white-space:nowrap;color:var(--texto2)}
+body.e-papel .pc-c,body.e-papel .pc-p{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Como pagar: Pix com desconto, à vista e parcelado. A parcela, o desconto e o total a prazo saem do código.
+let P = {};
+Bl.molde({
+  id: 'parcelado', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic } = Bl, n = F.parcelas, din = v => $m.brl(v, 2);
+    if (F.sem_juros && F.parcela != null) $m.erro('parcela: só se informa quando há juros; sem juros o código divide o preço');
+    if (!F.sem_juros && F.parcela == null) $m.erro('parcela: com juros, informe o valor da parcela dado pelo sistema');
+    const parc = F.sem_juros ? F.preco / n : F.parcela, total = Math.round(parc * n * 100) / 100;
+    if (!F.sem_juros && total < F.preco) $m.erro('parcela: o total a prazo ficou menor que o preço à vista');
+    const pix = F.desconto_pix ? Math.round(F.preco * (100 - F.desconto_pix)) / 100 : null;
+    P = { parc, n }; K.exemplo(true);
+    K.capa({ foto: F.foto, icone: 'cartao', olho: 'Como pagar', titulo: F.produto, sub: din(F.preco) + ' à vista' });
+    const b = K.tela('pag'); txt(b, 'k-olho', 'Do seu jeito');
+    if (pix) { const c = el('div', 'cartao pc-c', null, b); el('div', 'i', null, c).innerHTML = ic('raio'); const m = el('div', 'c', null, c); txt(m, 'a', 'No Pix'); txt(m, 'b', `${$m.num(F.desconto_pix, F.desconto_pix % 1 ? 1 : 0)}% de desconto`); txt(c, 'v k-num', din(pix)); }
+    const c = el('div', 'cartao pc-c', null, b); el('div', 'i', null, c).innerHTML = ic('dinheiro'); const m = el('div', 'c', null, c); txt(m, 'a', 'À vista'); txt(m, 'b', F.avista_rotulo || 'débito ou dinheiro'); txt(c, 'v k-num', din(F.preco));
+    const p = el('div', 'cartao pc-p', null, b); txt(p, 'a', 'No cartão');
+    const g = el('div', 'g', null, p); el('u', '', n + 'x', g); txt(g, 'v k-num', din(parc)).id = 'pcV';
+    const tj = el('div', 'tj', null, p); for (let i = 0; i < n; i++) el('i', '', null, tj);
+    txt(p, 'b', F.sem_juros ? 'sem juros: total de ' + din(F.preco) : 'com juros: total a prazo de ' + din(total));
+    if (F.condicao) txt(b, 'k-mini', F.condicao, Bl.linhas(F.condicao, 48, 2) * 38 + 4);
+    K.fecho({ foto: F.foto, icone: 'cartao', olho: F.sem_juros ? 'sem juros' : 'no cartão', nome: F.produto, detalhe: F.detalhe, preco: n + 'x ' + din(parc) });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('pag'); $m.$$('.pc-c .i').forEach((e, k) => { const q = $m.eb($m.p(t, a + 0.5 + k * 0.14, 0.4)); e.style.transform = `scale(${q}) rotate(${(1 - q) * -30}deg)`; });
+    const t0 = a + 0.9; $m.conta('#pcV', t, t0, 0.9, P.parc, v => $m.brl(v, 2), P.parc * 0.5);
+    $m.$$('.pc-p .tj i').forEach((e, k) => { e.style.transform = `scaleY(${$m.eb($m.p(t, t0 + 0.2 + k * (1.1 / P.n), 0.3))})`; });
+  },
+});
+</script></body></html>

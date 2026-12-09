@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o orçamento aberto: uma barra dividida em partes do tamanho de cada valor; embaixo, cada parte com o seu preço e o total */
+.oi-bar{display:flex;height:96px;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);gap:6px;background:var(--fundo)}
+.oi-bar i{display:block;height:100%;background:var(--destaque);transform-origin:0 50%}
+.oi-ls{display:flex;flex-direction:column}
+.oi-l{display:flex;align-items:center;gap:22px;height:96px;border-bottom:3px dashed var(--borda)}
+.oi-l .q{flex:none;width:34px;height:34px;border-radius:9px;background:var(--destaque)}
+.oi-l .nm{flex:1;min-width:0;height:50px;font-size:38px;font-weight:800;line-height:50px;white-space:nowrap}
+.oi-l .v{flex:none;height:56px;font-size:46px;line-height:56px;text-align:right}
+.oi-t{display:flex;align-items:center;gap:22px;height:130px;border-top:6px double var(--texto)}
+.oi-t .nm{flex:1;height:54px;font-size:42px;font-weight:900;line-height:54px}
+.oi-t .v{flex:none;height:96px;font-size:84px;line-height:96px;color:var(--destaque)}
+.oi-n{display:flex;align-items:flex-start;gap:18px}
+.oi-n .ico{flex:none;font-size:44px;color:var(--texto2);margin-top:4px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// O que está incluso: do que é feito o preço de um serviço. O total é a soma feita pelo código.
+let T = 0;
+Bl.molde({
+  id: 'o-que-esta-incluso', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, ps = F.partes, din = v => $m.brl(v, v % 1 ? 2 : 0);
+    T = Math.round(ps.reduce((s, p) => s + p.valor, 0) * 100) / 100;
+    if (ps.some(p => !(p.valor > 0))) $m.erro('partes: toda parte precisa de um valor maior que zero');
+    if (F.regulada) $m.erro('profissão regulada: orçamento com preço em anúncio não é permitido');
+    K.exemplo(true);
+    K.capa({ foto: F.foto, icone: 'lupa', olho: 'O que está incluso', titulo: F.titulo || 'Do que é feito o preço', sub: F.servico });
+    const b = K.tela('abre'); txt(b, 'k-olho', F.servico);
+    const bar = el('div', 'oi-bar', null, b); bar.dataset.k = 'livre';
+    const ls = el('div', 'oi-ls', null, b); ls.dataset.k = 'livre';
+    ps.forEach((p, k) => { const op = 1 - k * (0.62 / ps.length), s = el('i', '', null, bar); s.style.flex = p.valor + ' 0 0'; s.style.opacity = op;
+      const l = el('div', 'oi-l', null, ls); el('div', 'q', null, l).style.opacity = op; txt(l, 'nm', p.nome); txt(l, 'v k-num', din(p.valor)); });
+    const tt = el('div', 'oi-t', null, ls); txt(tt, 'nm', 'Total'); txt(tt, 'v k-num', din(T)).id = 'oiT';
+    if (F.nao_incluso) { const n = el('div', 'oi-n', null, b); n.innerHTML = ic('info'); txt(n, 'k-mini', 'Não entra: ' + F.nao_incluso, linhas(F.nao_incluso, 44, 3) * 38 + 4).style.flex = '1'; }
+    K.fecho({ foto: F.foto, icone: 'check', olho: 'sem surpresa', nome: F.servico, detalhe: F.fecho || 'Você sabe o que está pagando antes de fechar', preco: T });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('abre'), n = F.partes.length;
+    $m.$('.oi-bar').style.opacity = $m.p(t, a + 0.2, 0.3);
+    $m.$$('.oi-bar i').forEach((e, k) => { e.style.transform = `scaleX(${$m.eo5($m.p(t, a + 0.35 + k * 0.28, 0.5))})`; });
+    $m.$$('.oi-l').forEach((e, k) => { const q = $m.eo5($m.p(t, a + 0.45 + k * 0.28, 0.45)); e.style.opacity = q; e.style.transform = `translateX(${(1 - q) * -40}px)`; });
+    const t1 = a + 0.6 + n * 0.28, tt = $m.$('.oi-t'); tt.style.opacity = $m.p(t, t1, 0.3); $m.conta('#oiT', t, t1, 0.9, T, v => $m.brl(T % 1 ? v : Math.round(v), T % 1 ? 2 : 0), 0);
+  },
+});
+</script></body></html>

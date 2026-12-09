@@ -71,7 +71,7 @@ const AB = { segunda: 'SEG', terca: 'TER', quarta: 'QUA', quinta: 'QUI', sexta: 
 const hh = h => { const [a, b] = h.split(':').map(Number); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
 let D = {};
 Motor.molde({
-  id: 'roteiro-semana', formatos: ['reel', 'story'],
+  id: 'roteiro-semana', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m, n = F.dias.length;
     // the days go in week order, each once (the code checks; the agent does not reorder)

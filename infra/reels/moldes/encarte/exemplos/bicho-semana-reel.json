@@ -1,0 +1,46 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "_hoje": "2026-11-17",
+ "titulo": "Ofertas da semana pro seu pet",
+ "validade": "2026-11-21",
+ "itens": [
+  {
+   "nome": "Ração adulto frango",
+   "unidade": "pacote 10 kg",
+   "preco": 129.9
+  },
+  {
+   "nome": "Areia higiênica",
+   "unidade": "4 kg",
+   "preco": 24.9
+  },
+  {
+   "nome": "Sachê para gatos",
+   "unidade": "cada",
+   "preco": 3.49
+  },
+  {
+   "nome": "Tapete higiênico",
+   "unidade": "30 unidades",
+   "preco": 59.9
+  },
+  {
+   "nome": "Petisco dental",
+   "unidade": "pacote",
+   "preco": 18.9
+  },
+  {
+   "nome": "Coleira antipulgas",
+   "unidade": "porte médio",
+   "preco": 74.9
+  }
+ ],
+ "condicao": "Na loja e no WhatsApp, enquanto durar o estoque",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "validade": "dono",
+  "itens": "dono",
+  "condicao": "dono"
+ }
+}

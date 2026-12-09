@@ -1,0 +1,22 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "story",
+ "olho": "Quem cuida da sua empresa",
+ "nome": "Renata Lima",
+ "profissao": "Contadora",
+ "registro": "CRC-BA 012345/O",
+ "foto": "fotos/manifesto_escritorio_contabil.jpg",
+ "formacao": [
+  "Ciências Contábeis pela UNEB, 2010"
+ ],
+ "especialidades": [
+  "MEI e Simples",
+  "Folha",
+  "Abertura de empresa"
+ ],
+ "_origem": {
+  "nome": "dono",
+  "registro": "dono",
+  "formacao": "dono"
+ }
+}

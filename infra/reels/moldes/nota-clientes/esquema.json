@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "inspiradora",
+ "nota": "A nota média pública do negócio (Google, marketplace, aplicativo), quantas avaliações e a data da consulta; opcionalmente quantas há por estrela e até duas falas curtas com permissão. Para contar uma fala só, use depoimento. Profissão regulada não usa.",
+ "campos": {
+  "titulo": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "padrão: O que dizem de nós"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do negócio (fotos/x.jpg)"},
+  "media": {"tipo": "numero", "min": 1, "max": 5, "real": true, "dica": "a nota como aparece na fonte, com uma casa: 4.8"},
+  "total": {"tipo": "numero", "min": 1, "real": true, "dica": "quantas avaliações a fonte mostra"},
+  "fonte": {"tipo": "texto", "min": 6, "max": 34, "real": true, "dica": "onde e quando: Google, em 10/11/2026"},
+  "distribuicao": {"tipo": "lista", "min": 5, "max": 5, "obrigatorio": false, "real": true, "item": {"tipo": "numero", "min": 0}, "dica": "quantas avaliações de 5, 4, 3, 2 e 1 estrela; a soma tem de dar o total"},
+  "falas": {"tipo": "lista", "min": 1, "max": 2, "obrigatorio": false, "real": true, "dica": "copiadas da avaliação, com permissão", "item": {"texto": {"tipo": "texto", "max": 110}, "autor": {"tipo": "texto", "max": 22, "dica": "primeiro nome e bairro"}}},
+  "servico": {"tipo": "texto", "max": 30, "obrigatorio": false},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

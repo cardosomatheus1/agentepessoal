@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* uma pergunta por tela: a fileira de números mostra em qual está, o cartão traz a pergunta e a resposta vem embaixo */
+.pf-fx{display:flex;gap:16px;height:70px}
+.pf-n{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:36px;background:var(--cartao);border:3px solid var(--borda);color:var(--texto2)}
+.pf-n.on{background:var(--destaque);color:var(--sobre-destaque);border-color:var(--destaque)}
+.pf-n.ja{color:var(--destaque);font-size:40px}
+.pf-q{padding:34px 40px 40px;display:flex;flex-direction:column;gap:14px}
+.pf-qt{font-size:60px;line-height:66px}
+.pf-a{font-size:46px;font-weight:700;line-height:56px;padding-left:30px;border-left:8px solid var(--destaque)}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Perguntas frequentes: de 3 a 5 dúvidas respondidas numa peça só, uma por tela.
+Bl.molde({
+  id: 'perguntas-frequentes', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, ps = F.perguntas;
+    ps.forEach((p, k) => { if (!/\?\s*$/.test(p.pergunta)) $m.erro(`perguntas[${k + 1}].pergunta: termine com ponto de interrogação`); });
+    if (new Set(ps.map(p => p.pergunta.trim().toLowerCase())).size < ps.length) $m.erro('perguntas: pergunta repetida');
+    if (F.regulada) K.semPromessa();
+    K.capa({ foto: F.foto, icone: 'balao', olho: `${ps.length} dúvidas respondidas`, titulo: F.tema, sub: 'Salva pra consultar depois' });
+    ps.forEach((p, k) => {
+      const b = K.tela('p' + k), fx = el('div', 'pf-fx', null, b);
+      ps.forEach((_, j) => { const c = el('div', 'pf-n' + (j === k ? ' on' : j < k ? ' ja' : ''), null, fx); if (j < k) c.innerHTML = Bl.ic('check'); else c.textContent = j + 1; });
+      const q = el('div', 'cartao pf-q', null, b);
+      txt(q, 'k-olho', `Pergunta ${k + 1} de ${ps.length}`); txt(q, 'tit pf-qt', p.pergunta, linhas(p.pergunta, 20, 4) * 66 + 6);
+      txt(b, 'pf-a rv', p.resposta, linhas(p.resposta, 29, 7) * 56 + 8);
+    });
+    if (F.servico) K.fecho({ foto: F.foto, icone: 'chat', olho: 'ficou outra dúvida?', nome: F.servico, detalhe: F.servico_detalhe });
+  },
+  quadro(t, F, $m, K) {
+    F.perguntas.forEach((p, k) => { const a = K.ini('p' + k);
+      $m.$$('#p' + k + ' .pf-n').forEach((c, j) => { const q = $m.eb($m.p(t, a + 0.1 + j * 0.06, 0.35)); c.style.transform = `scale(${j === k ? 0.8 + 0.3 * q : q})`; }); });
+  },
+});
+</script></body></html>

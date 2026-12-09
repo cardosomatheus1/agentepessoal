@@ -1,0 +1,25 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "story",
+ "titulo": "Sinais de que o seu MEI precisa de contador",
+ "sinais": [
+  {
+   "texto": "Faturou perto do limite do ano",
+   "icone": "grafico"
+  },
+  {
+   "texto": "Quer contratar o segundo funcionário",
+   "icone": "pessoa"
+  },
+  {
+   "texto": "Guias atrasadas se acumulando",
+   "icone": "calendario"
+  },
+  {
+   "texto": "Mistura a conta da empresa com a sua",
+   "icone": "dinheiro"
+  }
+ ],
+ "conclusao": "É hora de conversar antes que vire multa",
+ "servico": "Conversa sobre o seu MEI"
+}

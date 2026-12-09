@@ -1,0 +1,41 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "reel",
+ "titulo": "Monte o seu kit de presente",
+ "foto": "fotos/lanca-produto_fds_sabonete_embrulho.jpg",
+ "grupos": [
+  {
+   "nome": "Escolha o sabonete",
+   "curto": "Sabonete",
+   "opcoes": [
+    "Argila rosa",
+    "Lavanda",
+    "Calêndula"
+   ]
+  },
+  {
+   "nome": "Escolha o óleo",
+   "curto": "Óleo",
+   "opcoes": [
+    "Amêndoas",
+    "Corporal"
+   ]
+  },
+  {
+   "nome": "Escolha o mimo",
+   "curto": "Mimo",
+   "opcoes": [
+    "Sal de banho",
+    "Sachê perfumado",
+    "Vela pequena"
+   ]
+  }
+ ],
+ "preco_desde": 98,
+ "como": "Monte pelo site e receba embrulhado",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono",
+  "preco_desde": "dono"
+ }
+}

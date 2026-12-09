@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Lançamento de produto DIGITAL (SaaS, aplicativo, plataforma, sistema, curso ou serviço online). Fala com quem vai usar o produto (o cliente do anunciante: o dono de salão que vai usar o app de agenda, o gestor que vai usar o software). Comercial completo de 55 a 65 s; para mostrar só uma ferramenta em 20 s, use o molde demonstracao.",
  "formatos": [
   "reel",
@@ -8,6 +7,7 @@
  "voz": "sim",
  "musica": "tecnologica",
  "musica_sob_voz": true,
+ "pausa_fala": 0.6,
  "campos": {
   "nome": {
    "tipo": "texto",
@@ -328,5 +328,8 @@
    "dica": "Dados fictícios (prints de exemplo) ou valores de exemplo"
   }
  },
- "pausa_fala": 0.6
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Como começar | Lançamento | Para quem é"
+ },
+ "publico": "cliente_final"
 }

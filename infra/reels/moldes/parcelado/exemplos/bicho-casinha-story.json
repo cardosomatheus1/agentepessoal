@@ -1,0 +1,18 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "produto": "Casinha térmica porte médio",
+ "preco": 480,
+ "parcelas": 10,
+ "sem_juros": false,
+ "parcela": 52.9,
+ "desconto_pix": 5,
+ "nota": "valores de exemplo",
+ "_origem": {
+  "preco": "dono",
+  "parcelas": "dono",
+  "sem_juros": "dono",
+  "parcela": "sistema",
+  "desconto_pix": "dono"
+ }
+}

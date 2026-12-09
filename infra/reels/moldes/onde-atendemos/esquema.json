@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Para quem vai até o cliente (limpeza, manutenção, veterinário em casa, montador, corretor, entrega própria): os bairros e cidades atendidos, em até 3 faixas de distância, e o que muda em cada uma (taxa de deslocamento, dias). Para prazo e frete de loja, use prazo-entrega.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Onde atendemos"},
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "A gente vai até você"},
+  "base": {"tipo": "texto", "min": 3, "max": 22, "real": true, "dica": "de onde sai: Cabula, Salvador"},
+  "rotulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: A partir de <base>"},
+  "icone": {"tipo": "escolha", "obrigatorio": false, "opcoes": ["casa", "carro", "moto", "pata", "chave", "local", "tesoura"]},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "faixas": {"tipo": "lista", "min": 1, "max": 3, "real": true, "dica": "da mais perto para a mais longe", "item": {"nome": {"tipo": "texto", "max": 20, "dica": "Pertinho, Até 10 km, Região metropolitana"}, "lugares": {"tipo": "texto", "min": 4, "max": 84, "dica": "bairros ou cidades, separados por vírgula"}, "condicao": {"tipo": "texto", "max": 14, "obrigatorio": false, "dica": "sem taxa, taxa R$ 20, só sábado"}}},
+  "como": {"tipo": "texto", "min": 6, "max": 40},
+  "observacao": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "fecho_olho": {"tipo": "texto", "max": 28, "obrigatorio": false, "dica": "padrão: seu bairro não está aqui?"}
+ },
+ "publico": "cliente_final"
+}

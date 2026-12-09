@@ -131,7 +131,7 @@ const ICONES = ['check', 'estrela', 'relogio', 'calendario', 'local', 'telefone'
 const oQue = n => n === 1 ? 'coisa' : 'coisas';
 
 Motor.molde({
-  id: 'mapa', formatos: ['reel', 'story'],
+  id: 'mapa', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m; checar(F, $m); aura($m);
     const R = F.ramos, n = R.length;

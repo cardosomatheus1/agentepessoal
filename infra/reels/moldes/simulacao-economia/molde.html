@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* duas contas lado a lado, como boletos: a de hoje e a de depois; a de depois encolhe até o valor novo. Depois, a diferença */
+.se-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end;height:560px}
+.se-c{position:relative;padding:30px 28px 26px;display:flex;flex-direction:column;gap:10px;transform-origin:50% 100%}
+.se-c:after{content:'';position:absolute;left:28px;right:28px;bottom:24px;height:44px;background:repeating-linear-gradient(90deg,var(--texto) 0 5px,transparent 5px 9px,var(--texto) 9px 11px,transparent 11px 17px);opacity:.3}
+.se-c .r{height:44px;font-size:32px;font-weight:900;line-height:44px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--texto2)}
+.se-c .v{height:92px;font-size:76px;line-height:92px}
+.se-c .p{height:40px;font-size:30px;font-weight:700;line-height:40px;white-space:nowrap;color:var(--texto2)}
+.se-c.dp{box-shadow:0 0 0 6px var(--destaque),var(--sombra)}
+.se-c.dp .v{color:var(--destaque)}
+body.e-papel .se-c{transform:none}
+.se-d{height:170px;font-size:150px;line-height:170px}
+.se-a{display:flex;align-items:baseline;gap:18px;height:86px}
+.se-a .v{height:86px;font-size:72px;line-height:86px}
+.se-a .p{height:50px;font-size:38px;font-weight:800;line-height:50px;white-space:nowrap;color:var(--texto2)}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Simulação de economia: um caso de exemplo, quanto se paga hoje e quanto passaria a pagar. A diferença é do código.
+let D = {};
+Bl.molde({
+  id: 'simulacao-economia', formatos: ['reel', 'story'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, din = v => $m.brl(v, v % 1 ? 2 : 0), per = F.periodo || 'por mês';
+    if (!(F.depois < F.hoje)) $m.erro('depois: precisa ser menor que o valor de hoje; sem economia, este molde não serve');
+    if (!/exemplo|simula/i.test(F.nota || '')) $m.erro('nota: diga que é simulação ou exemplo (ex.: "simulação de exemplo; o resultado varia")');
+    if ((F.nota || '').length > 58) $m.erro('nota: até 58 letras (uma linha no rodapé)');
+    K.semPromessa();
+    const dif = Math.round((F.hoje - F.depois) * 100) / 100, ano = Math.round(dif * 12 * 100) / 100, pc = Math.round(dif / F.hoje * 100);
+    D = { dif, h: Math.max(0.62, F.depois / F.hoje) };  // o cartão menor ainda precisa caber o valor e o código de barras
+    K.capa({ foto: F.foto, icone: 'raio', olho: 'Simulação', titulo: F.titulo || 'Quanto dá para economizar?', sub: F.caso });
+    const a = K.tela('contas'); txt(a, 'k-olho', F.caso_curto || 'O exemplo');
+    const g = el('div', 'se-2', null, a); g.dataset.k = 'livre';
+    [['hj', F.hoje_rotulo || 'Hoje', F.hoje], ['dp', F.depois_rotulo || 'Depois', F.depois]].forEach(([c, r, v]) => { const d = el('div', 'cartao se-c ' + c, null, g); txt(d, 'r', r); txt(d, 'v k-num', din(v)); txt(d, 'p', per); d.style.height = (c === 'hj' ? 540 : Math.round(540 * D.h)) + 'px'; });
+    txt(a, 'k-sub', F.base, linhas(F.base, 36, 3) * 54 + 4);
+    const b = K.tela('dif'); txt(b, 'k-olho', 'A diferença');
+    txt(b, 'se-d k-num dest', din(dif)).id = 'seD'; txt(b, 'k-txt', `a menos ${per}: ${pc}% do que se paga hoje`, 56);
+    if (per === 'por mês') { const l = el('div', 'se-a', null, b); txt(l, 'v k-num', din(ano)); txt(l, 'p', 'em um ano'); }
+    txt(b, 'k-mini', 'Simulação com os dados deste exemplo. O resultado de cada caso depende do consumo, do local e do contrato.', 120);
+    K.fecho({ foto: F.foto, icone: 'grafico', olho: 'faça a sua conta', nome: F.servico, detalhe: F.servico_detalhe });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('contas'), g = $m.$('.se-2'); g.style.opacity = $m.p(t, a + 0.2, 0.3);
+    const hj = $m.$('.se-c.hj'), dp = $m.$('.se-c.dp'), q = $m.eb($m.p(t, a + 0.3, 0.5));
+    hj.style.transform = `translateY(${(1 - q) * 80}px)`; hj.style.opacity = Math.min(1, q * 3);
+    const s = $m.eo5($m.p(t, a + 0.9, 0.9)); dp.style.opacity = $m.p(t, a + 0.7, 0.3);
+    dp.style.height = Math.round(540 * (1 + (D.h - 1) * s)) + 'px';
+    $m.conta('#seD', t, K.ini('dif') + 0.3, 1.0, D.dif, v => $m.brl(D.dif % 1 ? v : Math.round(v), D.dif % 1 ? 2 : 0), 0);
+  },
+});
+</script></body></html>

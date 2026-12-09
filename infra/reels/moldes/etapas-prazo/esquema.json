@@ -1,0 +1,17 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Para serviço que leva semanas (projeto, móvel planejado, energia solar, site, evento, reforma): as etapas com o prazo de cada uma, em cronograma, e o total somado pelo código. Para a história do negócio em anos, use linha-do-tempo.",
+ "campos": {
+  "titulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: Quanto tempo leva"},
+  "servico": {"tipo": "texto", "min": 4, "max": 34},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do serviço (fotos/x.jpg)"},
+  "etapas": {"tipo": "lista", "min": 3, "max": 6, "real": true, "dica": "na ordem, com o prazo que o negócio cumpre", "item": {"nome": {"tipo": "texto", "max": 22}, "o_que": {"tipo": "texto", "max": 30, "obrigatorio": false}, "dias": {"tipo": "numero", "min": 1, "max": 365}}},
+  "conta_de": {"tipo": "texto", "max": 44, "obrigatorio": false, "dica": "padrão: contados a partir da assinatura"},
+  "observacao": {"tipo": "texto", "max": 110, "obrigatorio": false, "dica": "o que pode mudar o prazo"},
+  "fecho": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

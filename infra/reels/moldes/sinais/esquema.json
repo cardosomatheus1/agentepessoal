@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "De 3 a 5 sinais de que a pessoa precisa do serviço: trocar os óculos, revisar o carro, procurar o contador, levar o pet ao veterinário. Em saúde (saude: true) exige fonte, não promete resultado e avisa que não é diagnóstico.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 10, "max": 52, "dica": "Sinais de que o freio do seu carro pede revisão"},
+  "subtitulo": {"tipo": "texto", "max": 50, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do serviço (fotos/x.jpg)"},
+  "sinais": {"tipo": "lista", "min": 3, "max": 5, "item": {"texto": {"tipo": "texto", "min": 6, "max": 48}, "icone": {"tipo": "escolha", "obrigatorio": false, "opcoes": ["alerta", "relogio", "calendario", "dinheiro", "carro", "dente", "oculos", "pata", "casa", "documento", "raio", "agua", "fogo", "info", "lupa", "grafico", "pessoa", "coracao", "folha", "chave"]}}},
+  "quantos": {"tipo": "numero", "min": 1, "max": 4, "obrigatorio": false, "dica": "a partir de quantos sinais vale procurar; padrão 2"},
+  "conclusao": {"tipo": "texto", "min": 10, "max": 80, "dica": "o que fazer: Vale passar na oficina antes de pegar estrada"},
+  "saude": {"tipo": "booleano", "obrigatorio": false, "dica": "true para saúde de pessoas ou de animais"},
+  "fonte": {"tipo": "texto", "max": 80, "obrigatorio": false, "real": true, "dica": "entidade e ano; obrigatória quando saude é true"},
+  "servico": {"tipo": "texto", "min": 4, "max": 30},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

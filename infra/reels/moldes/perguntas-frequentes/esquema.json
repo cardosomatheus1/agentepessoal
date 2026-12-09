@@ -1,0 +1,15 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "De 3 a 5 dúvidas reais de clientes respondidas numa peça. Para uma dúvida só, use pergunta-cliente. Em profissão regulada (regulada: true) a resposta não promete resultado.",
+ "campos": {
+  "tema": {"tipo": "texto", "min": 8, "max": 44, "dica": "sobre o que são as dúvidas: Dúvidas sobre o aparelho invisível"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do negócio, produto ou serviço (fotos/x.jpg)"},
+  "perguntas": {"tipo": "lista", "min": 3, "max": 5, "real": true, "dica": "dúvidas que os clientes fazem de verdade e a resposta do negócio", "item": {"pergunta": {"tipo": "texto", "min": 6, "max": 70, "dica": "termina com ?"}, "resposta": {"tipo": "texto", "min": 10, "max": 170, "dica": "resposta direta, com o dado do negócio (prazo, valor, regra)"}}},
+  "servico": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "produto ou serviço de que as dúvidas falam, para o fecho"},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false, "dica": "true para advocacia, saúde e contabilidade: recusa promessa de resultado"}
+ },
+ "publico": "cliente_final"
+}

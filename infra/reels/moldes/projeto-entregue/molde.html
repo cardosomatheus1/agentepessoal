@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* portfólio: cada foto grande com a legenda numa etiqueta; depois a ficha do projeto ao lado das miniaturas */
+.pj-w{position:relative;height:820px}
+.slide .pj-w,body.f-reel .pj-w{height:760px}
+.pj-w .k-foto{position:absolute;inset:0}
+.pj-lg{position:absolute;left:26px;right:26px;bottom:26px;padding:20px 26px;border-radius:18px;background:var(--fundo);box-shadow:var(--sombra)}
+.pj-lg .n{height:38px;font-size:30px;font-weight:900;line-height:38px;letter-spacing:.14em;color:var(--destaque);white-space:nowrap}
+.pj-lg .x{font-size:40px;font-weight:800;line-height:48px}
+.pj-mn{display:flex;gap:14px;height:190px}
+.pj-mn div{flex:1;border-radius:20px;overflow:hidden}
+.pj-mn img{width:100%;height:100%;object-fit:cover}
+.pj-f{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pj-c{height:170px;padding:22px 26px}
+.pj-c .r{height:40px;font-size:30px;font-weight:800;line-height:40px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto2);white-space:nowrap}
+.pj-c .v{height:76px;margin-top:6px;font-size:56px;line-height:76px}
+.pj-c.larga{grid-column:span 2}
+body.e-papel .pj-c{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Projeto entregue: um trabalho pronto, com fotos reais e a ficha (área, prazo, lugar).
+Bl.molde({
+  id: 'projeto-entregue', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas } = Bl, fs = F.fotos, n = fs.length;
+    if (new Set(fs.map(f => f.foto)).size < n) $m.erro('fotos: foto repetida');
+    if (F.regulada) $m.erro('profissão regulada: foto de resultado de paciente ou de caso não é permitida');
+    fs.forEach((f, k) => { const b = K.tela('f' + k, 'topo'), w = el('div', 'pj-w', null, b); w.dataset.k = 'livre'; K.foto(w, f.foto, 0).style.height = 'auto';
+      const lg = el('div', 'pj-lg', null, w); txt(lg, 'n', k === 0 ? (F.olho || 'Projeto entregue') : `${k + 1} de ${n}`); txt(lg, 'x' + (k === 0 ? ' tit' : ''), k === 0 ? F.nome : f.legenda, linhas(k === 0 ? F.nome : f.legenda, 30, 2) * 48 + 4);
+      if (k === 0 && f.legenda) txt(b, 'k-sub', f.legenda, linhas(f.legenda, 36, 2) * 54 + 4); });
+    const r = K.tela('ficha'); K.cab(r, F.ficha_olho || 'A ficha do projeto', F.nome, 58);
+    const mn = el('div', 'pj-mn', null, r); fs.slice(0, 4).forEach(f => { const i = el('img', '', null, el('div', '', null, mn)); i.alt = ''; i.src = $m.midia(f.foto); });
+    const g = el('div', 'pj-f', null, r); g.dataset.k = 'livre'; F.ficha.forEach(x => { const c = el('div', 'cartao pj-c', null, g); txt(c, 'r', x.rotulo); txt(c, 'v k-num', x.valor); }); if (F.ficha.length % 2) g.lastChild.classList.add('larga');
+    if (F.como) txt(r, 'k-txt', F.como, 54);
+  },
+  quadro(t, F, $m, K) {
+    F.fotos.forEach((f, k) => { const a = K.ini('f' + k), b = $m.fim(K.i('f' + k)), w = $m.$('#f' + k + ' .pj-w'), ft = w.querySelector('.k-foto'), q = $m.eo5($m.p(t, a + 0.05, 0.7));
+      ft.style.opacity = 1; ft.style.transform = 'none'; ft.style.clipPath = `inset(0 ${(1 - q) * 100}% 0 0 round var(--raio))`; ft.querySelector('img').style.scale = String(1.14 - 0.1 * $m.p(t, a, b - a));
+      const s = $m.eo5($m.p(t, a + 0.55, 0.5)), lg = w.querySelector('.pj-lg'); lg.style.opacity = s; lg.style.transform = `translateY(${(1 - s) * 40}px)`; });
+    const a = K.ini('ficha'); $m.$('.pj-f').style.opacity = 1; K.cascata($m.$$('.pj-c'), t, a + 0.6, 0.13);
+  },
+});
+</script></body></html>

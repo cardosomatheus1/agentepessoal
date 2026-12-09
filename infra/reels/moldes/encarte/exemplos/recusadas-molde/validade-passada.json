@@ -1,0 +1,29 @@
+{
+ "_marca": "bicho-bom",
+ "_hoje": "2026-11-17",
+ "titulo": "Ofertas da semana pro seu pet",
+ "validade": "2026-11-14",
+ "itens": [
+  {
+   "nome": "Ração adulto",
+   "preco": 129.9
+  },
+  {
+   "nome": "Areia higiênica",
+   "preco": 24.9
+  },
+  {
+   "nome": "Sachê",
+   "preco": 3.49
+  },
+  {
+   "nome": "Tapete",
+   "preco": 59.9
+  }
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "validade": "dono",
+  "itens": "dono"
+ }
+}

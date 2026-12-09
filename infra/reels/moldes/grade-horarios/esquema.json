@@ -1,0 +1,16 @@
+{
+ "formatos": ["story", "reel", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "A grade fixa da semana de quem dá aula ou atende em horários fixos: academia, estúdio de pilates, escola de dança, natação, curso. Até 6 dias, até 3 aulas por dia e 4 modalidades. Para horários livres de agendamento, use agenda.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "Aulas coletivas da semana"},
+  "subtitulo": {"tipo": "texto", "max": 50, "obrigatorio": false},
+  "periodo": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: A semana; ex.: Grade de dezembro"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do espaço ou da aula (fotos/x.jpg)"},
+  "dias": {"tipo": "lista", "min": 2, "max": 6, "real": true, "dica": "a grade que está valendo", "item": {"dia": {"tipo": "texto", "min": 3, "max": 8, "dica": "Segunda (aparece SEG)"}, "aulas": {"tipo": "lista", "min": 1, "max": 3, "item": {"hora": {"tipo": "texto", "max": 6, "dica": "6h, 19h30"}, "nome": {"tipo": "texto", "max": 10, "dica": "modalidade: Funcional"}}}}},
+  "como": {"tipo": "texto", "min": 6, "max": 40, "dica": "como entrar na aula: Reserve a vaga pelo app"},
+  "detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

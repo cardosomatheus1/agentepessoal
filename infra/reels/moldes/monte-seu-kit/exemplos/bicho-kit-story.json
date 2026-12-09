@@ -1,0 +1,32 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "story",
+ "olho": "Kit boas-vindas",
+ "titulo": "Monte o kit do filhote",
+ "grupos": [
+  {
+   "nome": "Escolha a ração",
+   "curto": "Ração",
+   "opcoes": [
+    "Frango",
+    "Carne",
+    "Cordeiro",
+    "Salmão"
+   ]
+  },
+  {
+   "nome": "Escolha o brinquedo",
+   "curto": "Brinquedo",
+   "opcoes": [
+    "Mordedor",
+    "Bolinha",
+    "Corda"
+   ]
+  }
+ ],
+ "como": "Peça pelo WhatsApp",
+ "observacao": "A gente entrega no mesmo dia no bairro",
+ "_origem": {
+  "grupos": "dono"
+ }
+}

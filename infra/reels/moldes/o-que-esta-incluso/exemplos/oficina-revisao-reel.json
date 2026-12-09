@@ -1,0 +1,30 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "reel",
+ "servico": "Revisão completa de 40 itens",
+ "foto": "fotos/oficina_interior.jpg",
+ "partes": [
+  {
+   "nome": "Mão de obra",
+   "valor": 180
+  },
+  {
+   "nome": "Óleo e filtro",
+   "valor": 149.9
+  },
+  {
+   "nome": "Filtro de ar",
+   "valor": 45
+  },
+  {
+   "nome": "Scanner eletrônico",
+   "valor": 35
+  }
+ ],
+ "nao_incluso": "peças que precisarem de troca, sempre com orçamento antes",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "partes": "dono",
+  "nao_incluso": "dono"
+ }
+}

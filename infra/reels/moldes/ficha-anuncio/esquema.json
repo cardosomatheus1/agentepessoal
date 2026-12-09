@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Anúncio de um imóvel, veículo ou máquina: tipo, título, lugar, de 3 a 6 números que decidem e o preço. A foto é do próprio bem; sem foto o molde abre com o ícone da primeira característica. Não serve para produto de prateleira (use produto-semana).",
+ "campos": {
+  "tipo": {"tipo": "texto", "min": 4, "max": 28, "dica": "o que é e a operação: Apartamento à venda, Casa para alugar, Seminovo"},
+  "titulo": {"tipo": "texto", "min": 8, "max": 48, "dica": "o que faz este ser este: 3 quartos com varanda e sol da manhã"},
+  "local": {"tipo": "texto", "min": 3, "max": 38, "real": true, "dica": "bairro e cidade, ou a loja onde está"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto do próprio imóvel ou veículo (fotos/x.jpg); nunca foto de banco de outro bem"},
+  "ficha_titulo": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "título da ficha; padrão: Em números"},
+  "caracteristicas": {"tipo": "lista", "min": 3, "max": 6, "real": true, "dica": "os números que decidem a compra, confirmados pelo dono", "item": {"icone": {"tipo": "escolha", "opcoes": ["casa", "cama", "agua", "carro", "regua", "chave", "calendario", "relogio", "local", "pessoas", "sol", "folha", "raio", "cadeado", "sofa", "tijolo", "grafico", "check", "estrela", "pata"]}, "valor": {"tipo": "texto", "max": 9, "dica": "curto: 3, 82 m², 2021, 38 mil km"}, "rotulo": {"tipo": "texto", "max": 16, "dica": "quartos, área, ano, rodados"}}},
+  "preco": {"tipo": "dinheiro", "real": true},
+  "preco_rotulo": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "padrão: Valor; ex.: Aluguel por mês"},
+  "condicao": {"tipo": "texto", "max": 70, "obrigatorio": false, "real": true, "dica": "o que acompanha o preço: aceita financiamento, condomínio de R$ 480"},
+  "codigo": {"tipo": "texto", "max": 12, "obrigatorio": false, "dica": "código do anúncio, para o cliente citar"}
+ },
+ "publico": "cliente_final"
+}

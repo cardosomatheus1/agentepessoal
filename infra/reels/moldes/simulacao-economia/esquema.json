@@ -1,0 +1,21 @@
+{
+ "formatos": ["reel", "story"],
+ "voz": "nao",
+ "musica": "tecnologica",
+ "nota": "Um caso de exemplo: quanto se paga hoje e quanto passaria a pagar com o serviço (energia solar, seguro, troca de plano, regime de imposto, software). A diferença por mês, por ano e em porcentagem são do código. É simulação: a nota dizendo isso é obrigatória e o molde não aceita promessa de resultado.",
+ "campos": {
+  "titulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: Quanto dá para economizar?"},
+  "caso": {"tipo": "texto", "min": 10, "max": 70, "real": true, "dica": "de quem é o exemplo, sem nome: Casa de 4 pessoas no Cabula, conta de luz de R$ 420"},
+  "caso_curto": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: O exemplo"},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "hoje": {"tipo": "dinheiro", "real": true},
+  "depois": {"tipo": "dinheiro", "real": true, "dica": "valor medido ou simulado pelo sistema para este caso"},
+  "hoje_rotulo": {"tipo": "texto", "max": 12, "obrigatorio": false},
+  "depois_rotulo": {"tipo": "texto", "max": 12, "obrigatorio": false},
+  "periodo": {"tipo": "texto", "max": 10, "obrigatorio": false, "dica": "padrão: por mês"},
+  "base": {"tipo": "texto", "min": 10, "max": 100, "real": true, "dica": "de onde vêm os dois valores: fatura de outubro e simulação do nosso sistema"},
+  "servico": {"tipo": "texto", "min": 4, "max": 30},
+  "servico_detalhe": {"tipo": "texto", "max": 70, "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

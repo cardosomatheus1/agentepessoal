@@ -1,0 +1,42 @@
+{
+ "_marca": "agendaja",
+ "titulo": "Dois planos, sem letra miúda",
+ "planos": [
+  {
+   "nome": "Solo",
+   "preco": 49
+  },
+  {
+   "nome": "Equipe",
+   "preco": 119
+  }
+ ],
+ "recursos": [
+  {
+   "nome": "Agenda online",
+   "planos": [
+    1,
+    2
+   ]
+  },
+  {
+   "nome": "Lembrete por mensagem",
+   "planos": [
+    1,
+    2
+   ]
+  },
+  {
+   "nome": "Suporte",
+   "planos": [
+    1,
+    2
+   ]
+  }
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "planos": "dono",
+  "recursos": "dono"
+ }
+}

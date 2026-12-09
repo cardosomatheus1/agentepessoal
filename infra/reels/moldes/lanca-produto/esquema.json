@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Lançamento de marca de produto (cosmético, moda, alimento embalado, bebida, artesanato, doces): fala com quem compra. Narrado, 55 a 65 s. Momento principal: o produto herói em 2 ou 3 ângulos, com chamadas de detalhe que saem do produto com uma linha fina e um ponto, uma de cada vez.",
  "formatos": [
   "reel",
@@ -8,6 +7,7 @@
  "voz": "sim",
  "musica": "inspiradora",
  "musica_sob_voz": true,
+ "pausa_fala": 0.6,
  "campos": {
   "gancho": {
    "tipo": "texto",
@@ -256,7 +256,8 @@
   }
  },
  "especiais": {
-  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje. A data de lançamento não pode ser anterior a ela."
+  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje. A data de lançamento não pode ser anterior a ela.",
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Como começou | Onde | faltam # dias"
  },
- "pausa_fala": 0.6
+ "publico": "cliente_final"
 }

@@ -1,0 +1,16 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Turmas abertas de um curso, escola, academia ou autoescola: dias, horário, início e vagas de cada uma e o prazo da matrícula. Para horários soltos de atendimento, use agenda; para uma oferta só com vagas contadas, vagas.",
+ "campos": {
+  "curso": {"tipo": "texto", "min": 6, "max": 36, "dica": "o que abre: Inglês para adultos, turmas de março"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real da escola ou da aula (fotos/x.jpg)"},
+  "turmas": {"tipo": "lista", "min": 1, "max": 4, "real": true, "item": {"nome": {"tipo": "texto", "max": 18, "dica": "Manhã, Noite, Sábado, Iniciante"}, "dias": {"tipo": "texto", "max": 14, "dica": "seg e qua"}, "horario": {"tipo": "texto", "max": 14, "dica": "19h às 20h30"}, "inicio": {"tipo": "data"}, "vagas": {"tipo": "numero", "min": 0, "max": 99, "obrigatorio": false, "dica": "vagas que restam de verdade; turma sem vaga sai da lista"}}},
+  "investimento": {"tipo": "dinheiro", "obrigatorio": false, "real": true, "dica": "mensalidade, se o negócio divulga"},
+  "ate": {"tipo": "data", "real": true, "dica": "último dia para se matricular"},
+  "como": {"tipo": "texto", "min": 6, "max": 60, "dica": "como se matricular: Pelo link da bio ou na secretaria, das 9h às 19h"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje. Os dias que faltam são contados a partir dela."},
+ "publico": "cliente_final"
+}

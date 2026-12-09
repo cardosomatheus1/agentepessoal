@@ -1,0 +1,34 @@
+{
+ "_marca": "casa-certa",
+ "_formato": "carrossel",
+ "para_que": "Documentos para alugar com a gente",
+ "aba": "Aluguel",
+ "documentos": [
+  {
+   "nome": "RG e CPF",
+   "detalhe": "de quem vai assinar"
+  },
+  {
+   "nome": "Comprovante de renda",
+   "detalhe": "três últimos meses"
+  },
+  {
+   "nome": "Comprovante de endereço"
+  },
+  {
+   "nome": "Certidão de estado civil"
+  },
+  {
+   "nome": "Dados do fiador ou do seguro"
+  },
+  {
+   "nome": "Imposto de renda",
+   "detalhe": "se for autônomo"
+  }
+ ],
+ "observacao": "A análise sai em até dois dias úteis.",
+ "servico": "Aluguel sem enrolação",
+ "_origem": {
+  "documentos": "dono"
+ }
+}

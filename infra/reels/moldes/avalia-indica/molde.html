@@ -121,7 +121,7 @@ function tempoDeLer($m, F, base) {
   return d;
 }
 Motor.molde({
-  id: 'avalia-indica', formatos: ['story', 'reel'],
+  id: 'avalia-indica', centrar: true, formatos: ['story', 'reel'],
   montar(F, M, $m) {
     const { $, $$ } = $m, av = F.tipo === 'avaliacao';
     if (!av && !F.regra) $m.erro('indicação precisa da regra do prêmio (quando e para quem vale)');

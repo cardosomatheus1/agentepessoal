@@ -1,0 +1,29 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "carrossel",
+ "tema": "Dúvidas antes de comprar no site",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "perguntas": [
+  {
+   "pergunta": "O linho encolhe na lavagem?",
+   "resposta": "Nossas peças já saem lavadas do ateliê. Lave em água fria e seque à sombra que a medida se mantém."
+  },
+  {
+   "pergunta": "Posso trocar o tamanho?",
+   "resposta": "Pode. A primeira troca é por nossa conta, em até 30 dias depois de receber."
+  },
+  {
+   "pergunta": "Em quanto tempo chega?",
+   "resposta": "Postamos em até 2 dias úteis. O prazo dos Correios aparece antes de fechar a compra."
+  },
+  {
+   "pergunta": "Vocês fazem sob medida?",
+   "resposta": "Fazemos barra e manga sob medida sem custo. É só mandar as medidas no pedido."
+  }
+ ],
+ "servico": "Camisa de linho cru",
+ "servico_detalhe": "Feita no ateliê, do P ao GG",
+ "_origem": {
+  "perguntas": "dono"
+ }
+}

@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* um caminho por tela: a condição ("se você...") num balão, a seta desce e chega no produto indicado, com o porquê */
+.ce-pt{display:flex;gap:12px;height:18px}
+.ce-pt i{flex:1;border-radius:9px;background:color-mix(in srgb,var(--texto) 14%,transparent)}
+.ce-pt i.on{background:var(--destaque)}
+.ce-se{position:relative;padding:34px 40px 38px;border-radius:40px 40px 40px 8px}
+.ce-se .r{height:48px;font-size:36px;font-weight:900;line-height:48px;color:var(--destaque);white-space:nowrap}
+.ce-se .x{font-size:54px;line-height:62px}
+.ce-st{height:110px;display:flex;justify-content:center}
+.ce-st svg{height:110px;width:80px;overflow:visible}
+.ce-en{padding:32px 40px 36px;box-shadow:0 0 0 6px var(--destaque),var(--sombra)}
+.ce-en .r{height:44px;font-size:32px;font-weight:900;line-height:44px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto2);white-space:nowrap}
+.ce-en .x{font-size:66px;line-height:72px}
+.ce-en .p{margin-top:10px;font-size:36px;font-weight:700;line-height:44px;color:var(--texto2)}
+body.e-papel .ce-se,body.e-papel .ce-en{transform:none}
+.ce-l{display:flex;align-items:center;gap:20px;min-height:140px;padding:10px 26px}
+.ce-l .a{flex:1.15 1 0;min-width:0;height:118px;font-size:30px;font-weight:700;line-height:38px;display:flex;align-items:center;color:var(--texto2)}
+.ce-l .ico{flex:none;font-size:40px;color:var(--destaque)}
+.ce-l .b{flex:1 1 0;min-width:0;height:118px;font-size:36px;font-weight:900;line-height:42px;display:flex;align-items:center}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Como escolher: ajuda a escolher entre os modelos da loja pela necessidade ("se você..., leve...").
+Bl.molde({
+  id: 'como-escolher', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, cs = F.caminhos, n = cs.length;
+    if (new Set(cs.map(c => c.entao.trim().toLowerCase())).size < n) $m.erro('caminhos: dois caminhos levam ao mesmo produto; junte numa condição só');
+    if (F.saude) K.semPromessa();
+    K.capa({ foto: F.foto, icone: 'lupa', olho: F.olho || 'Como escolher', titulo: F.pergunta, sub: `${n} casos, ${n} respostas` });
+    cs.forEach((c, k) => { const b = K.tela('c' + k), pt = el('div', 'ce-pt', null, b); cs.forEach((_, j) => el('i', j <= k ? 'on' : '', null, pt));
+      const se = el('div', 'cartao ce-se', null, b); txt(se, 'r', F.se_rotulo || 'Se você'); txt(se, 'x tit', c.se, linhas(c.se, 23, 3) * 62 + 4);
+      const st = el('div', 'ce-st', null, b); st.dataset.k = 'livre'; st.innerHTML = '<svg viewBox="0 0 80 110" fill="none" stroke="var(--destaque)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="ln" d="M40 6v88" pathLength="1" stroke-dasharray="1" /><path class="pt" d="M14 70l26 28 26-28"/></svg>';
+      const en = el('div', 'cartao ce-en', null, b); en.dataset.k = 'livre'; txt(en, 'r', F.entao_rotulo || 'Vá de'); txt(en, 'x tit', c.entao, linhas(c.entao, 19, 2) * 72 + 4);
+      if (c.porque) txt(en, 'p', c.porque, linhas(c.porque, 34, 3) * 44 + 4); });
+    const r = K.tela('resumo'); K.cab(r, F.resumo_olho || 'Resumindo', F.resumo || 'Guarda pra consultar depois', 58);
+    cs.forEach(c => { const l = el('div', 'cartao ce-l', null, r); txt(l, 'a', c.se); l.insertAdjacentHTML('beforeend', ic('seta')); txt(l, 'b', c.entao); });
+    if (F.como) txt(r, 'k-txt', F.como, 54);
+  },
+  quadro(t, F, $m, K) {
+    F.caminhos.forEach((c, k) => { const a = K.ini('c' + k), b = $m.$('#c' + k), st = b.querySelector('.ce-st'), en = b.querySelector('.ce-en');
+      st.style.opacity = 1; b.querySelector('.ln').style.strokeDashoffset = 1 - $m.eo($m.p(t, a + 0.9, 0.4)); b.querySelector('.pt').style.opacity = $m.p(t, a + 1.2, 0.15);
+      const q = $m.eb($m.p(t, a + 1.3, 0.5)); en.style.opacity = Math.min(1, q * 3); en.style.transform = `translateY(${(1 - q) * 50}px) scale(${0.9 + 0.1 * q})`; });
+  },
+});
+</script></body></html>

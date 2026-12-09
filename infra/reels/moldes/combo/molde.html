@@ -144,7 +144,7 @@ function cupom(F, $m, alvo, completo) {
   c.querySelectorAll('.t').forEach(e => { e.dataset.min = $m.FORMATO === 'carrossel' ? 26 : 30; });
 }
 Motor.molde({
-  id: 'combo', formatos: ['reel', 'carrossel'],
+  id: 'combo', centrar: true, formatos: ['reel', 'carrossel'],
   montar(F, M, $m) {
     const { $, brl } = $m;
     D = conta(F, $m);

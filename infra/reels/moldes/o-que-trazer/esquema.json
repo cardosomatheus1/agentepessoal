@@ -1,0 +1,17 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "A lista do que o cliente precisa levar ou mandar: documentos para abrir empresa, fazer matrícula, alugar um imóvel, dar entrada num processo, primeira consulta. Para uma lista de conferência qualquer, use checklist.",
+ "campos": {
+  "para_que": {"tipo": "texto", "min": 8, "max": 44, "dica": "para que servem: O que trazer para abrir o seu MEI"},
+  "aba": {"tipo": "texto", "max": 12, "obrigatorio": false, "dica": "texto da aba da pasta; padrão: Documentos"},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "documentos": {"tipo": "lista", "min": 3, "max": 7, "real": true, "dica": "o que o negócio realmente exige", "item": {"nome": {"tipo": "texto", "max": 30}, "detalhe": {"tipo": "texto", "max": 40, "obrigatorio": false, "dica": "original, cópia, dos últimos 3 meses"}}},
+  "observacao": {"tipo": "texto", "max": 110, "obrigatorio": false},
+  "servico": {"tipo": "texto", "min": 4, "max": 30},
+  "fecho": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "regulada": {"tipo": "booleano", "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

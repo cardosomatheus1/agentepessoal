@@ -1,0 +1,22 @@
+{
+ "_marca": "alves-advocacia",
+ "_formato": "carrossel",
+ "nome": "Dr. Marcos Alves",
+ "profissao": "Advogado",
+ "registro": "OAB/BA 54.321",
+ "formacao": [
+  "Direito pela UCSal, 2009",
+  "Pós-graduação em Direito do Trabalho, 2013"
+ ],
+ "especialidades": [
+  "Trabalhista",
+  "Família",
+  "Consumidor"
+ ],
+ "atende": "Atende em Salvador e online",
+ "_origem": {
+  "nome": "dono",
+  "registro": "dono",
+  "formacao": "dono"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Tira a dúvida de quem compra de longe ou pede entrega: em quanto tempo chega em cada região e quanto custa o frete; opcionalmente, a partir de que valor o frete é grátis. Para ensinar a pedir, use como-pedir.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Prazo de entrega"},
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "Em quanto tempo chega aí?"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do pedido embalado ou da entrega (fotos/x.jpg)"},
+  "envio": {"tipo": "texto", "max": 50, "obrigatorio": false, "real": true, "dica": "Postamos em até 2 dias úteis"},
+  "rotulo": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "rótulo da rota; padrão: Para onde vai"},
+  "icone": {"tipo": "escolha", "opcoes": ["caixa", "moto", "carro", "local", "aviao"], "obrigatorio": false},
+  "veiculo": {"tipo": "escolha", "opcoes": ["moto", "carro", "caixa", "aviao"], "obrigatorio": false, "dica": "quem desce a rota; padrão: moto"},
+  "regioes": {"tipo": "lista", "min": 2, "max": 5, "real": true, "dica": "da mais perto para a mais longe", "item": {"nome": {"tipo": "texto", "max": 20}, "prazo": {"tipo": "texto", "max": 18, "dica": "no mesmo dia, até 2 dias úteis"}, "frete": {"tipo": "dinheiro", "obrigatorio": false}, "gratis": {"tipo": "booleano", "obrigatorio": false}}},
+  "gratis_acima": {"tipo": "dinheiro", "obrigatorio": false, "real": true},
+  "gratis_rotulo": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "padrão: Frete grátis"},
+  "gratis_texto": {"tipo": "texto", "max": 60, "obrigatorio": false, "dica": "padrão: Acima desse valor o frete é por nossa conta"},
+  "como": {"tipo": "texto", "min": 6, "max": 40, "dica": "Peça pelo site até as 14h"},
+  "observacao": {"tipo": "texto", "max": 70, "obrigatorio": false},
+  "fecho_olho": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: pediu, chegou"}
+ },
+ "publico": "cliente_final"
+}

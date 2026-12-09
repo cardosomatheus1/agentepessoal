@@ -1,0 +1,62 @@
+{
+ "_marca": "pulso-academia",
+ "_formato": "reel",
+ "titulo": "Qual plano combina com o seu treino?",
+ "planos": [
+  {
+   "nome": "Básico",
+   "preco": 89.9
+  },
+  {
+   "nome": "Plus",
+   "preco": 129.9
+  },
+  {
+   "nome": "Livre",
+   "preco": 169.9
+  }
+ ],
+ "recursos": [
+  {
+   "nome": "Musculação",
+   "planos": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Aulas coletivas",
+   "planos": [
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Avaliação a cada 3 meses",
+   "planos": [
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Todas as unidades",
+   "planos": [
+    3
+   ]
+  },
+  {
+   "nome": "Levar um amigo no sábado",
+   "planos": [
+    3
+   ]
+  }
+ ],
+ "destaque": 2,
+ "nota": "valores de exemplo",
+ "_origem": {
+  "planos": "dono",
+  "recursos": "dono",
+  "destaque": "sistema"
+ }
+}

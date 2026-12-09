@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o painel de avisos: cada sinal é uma luz que acende, como no painel do carro; no fim, a contagem */
+.sn-ls{display:flex;flex-direction:column;gap:16px}
+.sn-l{display:flex;align-items:center;gap:26px;height:124px;padding:0 26px}
+.sn-l .lz{position:relative;flex:none;width:88px;height:88px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 0 0 8px color-mix(in srgb,var(--destaque) 28%,transparent),0 0 40px color-mix(in srgb,var(--destaque) 60%,transparent)}
+.sn-l.off .lz{background:transparent;color:var(--texto2);box-shadow:inset 0 0 0 4px var(--borda)}
+.sn-l.off .x{opacity:.35}
+.sn-l .x{flex:1;min-width:0;height:96px;font-size:40px;font-weight:800;line-height:48px;display:flex;align-items:center}
+body.e-papel .sn-l{transform:none}
+.sn-n{display:flex;align-items:baseline;gap:22px;height:210px}
+.sn-n .v{height:210px;font-size:200px;line-height:210px}
+.sn-n .u{height:70px;font-size:52px;font-weight:900;line-height:70px;white-space:nowrap}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Sinais de que está na hora: os avisos que mostram que a pessoa precisa do serviço. Em saúde, com fonte e sem diagnóstico.
+Bl.molde({
+  id: 'sinais', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, ss = F.sinais;
+    if (F.saude && !F.fonte) $m.erro('fonte: tema de saúde precisa de fonte (entidade e ano)');
+    if (F.saude) K.semPromessa();
+    if (new Set(ss.map(s => s.texto.trim().toLowerCase())).size < ss.length) $m.erro('sinais: sinal repetido');
+    K.capa({ foto: F.foto, icone: 'alerta', olho: `${ss.length} sinais`, titulo: F.titulo, sub: F.subtitulo });
+    const b = K.tela('painel'); txt(b, 'k-olho', 'Fique de olho');
+    const ls = el('div', 'sn-ls', null, b); ls.dataset.k = 'livre';
+    ss.forEach(s => { const l = el('div', 'cartao sn-l', null, ls); el('div', 'lz', null, l).innerHTML = ic(s.icone || 'alerta'); txt(l, 'x', s.texto); });
+    if (F.fonte) txt(b, 'k-mini', 'Fonte: ' + F.fonte, linhas(F.fonte, 44, 2) * 38 + 4);
+    const c = K.tela('conta'); txt(c, 'k-olho', 'Reparou em você?');
+    const n = el('div', 'sn-n', null, c); txt(n, 'v k-num dest', String(F.quantos || 2)); txt(n, 'u', (F.quantos || 2) === 1 ? 'sinal já é motivo' : 'ou mais sinais');
+    txt(c, 'tit k-h2 rv', F.conclusao, linhas(F.conclusao, 22, 4) * 70 + 6, 62);
+    if (F.saude) txt(c, 'k-mini', 'Isto não é diagnóstico. Só uma avaliação com o profissional diz o que é.', 84);
+    K.fecho({ foto: F.foto, icone: 'calendario', olho: 'reconheceu algum sinal?', nome: F.servico, detalhe: F.servico_detalhe });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('painel'), b = $m.fim(K.i('painel')), n = F.sinais.length, passo = Math.max(0.5, (b - a - 1.2) / n);
+    $m.$$('.sn-l').forEach((l, k) => { const q = $m.eo5($m.p(t, a + 0.2 + k * 0.08, 0.4)), t0 = a + 0.7 + k * passo, on = t >= t0;
+      l.style.opacity = q; l.classList.toggle('off', !on); const s = on ? $m.eb($m.p(t, t0, 0.4)) : 1; l.querySelector('.lz').style.transform = `scale(${on ? 0.7 + 0.3 * s : 1})`; });
+  },
+});
+</script></body></html>

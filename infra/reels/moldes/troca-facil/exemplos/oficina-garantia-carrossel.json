@@ -1,0 +1,32 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "carrossel",
+ "olho": "Garantia do serviço",
+ "titulo": "Serviço feito, serviço garantido",
+ "rotulo": "A partir da entrega do carro",
+ "prazos": [
+  {
+   "dias": 30,
+   "rotulo": "regulagem",
+   "o_que": "Alinhamento e balanceamento refeitos sem custo"
+  },
+  {
+   "dias": 90,
+   "rotulo": "serviço",
+   "o_que": "Mão de obra de qualquer conserto feito aqui"
+  },
+  {
+   "dias": 365,
+   "rotulo": "peças",
+   "o_que": "Peças novas, conforme o fabricante"
+  }
+ ],
+ "como": [
+  "Volte com a nota do serviço",
+  "A gente avalia no mesmo dia",
+  "Sendo do serviço, refaz sem custo"
+ ],
+ "_origem": {
+  "prazos": "dono"
+ }
+}

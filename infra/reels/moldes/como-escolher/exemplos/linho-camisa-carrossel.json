@@ -1,0 +1,19 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "carrossel",
+ "pergunta": "Qual camisa de linho é a sua?",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "caminhos": [
+  {
+   "se": "quer usar no trabalho, por dentro da calça",
+   "entao": "Modelagem reta",
+   "porque": "Barra mais longa, não solta da calça"
+  },
+  {
+   "se": "prefere usar solta no fim de semana",
+   "entao": "Modelagem ampla",
+   "porque": "Ombro caído e barra arredondada"
+  }
+ ],
+ "resumo": "Duas modelagens, o mesmo linho"
+}

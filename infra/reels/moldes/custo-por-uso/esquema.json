@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Mostra que um preço alto fica pequeno quando dividido pelo uso: o preço, a quantidade de usos e de onde ela vem, e o resultado. Quem divide é o código. A quantidade de usos precisa ser honesta e explicada (campo base).",
+ "campos": {
+  "titulo": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "padrão: Quanto sai cada <unidade>?"},
+  "produto": {"tipo": "texto", "min": 4, "max": 34},
+  "detalhe": {"tipo": "texto", "max": 60, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do produto (fotos/x.jpg)"},
+  "preco": {"tipo": "dinheiro", "real": true},
+  "usos": {"tipo": "numero", "min": 2, "max": 100000, "real": true, "dica": "quantas vezes o produto é usado na vida útil ou no período"},
+  "unidade": {"tipo": "texto", "max": 10, "obrigatorio": false, "dica": "singular; padrão: uso (dia, noite, aula, banho)"},
+  "unidade_plural": {"tipo": "texto", "max": 12, "obrigatorio": false, "dica": "padrão: unidade + s"},
+  "base": {"tipo": "texto", "min": 10, "max": 90, "real": true, "dica": "de onde vem o número de usos: Usando 2 vezes por semana por 3 anos"},
+  "comparacao": {"tipo": "texto", "max": 34, "obrigatorio": false, "dica": "frase curta: menos que um cafezinho"}
+ },
+ "publico": "cliente_final"
+}

@@ -1,0 +1,24 @@
+{
+ "_marca": "oficina-do-ze",
+ "_formato": "story",
+ "olho": "Socorro na rua",
+ "titulo": "Carro parou? A gente vai até você",
+ "base": "Cabula",
+ "icone": "carro",
+ "faixas": [
+  {
+   "nome": "No bairro",
+   "lugares": "Cabula, Pernambués, Saboeiro",
+   "condicao": "em 30 min"
+  },
+  {
+   "nome": "Na cidade",
+   "lugares": "Toda Salvador, com hora marcada"
+  }
+ ],
+ "como": "Ligue ou mande a localização",
+ "_origem": {
+  "base": "dono",
+  "faixas": "dono"
+ }
+}

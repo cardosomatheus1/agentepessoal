@@ -1,0 +1,19 @@
+{
+ "nome": "Bicho Bom",
+ "perfil": "@bichobompet",
+ "cores": [
+  "#33b3a6",
+  "#ffe08a"
+ ],
+ "fonte": "bricolage",
+ "estilo": "pop",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Peça pelo WhatsApp",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "pet shop com banho, tosa e rações",
+ "_teste": "marca fictícia para testar os moldes"
+}

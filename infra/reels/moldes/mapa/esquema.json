@@ -119,5 +119,8 @@
    "dica": "fecho de anúncio: o produto ou serviço que o post vende, com foto real"
   }
  },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Num lugar só | Tudo o que tem aqui"
+ },
  "publico": "cliente_final"
 }

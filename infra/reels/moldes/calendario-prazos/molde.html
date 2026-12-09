@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o mês inteiro com os dias de prazo marcados um a um; depois a lista do que vence em cada dia */
+.cp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cp-g .w{height:44px;font-size:28px;font-weight:800;line-height:44px;text-align:center;color:var(--texto2)}
+.cp-g .d{position:relative;height:84px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:var(--texto2);background:var(--cartao)}
+.cp-g .d i{position:absolute;inset:0;border-radius:20px;background:var(--destaque)}
+.cp-g .d b{position:relative}
+.cp-g .d.on{color:var(--sobre-destaque)}
+.cp-g .d.pas{opacity:.4}
+.cp-ls{display:flex;flex-direction:column;gap:14px}
+.cp-l{display:flex;align-items:center;gap:26px;padding:0 26px;height:116px}
+.cp-l .dt{flex:none;width:108px;height:90px;border-radius:20px;background:var(--destaque);color:var(--sobre-destaque);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cp-l .dt b{font-family:var(--ft),sans-serif;font-weight:900;font-size:48px;line-height:50px}
+.cp-l .dt u{font-size:26px;font-weight:800;line-height:30px;text-decoration:none;text-transform:uppercase}
+.cp-l .c{flex:1;min-width:0}
+.cp-l .q{height:48px;font-size:38px;font-weight:800;line-height:48px;white-space:nowrap}
+.cp-l .p{height:40px;font-size:30px;font-weight:600;line-height:40px;white-space:nowrap;color:var(--texto2)}
+.cp-l.pas{opacity:.45}
+body.e-papel .cp-l{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Calendário de prazos: as datas do mês que o cliente não pode perder (imposto, matrícula, vencimento).
+Bl.molde({
+  id: 'calendario-prazos', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, m = /^(\d{4})-(\d\d)$/.exec(F.mes);
+    if (!m) { $m.erro('mes: formato AAAA-MM'); return; }
+    const ano = +m[1], mes = +m[2] - 1, hoje = F._hoje ? Bl.data(F._hoje) : new Date();
+    const ps = F.prazos.map(p => ({ ...p, d: Bl.data(p.data) })).sort((a, b) => a.d - b.d);
+    if (ps.some(p => p.d.getFullYear() !== ano || p.d.getMonth() !== mes)) $m.erro('prazos: há data fora do mês informado');
+    if (Bl.dias(hoje, ps[ps.length - 1].d) < 0) $m.erro('prazos: todas as datas já passaram');
+    K.capa({ icone: 'calendario', olho: 'Calendário de prazos', titulo: F.titulo || `O que vence em ${Bl.MES[mes]}`, sub: F.para_quem });
+    const b = K.tela('cal'); txt(b, 'k-olho', `${Bl.MES[mes]} de ${ano}`);
+    const g = el('div', 'cp-g', null, b); g.dataset.leitura = 'nao';
+    'DSTQQSS'.split('').forEach(w => el('div', 'w', w, g));
+    const n = new Date(ano, mes + 1, 0).getDate(), marc = new Set(ps.map(p => p.d.getDate()));
+    for (let i = 0; i < new Date(ano, mes, 1).getDay(); i++) el('div', '', null, g);
+    for (let d = 1; d <= n; d++) { const c = el('div', 'd' + (marc.has(d) ? ' on' : '') + (Bl.dias(hoje, new Date(ano, mes, d)) < 0 ? ' pas' : ''), null, g); if (marc.has(d)) el('i', '', null, c); el('b', '', d, c); }
+    txt(b, 'k-sub', `${marc.size} ${marc.size > 1 ? 'datas' : 'data'} para não perder`, 58);
+    const l = K.tela('lista'); txt(l, 'k-olho', 'Anota aí');
+    const ls = el('div', 'cp-ls', null, l);
+    ps.forEach(p => { const r = el('div', 'cartao cp-l' + (Bl.dias(hoje, p.d) < 0 ? ' pas' : ''), null, ls), dt = el('div', 'dt', null, r);
+      el('b', '', String(p.d.getDate()).padStart(2, '0'), dt); el('u', '', Bl.SEM[p.d.getDay()].slice(0, 3), dt);
+      const c = el('div', 'c', null, r); txt(c, 'q', p.o_que); if (p.para_quem) txt(c, 'p', p.para_quem); });
+    if (F.fonte) txt(l, 'k-mini', 'Fonte: ' + F.fonte, 84);
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('cal'); $m.$$('.cp-g .d.on').forEach((c, k) => { const q = $m.eb($m.p(t, a + 0.7 + k * 0.28, 0.4)); c.querySelector('i').style.transform = `scale(${q})`; c.style.transform = `scale(${1 + 0.18 * Math.sin(Math.PI * $m.p(t, a + 0.7 + k * 0.28, 0.5))})`; c.style.color = q > 0.5 ? '' : 'var(--texto2)'; });
+    K.cascata($m.$$('.cp-l'), t, K.ini('lista') + 0.35, 0.15);
+  },
+});
+</script></body></html>

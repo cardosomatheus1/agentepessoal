@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o radar: anéis de distância em volta da base, um por faixa, que acendem de dentro para fora; ao lado, os lugares de cada faixa */
+.oa-rd{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.oa-rd .an{position:absolute;border-radius:50%;border:6px solid var(--destaque)}
+.oa-rd .ba{position:relative;z-index:2;width:120px;height:120px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-size:68px}
+.oa-f{display:flex;align-items:flex-start;gap:22px;padding:22px 28px}
+.oa-f .q{flex:none;width:34px;height:34px;margin-top:8px;border-radius:50%;border:8px solid var(--destaque)}
+.oa-f .c{flex:1;min-width:0}
+.oa-f .n{height:48px;font-size:38px;font-weight:900;line-height:48px;white-space:nowrap}
+.oa-f .l{font-size:32px;font-weight:600;line-height:40px;color:var(--texto2)}
+.oa-f .k{flex:none;max-width:250px;height:48px;font-size:34px;font-weight:900;line-height:48px;text-align:right;white-space:nowrap;color:var(--destaque)}
+body.e-papel .oa-f{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Onde atendemos: bairros e cidades atendidos, por faixa de distância, e o que muda em cada faixa.
+Bl.molde({
+  id: 'onde-atendemos', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, fs = F.faixas, n = fs.length;
+    if (new Set(fs.map(f => f.nome.trim().toLowerCase())).size < n) $m.erro('faixas: faixa repetida');
+    K.exemplo(fs.some(f => /R\$/.test(f.condicao || '')));
+    K.capa({ foto: F.foto, icone: 'local', olho: F.olho || 'Onde atendemos', titulo: F.titulo, sub: 'Saindo de ' + F.base });
+    const b = K.tela('radar'); txt(b, 'k-olho', F.rotulo || 'A partir de ' + F.base);
+    const rd = el('div', 'oa-rd', null, b); rd.dataset.k = 'livre'; if (!K.video || n > 2) rd.style.height = '300px';
+    const maxd = (!K.video || n > 2) ? 290 : 400;
+    fs.forEach((f, k) => { const a = el('div', 'an', null, rd), d = 150 + (maxd - 150) * (n === 1 ? 1 : (k + 1) / n) * (n === 1 ? 1 : 1) + (n === 1 ? 0 : 0); a.style.width = a.style.height = Math.round(n === 1 ? maxd : 150 + (maxd - 150) * (k + 1) / n) + 'px'; a.style.opacity = 1 - k * 0.28; });
+    el('div', 'ba', null, rd).innerHTML = ic(F.icone || 'casa');
+    fs.forEach((f, k) => { const l = el('div', 'cartao oa-f', null, b); el('div', 'q', null, l).style.opacity = 1 - k * 0.28; const c = el('div', 'c', null, l); txt(c, 'n', f.nome); txt(c, 'l', f.lugares, linhas(f.lugares, 30, 3) * 40 + 4); if (f.condicao) txt(l, 'k', f.condicao); });
+    K.fecho({ foto: F.foto, icone: 'chat', olho: F.fecho_olho || 'seu bairro não está aqui?', nome: F.como, detalhe: F.observacao });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('radar'), rd = $m.$('.oa-rd'); rd.style.opacity = $m.p(t, a + 0.15, 0.3);
+    const ba = $m.eb($m.p(t, a + 0.2, 0.5)); rd.querySelector('.ba').style.transform = `scale(${ba})`;
+    $m.$$('.oa-rd .an').forEach((e, k) => { const q = $m.eo5($m.p(t, a + 0.5 + k * 0.45, 0.6)); e.style.transform = `scale(${q})`; });
+    $m.$$('.oa-f').forEach((l, k) => { const q = $m.eo5($m.p(t, a + 0.6 + k * 0.45, 0.5)); l.style.opacity = q; l.style.transform = `translateY(${(1 - q) * 30}px)`; });
+  },
+});
+</script></body></html>

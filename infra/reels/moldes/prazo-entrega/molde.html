@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a rota: uma estrada tracejada com uma parada por região; o veículo desce e cada parada acende com prazo e frete */
+.pe-r{position:relative;display:flex;flex-direction:column;gap:18px;padding-left:92px}
+.pe-r:before{content:'';position:absolute;left:34px;top:30px;bottom:30px;width:0;border-left:8px dashed var(--borda)}
+.pe-v{position:absolute;left:0;top:0;width:76px;height:76px;border-radius:50%;background:var(--texto);color:var(--fundo);display:flex;align-items:center;justify-content:center;font-size:46px;z-index:2}
+.pe-p{position:relative;display:flex;align-items:center;gap:18px;height:128px;padding:0 26px}
+.pe-p:before{content:'';position:absolute;left:-72px;top:50px;width:28px;height:28px;border-radius:50%;background:var(--destaque);box-shadow:0 0 0 7px var(--fundo)}
+.pe-p .c{flex:1;min-width:0}
+.pe-p .n{height:50px;font-size:40px;font-weight:900;line-height:50px;white-space:nowrap}
+.pe-p .z{height:42px;font-size:32px;font-weight:700;line-height:42px;white-space:nowrap;color:var(--texto2)}
+.pe-p .f{flex:none;max-width:250px;height:60px;font-size:44px;line-height:60px;text-align:right;color:var(--destaque)}
+body.e-papel .pe-p{transform:none}
+.pe-g{height:150px;font-size:124px;line-height:150px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Prazo de entrega: em quanto tempo chega em cada região e quanto custa o frete.
+Bl.molde({
+  id: 'prazo-entrega', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, ic, linhas } = Bl, rs = F.regioes, din = v => $m.brl(v, v % 1 ? 2 : 0);
+    rs.forEach((r, k) => { if (r.gratis && r.frete != null) $m.erro(`regioes[${k + 1}]: frete grátis não tem valor`); });
+    if (new Set(rs.map(r => r.nome.trim().toLowerCase())).size < rs.length) $m.erro('regioes: região repetida');
+    K.exemplo(rs.some(r => r.frete != null) || F.gratis_acima != null);
+    K.capa({ foto: F.foto, icone: F.icone || 'caixa', olho: F.olho || 'Prazo de entrega', titulo: F.titulo, sub: F.envio });
+    const b = K.tela('rota'); txt(b, 'k-olho', F.rotulo || 'Para onde vai');
+    const r = el('div', 'pe-r', null, b); r.dataset.k = 'livre'; el('div', 'pe-v', null, r).innerHTML = ic(F.veiculo || 'moto');
+    rs.forEach(x => { const p = el('div', 'cartao pe-p', null, r), c = el('div', 'c', null, p); txt(c, 'n', x.nome); txt(c, 'z', x.prazo);
+      if (x.gratis || x.frete != null) txt(p, 'f k-num', x.gratis ? 'grátis' : din(x.frete)); });
+    if (F.gratis_acima != null) { const g = K.tela('gratis'); txt(g, 'k-olho', F.gratis_rotulo || 'Frete grátis'); txt(g, 'pe-g k-num dest', din(F.gratis_acima));
+      txt(g, 'tit k-h2', F.gratis_texto || 'Acima desse valor o frete é por nossa conta', 3 * 70 + 6, 62); }
+    K.fecho({ foto: F.foto, icone: 'carrinho', olho: F.fecho_olho || 'pediu, chegou', nome: F.como, detalhe: F.observacao });
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('rota'), ps = $m.$$('.pe-p'), n = ps.length, v = $m.$('.pe-v'), r = $m.$('.pe-r'); r.style.opacity = $m.p(t, a + 0.15, 0.3);
+    const passo = 0.5, x = Math.min(n - 1, Math.max(0, (t - a - 0.5) / passo)), k0 = Math.floor(x), fr = $m.eio(x - k0), y = (k0 + (k0 < n - 1 ? fr : 0)) * 146 + 26;
+    v.style.transform = `translate(-4px, ${y}px)`;
+    ps.forEach((p, k) => { const q = $m.eo5($m.p(t, a + 0.5 + k * passo, 0.4)); p.style.opacity = 0.25 + 0.75 * q; p.style.transform = `translateX(${(1 - q) * 30}px)`; });
+  },
+});
+</script></body></html>

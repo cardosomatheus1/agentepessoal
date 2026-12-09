@@ -1,0 +1,39 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "carrossel",
+ "produto": "Coleira de nylon",
+ "detalhe": "Do PP ao G, com fivela de engate",
+ "variacoes": [
+  {
+   "nome": "Vermelha",
+   "cor": "#d43d3d"
+  },
+  {
+   "nome": "Azul",
+   "cor": "#2f6fed"
+  },
+  {
+   "nome": "Verde",
+   "cor": "#2fa56b"
+  },
+  {
+   "nome": "Amarela",
+   "cor": "#f2c230"
+  },
+  {
+   "nome": "Preta",
+   "cor": "#1d1d22"
+  },
+  {
+   "nome": "Rosa",
+   "cor": "#ef7fae"
+  }
+ ],
+ "preco": 39.9,
+ "como": "Peça pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "variacoes": "dono",
+  "preco": "dono"
+ }
+}

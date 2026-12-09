@@ -1,5 +1,4 @@
 {
- "publico": "dono_de_negocio",
  "nota": "Molde para quem vende para outros negócios (software de gestão como a Raiz, fornecedor, oficina de frota): fala com o DONO cujo custo subiu. Negócio que vende ao público não usa este molde; para o cliente final existe a variante \"por que o preço mudou\" (AR Board 13/10).",
  "formatos": [
   "reel"
@@ -105,5 +104,9 @@
    },
    "dica": "fecho de anúncio: o que o post vende ao dono, com foto real"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: Antes: R$ # | Hoje: R$ # | seu preço R$ #"
+ },
+ "publico": "dono_de_negocio"
 }

@@ -1,0 +1,37 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "reel",
+ "colecao": "Linha Banho",
+ "estacao": "Chegou agora",
+ "pecas": [
+  {
+   "foto": "fotos/lanca-produto_fds_sabonete.jpg",
+   "nome": "Sabonete de argila rosa",
+   "detalhe": "Com flores de calêndula",
+   "preco": 29.9
+  },
+  {
+   "foto": "fotos/lanca-produto_fds_oleo_corporal.jpg",
+   "nome": "Óleo corporal",
+   "detalhe": "Frasco âmbar de 100 ml",
+   "preco": 64
+  },
+  {
+   "foto": "fotos/lanca-produto_fds_sal_banho.jpg",
+   "nome": "Sal de banho",
+   "detalhe": "Com pétalas de rosa",
+   "preco": 38
+  },
+  {
+   "foto": "fotos/lanca-produto_fds_sabonete_embrulho.jpg",
+   "nome": "Sabonete para presente",
+   "detalhe": "Embrulhado em papel kraft",
+   "preco": 34.9
+  }
+ ],
+ "como": "No site, frete grátis acima de R$ 120",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "pecas": "dono"
+ }
+}

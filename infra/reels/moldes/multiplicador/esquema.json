@@ -4,7 +4,6 @@
  ],
  "voz": "nao",
  "musica": "animada",
- "publico": "cliente_final",
  "campos": {
   "rotulo": {
    "tipo": "texto",
@@ -103,5 +102,9 @@
    },
    "dica": "fecho de anúncio: o produto ou serviço que cresceu, com foto real"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: O que mudou | e agora? | o que era antes | quanto cresceu?"
+ },
+ "publico": "cliente_final"
 }

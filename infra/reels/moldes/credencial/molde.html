@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o crachá: pendurado pelo cordão, balança ao chegar; traz foto ou iniciais, nome, profissão e o registro */
+.cr-w{position:relative;padding-top:96px}
+.cr-cordao{position:absolute;left:50%;top:0;width:54px;height:150px;margin-left:-27px;background:var(--destaque);border-radius:27px 27px 8px 8px}
+.cr{position:relative;margin:0 auto;width:640px;padding:96px 44px 54px;display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:50% -40px}
+.cr:before{content:'';position:absolute;left:50%;top:26px;width:150px;height:30px;margin-left:-75px;border-radius:15px;background:var(--fundo);box-shadow:inset 0 0 0 4px var(--borda)}
+.cr .ft{flex:none;width:250px;height:250px;border-radius:50%;overflow:hidden;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:104px;border:8px solid var(--destaque)}
+.cr .ft img{width:100%;height:100%;object-fit:cover}
+.cr .nm{width:100%;font-size:60px;line-height:66px;text-align:center}
+.cr .pf{width:100%;height:50px;font-size:38px;font-weight:700;line-height:50px;text-align:center;white-space:nowrap;color:var(--texto2)}
+.cr .rg{height:68px;line-height:68px;padding:0 30px;border-radius:14px;font-size:38px;font-weight:900;letter-spacing:.06em;white-space:nowrap;background:color-mix(in srgb,var(--destaque) 16%,transparent);box-shadow:inset 0 0 0 4px var(--destaque)}
+body.e-papel .cr{transform:none}
+.cr-ol{height:50px;font-size:34px;font-weight:800;line-height:50px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--destaque);white-space:nowrap}
+.cr-l{display:flex;align-items:flex-start;gap:24px;padding:22px 28px}
+.cr-l .i{flex:none;width:70px;height:70px;border-radius:20px;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-size:44px}
+.cr-l .x{flex:1;font-size:38px;font-weight:700;line-height:46px}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Quem atende você: o profissional com registro, formação e áreas. Sem promessa, sem superlativo.
+Bl.molde({
+  id: 'credencial', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt, linhas, ic } = Bl;
+    if (!/\d/.test(F.registro)) $m.erro('registro: informe o conselho e o número (ex.: CRO-BA 12345)');
+    K.semPromessa();
+    const b = K.tela('cracha');
+    const w = el('div', 'cr-w', null, b); w.dataset.k = 'livre'; el('div', 'cr-cordao', null, w);
+    const c = el('div', 'cartao cr', null, w), ft = el('div', 'ft', null, c);
+    if (F.foto) { const i = el('img', '', null, ft); i.alt = ''; i.src = $m.midia(F.foto); }
+    else ft.textContent = F.nome.replace(/^(dra?\.?|sra?\.?)\s+/i, '').split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+    txt(c, 'nm tit', F.nome, linhas(F.nome, 16, 2) * 66 + 4); txt(c, 'pf', F.profissao); txt(c, 'rg', F.registro);
+    txt(b, 'cr-ol', F.olho || 'Quem atende você');
+    const f = K.tela('forma'); K.cab(f, 'Formação e atuação', F.nome, 58);
+    F.formacao.forEach(x => { const l = el('div', 'cartao cr-l', null, f); el('div', 'i', null, l).innerHTML = ic('capelo'); txt(l, 'x', x, linhas(x, 30, 3) * 46 + 4); });
+    const fl = el('div', 'k-fila', null, f); F.especialidades.forEach(e => txt(fl, 'k-pilula oca', e));
+    if (F.atende) K.fecho({ icone: 'calendario', olho: 'atendimento', nome: F.atende, detalhe: F.registro });
+  },
+  quadro(t, F, $m, K) {
+    const x = $m.p(t, 0.15, 2.2), q = $m.eo5($m.p(t, 0.1, 0.5)), c = $m.$('.cr'), w = $m.$('.cr-w');
+    w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * -260}px)`;
+    if ($m.ESTILO !== 'papel') c.style.transform = `rotate(${13 * Math.exp(-2.6 * x) * Math.cos(8 * x) * (x < 1 ? 1 : 0)}deg)`;
+    const a = K.ini('forma'); $m.$$('.cr-l .i').forEach((e, k) => { const s = $m.eb($m.p(t, a + 0.5 + k * 0.12, 0.4)); e.style.transform = `scale(${s})`; });
+  },
+});
+</script></body></html>

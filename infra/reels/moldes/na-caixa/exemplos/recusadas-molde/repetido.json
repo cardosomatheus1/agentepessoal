@@ -1,0 +1,18 @@
+{
+ "_marca": "flor-de-sal",
+ "produto": "Kit banho Flor de Sal",
+ "itens": [
+  {
+   "nome": "Sabonete"
+  },
+  {
+   "nome": "sabonete"
+  },
+  {
+   "nome": "Sal de banho"
+  }
+ ],
+ "_origem": {
+  "itens": "dono"
+ }
+}

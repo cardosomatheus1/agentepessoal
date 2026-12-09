@@ -1,0 +1,26 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "story",
+ "_hoje": "2027-01-04",
+ "mes": "2027-01",
+ "titulo": "Datas de janeiro na escola",
+ "prazos": [
+  {
+   "data": "2027-01-11",
+   "o_que": "Teste de nível",
+   "para_quem": "alunos novos"
+  },
+  {
+   "data": "2027-01-15",
+   "o_que": "Fim da rematrícula",
+   "para_quem": "quem já é aluno"
+  },
+  {
+   "data": "2027-01-25",
+   "o_que": "Início das aulas"
+  }
+ ],
+ "_origem": {
+  "prazos": "dono"
+ }
+}

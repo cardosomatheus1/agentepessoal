@@ -1,0 +1,15 @@
+{
+ "_marca": "linho-norte",
+ "produto": "Camisa de linho cru",
+ "variacoes": [
+  {
+   "nome": "P",
+   "disponivel": true
+  },
+  {
+   "nome": "M",
+   "disponivel": true
+  }
+ ],
+ "como": "Garanta a sua no site"
+}

@@ -1,0 +1,15 @@
+{
+ "_marca": "pulso-academia",
+ "titulo": "Como é o seu primeiro treino",
+ "momentos": [
+  {
+   "minutos": 15,
+   "o_que": "Conversa"
+  },
+  {
+   "minutos": 35,
+   "o_que": "Treino leve"
+  }
+ ],
+ "servico": "Aula experimental grátis"
+}

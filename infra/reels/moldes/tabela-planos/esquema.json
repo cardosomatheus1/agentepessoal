@@ -1,0 +1,15 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "tecnologica",
+ "nota": "Dois ou três planos comparados linha por linha: o que cada um inclui e o preço. Para três opções contadas em texto, sem matriz, use tres-caminhos.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 8, "max": 40, "dica": "Qual plano é o seu?"},
+  "subtitulo": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "título da tabela; padrão: Compare antes de escolher"},
+  "planos": {"tipo": "lista", "min": 2, "max": 3, "real": true, "dica": "do mais simples ao mais completo", "item": {"nome": {"tipo": "texto", "max": 9, "dica": "curto: Básico, Plus, Livre"}, "preco": {"tipo": "dinheiro"}, "periodo": {"tipo": "texto", "max": 10, "obrigatorio": false, "dica": "padrão: por mês"}}},
+  "recursos": {"tipo": "lista", "min": 3, "max": 6, "real": true, "dica": "o que muda de um plano para o outro", "item": {"nome": {"tipo": "texto", "max": 30}, "planos": {"tipo": "lista", "min": 1, "max": 3, "item": {"tipo": "numero", "min": 1, "max": 3}, "dica": "números dos planos que têm este recurso (1 é o primeiro)"}}},
+  "destaque": {"tipo": "numero", "min": 1, "max": 3, "obrigatorio": false, "real": true, "dica": "número do plano mais escolhido de verdade"},
+  "destaque_rotulo": {"tipo": "texto", "max": 16, "obrigatorio": false, "dica": "padrão: mais escolhido"}
+ },
+ "publico": "cliente_final"
+}

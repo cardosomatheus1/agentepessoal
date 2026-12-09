@@ -80,6 +80,7 @@
   }
  },
  "especiais": {
-  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje"
+  "_hoje": "data de publicação (AAAA-MM-DD); sem ela, a data de hoje",
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: A PARTIR DE"
  }
 }

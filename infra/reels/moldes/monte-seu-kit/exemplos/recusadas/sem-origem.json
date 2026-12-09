@@ -1,0 +1,21 @@
+{
+ "_marca": "bicho-bom",
+ "titulo": "Monte o kit do filhote",
+ "grupos": [
+  {
+   "nome": "Escolha a ração",
+   "opcoes": [
+    "Frango",
+    "Carne"
+   ]
+  },
+  {
+   "nome": "Escolha o brinquedo",
+   "opcoes": [
+    "Mordedor",
+    "Bolinha"
+   ]
+  }
+ ],
+ "como": "Peça pelo WhatsApp"
+}

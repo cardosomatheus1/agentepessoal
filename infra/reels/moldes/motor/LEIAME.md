@@ -128,3 +128,53 @@ freezer, fritura, gas, geral, lanche, leite, maquina, pizza, relogio, salgado; o
 oficina_depois, oficina_interior, mecanico_maos; salão: salao_antes) e `midia/filmagem/<nome>` com os mesmos nomes
 de comida. Marcas de teste: `cantina-da-vo` (vidro, assina com foto em vez de logo), `raiz` (vidro), `doces-da-lu` (claro), `oficina-do-ze` (pop), `studio-bella` (papel, só
 logo claro), `burger-noite` (noite, logo vai em selo), `sem-logo` (claro, só o nome).
+
+## Blocos novos (moldes 66 a 100)
+
+Os moldes criados a partir do 66 usam `motor/blocos.js` e `motor/blocos.css`, carregados depois do motor. Eles não
+mudam nada nos moldes antigos. Um molde feito com eles só desenha a sua peça principal:
+
+```html
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>/* só a peça própria do molde */</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+Bl.molde({ id: '<id>', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) { /* K.capa({...}); const b = K.tela('id'); ...; K.fecho({...}) */ },
+  quadro(t, F, $m, K) { /* anima só a peça própria; o resto o bloco anima */ },
+});
+</script>
+```
+
+- `K.tela(id)` cria uma tela e devolve a caixa de conteúdo (820 px de largura, já dentro da área livre): no vídeo a
+  tela é uma cena, no carrossel um slide. O mesmo `monta` serve aos três formatos.
+- `K.capa({foto, icone, olho, titulo, sub})`: capa com a foto do negócio ou, sem foto, um medalhão com ícone.
+  `K.fecho({foto, icone, olho, nome, detalhe, preco})`: o produto ou serviço que o post vende.
+  `K.cab(caixa, olho, titulo)`: cabeçalho de uma tela de conteúdo.
+- `Bl.txt(pai, classes, texto, altura, fonte)` cria texto conferido (`t seg`) com altura fixa; `Bl.el`, `Bl.ic`
+  (ícones do motor e mais 24: escudo, documento, balanca, regua, cama, sol, aviao, mala, livro, oculos, capelo,
+  raio, agua, ferro, varal, proibido, ingresso, pasta, frasco, anel, sofa, tijolo, monitor, pilula).
+- O bloco anima sozinho: troca de cena do estilo, título palavra por palavra, foto com zoom lento, peças em
+  cascata. Peça com `data-k="livre"` fica por conta do `quadro` do molde. `K.cascata(peças, t, t0)` faz a entrada
+  uma a uma; `K.ini('id')` dá o começo de uma tela.
+- O tempo de cada cena sai do que aparece nela (0,8 s + 0,25 s por palavra nova, mais um respiro); `base(F, K)`
+  só dá o mínimo de cada tela.
+- `K.exemplo(temPreco)` exige a nota "valores de exemplo" em marca de teste; `K.semPromessa()` recusa promessa de
+  resultado, superlativo e antes e depois (moldes para profissão regulada).
+
+## Rótulos fixos, cena centralizada e ambiente (17/11)
+
+- **Rótulos fixos (`_rotulos`)**: todo texto que o molde escreve sozinho pode ser trocado pela ficha, sem campo
+  novo: `"_rotulos": {"Para conferir": "Antes de sair", "Passo # de #": "Etapa # de #"}`. A comparação ignora
+  maiúsculas e trata número como `#`; o texto novo entra na mesma caixa (até o dobro de letras do original, mínimo
+  24) e passa pelo mesmo ajuste e pela mesma conferência. Rótulo que o molde não tem é recusado (saída 2), para
+  ninguém achar que trocou e não trocou. Vale para os 100 moldes; a lista dos rótulos de cada molde antigo está em
+  `especiais._rotulos` do `esquema.json`. Padrão novo: rótulo fixo sempre em português, sem palavra em inglês.
+- **`centrar: true`** no `Motor.molde({...})`: o motor mede o que cada cena de vídeo desenha e desce o bloco até o
+  meio da área livre (ficha curta não deixa a metade de baixo vazia). Não mexe em cena com imagem de tela cheia e
+  desfaz sozinho se a conferência passar a acusar algo. Os moldes dos blocos novos já nascem centralizados.
+- **`$m.ambiente(t, foto, força)`** e **`$m.ambienteSlide(slide, foto)`**: a foto desfocada preenche a parte de baixo
+  da tela. Existe como bloco, mas ficou sem uso depois do teste no `produto-semana` (em fundo colorido vira uma
+  mancha); lá a faixa de baixo ganhou os três detalhes da foto em círculos.
+- **Teste com o mínimo**: além das fichas generosas, confira o molde com a ficha no mínimo de itens e sem os
+  opcionais. É assim que o cliente de verdade preenche.

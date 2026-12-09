@@ -82,7 +82,7 @@ function por(c, cx, cy, r, s, f = 1, o = 1) {
   c.style.opacity = o;
 }
 Motor.molde({
-  id: 'tipos-cliente', formatos: ['carrossel', 'reel'],
+  id: 'tipos-cliente', centrar: true, formatos: ['carrossel', 'reel'],
   montar(F, M, $m) {
     const { $ } = $m, n = F.tipos.length;
     conferir(F, $m);

@@ -53,5 +53,8 @@
    },
    "dica": "narração opcional, 4 falas: itens, caixa com o preço do combo, economia, chamada; números iguais aos que o código calcula"
   }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: #% a menos | No combo | Separado | economia de | tudo por"
  }
 }

@@ -1,5 +1,4 @@
 {
- "publico": "cliente_final",
  "nota": "Oferta completa (pedido do Matheus em 14/10, oferta 'Lucro na Mão em 30 Dias' pela metodologia Hormozi): o resultado que a pessoa quer, o que entra com o valor de cada peça, o preço, a garantia e a vaga limitada de verdade. Sem preço 'de' riscado (o valor do pacote é de referência, não preço praticado), sem prazo inventado e sem contador de vagas. Narrado, 35 a 55 s.",
  "formatos": [
   "reel"
@@ -220,5 +219,9 @@
    "obrigatorio": false,
    "dica": "valores de referência"
   }
- }
+ },
+ "especiais": {
+  "_rotulos": "textos fixos do molde que a ficha pode trocar, no formato {\"texto fixo\": \"texto novo\"} (número vira #; o texto novo cabe na mesma caixa). Neste molde: # peças com valor e # inclusa | O que entra | Total | Vagas limitadas"
+ },
+ "publico": "cliente_final"
 }

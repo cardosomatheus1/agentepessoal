@@ -1,0 +1,26 @@
+{
+ "_marca": "doces-da-lu",
+ "_formato": "story",
+ "olho": "O que vem no kit",
+ "rotulo": "Abrindo a caixa",
+ "produto": "Kit festa para 20 pessoas",
+ "foto": "fotos/doce_kit_festa.jpg",
+ "itens": [
+  {
+   "nome": "Bolo de 2 kg",
+   "detalhe": "massa e recheio à escolha"
+  },
+  {
+   "nome": "50 brigadeiros"
+  },
+  {
+   "nome": "50 beijinhos"
+  }
+ ],
+ "brinde": "Vela de aniversário",
+ "como": "Encomende com três dias",
+ "_origem": {
+  "itens": "dono",
+  "brinde": "dono"
+ }
+}

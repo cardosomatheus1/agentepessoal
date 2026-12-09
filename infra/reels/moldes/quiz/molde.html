@@ -263,11 +263,11 @@ function recibo(F, $m, pai) {
 }
 
 Motor.molde({
-  id: 'quiz', formatos: ['reel', 'carrossel'],
+  id: 'quiz', centrar: true, formatos: ['reel', 'carrossel'],
   montar(F, M, $m) {
     const { $ } = $m;
     Q = checar(F, $m);
-    $('#tag0').innerHTML = $m.icone('lupa') + ' '; $('#tag0').append('QUIZ');
+    $('#tag0').innerHTML = $m.icone('lupa') + ' '; $('#tag0').append('TESTE RÁPIDO');
     $('#perg').textContent = F.pergunta;
     $('#ph0').remove(); $('#perg').classList.add('semfoto'); $('#perg').style.top = '1000px';
     pista(F, $m, $('#cpin')); PV = vitrine(F, $m, $('#c6in'), KICK);
@@ -283,7 +283,7 @@ Motor.molde({
     $('#nota').textContent = F.nota || '';
     const dados = (F.conta || []).map(l => l.rotulo + ' 0 x R$ 0').join(' ');
     const rec = F.conta ? 'A CONTA ' + F.conta.map(l => l.rotulo + ' R$ 0 0 h x R$ 0').join(' ') + ' ' + (F.total_rotulo || 'Total') + ' R$ 0 LETRA C ' + (F.nota || '') : 'POR QUÊ?';
-    return { duracoes: [0.4 + ler('A PISTA', F.pista, dados), Math.max(3.0, ler('QUIZ', F.pergunta)), Math.max(3.2, ler(F.pergunta, F.opcoes.join(' '))), 3.8, 2.6,
+    return { duracoes: [0.4 + ler('A PISTA', F.pista, dados), Math.max(3.0, ler('TESTE RÁPIDO', F.pergunta)), Math.max(3.2, ler(F.pergunta, F.opcoes.join(' '))), 3.8, 2.6,
       0.6 + ler(F.opcoes[Q.k], F.explicacao, F.fonte ? 'Fonte: ' + F.fonte : '', rec), vitrineLer(F, KICK)] };
   },
   quadro(t, F, $m) {
@@ -369,7 +369,7 @@ Motor.molde({
     pista(F, $m, novo());
     // 1: question and options
     const s1 = novo();
-    const tg = mk('div', 'chipq chip t seg', null, s1); tg.innerHTML = $m.icone('lupa') + ' '; tg.append('QUIZ');
+    const tg = mk('div', 'chipq chip t seg', null, s1); tg.innerHTML = $m.icone('lupa') + ' '; tg.append('TESTE RÁPIDO');
     mk('div', 'qbg tit', '?', s1);
     mk('div', 'pq tit t seg semfoto', F.pergunta, s1);
     const o1 = mk('div', 'ops semfoto', null, s1);

@@ -1,0 +1,20 @@
+{
+ "formatos": ["reel", "story"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Junta interessados antes de abrir uma turma, um produto, uma loja ou as vendas: o que vem, o que ganha quem entra na lista, quando abre e como entrar. Para vagas de algo já aberto, use vagas; só para contar os dias, contagem.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Lista de espera"},
+  "senha_rotulo": {"tipo": "texto", "max": 16, "obrigatorio": false, "dica": "padrão: A sua senha"},
+  "o_que": {"tipo": "texto", "min": 8, "max": 60, "dica": "o que vai abrir: A turma de costura de janeiro vem aí"},
+  "na_fila": {"tipo": "numero", "min": 0, "obrigatorio": false, "real": true, "dica": "quantas pessoas já estão na lista, de verdade; a senha mostrada é a seguinte"},
+  "vantagens_olho": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: Quem entra na lista"},
+  "vantagens_titulo": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: Sai na frente"},
+  "vantagens": {"tipo": "lista", "min": 2, "max": 3, "real": true, "item": {"tipo": "texto", "max": 46}, "dica": "o que a lista dá de verdade"},
+  "quando_olho": {"tipo": "texto", "max": 16, "obrigatorio": false, "dica": "padrão: Abre em"},
+  "abre": {"tipo": "data", "real": true},
+  "como": {"tipo": "texto", "min": 6, "max": 60, "dica": "como entrar: Comente QUERO que a gente chama"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje"},
+ "publico": "cliente_final"
+}

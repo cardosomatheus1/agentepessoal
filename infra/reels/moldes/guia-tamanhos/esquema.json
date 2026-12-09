@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Tira a dúvida de tamanho antes da compra: como medir e a tabela de medidas do próprio produto, com um exemplo de como ler. Serve a roupa, calçado, aliança, coleira e roupa de pet, colchão. As medidas são as da peça do negócio, nunca uma tabela genérica.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "Qual é o seu tamanho?"},
+  "produto": {"tipo": "texto", "max": 34, "dica": "de que peça é a tabela: Camisa de linho, modelagem reta"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real da peça (fotos/x.jpg)"},
+  "medir_titulo": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: Pegue a fita métrica"},
+  "como_medir": {"tipo": "lista", "min": 2, "max": 3, "item": {"parte": {"tipo": "texto", "max": 16, "dica": "Peito, Cintura, Pescoço"}, "como": {"tipo": "texto", "max": 70, "dica": "onde passar a fita"}}},
+  "colunas": {"tipo": "lista", "min": 1, "max": 3, "item": {"tipo": "texto", "max": 10}, "dica": "nome de cada medida, na ordem"},
+  "unidade": {"tipo": "texto", "max": 12, "obrigatorio": false, "dica": "padrão: cm"},
+  "tamanhos": {"tipo": "lista", "min": 2, "max": 6, "real": true, "dica": "medidas da peça, conferidas pelo dono", "item": {"rotulo": {"tipo": "texto", "max": 4, "dica": "P, M, 38"}, "medidas": {"tipo": "lista", "min": 1, "max": 3, "item": {"tipo": "texto", "max": 10}, "dica": "uma por coluna: 96 a 100"}}},
+  "exemplo": {"tipo": "objeto", "obrigatorio": false, "campos": {"tamanho": {"tipo": "texto", "max": 4, "dica": "um dos tamanhos da tabela"}, "texto": {"tipo": "texto", "max": 80, "dica": "como ler: Mediu 98 de peito? O seu é o M"}}},
+  "dica": {"tipo": "texto", "max": 90, "obrigatorio": false, "dica": "ficou entre dois tamanhos? o que fazer"}
+ },
+ "publico": "cliente_final"
+}

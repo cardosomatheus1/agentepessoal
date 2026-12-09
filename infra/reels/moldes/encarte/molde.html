@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* o encarte: etiquetas de preço penduradas, até 6 por tela; cada uma balança ao entrar */
+.en-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+.en-t{position:relative;height:262px;padding:52px 28px 20px;transform-origin:50% 0}
+.en-t:before{content:'';position:absolute;left:50%;top:16px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--fundo);box-shadow:inset 0 0 0 4px var(--borda)}
+.en-t:after{content:'';position:absolute;left:50%;top:-30px;width:4px;height:58px;margin-left:-2px;background:var(--texto2);opacity:.5}
+.en-t .nm{height:84px;font-size:36px;font-weight:800;line-height:42px}
+.en-t .un{height:36px;font-size:30px;font-weight:700;line-height:36px;white-space:nowrap;color:var(--texto2)}
+.en-t .pr{display:flex;align-items:baseline;gap:8px;height:78px;color:var(--destaque)}
+.en-t .pr b{font-size:32px;font-weight:900}
+.en-t .pr .v{height:78px;font-size:74px;line-height:78px}
+body.e-papel .en-t{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Ofertas da semana: uma lista de ofertas com preço e validade, sem precisar de foto de cada item.
+Bl.molde({
+  id: 'encarte', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, its = F.itens;
+    const hoje = F._hoje ? Bl.data(F._hoje) : new Date(), val = Bl.data(F.validade), falta = Bl.dias(hoje, val);
+    if (falta < 0) $m.erro('validade: a oferta já acabou');
+    if (falta > 31) $m.erro('validade: mais de 31 dias não é oferta da semana');
+    if (new Set(its.map(i => i.nome.trim().toLowerCase())).size < its.length) $m.erro('itens: item repetido');
+    K.exemplo(true);
+    const ate = 'Até ' + Bl.SEM[val.getDay()] + ', ' + Bl.ddmm(val);
+    K.capa({ foto: F.foto, icone: 'percentual', olho: 'Ofertas', titulo: F.titulo, sub: ate });
+    const np = Math.ceil(its.length / 6), por = Math.ceil(its.length / np);
+    for (let k = 0; k < np; k++) {
+      const b = K.tela('pg' + k); txt(b, 'k-olho', np > 1 ? `Ofertas ${k + 1} de ${np}` : ate);
+      const g = el('div', 'en-g', null, b);
+      its.slice(k * por, k * por + por).forEach(it => { const d = el('div', 'cartao en-t', null, g);
+        txt(d, 'nm', it.nome); txt(d, 'un', it.unidade || ' ');
+        const p = el('div', 'pr', null, d); el('b', '', 'R$', p); txt(p, 'v k-num', $m.num(it.preco, 2)); });
+    }
+    K.fecho({ icone: 'relogio', olho: 'vale só', nome: ate, detalhe: F.condicao || 'Enquanto durar o estoque' });
+  },
+  quadro(t, F, $m, K) {
+    K.telas.forEach(tl => { if (!tl.id.startsWith('pg')) return; const a = K.ini(tl.id);
+      tl.box.querySelectorAll('.en-t').forEach((e, k) => { const x = $m.p(t, a + 0.35 + k * 0.13, 1.3), q = $m.eo($m.p(t, a + 0.35 + k * 0.13, 0.3));
+        e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * -40}px) rotate(${11 * Math.exp(-3.2 * x) * Math.cos(9 * x) * (x < 1 ? 1 : 0)}deg)`; }); });
+  },
+});
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "produto": "Ração sênior de frango",
+ "detalhe": "Para cães acima de 7 anos",
+ "rotulo": "Pacotes",
+ "variacoes": [
+  {
+   "nome": "1 kg",
+   "disponivel": false
+  },
+  {
+   "nome": "3 kg",
+   "disponivel": true
+  },
+  {
+   "nome": "10 kg",
+   "disponivel": true
+  },
+  {
+   "nome": "15 kg",
+   "disponivel": true
+  }
+ ],
+ "quantidade": 40,
+ "unidade": "pacotes",
+ "como": "Peça pelo WhatsApp",
+ "_origem": {
+  "variacoes": "dono",
+  "quantidade": "dono"
+ }
+}

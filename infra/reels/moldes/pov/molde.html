@@ -55,7 +55,7 @@ body.e-pop #vir{text-shadow:8px 8px 0 var(--fundo2)}
  <div id="sombraT"></div><div id="sombraB"></div><div id="tinta"></div>
  <svg id="linhas" viewBox="0 0 1080 1920"></svg>
  <div class="vf" id="vf1"></div><div class="vf" id="vf2"></div><div class="vf" id="vf3"></div><div class="vf" id="vf4"></div>
- <div id="rec"><span id="ponto"></span><span id="pausa"></span><span class="t seg" id="recT" style="width:180px;height:50px;line-height:50px">REC</span></div>
+ <div id="rec"><span id="ponto"></span><span id="pausa"></span><span class="t seg" id="recT" style="width:180px;height:50px;line-height:50px">GRAVA</span></div>
  <div id="tempo" class="t seg"></div>
  <div id="pov" class="chip tit t seg">POV:</div>
  <div id="cap" class="tit t seg"><span class="hl" id="capS"></span></div>
@@ -141,7 +141,7 @@ Motor.molde({
     const pisca = Math.floor(t * 2) % 2 === 0;
     $('#ponto').style.display = cong ? 'none' : ''; $('#ponto').style.opacity = pisca ? 1 : 0.15;
     $('#pausa').style.display = cong ? 'block' : 'none';
-    $('#recT').textContent = cong ? 'PAUSE' : 'REC';
+    $('#recT').textContent = cong ? 'PAUSA' : 'GRAVA';
     const seg = Math.floor(tf), base = F.hora ? F.hora.split(':').map(Number) : null;
     const pad = n => String(n).padStart(2, '0');
     $('#tempo').textContent = base ? `${pad(base[0])}:${pad(base[1])}:${pad((7 + seg) % 60)}` : `00:00:${pad(seg)}`;

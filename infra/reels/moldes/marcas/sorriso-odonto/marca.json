@@ -1,0 +1,19 @@
+{
+ "nome": "Sorriso Odonto",
+ "perfil": "@sorrisoodonto",
+ "cores": [
+  "#1aa6a6",
+  "#bfe9e4"
+ ],
+ "fonte": "manrope",
+ "estilo": "claro",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Agende sua avaliação",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "clínica odontológica de bairro",
+ "_teste": "marca fictícia para testar os moldes"
+}

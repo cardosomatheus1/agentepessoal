@@ -19,6 +19,13 @@ body.e-noite #lupa .vid{border-color:var(--destaque);box-shadow:0 0 40px color-m
 .at{display:flex;align-items:center;gap:24px;height:100px;margin-bottom:8px}
 .at .n{flex:none;width:78px;height:78px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);font-size:44px;display:flex;align-items:center;justify-content:center}
 .at .tx{flex:1;height:76px;font-size:56px;font-weight:800;line-height:76px;white-space:nowrap}
+/* the strip under the list (Instagram covers it with the caption, so no text goes there): the three details the
+   magnifier visited stay as round close-ups of the photo, each one landing when its attribute is shown */
+#detR{position:absolute;left:0;top:1530px;width:1080px;height:300px}
+#detR .dc{position:absolute;top:0;width:290px;height:290px;margin-left:-145px;border-radius:50%;overflow:hidden;border:10px solid var(--texto);box-shadow:var(--sombra);background:var(--fundo2)}
+body.e-noite #detR .dc{border-color:var(--destaque)}
+#detR .dc img{position:absolute;max-width:none}
+body.f-story #detR{top:1590px}
 /* scene 2: price */
 #thumbs{position:absolute;left:0;right:0;top:420px;height:320px;display:flex;justify-content:center;gap:28px}
 #thumbs div{width:300px;height:300px;border-radius:50%;overflow:hidden;box-shadow:var(--sombra);border:10px solid var(--cartao)}
@@ -56,6 +63,7 @@ body.f-story #nome,body.f-story #pNome,body.f-story #preco,body.f-story #unid{wi
  <svg id="fio" viewBox="0 0 1080 1920"><path id="fioP" fill="none" stroke="var(--destaque)" stroke-width="6" stroke-linecap="round"/><circle id="fioC" r="12" fill="var(--destaque)"/></svg>
  <div id="lupa"><div class="vid"><img id="lupaImg" alt=""><div class="brilho"></div></div><div class="cabo"></div></div>
  <div id="attrs"></div>
+ <div id="detR"></div>
 </div></div>
 
 <div class="cena" id="cR"><div class="cam full">
@@ -102,6 +110,7 @@ Motor.molde({
     $('#nome').textContent = F.nome;
     F.atributos.forEach((a, k) => { const d = document.createElement('div'); d.className = 'at'; d.dataset.k = k;
       d.innerHTML = '<div class="n tit"></div><div class="tx t seg"></div>'; d.querySelector('.n').textContent = k + 1; d.querySelector('.tx').textContent = a.texto; $('#attrs').appendChild(d); });
+    F.atributos.forEach((a, k) => { const d = document.createElement('div'); d.className = 'dc'; d.style.left = (250 + 290 * k) + 'px'; const i = document.createElement('img'); i.alt = ''; i.src = $m.midia(F.fotos[k % F.fotos.length]); d.appendChild(i); $('#detR').appendChild(d); });
     if (D.temPreco) {
       F.fotos.forEach(f => { const d = document.createElement('div'); const i = document.createElement('img'); i.src = $m.midia(f); d.appendChild(i); $('#thumbs').appendChild(d); });
       $('#pNome').textContent = F.nome; $('#preco').textContent = brl(F.preco).replace(' ', ' '); $('#unid').textContent = F.unidade || '';
@@ -158,6 +167,9 @@ Motor.molde({
     }
     $$('#attrs .at').forEach(d => { const j = +d.dataset.k, a0 = S1 + 0.5 + j * step + 0.45, qq = eo5(p(t, a0, 0.45));
       d.style.opacity = t < a0 ? 0 : j === k ? qq : 0.6; d.style.transform = `translateX(${(1 - qq) * 80}px)`; });
+    $$('#detR .dc').forEach((d, j) => { const src = $(`#quadro img.f[data-k="${j % nf}"]`), a0 = S1 + 0.5 + j * step + 0.6, qq = eb(p(t, a0, 0.5));
+      const [fx, fy] = foco(F, j, src); zoom(d.firstChild, src, CARD.w, CARD.h, fx, fy, 135, 1.45);
+      d.style.opacity = t < a0 ? 0 : cl(qq * 3); d.style.transform = `translateY(${(1 - qq) * 90}px) scale(${0.7 + 0.3 * qq})`; });
     // 2: price
     if (D.temPreco) { $m.cena('#cR', t, 2);
       $$('#thumbs div').forEach((d, j) => { const qq = eb(p(t, S2 + 0.1 + j * 0.12, 0.5)); d.style.opacity = cl(qq * 2); d.style.transform = `scale(${0.6 + 0.4 * qq}) rotate(${(j - (nf - 1) / 2) * 6 * qq}deg)`; });

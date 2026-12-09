@@ -1,0 +1,21 @@
+{
+ "_marca": "prumo-contabil",
+ "_formato": "reel",
+ "titulo": "Imposto: dá para pagar menos?",
+ "caso": "Loja de roupas que fatura R$ 30 mil por mês",
+ "caso_curto": "A loja do exemplo",
+ "hoje": 2700,
+ "depois": 1890,
+ "hoje_rotulo": "Hoje",
+ "depois_rotulo": "No Simples",
+ "base": "Guias de 2026 da loja e simulação no anexo I do Simples Nacional",
+ "servico": "Estudo de regime tributário",
+ "servico_detalhe": "A gente simula o seu caso antes de qualquer mudança",
+ "nota": "simulação de exemplo; cada empresa tem a sua conta",
+ "_origem": {
+  "caso": "dono",
+  "hoje": "dono",
+  "depois": "sistema",
+  "base": "dono"
+ }
+}

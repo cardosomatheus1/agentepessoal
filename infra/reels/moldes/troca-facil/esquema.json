@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "Explica a política de troca, devolução e garantia sem letra miúda: de 2 a 4 prazos em dias, o que vale em cada um e como pedir. Os prazos são os que a loja cumpre (o direito de arrependimento de 7 dias nas compras fora da loja é lei e pode entrar como um dos prazos).",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "padrão: Troca e garantia"},
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "Não serviu? A gente troca"},
+  "subtitulo": {"tipo": "texto", "max": 50, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false},
+  "rotulo": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "de quando contam os dias; padrão: A partir do dia em que chega"},
+  "prazos": {"tipo": "lista", "min": 2, "max": 4, "real": true, "item": {"dias": {"tipo": "numero", "min": 1, "max": 3650}, "rotulo": {"tipo": "texto", "max": 12, "obrigatorio": false, "dica": "uma palavra: desistência, troca, garantia"}, "o_que": {"tipo": "texto", "max": 62, "dica": "o que vale nesse prazo"}}},
+  "como_olho": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "padrão: Como pedir"},
+  "como_titulo": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: É simples assim"},
+  "como": {"tipo": "lista", "min": 2, "max": 3, "item": {"tipo": "texto", "max": 46}, "dica": "passos para pedir a troca"},
+  "observacao": {"tipo": "texto", "max": 110, "obrigatorio": false, "real": true, "dica": "o que não entra (peça usada, sem etiqueta)"}
+ },
+ "publico": "cliente_final"
+}

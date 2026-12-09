@@ -1,0 +1,19 @@
+{
+ "nome": "Rota Viagens",
+ "perfil": "@rotaviagens",
+ "cores": [
+  "#0e8fb3",
+  "#ffc857"
+ ],
+ "fonte": "manrope",
+ "estilo": "vidro",
+ "logo_escuro": "logo_escuro.png",
+ "logo_claro": "logo_claro.png",
+ "chamada": "Peça o roteiro",
+ "voz": {
+  "id": "carolina",
+  "motor": "nova-sonic"
+ },
+ "ramo": "agência de viagens e pacotes",
+ "_teste": "marca fictícia para testar os moldes"
+}

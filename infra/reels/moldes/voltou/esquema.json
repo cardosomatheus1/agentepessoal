@@ -1,0 +1,18 @@
+{
+ "formatos": ["reel", "story"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Avisa que um produto que tinha acabado voltou, mostrando o que há de cada tamanho, cor ou sabor e, se o dono informar, quantas unidades. Para produto novo, use lancamento; para vagas de serviço, vagas.",
+ "campos": {
+  "produto": {"tipo": "texto", "min": 4, "max": 30},
+  "detalhe": {"tipo": "texto", "max": 50, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do produto (fotos/x.jpg)"},
+  "rotulo": {"tipo": "texto", "max": 16, "obrigatorio": false, "dica": "o que varia: Tamanhos, Cores, Sabores; padrão: O que chegou"},
+  "variacoes": {"tipo": "lista", "min": 2, "max": 8, "real": true, "dica": "o que há no estoque agora", "item": {"nome": {"tipo": "texto", "max": 5, "dica": "P, 38, Azul"}, "disponivel": {"tipo": "booleano"}}},
+  "quantidade": {"tipo": "numero", "min": 1, "obrigatorio": false, "real": true, "dica": "unidades que chegaram, contadas"},
+  "unidade": {"tipo": "texto", "max": 10, "obrigatorio": false, "dica": "padrão: unidades (pares, potes, peças)"},
+  "preco": {"tipo": "dinheiro", "obrigatorio": false, "real": true},
+  "como": {"tipo": "texto", "min": 6, "max": 36, "dica": "como garantir: Garanta a sua no site"}
+ },
+ "publico": "cliente_final"
+}

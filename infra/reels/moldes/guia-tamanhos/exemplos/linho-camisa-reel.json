@@ -1,0 +1,59 @@
+{
+ "_marca": "linho-norte",
+ "_formato": "reel",
+ "titulo": "Qual é o seu tamanho?",
+ "produto": "Camisa de linho, modelagem reta",
+ "foto": "fotos/lanca-produto_linho_camisa.jpg",
+ "como_medir": [
+  {
+   "parte": "Peito",
+   "como": "Passe a fita na parte mais larga, por baixo dos braços"
+  },
+  {
+   "parte": "Cintura",
+   "como": "Na altura do umbigo, sem apertar"
+  }
+ ],
+ "colunas": [
+  "Peito",
+  "Cintura"
+ ],
+ "tamanhos": [
+  {
+   "rotulo": "P",
+   "medidas": [
+    "88 a 94",
+    "76 a 82"
+   ]
+  },
+  {
+   "rotulo": "M",
+   "medidas": [
+    "96 a 102",
+    "84 a 90"
+   ]
+  },
+  {
+   "rotulo": "G",
+   "medidas": [
+    "104 a 110",
+    "92 a 98"
+   ]
+  },
+  {
+   "rotulo": "GG",
+   "medidas": [
+    "112 a 118",
+    "100 a 106"
+   ]
+  }
+ ],
+ "exemplo": {
+  "tamanho": "M",
+  "texto": "Mediu 98 de peito? O seu é o M."
+ },
+ "dica": "Ficou entre dois? Escolha o maior: o linho tem caimento solto.",
+ "_origem": {
+  "tamanhos": "dono"
+ }
+}

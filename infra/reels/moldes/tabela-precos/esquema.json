@@ -1,0 +1,17 @@
+{
+ "formatos": ["story", "reel", "carrossel"],
+ "voz": "nao",
+ "musica": "leve",
+ "nota": "A tabela de serviços com preço, por grupo, para quem não tem foto de cada serviço. Com foto de cada item, use cardapio. Profissão regulada que não pode anunciar preço (advocacia, medicina, odontologia) não usa este molde.",
+ "campos": {
+  "titulo": {"tipo": "texto", "min": 6, "max": 36, "dica": "Quanto custa cuidar do seu pet"},
+  "subtitulo": {"tipo": "texto", "max": 44, "obrigatorio": false},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do negócio ou do serviço (fotos/x.jpg)"},
+  "grupos": {"tipo": "lista", "min": 1, "max": 3, "real": true, "dica": "um grupo por tela, com os preços que o dono pratica", "item": {"nome": {"tipo": "texto", "max": 20}, "itens": {"tipo": "lista", "min": 2, "max": 6, "item": {"nome": {"tipo": "texto", "max": 22}, "detalhe": {"tipo": "texto", "max": 28, "obrigatorio": false}, "preco": {"tipo": "dinheiro"}, "desde": {"tipo": "booleano", "obrigatorio": false, "dica": "true quando o preço é 'a partir de'"}}}}},
+  "validade": {"tipo": "data", "obrigatorio": false, "real": true, "dica": "até quando os valores valem; data passada é recusada"},
+  "como": {"tipo": "texto", "min": 6, "max": 40, "dica": "como marcar: Marque pelo WhatsApp"},
+  "regulada": {"tipo": "booleano", "obrigatorio": false, "dica": "true para advocacia e saúde: o molde recusa"}
+ },
+ "especiais": {"_hoje": "data do post (AAAA-MM-DD); sem ela, hoje. A validade é conferida contra ela."},
+ "publico": "cliente_final"
+}

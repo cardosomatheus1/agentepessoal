@@ -1,0 +1,45 @@
+{
+ "_marca": "casa-certa",
+ "_formato": "carrossel",
+ "_estilo": "claro",
+ "tipo": "Casa para alugar",
+ "titulo": "Casa térrea com quintal perto do metrô",
+ "local": "Vila Nova, Salvador",
+ "caracteristicas": [
+  {
+   "icone": "cama",
+   "valor": "2",
+   "rotulo": "quartos"
+  },
+  {
+   "icone": "regua",
+   "valor": "95 m²",
+   "rotulo": "área"
+  },
+  {
+   "icone": "folha",
+   "valor": "30 m²",
+   "rotulo": "de quintal"
+  },
+  {
+   "icone": "carro",
+   "valor": "2",
+   "rotulo": "vagas"
+  },
+  {
+   "icone": "pata",
+   "valor": "Sim",
+   "rotulo": "aceita pet"
+  }
+ ],
+ "preco": 2350,
+ "preco_rotulo": "Aluguel por mês",
+ "condicao": "Sem fiador: seguro fiança ou caução",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "local": "dono",
+  "caracteristicas": "dono",
+  "preco": "dono",
+  "condicao": "dono"
+ }
+}

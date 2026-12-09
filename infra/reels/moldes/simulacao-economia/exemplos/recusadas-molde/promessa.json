@@ -1,0 +1,15 @@
+{
+ "_marca": "prumo-contabil",
+ "caso": "Loja de roupas que fatura R$ 30 mil por mês",
+ "hoje": 2700,
+ "depois": 1890,
+ "base": "Guias de 2026 e simulação no Simples",
+ "servico": "Economia garantida no imposto",
+ "nota": "simulação de exemplo",
+ "_origem": {
+  "caso": "dono",
+  "hoje": "dono",
+  "depois": "sistema",
+  "base": "dono"
+ }
+}

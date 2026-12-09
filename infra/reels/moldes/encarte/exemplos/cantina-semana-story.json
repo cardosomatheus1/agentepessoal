@@ -1,0 +1,35 @@
+{
+ "_marca": "cantina-da-vo",
+ "_formato": "story",
+ "_hoje": "2026-11-17",
+ "titulo": "Marmitas da semana",
+ "foto": "fotos/cantina_marmita.jpg",
+ "validade": "2026-11-20",
+ "itens": [
+  {
+   "nome": "Frango assado",
+   "unidade": "500 g",
+   "preco": 22
+  },
+  {
+   "nome": "Lasanha da Vó",
+   "unidade": "500 g",
+   "preco": 26
+  },
+  {
+   "nome": "Feijoada",
+   "unidade": "500 g",
+   "preco": 28
+  },
+  {
+   "nome": "Kit 5 marmitas",
+   "unidade": "a semana",
+   "preco": 110
+  }
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "validade": "dono",
+  "itens": "dono"
+ }
+}

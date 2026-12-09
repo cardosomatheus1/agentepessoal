@@ -1,0 +1,27 @@
+{
+ "_marca": "bicho-bom",
+ "_hoje": "2026-11-17",
+ "titulo": "Quanto custa cuidar do seu pet",
+ "validade": "2026-10-31",
+ "grupos": [
+  {
+   "nome": "Banho",
+   "itens": [
+    {
+     "nome": "Porte pequeno",
+     "preco": 45
+    },
+    {
+     "nome": "Porte médio",
+     "preco": 60
+    }
+   ]
+  }
+ ],
+ "como": "Marque pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "grupos": "dono",
+  "validade": "dono"
+ }
+}

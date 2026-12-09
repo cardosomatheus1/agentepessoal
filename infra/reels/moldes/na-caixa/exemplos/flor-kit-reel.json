@@ -1,0 +1,32 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "reel",
+ "produto": "Kit banho Flor de Sal",
+ "foto": "fotos/lanca-produto_fds_sabonete_embrulho.jpg",
+ "itens": [
+  {
+   "nome": "Sabonete de argila rosa",
+   "detalhe": "barra de 100 g"
+  },
+  {
+   "nome": "Óleo corporal",
+   "detalhe": "frasco de 100 ml"
+  },
+  {
+   "nome": "Sal de banho",
+   "detalhe": "pote de 200 g"
+  },
+  {
+   "nome": "Cartão escrito à mão"
+  }
+ ],
+ "brinde": "Sachê de lavanda",
+ "preco": 139,
+ "como": "Enviado em até dois dias úteis",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "itens": "dono",
+  "brinde": "dono",
+  "preco": "dono"
+ }
+}

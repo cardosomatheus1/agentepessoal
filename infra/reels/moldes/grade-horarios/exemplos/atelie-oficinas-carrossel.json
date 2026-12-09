@@ -1,0 +1,38 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "carrossel",
+ "titulo": "Oficinas de costura no ateliê",
+ "foto": "fotos/atelie_maquina.jpg",
+ "dias": [
+  {
+   "dia": "Quarta",
+   "aulas": [
+    {
+     "hora": "14h",
+     "nome": "Iniciantes"
+    },
+    {
+     "hora": "19h",
+     "nome": "Modelagem"
+    }
+   ]
+  },
+  {
+   "dia": "Sábado",
+   "aulas": [
+    {
+     "hora": "9h",
+     "nome": "Iniciantes"
+    },
+    {
+     "hora": "14h",
+     "nome": "Ajustes"
+    }
+   ]
+  }
+ ],
+ "como": "Reserve pelo direct",
+ "_origem": {
+  "dias": "dono"
+ }
+}

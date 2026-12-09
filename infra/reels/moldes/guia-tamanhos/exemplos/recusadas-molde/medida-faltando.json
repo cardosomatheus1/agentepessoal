@@ -1,0 +1,37 @@
+{
+ "_marca": "linho-norte",
+ "titulo": "Qual é o seu tamanho?",
+ "produto": "Camisa de linho",
+ "como_medir": [
+  {
+   "parte": "Peito",
+   "como": "Na parte mais larga"
+  },
+  {
+   "parte": "Cintura",
+   "como": "Na altura do umbigo"
+  }
+ ],
+ "colunas": [
+  "Peito",
+  "Cintura"
+ ],
+ "tamanhos": [
+  {
+   "rotulo": "P",
+   "medidas": [
+    "88 a 94"
+   ]
+  },
+  {
+   "rotulo": "M",
+   "medidas": [
+    "96 a 102",
+    "84 a 90"
+   ]
+  }
+ ],
+ "_origem": {
+  "tamanhos": "dono"
+ }
+}

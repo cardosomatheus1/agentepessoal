@@ -1,0 +1,65 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "story",
+ "titulo": "Inglês no seu ritmo: três formatos",
+ "planos": [
+  {
+   "nome": "Turma",
+   "preco": 290
+  },
+  {
+   "nome": "Dupla",
+   "preco": 420
+  },
+  {
+   "nome": "Só você",
+   "preco": 640
+  }
+ ],
+ "recursos": [
+  {
+   "nome": "2 aulas por semana",
+   "planos": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Material incluso",
+   "planos": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Horário que você escolhe",
+   "planos": [
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Reposição de aula",
+   "planos": [
+    2,
+    3
+   ]
+  },
+  {
+   "nome": "Plano de estudo só seu",
+   "planos": [
+    3
+   ]
+  }
+ ],
+ "destaque": 1,
+ "destaque_rotulo": "mais procurado",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "planos": "dono",
+  "recursos": "dono",
+  "destaque": "dono"
+ }
+}

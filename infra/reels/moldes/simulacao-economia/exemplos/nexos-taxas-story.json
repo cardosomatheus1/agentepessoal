@@ -1,0 +1,19 @@
+{
+ "_marca": "nexos",
+ "_formato": "story",
+ "caso": "Hamburgueria com 600 pedidos por mês no aplicativo",
+ "caso_curto": "O exemplo",
+ "hoje": 4320,
+ "depois": 1490,
+ "hoje_rotulo": "Em taxas",
+ "depois_rotulo": "Com o NEXOS",
+ "base": "Taxa média de 24% sobre R$ 18 mil em pedidos, contra a mensalidade e o cartão",
+ "servico": "Pedidos pelo seu próprio link",
+ "nota": "simulação de exemplo; varia com o volume de pedidos",
+ "_origem": {
+  "caso": "dono",
+  "hoje": "dono",
+  "depois": "sistema",
+  "base": "dono"
+ }
+}

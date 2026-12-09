@@ -1,0 +1,25 @@
+{
+ "_marca": "pulso-academia",
+ "_formato": "story",
+ "olho": "Aula experimental",
+ "titulo": "Como é o seu primeiro treino",
+ "momentos": [
+  {
+   "minutos": 15,
+   "o_que": "Conversa e avaliação com o professor"
+  },
+  {
+   "minutos": 35,
+   "o_que": "Treino leve, com alguém do seu lado"
+  },
+  {
+   "minutos": 10,
+   "o_que": "Alongamento e plano da semana"
+  }
+ ],
+ "aviso": "Traga roupa leve, tênis e uma garrafa de água.",
+ "servico": "Aula experimental grátis",
+ "_origem": {
+  "momentos": "dono"
+ }
+}

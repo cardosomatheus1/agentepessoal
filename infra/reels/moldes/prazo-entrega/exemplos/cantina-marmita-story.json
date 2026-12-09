@@ -1,0 +1,24 @@
+{
+ "_marca": "cantina-da-vo",
+ "_formato": "story",
+ "olho": "Entrega do almoço",
+ "titulo": "A marmita chega quentinha",
+ "veiculo": "moto",
+ "regioes": [
+  {
+   "nome": "Centro",
+   "prazo": "até 30 minutos",
+   "frete": 4
+  },
+  {
+   "nome": "Bairros vizinhos",
+   "prazo": "até 50 minutos",
+   "frete": 7
+  }
+ ],
+ "como": "Peça até as 11h pelo WhatsApp",
+ "nota": "valores de exemplo",
+ "_origem": {
+  "regioes": "dono"
+ }
+}

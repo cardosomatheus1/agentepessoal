@@ -1,0 +1,25 @@
+{
+ "_marca": "casa-certa",
+ "tipo": "Apartamento à venda",
+ "titulo": "2 quartos reformado no centro",
+ "local": "Centro, Salvador",
+ "caracteristicas": [
+  {
+   "icone": "cama",
+   "valor": "2",
+   "rotulo": "quartos"
+  },
+  {
+   "icone": "regua",
+   "valor": "60 m²",
+   "rotulo": "área"
+  },
+  {
+   "icone": "carro",
+   "valor": "1",
+   "rotulo": "vaga"
+  }
+ ],
+ "preco": 310000,
+ "nota": "valores de exemplo"
+}

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* as amostras: um cartão por cor ou versão; no vídeo um anel passa de uma em uma, destacando cada nome.
+   A cor da amostra é dado do produto (vem da ficha), a única cor que não sai da marca. */
+.va-g{display:grid;gap:20px}
+.va-c{position:relative;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.va-c .am{position:relative;height:200px;border-radius:calc(var(--raio) - 14px);overflow:hidden;box-shadow:inset 0 0 0 2px var(--borda)}
+.va-c .am img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.va-c .am u{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 4px var(--cartao),0 2px 8px rgba(0,0,0,.3)}
+.va-c .n{height:50px;font-size:38px;font-weight:900;line-height:50px;text-align:center;white-space:nowrap}
+.va-c .an{position:absolute;inset:-7px;border-radius:calc(var(--raio) + 6px);border:8px solid var(--destaque);opacity:0;pointer-events:none}
+body.e-papel .va-c{transform:none}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Em todas as cores: um produto nas suas cores ou versões.
+Bl.molde({
+  id: 'variacoes', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, vs = F.variacoes, n = vs.length;
+    vs.forEach((v, k) => { if (!/^#[0-9a-f]{6}$/i.test(v.cor)) $m.erro(`variacoes[${k + 1}].cor: cor em hexadecimal, como #c9b28f`); });
+    if (new Set(vs.map(v => v.nome.trim().toLowerCase())).size < n) $m.erro('variacoes: nome repetido');
+    K.exemplo(F.preco != null);
+    K.capa({ foto: F.foto, icone: 'brilho', olho: F.olho || `Em ${n} ${F.unidade || 'cores'}`, titulo: F.produto, sub: F.detalhe });
+    const b = K.tela('cores'); K.cab(b, F.rotulo || 'Qual é a sua?', F.produto, 60);
+    const g = el('div', 'va-g', null, b); g.dataset.k = 'livre'; g.style.gridTemplateColumns = `repeat(${n === 2 || n === 4 ? 2 : 3}, 1fr)`;
+    vs.forEach(v => { const c = el('div', 'cartao va-c', null, g), am = el('div', 'am', null, c); am.style.background = v.cor;
+      if (v.foto) { const i = el('img', '', null, am); i.alt = ''; i.src = $m.midia(v.foto); el('u', '', null, am).style.background = v.cor; }
+      txt(c, 'n', v.nome); el('div', 'an', null, c); });
+    if (n <= 3) g.querySelectorAll('.am').forEach(a => { a.style.height = '300px'; });
+    K.fecho({ foto: F.foto, icone: 'carrinho', olho: F.fecho_olho || 'escolhe a sua', nome: F.como, detalhe: F.observacao, preco: F.preco });
+  },
+  base(F, K) { return K.telas.map(t => t.id === 'cores' ? 1.6 + F.variacoes.length * 0.9 : 2.6); },
+  quadro(t, F, $m, K) {
+    const a = K.ini('cores'), cs = $m.$$('.va-c'), n = cs.length; $m.$('.va-g').style.opacity = 1;
+    const atual = Math.min(n - 1, Math.floor((t - a - 1.2) / 0.9));
+    cs.forEach((c, k) => { const q = $m.eb($m.p(t, a + 0.4 + k * 0.1, 0.45)), on = t >= a + 1.2 && k === atual, s = on ? $m.eb($m.p(t, a + 1.2 + k * 0.9, 0.3)) : 0;
+      c.style.opacity = Math.min(1, q * 3); c.style.transform = `scale(${q * (1 + 0.05 * s)})`; c.querySelector('.an').style.opacity = on ? 1 : 0; c.style.zIndex = on ? 2 : 1; });
+  },
+});
+</script></body></html>

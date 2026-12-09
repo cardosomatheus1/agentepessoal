@@ -131,7 +131,7 @@ function checar(F, $m) {
 const CONV = 'conheça';
 
 Motor.molde({
-  id: 'piramide', formatos: ['reel', 'story'],
+  id: 'piramide', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m; checar(F, $m); aura($m);
     const N = F.niveis, n = N.length;

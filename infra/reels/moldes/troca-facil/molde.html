@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../motor/blocos.css">
+<style>
+/* a régua dos dias: uma linha com um marco por prazo, que enche da esquerda para a direita; embaixo, o que vale em cada um */
+.tf-rg{position:relative;height:150px}
+.tf-rg .tr{position:absolute;left:40px;right:40px;top:34px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--texto) 14%,transparent)}
+.tf-rg .en{position:absolute;left:40px;right:40px;top:34px;height:14px;border-radius:7px;background:var(--destaque);transform-origin:0 50%}
+.tf-m{position:absolute;top:0;width:200px;margin-left:-100px;text-align:center}
+.tf-m i{display:block;width:82px;height:82px;margin:0 auto;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);font-style:normal;font-family:var(--ft),sans-serif;font-weight:900;font-size:36px;line-height:82px;box-shadow:0 0 0 8px var(--fundo)}
+.tf-m u{display:block;margin-top:10px;font-size:30px;font-weight:800;text-decoration:none;white-space:nowrap;color:var(--texto2)}
+.tf-ls{display:flex;flex-direction:column;gap:16px}
+.tf-l{display:flex;align-items:center;gap:26px;min-height:132px;padding:14px 28px}
+.tf-l .d{flex:none;width:214px}
+.tf-l .d .v{height:66px;font-size:56px;line-height:66px;color:var(--destaque)}
+.tf-l .d .r{height:38px;font-size:30px;font-weight:800;line-height:38px;white-space:nowrap;color:var(--texto2)}
+.tf-l .x{flex:1;min-width:0;height:100px;font-size:36px;font-weight:700;line-height:44px;display:flex;align-items:center}
+body.e-papel .tf-l{transform:none}
+.tf-s{display:flex;align-items:center;gap:24px;height:112px}
+.tf-s .n{flex:none;width:74px;height:74px;border-radius:50%;background:var(--destaque);color:var(--sobre-destaque);display:flex;align-items:center;justify-content:center;font-family:var(--ft),sans-serif;font-weight:900;font-size:40px}
+.tf-s .x{flex:1;min-width:0;height:100px;font-size:40px;font-weight:800;line-height:48px;display:flex;align-items:center}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script><script src="../motor/blocos.js"></script>
+<script>
+// Troca e garantia: os prazos da política da loja numa régua de dias e o passo a passo para pedir.
+const dias = d => d >= 365 && d % 365 === 0 ? (d / 365 === 1 ? '1 ano' : d / 365 + ' anos') : d + ' dias';
+Bl.molde({
+  id: 'troca-facil', formatos: ['reel', 'story', 'carrossel'],
+  monta(F, M, $m, K) {
+    const { el, txt } = Bl, ps = F.prazos.slice().sort((a, b) => a.dias - b.dias), n = ps.length;
+    if (new Set(ps.map(p => p.dias)).size < n) $m.erro('prazos: dois prazos com o mesmo número de dias; junte numa linha');
+    K.capa({ foto: F.foto, icone: 'escudo', olho: F.olho || 'Troca e garantia', titulo: F.titulo, sub: F.subtitulo });
+    const b = K.tela('regua'); txt(b, 'k-olho', F.rotulo || 'A partir do dia em que chega');
+    const rg = el('div', 'tf-rg', null, b); rg.dataset.k = 'livre'; rg.dataset.leitura = 'nao'; el('div', 'tr', null, rg); el('div', 'en', null, rg);
+    ps.forEach((p, k) => { const m = el('div', 'tf-m', null, rg); m.style.left = `calc(40px + (100% - 80px) * ${n === 1 ? 0.5 : k / (n - 1)})`; el('i', '', p.dias >= 365 ? Math.round(p.dias / 365) + 'a' : p.dias, m); el('u', '', p.rotulo || '', m); });
+    const ls = el('div', 'tf-ls', null, b);
+    ps.forEach(p => { const l = el('div', 'cartao tf-l', null, ls), d = el('div', 'd', null, l); txt(d, 'v k-num', dias(p.dias)); if (p.rotulo) txt(d, 'r', p.rotulo); txt(l, 'x', p.o_que); });
+    const c = K.tela('como'); K.cab(c, F.como_olho || 'Como pedir', F.como_titulo || 'É simples assim', 62);
+    F.como.forEach((x, k) => { const s = el('div', 'tf-s', null, c); el('div', 'n', k + 1, s); txt(s, 'x', x); });
+    if (F.observacao) txt(c, 'k-mini', F.observacao, Bl.linhas(F.observacao, 46, 3) * 38 + 4);
+  },
+  quadro(t, F, $m, K) {
+    const a = K.ini('regua'), ms = $m.$$('.tf-m'), n = ms.length; $m.$('.tf-rg').style.opacity = $m.p(t, a + 0.15, 0.3);
+    $m.$('.tf-rg .en').style.transform = `scaleX(${$m.eo($m.p(t, a + 0.4, 0.5 + n * 0.3))})`;
+    ms.forEach((m, k) => { const q = $m.eb($m.p(t, a + 0.4 + (n === 1 ? 0.3 : k / (n - 1)) * (0.4 + n * 0.3), 0.4)); m.querySelector('i').style.transform = `scale(${q})`; m.querySelector('u').style.opacity = Math.min(1, q * 2); });
+    K.cascata($m.$$('.tf-l'), t, a + 0.7, 0.3, 30);
+    const c = K.ini('como'); $m.$$('.tf-s .n').forEach((e, k) => { const q = $m.eb($m.p(t, c + 0.5 + k * 0.15, 0.4)); e.style.transform = `scale(${q})`; });
+  },
+});
+</script></body></html>

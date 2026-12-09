@@ -198,7 +198,7 @@ function resultado(F, $m, raiz) {
   q('#rsalva>span').innerHTML = bm(); q('#rsalva>span').append(L.lista ? 'Salva pra não esquecer' : 'Salva pra fazer depois');
 }
 Motor.molde({
-  id: 'passo-a-passo', formatos: ['reel', 'carrossel'],
+  id: 'passo-a-passo', centrar: true, formatos: ['reel', 'carrossel'],
   montar(F, M, $m) {
     const { $ } = $m; L = comum(F, $m); const n = L.n;
     if (F.midia) $('#c0').classList.add('foto'); else $('#bg').remove();

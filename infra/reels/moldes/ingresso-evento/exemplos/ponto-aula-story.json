@@ -1,0 +1,34 @@
+{
+ "_marca": "ponto-idiomas",
+ "_formato": "story",
+ "_hoje": "2027-02-15",
+ "olho": "Aula aberta",
+ "evento": "Inglês para viajar em 90 minutos",
+ "data": "2027-02-20",
+ "hora": "10:00",
+ "local": "Ponto Idiomas, sala 2",
+ "programacao": [
+  {
+   "hora": "10h",
+   "o_que": "No aeroporto e no hotel"
+  },
+  {
+   "hora": "10h45",
+   "o_que": "Pedindo comida sem travar"
+  },
+  {
+   "hora": "11h15",
+   "o_que": "Teste de nível para quem quiser"
+  }
+ ],
+ "gratuito": true,
+ "lote": "Vagas limitadas a 20",
+ "como": "Reserve o seu lugar pelo link da bio",
+ "_origem": {
+  "data": "dono",
+  "hora": "dono",
+  "local": "dono",
+  "programacao": "dono",
+  "gratuito": "dono"
+ }
+}

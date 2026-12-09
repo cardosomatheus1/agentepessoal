@@ -1,0 +1,75 @@
+{
+ "_marca": "sem-logo",
+ "_formato": "carrossel",
+ "titulo": "Vestido sob medida: tire as suas",
+ "produto": "Vestido de festa do ateliê",
+ "foto": "fotos/atelie_vestido.jpg",
+ "como_medir": [
+  {
+   "parte": "Busto",
+   "como": "Fita na parte mais cheia, com o sutiã que vai usar"
+  },
+  {
+   "parte": "Cintura",
+   "como": "Na parte mais fina do tronco"
+  },
+  {
+   "parte": "Quadril",
+   "como": "Na parte mais larga, com os pés juntos"
+  }
+ ],
+ "colunas": [
+  "Busto",
+  "Cintura",
+  "Quadril"
+ ],
+ "tamanhos": [
+  {
+   "rotulo": "38",
+   "medidas": [
+    "84",
+    "66",
+    "92"
+   ]
+  },
+  {
+   "rotulo": "40",
+   "medidas": [
+    "88",
+    "70",
+    "96"
+   ]
+  },
+  {
+   "rotulo": "42",
+   "medidas": [
+    "92",
+    "74",
+    "100"
+   ]
+  },
+  {
+   "rotulo": "44",
+   "medidas": [
+    "96",
+    "78",
+    "104"
+   ]
+  },
+  {
+   "rotulo": "46",
+   "medidas": [
+    "100",
+    "82",
+    "108"
+   ]
+  }
+ ],
+ "exemplo": {
+  "tamanho": "42",
+  "texto": "Busto 92, cintura 74 e quadril 100: manequim 42."
+ },
+ "_origem": {
+  "tamanhos": "dono"
+ }
+}

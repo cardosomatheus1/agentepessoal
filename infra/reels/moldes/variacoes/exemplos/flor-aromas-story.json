@@ -1,0 +1,26 @@
+{
+ "_marca": "flor-de-sal",
+ "_formato": "story",
+ "unidade": "aromas",
+ "rotulo": "Qual combina com você?",
+ "produto": "Sabonete artesanal",
+ "variacoes": [
+  {
+   "nome": "Argila rosa",
+   "cor": "#d99a94",
+   "foto": "fotos/lanca-produto_fds_sabonete.jpg"
+  },
+  {
+   "nome": "Lavanda",
+   "cor": "#9a8fc0"
+  },
+  {
+   "nome": "Calêndula",
+   "cor": "#e8a531"
+  }
+ ],
+ "como": "Peça pelo site",
+ "_origem": {
+  "variacoes": "dono"
+ }
+}

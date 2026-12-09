@@ -1,0 +1,21 @@
+{
+ "_marca": "bicho-bom",
+ "titulo": "Quanto custa cuidar do seu pet",
+ "grupos": [
+  {
+   "nome": "Banho",
+   "itens": [
+    {
+     "nome": "Porte pequeno",
+     "preco": 45
+    },
+    {
+     "nome": "Porte médio",
+     "preco": 60
+    }
+   ]
+  }
+ ],
+ "como": "Marque pelo WhatsApp",
+ "nota": "valores de exemplo"
+}

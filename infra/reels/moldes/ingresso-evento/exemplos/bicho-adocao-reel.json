@@ -1,0 +1,32 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "_hoje": "2026-11-17",
+ "evento": "Feira de adoção do Bicho Bom",
+ "data": "2026-11-28",
+ "hora": "09:00",
+ "local": "Na loja, Rua das Acácias, 210",
+ "programacao": [
+  {
+   "hora": "9h",
+   "o_que": "Abertura e apresentação dos pets"
+  },
+  {
+   "hora": "10h",
+   "o_que": "Conversa com a veterinária"
+  },
+  {
+   "hora": "12h",
+   "o_que": "Entrevista de quem vai adotar"
+  }
+ ],
+ "gratuito": true,
+ "como": "É só chegar com um documento com foto",
+ "_origem": {
+  "data": "dono",
+  "hora": "dono",
+  "local": "dono",
+  "programacao": "dono",
+  "gratuito": "dono"
+ }
+}

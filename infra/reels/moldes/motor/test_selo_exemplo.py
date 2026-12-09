@@ -27,7 +27,7 @@ def contar(midia: str, marca: str = "raiz") -> int:
     assert not erros, erros
     script = render.init_script(ficha, marca_d, marca_dir, formato, None)
     with render.sync_playwright() as pw:
-        b, pg = render.abrir(pw, pasta, script, formato)
+        b, pg = render.abrir(pw, pasta, script, formato, render.pastas_do_pedido(marca_dir))
         n = pg.evaluate("document.querySelectorAll('.selo-exemplo').length")
         textos = pg.evaluate("[...document.querySelectorAll('.selo-exemplo')].map(e => e.textContent)")
         b.close()
@@ -56,7 +56,7 @@ def main() -> int:
     arq.write_text(json.dumps(ficha, ensure_ascii=False), encoding="utf-8")
     pasta, _e, f, marca_d, marca_dir, formato, erros = render.carregar("produto-semana", arq, "carrossel")
     with render.sync_playwright() as pw:
-        b, pg = render.abrir(pw, pasta, render.init_script(f, marca_d, marca_dir, formato, None), formato)
+        b, pg = render.abrir(pw, pasta, render.init_script(f, marca_d, marca_dir, formato, None), formato, render.pastas_do_pedido(marca_dir))
         lupa = pg.evaluate("document.querySelectorAll('#lupa .selo-exemplo, .vid .selo-exemplo').length")
         todos = pg.evaluate("document.querySelectorAll('.selo-exemplo').length")
         b.close()

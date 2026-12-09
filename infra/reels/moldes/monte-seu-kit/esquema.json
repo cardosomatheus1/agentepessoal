@@ -1,0 +1,16 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Kit que o cliente monta: ele escolhe uma opção de cada grupo (base, recheio, embalagem; ração, petisco, brinquedo). Para kit fechado com economia calculada, use combo.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "padrão: Monte o seu"},
+  "titulo": {"tipo": "texto", "min": 6, "max": 36},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real de um kit montado (fotos/x.jpg)"},
+  "grupos": {"tipo": "lista", "min": 2, "max": 4, "real": true, "dica": "o que o cliente escolhe, na ordem; opções que existem de verdade", "item": {"nome": {"tipo": "texto", "max": 24, "dica": "Escolha o sabonete"}, "curto": {"tipo": "texto", "max": 9, "obrigatorio": false, "dica": "uma palavra para a casa do kit: Sabonete"}, "opcoes": {"tipo": "lista", "min": 2, "max": 6, "item": {"tipo": "texto", "max": 18}}}},
+  "preco_desde": {"tipo": "dinheiro", "obrigatorio": false, "real": true, "dica": "preço do kit mais simples"},
+  "como": {"tipo": "texto", "min": 6, "max": 50, "dica": "como pedir: Monte pelo site e receba embrulhado"},
+  "observacao": {"tipo": "texto", "max": 70, "obrigatorio": false}
+ },
+ "publico": "cliente_final"
+}

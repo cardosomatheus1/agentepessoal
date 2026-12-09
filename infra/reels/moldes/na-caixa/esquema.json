@@ -1,0 +1,19 @@
+{
+ "formatos": ["reel", "story", "carrossel"],
+ "voz": "nao",
+ "musica": "animada",
+ "nota": "Mostra tudo o que chega quando o cliente abre o pacote: os itens do kit, da assinatura ou do pedido, e o brinde. Para as partes de um único produto, use etiquetas ou anatomia.",
+ "campos": {
+  "olho": {"tipo": "texto", "max": 24, "obrigatorio": false, "dica": "padrão: O que vem na caixa"},
+  "rotulo": {"tipo": "texto", "max": 20, "obrigatorio": false, "dica": "rótulo da tela da caixa; padrão: Abrindo"},
+  "produto": {"tipo": "texto", "min": 4, "max": 34, "dica": "o pacote: Kit banho Flor de Sal"},
+  "foto": {"tipo": "foto", "obrigatorio": false, "dica": "foto real do kit ou da embalagem (fotos/x.jpg)"},
+  "itens": {"tipo": "lista", "min": 3, "max": 6, "real": true, "dica": "o que vai dentro, de verdade", "item": {"nome": {"tipo": "texto", "max": 26}, "detalhe": {"tipo": "texto", "max": 34, "obrigatorio": false}}},
+  "brinde": {"tipo": "texto", "max": 26, "obrigatorio": false, "real": true, "dica": "o que vai de presente, se vai em todo pedido"},
+  "brinde_rotulo": {"tipo": "texto", "max": 30, "obrigatorio": false, "dica": "padrão: vai de presente"},
+  "preco": {"tipo": "dinheiro", "obrigatorio": false, "real": true},
+  "como": {"tipo": "texto", "max": 60, "obrigatorio": false, "dica": "como pedir ou em quanto tempo chega"},
+  "fecho_olho": {"tipo": "texto", "max": 26, "obrigatorio": false, "dica": "padrão: chega assim na sua casa"}
+ },
+ "publico": "cliente_final"
+}

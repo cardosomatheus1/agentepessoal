@@ -1,0 +1,28 @@
+{
+ "_marca": "bicho-bom",
+ "_formato": "reel",
+ "media": 4.8,
+ "total": 212,
+ "fonte": "Google, em 10/11/2026",
+ "distribuicao": [
+  181,
+  22,
+  5,
+  2,
+  2
+ ],
+ "falas": [
+  {
+   "texto": "Meu cachorro tem medo de banho e voltou calmo. Mandaram foto durante o serviço.",
+   "autor": "Paula, Pituba"
+  }
+ ],
+ "servico": "Banho e tosa com hora marcada",
+ "_origem": {
+  "media": "sistema",
+  "total": "sistema",
+  "fonte": "sistema",
+  "distribuicao": "sistema",
+  "falas": "dono"
+ }
+}

@@ -73,7 +73,7 @@ function borda(seed) {
 let Q = {};
 
 Motor.molde({
-  id: 'do-rascunho', formatos: ['reel', 'story'],
+  id: 'do-rascunho', centrar: true, formatos: ['reel', 'story'],
   montar(F, M, $m) {
     const { $ } = $m;
     let qd = null;
@@ -126,7 +126,7 @@ Motor.molde({
     $('#tira').style.transform = `translate(${cam[0]}px,${cam[1]}px) scale(${cam[2]})`;
     // hook title and its pencil underline leave upwards as the camera dives in
     const sai = eio(p(t, ini(1) - 0.4, 0.6));
-    $m.entra('#titulo', t, 0.2, 0.7, 30); $('#titulo').style.opacity *= 1 - sai; $('#titulo').style.transform += ` translateY(${-200 * sai}px)`;
+    $m.entra('#titulo', t, 0.2, 0.7, 30); $('#titulo').style.opacity *= 1 - sai; $('#titulo').style.transform += ` translateY(${-70 * sai}px)`;
     const rp = $('#risco path'), L = 640; rp.style.strokeDasharray = L; rp.style.strokeDashoffset = L * (1 - EO(p(t, 1.0, 0.8))); $('#risco').style.opacity = 1 - sai;
     $$('.qd').forEach((q, j) => {
       const ult = j === N - 1, a = ini(1 + j);
