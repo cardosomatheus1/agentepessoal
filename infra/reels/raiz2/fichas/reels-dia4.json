@@ -1,0 +1,129 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "versao": "Raiz 2.0",
+ "versao_destaque": "2.0",
+ "dia": 4,
+ "dias": 5,
+ "frentes": [
+  {
+   "nome": "Vendas para empresas",
+   "novidades": 8
+  },
+  {
+   "nome": "Rede de lojas",
+   "novidades": 9
+  }
+ ],
+ "destaques": [
+  {
+   "frente": "Vendas para empresas",
+   "icone": "carrinho",
+   "titulo": "O cliente faz o pedido sozinho, a qualquer hora",
+   "destaque": "sozinho",
+   "tela": {
+    "nome": "Portal do cliente · 23h12",
+    "linhas": [
+     {
+      "rotulo": "Bolo de pote · 40 un",
+      "valor": "R$ 360,00"
+     },
+     {
+      "rotulo": "Brigadeiro · 200 un",
+      "valor": "R$ 280,00"
+     },
+     {
+      "rotulo": "Total do pedido",
+      "valor": "R$ 640,00",
+      "total": true
+     }
+    ],
+    "selo": "Com o preço de tabela dele"
+   }
+  },
+  {
+   "frente": "Vendas para empresas",
+   "icone": "moto",
+   "titulo": "Expedição com rota e comprovante com foto",
+   "destaque": "comprovante",
+   "tela": {
+    "nome": "Carga 0912 · Rota Norte",
+    "linhas": [
+     {
+      "rotulo": "Separação",
+      "valor": "Por validade"
+     },
+     {
+      "rotulo": "Entregas",
+      "valor": "14 paradas"
+     },
+     {
+      "rotulo": "Comprovante",
+      "valor": "Foto ok",
+      "total": true
+     }
+    ],
+    "selo": "Representante tira pedido offline"
+   }
+  },
+  {
+   "frente": "Rede de lojas",
+   "icone": "casa",
+   "titulo": "Todas as lojas numa tela só",
+   "destaque": "numa tela só",
+   "tela": {
+    "nome": "Resultado da rede · novembro",
+    "linhas": [
+     {
+      "rotulo": "Loja Centro",
+      "valor": "R$ 84.200"
+     },
+     {
+      "rotulo": "Loja Shopping",
+      "valor": "R$ 61.900"
+     },
+     {
+      "rotulo": "Cozinha central",
+      "valor": "R$ 12.300"
+     },
+     {
+      "rotulo": "Rede",
+      "valor": "R$ 158.400",
+      "total": true
+     }
+    ],
+    "selo": "Sem contar duas vezes"
+   }
+  }
+ ],
+ "itens": [
+  "Portal do cliente",
+  "Recompra",
+  "Limite de desconto",
+  "Metas com margem",
+  "Expedição",
+  "Nota da consignação",
+  "Bonificação",
+  "Representantes",
+  "Tudo numa tela só",
+  "Nota da transferência",
+  "Resultado da rede",
+  "Produção central",
+  "Compras da rede",
+  "Ficha modelo",
+  "Regiões e acessos",
+  "Contratos de franquia",
+  "Metas e auditoria"
+ ],
+ "total": 75,
+ "amanha": "Fernanda, segurança e o novo menu",
+ "falas": [
+  "Dia quatro do Raiz 2.0: vendas para empresas e rede de lojas.",
+  "O seu cliente faz o pedido sozinho no portal, com o preço dele, a qualquer hora.",
+  "Na expedição, separação por validade, rota e comprovante com foto. E o representante tira pedido no celular, mesmo sem internet.",
+  "Na rede de lojas, matriz, lojas, cozinha central e franquias numa tela só, com o resultado de cada uma lado a lado.",
+  "São 17 novidades hoje. Amanhã, o último dia: a Fernanda, segurança e o novo menu.",
+  "Quer ver o Raiz 2.0 funcionando? Chame no WhatsApp e agende a sua demonstração."
+ ],
+ "nota": "valores de exemplo"
+}

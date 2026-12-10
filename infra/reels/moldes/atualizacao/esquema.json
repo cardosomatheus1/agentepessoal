@@ -1,0 +1,35 @@
+{
+ "publico": "dono_de_negocio",
+ "nota": "Atualização de produto contada em vários dias (ex.: Raiz 2.0, 11 a 15/12): cada vídeo é um dia, com as frentes do dia, três destaques com tela de exemplo e o dia em números. Pedido do Matheus (10/12): narração de sempre e um apanhado geral por vídeo, sem citar cada novidade.",
+ "formatos": ["reel", "story"],
+ "voz": "opcional",
+ "musica": "tecnologica",
+ "campos": {
+  "chamada_topo": {"tipo": "texto", "max": 16, "obrigatorio": false, "dica": "pílula acima da versão (padrão: Atualização)"},
+  "versao": {"tipo": "texto", "min": 3, "max": 10, "dica": "nome da versão: Raiz 2.0"},
+  "versao_destaque": {"tipo": "texto", "max": 6, "obrigatorio": false, "dica": "parte da versão em destaque: 2.0"},
+  "dia": {"tipo": "numero", "min": 1, "max": 9},
+  "dias": {"tipo": "numero", "min": 2, "max": 9},
+  "frentes": {"tipo": "lista", "min": 1, "max": 4, "item": {"tipo": "objeto", "campos": {
+   "nome": {"tipo": "texto", "max": 24}, "novidades": {"tipo": "numero", "min": 1, "max": 40}}},
+   "dica": "as frentes do dia e quantas novidades cada uma tem (a soma é o número do dia)"},
+  "destaques": {"tipo": "lista", "min": 3, "max": 3, "item": {"tipo": "objeto", "campos": {
+   "frente": {"tipo": "texto", "max": 24},
+   "icone": {"tipo": "escolha", "obrigatorio": false, "opcoes": ["brilho", "relogio", "calendario", "chat", "carrinho", "cartao", "dinheiro", "caixa", "chave", "pessoa", "pessoas", "check", "cadeado", "link", "grafico", "percentual", "lupa", "alerta", "info", "folha", "casa", "moto", "garfo"]},
+   "titulo": {"tipo": "texto", "min": 8, "max": 54},
+   "destaque": {"tipo": "texto", "max": 22, "obrigatorio": false, "dica": "trecho do título em destaque"},
+   "tela": {"tipo": "objeto", "campos": {
+    "nome": {"tipo": "texto", "max": 32},
+    "pergunta": {"tipo": "texto", "max": 62, "obrigatorio": false, "dica": "balão de pergunta no topo da tela (assistente)"},
+    "linhas": {"tipo": "lista", "min": 2, "max": 4, "item": {"tipo": "objeto", "campos": {
+     "rotulo": {"tipo": "texto", "max": 22}, "valor": {"tipo": "texto", "max": 14}, "total": {"tipo": "booleano", "obrigatorio": false}}}},
+    "selo": {"tipo": "texto", "max": 34, "obrigatorio": false}}}}}},
+  "itens": {"tipo": "lista", "min": 4, "max": 24, "item": {"tipo": "texto", "max": 34}, "dica": "nomes curtos das novidades do dia (passam na tela)"},
+  "total": {"tipo": "numero", "min": 1, "max": 500, "obrigatorio": false, "dica": "novidades da atualização inteira"},
+  "amanha": {"tipo": "texto", "max": 44, "obrigatorio": false, "dica": "o tema do dia seguinte; sem ele, fecho"},
+  "fecho": {"tipo": "texto", "max": 52, "obrigatorio": false, "dica": "frase do último dia, no lugar do amanhã"},
+  "falas": {"tipo": "lista", "min": 6, "max": 6, "obrigatorio": false, "item": {"tipo": "texto", "max": 170},
+   "dica": "6 falas: abertura, destaque 1, 2 e 3, o dia em números, chamada. Um apanhado, sem ler a lista inteira"},
+  "nota": {"tipo": "texto", "max": 40, "obrigatorio": false}
+ }
+}

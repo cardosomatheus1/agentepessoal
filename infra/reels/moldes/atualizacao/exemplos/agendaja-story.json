@@ -1,0 +1,107 @@
+{
+ "_marca": "agendaja",
+ "_formato": "story",
+ "versao": "Agendaja 3",
+ "versao_destaque": "3",
+ "dia": 2,
+ "dias": 3,
+ "frentes": [
+  {
+   "nome": "Agenda",
+   "novidades": 4
+  },
+  {
+   "nome": "Pagamentos",
+   "novidades": 3
+  }
+ ],
+ "destaques": [
+  {
+   "frente": "Agenda",
+   "icone": "calendario",
+   "titulo": "O cliente remarca sozinho pelo link",
+   "destaque": "sozinho",
+   "tela": {
+    "nome": "Agenda de terça",
+    "linhas": [
+     {
+      "rotulo": "Corte · 14h",
+      "valor": "Remarcado"
+     },
+     {
+      "rotulo": "Barba · 15h",
+      "valor": "Confirmado"
+     },
+     {
+      "rotulo": "Livre",
+      "valor": "2 horários",
+      "total": true
+     }
+    ],
+    "selo": "Aviso automático ao profissional"
+   }
+  },
+  {
+   "frente": "Agenda",
+   "icone": "relogio",
+   "titulo": "Lista de espera que preenche o buraco",
+   "destaque": "lista de espera",
+   "tela": {
+    "nome": "Lista de espera",
+    "linhas": [
+     {
+      "rotulo": "Cancelou às 10h",
+      "valor": "Vaga aberta"
+     },
+     {
+      "rotulo": "Avisados",
+      "valor": "3 clientes"
+     },
+     {
+      "rotulo": "Preenchida",
+      "valor": "10h12",
+      "total": true
+     }
+    ],
+    "selo": "Sem ligar para ninguém"
+   }
+  },
+  {
+   "frente": "Pagamentos",
+   "icone": "cartao",
+   "titulo": "Sinal pago antes de marcar",
+   "destaque": "antes",
+   "tela": {
+    "nome": "Sinal do horário",
+    "linhas": [
+     {
+      "rotulo": "Valor do sinal",
+      "valor": "R$ 20,00"
+     },
+     {
+      "rotulo": "Pago por",
+      "valor": "Pix"
+     },
+     {
+      "rotulo": "Situação",
+      "valor": "Garantido",
+      "total": true
+     }
+    ],
+    "selo": "Desconta no dia do serviço"
+   }
+  }
+ ],
+ "itens": [
+  "Remarcar pelo link",
+  "Lista de espera",
+  "Lembrete no WhatsApp",
+  "Agenda por sala",
+  "Sinal pelo Pix",
+  "Pacotes pagos",
+  "Comissão automática"
+ ],
+ "total": 18,
+ "amanha": "Relatórios e metas",
+ "nota": "valores de exemplo"
+}

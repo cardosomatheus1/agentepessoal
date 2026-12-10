@@ -1,0 +1,131 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "versao": "Raiz 2.0",
+ "versao_destaque": "2.0",
+ "dia": 5,
+ "dias": 5,
+ "frentes": [
+  {
+   "nome": "Fernanda",
+   "novidades": 8
+  },
+  {
+   "nome": "Segurança",
+   "novidades": 6
+  },
+  {
+   "nome": "Menu e telas",
+   "novidades": 3
+  },
+  {
+   "nome": "Integrações",
+   "novidades": 3
+  }
+ ],
+ "destaques": [
+  {
+   "frente": "Fernanda",
+   "icone": "chat",
+   "titulo": "A Fernanda não inventa número",
+   "destaque": "não inventa",
+   "tela": {
+    "nome": "Fernanda",
+    "pergunta": "Quanto comprei de farinha em novembro?",
+    "linhas": [
+     {
+      "rotulo": "Compras de farinha",
+      "valor": "R$ 48.320",
+      "total": true
+     },
+     {
+      "rotulo": "Período",
+      "valor": "Novembro"
+     },
+     {
+      "rotulo": "Origem",
+      "valor": "23 notas"
+     }
+    ],
+    "selo": "Com o link de cada registro"
+   }
+  },
+  {
+   "frente": "Segurança",
+   "icone": "cadeado",
+   "titulo": "Sigilo da receita e histórico de cada alteração",
+   "destaque": "Sigilo da receita",
+   "tela": {
+    "nome": "Segurança",
+    "linhas": [
+     {
+      "rotulo": "Quantidade e custo",
+      "valor": "Restrito"
+     },
+     {
+      "rotulo": "Histórico",
+      "valor": "Ativo"
+     },
+     {
+      "rotulo": "Duas etapas",
+      "valor": "Ligada",
+      "total": true
+     }
+    ],
+    "selo": "Cada empresa só vê os seus dados"
+   }
+  },
+  {
+   "frente": "Menu e telas",
+   "icone": "brilho",
+   "titulo": "Um menu mais simples, organizado por tarefa",
+   "destaque": "por tarefa",
+   "tela": {
+    "nome": "Menu novo",
+    "linhas": [
+     {
+      "rotulo": "Primeiro nível",
+      "valor": "12 itens"
+     },
+     {
+      "rotulo": "Módulos opcionais",
+      "valor": "Você liga"
+     },
+     {
+      "rotulo": "Tema",
+      "valor": "Claro e escuro"
+     }
+    ],
+    "selo": "Painel das integrações"
+   }
+  }
+ ],
+ "itens": [
+  "Não inventa número",
+  "Resposta com prova",
+  "Avisos no sininho",
+  "Teto de gasto de IA",
+  "Sigilo da receita",
+  "Histórico de alterações",
+  "Clique duplo não duplica",
+  "Meus aparelhos",
+  "Verificação em duas etapas",
+  "Menu por tarefa",
+  "Módulos opcionais",
+  "Telas mais visuais",
+  "Painel das integrações",
+  "Pedido nunca entra duas vezes",
+  "API pública"
+ ],
+ "total": 75,
+ "fecho": "Liberado aos poucos, empresa por empresa.",
+ "falas": [
+  "Último dia do Raiz 2.0: a Fernanda, segurança, o novo menu e integrações.",
+  "A Fernanda não inventa número: toda resposta vem dos seus lançamentos, com a prova de onde saiu.",
+  "Na segurança, o sigilo da receita, o histórico de cada alteração e a verificação em duas etapas.",
+  "E o menu ficou mais simples, organizado por tarefa, com módulos que você liga só se usar.",
+  "São 20 novidades hoje, e 75 no Raiz 2.0 inteiro.",
+  "Quer ver o Raiz 2.0 funcionando? Chame no WhatsApp e agende a sua demonstração."
+ ],
+ "nota": "valores de exemplo"
+}

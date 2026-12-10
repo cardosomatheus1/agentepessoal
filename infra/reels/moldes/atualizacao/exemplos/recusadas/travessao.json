@@ -1,0 +1,116 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "versao": "Raiz 2.0",
+ "versao_destaque": "2.0",
+ "dia": 2,
+ "dias": 5,
+ "frentes": [
+  {
+   "nome": "Lucro e gestão",
+   "novidades": 9
+  }
+ ],
+ "destaques": [
+  {
+   "frente": "Lucro e gestão",
+   "icone": "grafico",
+   "titulo": "O Raiz explica o custo — e o porquê",
+   "destaque": "por que",
+   "tela": {
+    "nome": "Desvio do custo · novembro",
+    "linhas": [
+     {
+      "rotulo": "Preço do insumo",
+      "valor": "R$ 5.400"
+     },
+     {
+      "rotulo": "Desperdício",
+      "valor": "R$ 2.250"
+     },
+     {
+      "rotulo": "Mix de vendas",
+      "valor": "R$ 1.350"
+     },
+     {
+      "rotulo": "Desvio total",
+      "valor": "R$ 9.000",
+      "total": true
+     }
+    ],
+    "selo": "Cada parte com a origem"
+   }
+  },
+  {
+   "frente": "Lucro e gestão",
+   "icone": "pessoas",
+   "titulo": "O lucro de cada cliente e de cada vendedor",
+   "destaque": "de cada cliente",
+   "tela": {
+    "nome": "Lucro por cliente",
+    "linhas": [
+     {
+      "rotulo": "Mercado Bom Preço",
+      "valor": "18,4%"
+     },
+     {
+      "rotulo": "Padaria Central",
+      "valor": "12,1%"
+     },
+     {
+      "rotulo": "Café da Praça",
+      "valor": "6,3%"
+     }
+    ],
+    "selo": "Já sem imposto, comissão e frete"
+   }
+  },
+  {
+   "frente": "Lucro e gestão",
+   "icone": "calendario",
+   "titulo": "O orçamento ao lado do que aconteceu",
+   "destaque": "do que aconteceu",
+   "tela": {
+    "nome": "Orçamento × realizado",
+    "linhas": [
+     {
+      "rotulo": "Orçado",
+      "valor": "R$ 42.000"
+     },
+     {
+      "rotulo": "Realizado",
+      "valor": "R$ 45.100"
+     },
+     {
+      "rotulo": "Diferença",
+      "valor": "+7,4%",
+      "total": true
+     }
+    ],
+    "selo": "Mês fechado guarda custo e margem"
+   }
+  }
+ ],
+ "itens": [
+  "Desvio do custo explicado",
+  "Lucro por cliente",
+  "Lucro por vendedor",
+  "Histórico de preço",
+  "Rateio entre centros de custo",
+  "Orçamento × realizado",
+  "Capital de giro",
+  "Plano de ação",
+  "Fechamento do mês"
+ ],
+ "total": 75,
+ "amanha": "Nota fiscal, contador e bancos",
+ "falas": [
+  "Dia dois do Raiz 2.0: lucro e gestão. Agora o dono não vê só quanto vendeu, vê por que o lucro mudou.",
+  "Se o custo veio acima do previsto, o Raiz separa o que foi preço do insumo, desperdício e mix de vendas.",
+  "Você vê o lucro de cada cliente e de cada vendedor, já sem imposto, comissão, frete e taxas.",
+  "E tem orçamento contra realizado, capital de giro, e o fechamento do mês que guarda custo e margem.",
+  "São 9 novidades de lucro e gestão. Amanhã, nota fiscal, contador e bancos.",
+  "Quer ver o Raiz 2.0 funcionando? Chame no WhatsApp e agende a sua demonstração."
+ ],
+ "nota": "valores de exemplo"
+}

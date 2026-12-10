@@ -1,0 +1,119 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "versao": "Raiz 2.0",
+ "versao_destaque": "2.0",
+ "dia": 3,
+ "dias": 5,
+ "frentes": [
+  {
+   "nome": "Nota fiscal e contador",
+   "novidades": 7
+  },
+  {
+   "nome": "Bancos e cobrança",
+   "novidades": 5
+  }
+ ],
+ "destaques": [
+  {
+   "frente": "Nota fiscal e contador",
+   "icone": "percentual",
+   "titulo": "A sua nota já sai com IBS e CBS",
+   "destaque": "IBS e CBS",
+   "tela": {
+    "nome": "NF-e 3.418",
+    "linhas": [
+     {
+      "rotulo": "Produtos",
+      "valor": "R$ 1.250,00"
+     },
+     {
+      "rotulo": "IBS",
+      "valor": "R$ 1,25"
+     },
+     {
+      "rotulo": "CBS",
+      "valor": "R$ 11,25"
+     }
+    ],
+    "selo": "Também na NFC-e"
+   }
+  },
+  {
+   "frente": "Nota fiscal e contador",
+   "icone": "pessoa",
+   "titulo": "O contador entra só para ler",
+   "destaque": "só para ler",
+   "tela": {
+    "nome": "Acesso do contador",
+    "linhas": [
+     {
+      "rotulo": "Permissão",
+      "valor": "Só leitura"
+     },
+     {
+      "rotulo": "Notas de novembro",
+      "valor": "Enviadas"
+     },
+     {
+      "rotulo": "Fechamento do mês",
+      "valor": "Checklist ok",
+      "total": true
+     }
+    ],
+    "selo": "Você tira o acesso quando quiser"
+   }
+  },
+  {
+   "frente": "Bancos e cobrança",
+   "icone": "cartao",
+   "titulo": "Pagou o boleto ou o Pix, a baixa é sozinha",
+   "destaque": "sozinha",
+   "tela": {
+    "nome": "Contas a receber",
+    "linhas": [
+     {
+      "rotulo": "Boleto 1.022",
+      "valor": "Baixado"
+     },
+     {
+      "rotulo": "Pix 4.871",
+      "valor": "Baixado"
+     },
+     {
+      "rotulo": "Lembrete de cobrança",
+      "valor": "Cancelado",
+      "total": true
+     }
+    ],
+    "selo": "A cobrança para quando paga"
+   }
+  }
+ ],
+ "itens": [
+  "IBS e CBS na NF-e",
+  "Nota contra você",
+  "Bloco K",
+  "Acesso do contador",
+  "Carteira do contador",
+  "Fechamento do mês",
+  "Envio automático ao contador",
+  "Pagou, baixou",
+  "Régua de cobrança",
+  "Renegociação",
+  "Antecipação de recebíveis",
+  "Chargeback"
+ ],
+ "total": 75,
+ "amanha": "Vendas para empresas e rede de lojas",
+ "falas": [
+  "Dia três do Raiz 2.0: nota fiscal, contador e bancos.",
+  "A reforma tributária chegou, e a sua nota já sai com IBS e CBS, na NF-e e na NFC-e.",
+  "O contador entra com o login dele, só para ler, e todo mês recebe o pacote de notas sozinho.",
+  "No banco, pagou o boleto ou o Pix, o Raiz dá baixa sozinho, e a cobrança para quando o cliente paga.",
+  "São 12 novidades hoje. Amanhã, vendas para empresas e rede de lojas.",
+  "Quer ver o Raiz 2.0 funcionando? Chame no WhatsApp e agende a sua demonstração."
+ ],
+ "nota": "valores de exemplo"
+}

@@ -5,15 +5,15 @@
   "hora": "19:00",
   "tipo": "REELS",
   "arquivos": [
-   "conteudo/raiz2/v2/reels-dia1.mp4"
+   "conteudo/raiz2/v3/reels-dia1-narrado.mp4"
   ],
-  "capa": "conteudo/raiz2/v2/reels-dia1-capa.jpg",
+  "capa": "conteudo/raiz2/v3/reels-dia1-narrado-capa.jpg",
   "legenda": "Chegou o Raiz 2.0, a maior atualização do Raiz. Nos próximos 5 dias, uma leva de novidades por dia.\n\nHoje, as maiores: Produção e Qualidade. São 17 novidades, do plano de produção pelas encomendas e do custo real de cada lote até o rastreio do pote ao fornecedor, a quarentena no recebimento e o recall num lugar só.\n\nAlgumas chegam aos poucos, empresa por empresa. Quer ver funcionando? Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.\n\n#raizconnect #raiz20 #gestaodealimentos #fabricadealimentos #empreendedorismo",
   "ficha": {
    "titulo": "Raiz 2.0, dia 1 de 5: Produção e Qualidade",
-   "brief": "Reels de imagem (telas com trilha) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 1 de 5, Produção e Qualidade, com todas as novidades da frente tiradas do documento 'Raiz Connect: tudo o que é novo'.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Reels narrado (narração de sempre, telas de exemplo animadas) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 1 de 5, Produção e Qualidade, com um apanhado geral das novidades do dia (três destaques e o dia em números), tiradas do documento 'Raiz Connect: tudo o que é novo'.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -22,14 +22,14 @@
   "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
-   "conteudo/raiz2/v2/story-dia1.jpg"
+   "conteudo/raiz2/v3/story-dia1.mp4"
   ],
   "legenda": "Dia 1 de 5 do Raiz 2.0: o plano de produção pelas encomendas (2.500 pedidos, 500 prontos, produzir 2.000), chamando para o Reel com as 17 novidades de Produção e Qualidade.",
   "ficha": {
    "titulo": "Story Raiz 2.0, dia 1 de 5",
-   "brief": "Story da campanha Raiz 2.0 (Matheus, 10/12), dia 1 de 5: destaque de uma novidade de Produção e Qualidade e chamada para o Reel do dia.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Story animado com música da campanha Raiz 2.0 (Matheus, 10/12), dia 1 de 5: as mesmas cenas do Reel, com destaque de uma novidade de Produção e Qualidade e chamada para o Reel do dia.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -38,15 +38,15 @@
   "hora": "19:00",
   "tipo": "REELS",
   "arquivos": [
-   "conteudo/raiz2/v2/reels-dia2.mp4"
+   "conteudo/raiz2/v3/reels-dia2-narrado.mp4"
   ],
-  "capa": "conteudo/raiz2/v2/reels-dia2-capa.jpg",
+  "capa": "conteudo/raiz2/v3/reels-dia2-narrado-capa.jpg",
   "legenda": "Raiz 2.0, dia 2 de 5: Lucro e gestão.\n\nO dono passa a saber por que o lucro mudou e quem dá lucro, não só quanto vendeu. São 9 novidades: o desvio do custo explicado, o lucro de cada cliente e de cada vendedor, o histórico de preço, o orçamento ao lado do realizado, o capital de giro e o mês fechado que ninguém mexe sem motivo.\n\nQual cliente seu dá mais lucro de verdade? Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.\n\n#raizconnect #raiz20 #gestaodealimentos #fabricadealimentos #empreendedorismo",
   "ficha": {
    "titulo": "Raiz 2.0, dia 2 de 5: Lucro e gestão",
-   "brief": "Reels de imagem (telas com trilha) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 2 de 5, Lucro e gestão, com todas as novidades da frente tiradas do documento 'Raiz Connect: tudo o que é novo'.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Reels narrado (narração de sempre, telas de exemplo animadas) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 2 de 5, Lucro e gestão, com um apanhado geral das novidades do dia (três destaques e o dia em números), tiradas do documento 'Raiz Connect: tudo o que é novo'.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -55,14 +55,14 @@
   "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
-   "conteudo/raiz2/v2/story-dia2.jpg"
+   "conteudo/raiz2/v3/story-dia2.mp4"
   ],
   "legenda": "Dia 2 de 5 do Raiz 2.0: o desvio do custo explicado (preço do insumo, desperdício e mix de vendas), chamando para o Reel com as 9 novidades de Lucro e gestão.",
   "ficha": {
    "titulo": "Story Raiz 2.0, dia 2 de 5",
-   "brief": "Story da campanha Raiz 2.0 (Matheus, 10/12), dia 2 de 5: destaque de uma novidade de Lucro e gestão e chamada para o Reel do dia.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Story animado com música da campanha Raiz 2.0 (Matheus, 10/12), dia 2 de 5: as mesmas cenas do Reel, com destaque de uma novidade de Lucro e gestão e chamada para o Reel do dia.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -71,15 +71,15 @@
   "hora": "19:00",
   "tipo": "REELS",
   "arquivos": [
-   "conteudo/raiz2/v2/reels-dia3.mp4"
+   "conteudo/raiz2/v3/reels-dia3-narrado.mp4"
   ],
-  "capa": "conteudo/raiz2/v2/reels-dia3-capa.jpg",
+  "capa": "conteudo/raiz2/v3/reels-dia3-narrado-capa.jpg",
   "legenda": "Raiz 2.0, dia 3 de 5: Nota fiscal, contador e bancos.\n\nA reforma tributária chegou e a sua nota já sai com IBS e CBS. O contador entra com o login dele, só para ler, e recebe as notas sozinho todo mês. E o que o cliente paga no boleto ou no Pix tem baixa na hora, com a cobrança parando sozinha. São 12 novidades.\n\nAinda manda planilha para o contador? Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.\n\n#raizconnect #raiz20 #gestaodealimentos #fabricadealimentos #empreendedorismo",
   "ficha": {
    "titulo": "Raiz 2.0, dia 3 de 5: Nota fiscal, contador e bancos",
-   "brief": "Reels de imagem (telas com trilha) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 3 de 5, Nota fiscal, contador e bancos, com todas as novidades da frente tiradas do documento 'Raiz Connect: tudo o que é novo'.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Reels narrado (narração de sempre, telas de exemplo animadas) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 3 de 5, Nota fiscal, contador e bancos, com um apanhado geral das novidades do dia (três destaques e o dia em números), tiradas do documento 'Raiz Connect: tudo o que é novo'.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -88,14 +88,14 @@
   "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
-   "conteudo/raiz2/v2/story-dia3.jpg"
+   "conteudo/raiz2/v3/story-dia3.mp4"
   ],
   "legenda": "Dia 3 de 5 do Raiz 2.0: a nota já sai com IBS e CBS (valores de exemplo), chamando para o Reel com as 12 novidades de nota, contador e bancos.",
   "ficha": {
    "titulo": "Story Raiz 2.0, dia 3 de 5",
-   "brief": "Story da campanha Raiz 2.0 (Matheus, 10/12), dia 3 de 5: destaque de uma novidade de Nota fiscal, contador e bancos e chamada para o Reel do dia.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Story animado com música da campanha Raiz 2.0 (Matheus, 10/12), dia 3 de 5: as mesmas cenas do Reel, com destaque de uma novidade de Nota fiscal, contador e bancos e chamada para o Reel do dia.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -104,15 +104,15 @@
   "hora": "19:00",
   "tipo": "REELS",
   "arquivos": [
-   "conteudo/raiz2/v2/reels-dia4.mp4"
+   "conteudo/raiz2/v3/reels-dia4-narrado.mp4"
   ],
-  "capa": "conteudo/raiz2/v2/reels-dia4-capa.jpg",
+  "capa": "conteudo/raiz2/v3/reels-dia4-narrado-capa.jpg",
   "legenda": "Raiz 2.0, dia 4 de 5: Vendas para empresas e rede de lojas.\n\nO seu cliente entra no portal, vê o catálogo com o preço dele e faz o pedido sozinho, às 23h. E quem tem mais de uma loja, cozinha central ou franquia administra tudo a partir da matriz, com a nota da transferência, as compras da rede e os royalties apurados. São 17 novidades.\n\nAlgumas chegam aos poucos, empresa por empresa. Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.\n\n#raizconnect #raiz20 #gestaodealimentos #fabricadealimentos #empreendedorismo",
   "ficha": {
    "titulo": "Raiz 2.0, dia 4 de 5: Vendas para empresas e rede de lojas",
-   "brief": "Reels de imagem (telas com trilha) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 4 de 5, Vendas para empresas e rede de lojas, com todas as novidades da frente tiradas do documento 'Raiz Connect: tudo o que é novo'.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Reels narrado (narração de sempre, telas de exemplo animadas) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 4 de 5, Vendas para empresas e rede de lojas, com um apanhado geral das novidades do dia (três destaques e o dia em números), tiradas do documento 'Raiz Connect: tudo o que é novo'.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -121,14 +121,14 @@
   "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
-   "conteudo/raiz2/v2/story-dia4.jpg"
+   "conteudo/raiz2/v3/story-dia4.mp4"
   ],
   "legenda": "Dia 4 de 5 do Raiz 2.0: o portal do cliente com pedido às 23h12, chamando para o Reel com as 17 novidades de vendas para empresas e rede de lojas.",
   "ficha": {
    "titulo": "Story Raiz 2.0, dia 4 de 5",
-   "brief": "Story da campanha Raiz 2.0 (Matheus, 10/12), dia 4 de 5: destaque de uma novidade de Vendas para empresas e rede de lojas e chamada para o Reel do dia.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Story animado com música da campanha Raiz 2.0 (Matheus, 10/12), dia 4 de 5: as mesmas cenas do Reel, com destaque de uma novidade de Vendas para empresas e rede de lojas e chamada para o Reel do dia.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -137,15 +137,15 @@
   "hora": "19:00",
   "tipo": "REELS",
   "arquivos": [
-   "conteudo/raiz2/v2/reels-dia5.mp4"
+   "conteudo/raiz2/v3/reels-dia5-narrado.mp4"
   ],
-  "capa": "conteudo/raiz2/v2/reels-dia5-capa.jpg",
+  "capa": "conteudo/raiz2/v3/reels-dia5-narrado-capa.jpg",
   "legenda": "Raiz 2.0, dia 5 de 5: Fernanda, segurança, o novo menu e integrações.\n\nA Fernanda não inventa número: tudo o que ela fala vem dos seus lançamentos, com o link para conferir. A sua receita fica protegida até de quem produz, toda mudança deixa rastro e o menu fica do tamanho da sua empresa. São 20 novidades, e 75 na semana.\n\nIsso é o Raiz 2.0. Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.\n\n#raizconnect #raiz20 #gestaodealimentos #fabricadealimentos #empreendedorismo",
   "ficha": {
    "titulo": "Raiz 2.0, dia 5 de 5: Fernanda, segurança, menu e integrações",
-   "brief": "Reels de imagem (telas com trilha) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 5 de 5, Fernanda, segurança, menu e integrações, com todas as novidades da frente tiradas do documento 'Raiz Connect: tudo o que é novo'.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Reels narrado (narração de sempre, telas de exemplo animadas) da campanha Raiz 2.0 pedida pelo Matheus em 10/12: dia 5 de 5, Fernanda, segurança, menu e integrações, com um apanhado geral das novidades do dia (três destaques e o dia em números), tiradas do documento 'Raiz Connect: tudo o que é novo'.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  },
  {
@@ -154,14 +154,14 @@
   "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
-   "conteudo/raiz2/v2/story-dia5.jpg"
+   "conteudo/raiz2/v3/story-dia5.mp4"
   ],
   "legenda": "Dia 5 de 5 do Raiz 2.0: a Fernanda mostrando de onde tirou o número, chamando para o Reel com as 20 novidades do último dia.",
   "ficha": {
    "titulo": "Story Raiz 2.0, dia 5 de 5",
-   "brief": "Story da campanha Raiz 2.0 (Matheus, 10/12), dia 5 de 5: destaque de uma novidade de Fernanda, segurança, menu e integrações e chamada para o Reel do dia.",
-   "fonte": "infra/reels/raiz2 (arte2.html + dados.js, telas por fotos2.cjs, trilha por trilha.cjs, vídeo por ffmpeg xfade); arquivos em s3 conteudo/raiz2/v2/",
-   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12). Não refazer com molde: se o Crítico reprovar, avise o Matheus e o operador corrige as telas em infra/reels/raiz2."
+   "brief": "Story animado com música da campanha Raiz 2.0 (Matheus, 10/12), dia 5 de 5: as mesmas cenas do Reel, com destaque de uma novidade de Fernanda, segurança, menu e integrações e chamada para o Reel do dia.",
+   "fonte": "infra/reels/moldes/atualizacao (motor dos moldes) com as fichas de infra/reels/raiz2/fichas; narração da Carolina (Nova 2 Sonic); arquivos em s3 conteudo/raiz2/v3/",
+   "como_refazer": "Peça feita pelo operador a pedido do Matheus (10/12), reservada: não refazer. Se o Crítico reprovar, avise o Matheus e o operador corrige a ficha em infra/reels/raiz2/fichas."
   }
  }
 ]

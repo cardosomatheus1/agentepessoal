@@ -1167,10 +1167,10 @@ def _anotar(item_id: str, evento: dict, **campos) -> bool:
     return True
 
 
-def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None) -> dict:
+def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None, capa: str | None = None) -> dict:
     """The agent's redo of a pending post the advance check reproved: same id, day, hour, format and caption, new
-    files (already in S3 and in the cache) and, for a post with its own ficha, the ficha of the new version. The old
-    check goes away, so the next pass judges the new files."""
+    files (already in S3 and in the cache), the new cover of a Reel when it has one and, for a post with its own
+    ficha, the ficha of the new version. The old check goes away, so the next pass judges the new files."""
     with _exclusivo():
         d = carregar()
         alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
@@ -1178,7 +1178,8 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
             return {"ok": False, "erro": f"{item_id}: só post pendente é refeito"}
         if _reservado(alvo):
             return {"ok": False, "erro": _reservado(alvo)}
-        novo = dict(alvo, arquivos=list(arquivos or []), **({"ficha": ficha} if ficha is not None else {}))
+        novo = dict(alvo, arquivos=list(arquivos or []), **({"ficha": ficha} if ficha is not None else {}),
+                    **({"capa": capa} if capa is not None else {}))
         erro = _validar_item(novo)
         if erro:
             return {"ok": False, "erro": f"{item_id}: {erro}"}
@@ -1186,6 +1187,8 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
         alvo["arquivos"] = list(arquivos)
         if ficha is not None:
             alvo["ficha"] = ficha
+        if capa is not None:
+            alvo["capa"] = capa
         alvo.pop("conferido", None)
         alvo.pop("post_mudou", None)  # redone with the day's post as it is now
         _gravar(d)

@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css">
+<style>
+#nota{top:342px;bottom:auto}
+/* 0: opening */
+#k0{position:absolute;left:90px;top:410px;font-size:34px;letter-spacing:.06em;text-transform:uppercase}
+#h0{position:absolute;left:84px;right:150px;top:480px;height:300px;font-size:250px;line-height:1.05;white-space:nowrap}
+#s0{position:absolute;left:90px;right:170px;top:790px;height:60px;font-size:46px;font-weight:700}
+#frentes{position:absolute;left:90px;top:1000px;width:820px}
+#dias{position:absolute;left:90px;top:880px;width:820px;height:14px;display:flex;gap:12px}
+#dias i{flex:1;border-radius:7px;background:var(--borda);overflow:hidden;position:relative}
+#dias i b{position:absolute;inset:0;background:var(--destaque);transform-origin:0 50%}
+.fr{position:relative;height:132px;margin-bottom:24px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-radius:34px}
+.fr .n{font-size:50px;font-weight:800;width:470px;height:60px;line-height:60px}
+.fr .q{font-size:40px;font-weight:800;padding:8px 26px;border-radius:999px;background:var(--destaque);color:var(--sobre-destaque);white-space:nowrap}
+#frentes.mais .fr{height:96px;margin-bottom:16px}
+#frentes.mais .fr .n{font-size:40px}
+/* 1..3: one highlight each, with an example screen */
+.dk{position:absolute;left:90px;top:400px;height:56px;display:flex;align-items:center;gap:16px;font-size:36px;font-weight:800;color:var(--destaque)}
+.dk .ico{display:block;width:52px;height:52px}.dk .ico svg{width:100%;height:100%}
+.dt{position:absolute;left:90px;width:830px;top:470px;height:230px;font-size:86px;line-height:1.04}
+.tela{position:absolute;left:90px;top:740px;width:820px;padding:0 0 34px;overflow:hidden}
+.tela .bar{height:78px;display:flex;align-items:center;gap:12px;padding:0 32px;border-bottom:1.5px solid var(--borda)}
+.tela .bar i{width:16px;height:16px;border-radius:50%;background:var(--texto2);opacity:.5}
+.tela .bar .nm{margin-left:14px;font-size:30px;font-weight:800;width:600px;height:40px;line-height:40px}
+.tela .perg{margin:28px 32px 0 150px;padding:20px 28px;border-radius:30px 30px 6px 30px;background:var(--destaque);color:var(--sobre-destaque);font-size:32px;font-weight:700;height:118px;line-height:1.22}
+.tela .ln{display:flex;align-items:center;justify-content:space-between;margin:22px 32px 0;padding:0 28px;height:96px;border-radius:24px;background:var(--fundo2)}
+.tela .ln .r{font-size:34px;font-weight:700;width:420px;height:46px;line-height:46px}
+.tela .ln .v{font-size:40px;font-weight:800;width:300px;height:52px;line-height:52px;text-align:right;white-space:nowrap}
+.tela .ln.tot{background:var(--destaque);color:var(--sobre-destaque)}
+.tela .ln.tot .r{color:var(--sobre-destaque)}
+.tela .selo{display:inline-flex;align-items:center;gap:12px;margin:26px 32px 0;padding:14px 28px;border-radius:999px;border:2px solid var(--destaque);color:var(--destaque);font-size:30px;font-weight:800;white-space:nowrap}
+.tela .selo .ico{display:block;width:36px;height:36px}.tela .selo .ico svg{width:100%;height:100%}
+/* 4: the day in numbers */
+#k4{position:absolute;left:90px;right:90px;top:400px;height:50px;font-size:38px;font-weight:800}
+.fita{position:absolute;left:0;height:84px;white-space:nowrap}
+.fita span{display:inline-block;margin-right:18px;padding:0 30px;height:84px;line-height:84px;border-radius:999px;font-size:32px;font-weight:700;border:1.5px solid var(--borda);background:var(--cartao)}
+#f1{top:480px}#f2{top:584px}
+#n4{position:absolute;left:90px;right:200px;top:700px;height:330px;font-size:300px;line-height:1.05;white-space:nowrap}
+#l4{position:absolute;left:90px;right:190px;top:1030px;height:130px;font-size:52px;font-weight:800;line-height:1.15}
+#am{position:absolute;left:90px;top:1220px;width:800px;padding:30px 36px;display:flex;align-items:center;gap:24px}
+#am .ico{display:block;width:60px;height:60px;flex:none;color:var(--destaque)}#am .ico svg{width:100%;height:100%}
+#am .tx{font-size:40px;font-weight:800;width:620px;height:104px;line-height:1.3;display:flex;align-items:center}
+</style></head><body><div id="palco">
+
+<div class="cena" id="c0"><div class="cam full">
+ <div class="chip" id="k0"></div>
+ <div class="tit t seg" id="h0"></div>
+ <div class="t t2 seg" id="s0"></div>
+ <div id="dias"></div>
+ <div id="frentes"></div>
+</div></div>
+
+<div class="cena" id="c1"><div class="cam full" id="c1in"></div></div>
+<div class="cena" id="c2"><div class="cam full" id="c2in"></div></div>
+<div class="cena" id="c3"><div class="cam full" id="c3in"></div></div>
+
+<div class="cena" id="c4"><div class="cam full">
+ <div class="t t2 seg" id="k4"></div>
+ <div class="fita" id="f1"></div><div class="fita" id="f2"></div>
+ <div class="tit grad t seg" id="n4"></div>
+ <div class="t seg" id="l4"></div>
+ <div id="am" class="cartao"></div>
+</div></div>
+
+<div class="nota" id="nota"></div>
+</div>
+<script src="../motor/motor.js"></script>
+<script>
+// "Atualização": a product update told over several days (Raiz 2.0, 11 a 15/12). Each video is one day: the opening
+// (the version, "novidades · dia N de M" and the fronts of the day with how many news each has), three highlights,
+// each with an example screen, the day in numbers (the count comes from the fronts, by code; the names of the day's
+// news run past) and the engine's final scene. Narrated: 6 lines, one per scene, the last is the call to action.
+// Story (no voice): the same scenes on fixed durations, with the music.
+let D = {};
+const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
+// a title with one accent word or phrase (the kit puts it in the serif italic)
+function titulo(el, texto, destaque) {
+  const i = destaque ? texto.indexOf(destaque) : -1;
+  if (i < 0) { el.textContent = texto; return; }
+  el.append(texto.slice(0, i)); mk('span', 'dest', destaque, el); el.append(texto.slice(i + destaque.length));
+}
+
+Motor.molde({
+  id: 'atualizacao', formatos: ['reel', 'story'],
+  montar(F, M, $m) {
+    const { $ } = $m;
+    if (F.dia > F.dias) $m.erro('dia maior que o número de dias da campanha');
+    const hoje = F.frentes.reduce((s, f) => s + f.novidades, 0);
+    if (F.itens.length > hoje) $m.erro(`itens: ${F.itens.length} nomes para ${hoje} novidades das frentes`);
+    if (F.total != null && F.total < hoje) $m.erro('total da atualização menor que as novidades do dia');
+    const voz = window.TEMPOS && window.TEMPOS.length > 1;
+    if (voz && F.falas.length !== 6) $m.erro('falas: são 6 (abertura, três destaques, o dia em números, chamada)');
+    D = { hoje };
+    // 0
+    $('#k0').textContent = F.chamada_topo || 'Atualização';
+    titulo($('#h0'), F.versao, F.versao_destaque);
+    $('#s0').textContent = `Novidades · dia ${F.dia} de ${F.dias}`;
+    for (let i = 1; i <= F.dias; i++) { const b = mk('i', null, null, $('#dias')); if (i <= F.dia) { const x = mk('b', null, null, b); x.dataset.hoje = i === F.dia ? 1 : ''; } }
+    if (F.frentes.length > 2) $('#frentes').classList.add('mais');
+    for (const f of F.frentes) { const r = mk('div', 'fr cartao', null, $('#frentes')); mk('div', 'n t seg', f.nome, r); mk('div', 'q', `${f.novidades} ${f.novidades === 1 ? 'novidade' : 'novidades'}`, r); }
+    // 1..3
+    F.destaques.forEach((d, k) => {
+      const c = $('#c' + (k + 1) + 'in');
+      const kk = mk('div', 'dk', null, c); kk.innerHTML = $m.icone(d.icone || 'brilho'); mk('span', 't seg', d.frente, kk);
+      const tt = mk('div', 'dt tit t seg', null, c); titulo(tt, d.titulo, d.destaque);
+      const tela = mk('div', 'tela cartao', null, c), bar = mk('div', 'bar', null, tela);
+      mk('i', null, null, bar); mk('i', null, null, bar); mk('i', null, null, bar); mk('div', 'nm t', d.tela.nome, bar);
+      if (d.tela.pergunta) mk('div', 'perg t', d.tela.pergunta, tela);
+      for (const l of d.tela.linhas) { const ln = mk('div', 'ln' + (l.total ? ' tot' : ''), null, tela); mk('div', 'r t', l.rotulo, ln); mk('div', 'v t', l.valor, ln); }
+      if (d.tela.selo) { const s = mk('div', 'selo', null, tela); s.innerHTML = $m.icone('check'); mk('span', 't', d.tela.selo, s); }
+    });
+    // 4
+    $('#k4').textContent = `Hoje, no ${F.versao}`;
+    const meio = Math.ceil(F.itens.length / 2);
+    [[$('#f1'), F.itens.slice(0, meio)], [$('#f2'), F.itens.slice(meio)]].forEach(([fita, nomes]) => {
+      for (let r = 0; r < 3; r++) for (const n of nomes) mk('span', null, n, fita);  // repeated so the strip never runs out
+    });
+    $('#n4').textContent = String(hoje);
+    $('#l4').textContent = F.total != null && F.total > hoje ? `novidades hoje, de ${F.total} no ${F.versao.replace(/ /g, '\u00a0')}` : 'novidades hoje';
+    if (F.amanha) { $('#am').innerHTML = $m.icone('calendario'); mk('div', 'tx t seg', 'Amanhã: ' + F.amanha, $('#am')); }
+    else { $('#am').innerHTML = $m.icone('brilho'); mk('div', 'tx t seg', F.fecho || 'E isso é só o começo.', $('#am')); }
+    $('#nota').textContent = F.nota || '';
+    if (voz) return;
+    // story (no voice): each scene lasts what its text takes to read (the check asks about 0.3 s a word)
+    const pal = (...x) => x.flat().filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length, ler = n => Math.max(3.8, 1.2 + 0.34 * n);
+    return { duracoes: [ler(pal(F.versao, 'Novidades dia de', F.frentes.map(f => f.nome + ' novidades'))),
+      ...F.destaques.map(d => ler(pal(d.frente, d.titulo, d.tela.nome, d.tela.pergunta, d.tela.linhas.map(l => l.rotulo + ' ' + l.valor), d.tela.selo))),
+      ler(pal('Hoje no', F.versao, F.itens, $('#l4').textContent, $('#am').textContent))] };
+  },
+  quadro(t, F, $m) {
+    const { $, $$, p, eo, eo5, eb, el, cl, lerp } = $m;
+    const S = i => $m.ini(i), E = i => $m.fim(i);
+    // 0 opening
+    $m.cena('#c0', t, 0);
+    $m.entra('#k0', t, 0.05, 0.45, 30);
+    const h = eo5(p(t, 0.2, 0.9)); $('#h0').style.opacity = h; $('#h0').style.transform = `translateY(${(1 - h) * 140}px) scale(${0.9 + 0.1 * h})`;
+    $m.entra('#s0', t, 0.7, 0.5, 30);
+    $$('#dias b').forEach((b, i) => { b.style.transform = `scaleX(${b.dataset.hoje ? eo5(p(t, 1.0, 0.9)) : eo(p(t, 0.75 + i * 0.08, 0.4))})`; });
+    $$('#frentes .fr').forEach((r, i) => { const q = eo5(p(t, 1.0 + i * 0.22, 0.6)); r.style.opacity = q; r.style.transform = `translateX(${(1 - q) * -140}px)`;
+      const b = r.querySelector('.q'), s = eb(p(t, 1.3 + i * 0.22, 0.45)); b.style.transform = `scale(${s})`; });
+    // 1..3 highlights: title in, the screen rises, lines one by one, the seal pops
+    for (let k = 1; k <= 3; k++) {
+      $m.cena('#c' + k, t, k); const a = S(k), c = $('#c' + k + 'in');
+      $m.entra(c.querySelector('.dk'), t, a + 0.1, 0.45, 24);
+      $m.entra(c.querySelector('.dt'), t, a + 0.2, 0.6, 50);
+      const tela = c.querySelector('.tela'), q = eo5(p(t, a + 0.45, 0.8));
+      tela.style.opacity = q; tela.style.transform = `translateY(${(1 - q) * 260}px) rotateX(${(1 - q) * 14}deg)`;
+      const pg = c.querySelector('.perg'); if (pg) { const s = eb(p(t, a + 0.9, 0.5)); pg.style.opacity = cl(s * 2); pg.style.transform = `scale(${0.85 + 0.15 * s})`; pg.style.transformOrigin = '100% 100%'; }
+      const linhas = [...c.querySelectorAll('.ln')], base = a + (pg ? 1.4 : 1.0), passo = Math.min(0.55, Math.max(0.3, (E(k) - base - 1.4) / Math.max(1, linhas.length)));
+      linhas.forEach((ln, i) => { const r = eo5(p(t, base + i * passo, 0.5)); ln.style.opacity = r; ln.style.transform = `translateX(${(1 - r) * 80}px)`; });
+      const se = c.querySelector('.selo'); if (se) { const s = el(p(t, base + linhas.length * passo + 0.1, 0.8)); se.style.opacity = cl(s * 3); se.style.transform = `scale(${s})`; se.style.transformOrigin = '0 50%'; }
+    }
+    // 4 the day in numbers
+    $m.cena('#c4', t, 4); const a4 = S(4);
+    $m.entra('#k4', t, a4 + 0.1, 0.45, 24);
+    ['#f1', '#f2'].forEach((s, i) => { const f = $(s), dx = (t - a4) * (i ? 70 : -70); f.style.transform = `translateX(${(i ? -900 : 60) + dx}px)`; f.style.opacity = eo(p(t, a4 + 0.15 + i * 0.15, 0.5)); });
+    $m.conta('#n4', t, a4 + 0.3, 1.3, D.hoje, v => String(Math.round(v)));
+    const n = eb(p(t, a4 + 0.3, 0.6)); $('#n4').style.opacity = cl(n * 2); $('#n4').style.transform = `scale(${0.7 + 0.3 * n})`; $('#n4').style.transformOrigin = '0 60%';
+    $m.entra('#l4', t, a4 + 0.9, 0.5, 30);
+    $m.entra('#am', t, a4 + 1.4, 0.6, 60);
+    // example values: from the first screen to the end of the screens
+    $('#nota').style.opacity = (t >= S(1) && t < E(3)) ? 1 : 0;
+  },
+});
+</script></body></html>

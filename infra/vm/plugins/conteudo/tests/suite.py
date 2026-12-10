@@ -1573,6 +1573,20 @@ class Suite:
         # the operator still can
         c.AUTOR["quem"] = "operador: Matheus mudou de ideia"
         ok(c.remarcar("car-sex", "2026-11-06", "19:00", "Matheus pediu 19h", agora)["ok"], "o operador mexe")
+        # 10/12, Matheus: "faça algo mais profissional, melhor ter a narração de sempre": the operator swaps the
+        # reserved Reel for the new version, cover included, and the next check judges the new files
+        c.reservar("reel-qua", "campanha Raiz 2.0 do Matheus")
+        c.AUTOR["quem"] = "gestor: o Crítico reprovou"
+        r = c.refeito("reel-qua", ["conteudo/v3/r.mp4"], "refiz", capa="conteudo/v3/r-capa.jpg")
+        ok(not r["ok"] and "reservada pelo Matheus" in r["erro"], f"o gestor não troca: {r}")
+        c.AUTOR["quem"] = "operador: versão narrada"
+        ok(not c.refeito("car-sex", ["conteudo/v3/1.jpg", "conteudo/v3/2.jpg"], "x", capa="conteudo/v3/c.jpg")["ok"],
+           "capa só em Reel")
+        r = c.refeito("reel-qua", ["conteudo/v3/r.mp4"], "versão narrada", capa="conteudo/v3/r-capa.jpg",
+                      ficha=dict(FICHA, titulo="Raiz 2.0 narrado"))
+        reel = next(i for i in c.carregar()["itens"] if i["id"] == "reel-qua")
+        ok(r["ok"] and reel["arquivos"] == ["conteudo/v3/r.mp4"] and reel["capa"] == "conteudo/v3/r-capa.jpg"
+           and reel["ficha"]["titulo"] == "Raiz 2.0 narrado" and reel.get("reservado"), f"trocado, ainda reservado: {r} {reel}")
 
     def t_story_que_chama_o_post_e_refeito_quando_o_post_muda(self):
         # 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". O story de

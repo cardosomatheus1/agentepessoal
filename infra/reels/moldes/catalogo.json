@@ -2711,6 +2711,49 @@
     "Prazo passado é recusado; em marca de teste o preço exige 'valores de exemplo'."
    ],
    "publico": "cliente_final"
+  },
+  {
+   "id": "atualizacao",
+   "nome": "Atualização em vários dias",
+   "grupo": "Lançar",
+   "onda": 3,
+   "origem": "raiz2",
+   "situacao": "Uma atualização grande de produto contada em vários dias (ex.: Raiz 2.0, 11 a 15/12): cada vídeo é um dia, com as frentes do dia e um apanhado geral, sem ler a lista inteira.",
+   "formatos": [
+    "reel",
+    "story"
+   ],
+   "duracao": "30 a 45 s (Reel narrado); 25 a 35 s (story com música)",
+   "voz": "opcional (Reel narrado, story com música)",
+   "midia": "nenhuma: telas de exemplo desenhadas pelo molde",
+   "cenas": [
+    "versão grande, 'novidades · dia N de M', barra dos dias e as frentes com quantas novidades cada",
+    "três destaques: título com o trecho em destaque e uma tela de exemplo que sobe, linhas uma a uma, selo",
+    "o dia em números: a contagem (soma das frentes, pelo código), os nomes das novidades passando, amanhã",
+    "final"
+   ],
+   "ficha": {
+    "versao": "até 10",
+    "dia": "número",
+    "dias": "número",
+    "frentes": "1 a 4 (nome, novidades)",
+    "destaques": "3 (frente, título, tela com 2 a 4 linhas)",
+    "itens": "4 a 24 nomes",
+    "total": "opcional",
+    "amanha": "opcional",
+    "falas": "6, opcional"
+   },
+   "diferencial": "Série de lançamento: a mesma abertura todo dia com a barra do dia avançando, e telas de produto de exemplo no lugar de foto.",
+   "exemplos": [
+    "Raiz 2.0 em 5 dias",
+    "Agendaja 3 em 3 dias"
+   ],
+   "regras": [
+    "Dia depois do último é recusado.",
+    "Mais nomes que novidades das frentes é recusado.",
+    "Valores das telas são de exemplo: a nota aparece com as telas."
+   ],
+   "publico": "dono_de_negocio"
   }
  ],
  "nota_duracao": "Durações medidas nas fichas de teste da rodada 2 (13/10), já com o tempo mínimo de leitura: 0,8 s + 0,25 s por palavra nova em cada cena sem narração."

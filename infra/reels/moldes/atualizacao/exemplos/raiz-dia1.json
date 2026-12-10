@@ -1,0 +1,35 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "versao": "Raiz 2.0",
+ "versao_destaque": "2.0",
+ "dia": 1,
+ "dias": 5,
+ "frentes": [{"nome": "Produção", "novidades": 9}, {"nome": "Qualidade", "novidades": 8}],
+ "destaques": [
+  {"frente": "Produção", "icone": "caixa", "titulo": "O plano de produção sai das encomendas", "destaque": "das encomendas",
+   "tela": {"nome": "Plano de produção", "linhas": [
+    {"rotulo": "Encomendas", "valor": "2.500 un"}, {"rotulo": "Já prontos", "valor": "500 un"},
+    {"rotulo": "Produzir", "valor": "2.000 un", "total": true}], "selo": "Lista do que falta comprar"}},
+  {"frente": "Produção", "icone": "dinheiro", "titulo": "O custo real de cada lote, no fim da ordem", "destaque": "custo real",
+   "tela": {"nome": "Ordem 1.284 · Massa base", "linhas": [
+    {"rotulo": "Ingredientes", "valor": "R$ 3.120"}, {"rotulo": "Mão de obra", "valor": "R$ 840"},
+    {"rotulo": "Custos indiretos", "valor": "R$ 410"}, {"rotulo": "Custo do lote", "valor": "R$ 4.370", "total": true}], "selo": "Receita aberta em vários níveis"}},
+  {"frente": "Qualidade", "icone": "lupa", "titulo": "Lote em quarentena não vende nem entra na produção", "destaque": "quarentena",
+   "tela": {"nome": "Recebimento · Lote 0457", "linhas": [
+    {"rotulo": "Inspeção", "valor": "Checklist ok"}, {"rotulo": "Laudo", "valor": "Anexado"},
+    {"rotulo": "Situação", "valor": "Liberado", "total": true}], "selo": "Rastreio até o fornecedor"}}
+ ],
+ "itens": ["Plano pelas encomendas", "Receita de vários níveis", "Reserva de ingrediente", "Planejado × real", "Ordem concluída em partes", "Custo real da ordem", "Sobra reaproveitada", "Capacidade da equipe", "Rastreio para trás", "Quarentena no recebimento", "Inspeção com checklist", "Não conformidade", "Campanha de recall", "Nota do fornecedor", "Registro de temperatura", "Rótulo sem revelar a receita"],
+ "total": 75,
+ "amanha": "Lucro e gestão",
+ "falas": [
+  "Chegou o Raiz 2.0, a maior atualização do sistema. Hoje, no primeiro dia, as novidades de produção e qualidade.",
+  "Na produção, o plano sai das encomendas: o Raiz mostra quanto produzir e o que falta comprar.",
+  "A receita abre em vários níveis, o ingrediente fica reservado para cada ordem, e cada lote fecha com o custo real.",
+  "Na qualidade, o lote em quarentena não vende, a inspeção tem checklist, e o rastreio vai até o fornecedor.",
+  "São 17 novidades só hoje, de 75 no Raiz 2.0. Amanhã, lucro e gestão.",
+  "Quer ver o Raiz 2.0 funcionando? Chame no WhatsApp e agende a sua demonstração."
+ ],
+ "nota": "valores de exemplo"
+}
