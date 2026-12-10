@@ -298,6 +298,36 @@ def _fixar(item: dict, motivo: str) -> None:
         item["fixado"] = {"por": AUTOR["quem"][:120], "motivo": str(motivo)[:200]}
 
 
+# 10/12, Matheus: "Tem lembrar o hermes de n postar nada nesses dias, substituir por esses posts". The Raiz 2.0 campaign
+# (11 to 15/12) was drawn by the operator; the agent only publishes it. A reserved piece is not cancelled, held, swapped
+# or redone by the Gestor or the agent (the day keeps its slot, so nothing else goes on it); only the operator touches it.
+def _reservado(item: dict) -> str:
+    if item.get("reservado") and not str(AUTOR["quem"]).startswith("operador:"):
+        return (f"{item['id']}: peça reservada pelo Matheus ({item['reservado'].get('motivo', '')[:120]}); só o operador "
+                "mexe nela: se algo está errado, avise o Matheus")
+    return ""
+
+
+def reservar(item_id: str, motivo: str) -> dict:
+    """The operator marks a pending piece as Matheus's own (reservado, and its day and hour fixed)."""
+    if not str(AUTOR["quem"]).startswith("operador:"):
+        return {"ok": False, "erro": "só o operador reserva uma peça (AUTOR['quem'] = 'operador: <motivo>')"}
+    if not str(motivo or "").strip():
+        return {"ok": False, "erro": "diga o motivo (o que o Matheus pediu)"}
+    with _exclusivo():
+        d = carregar()
+        alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
+        if not alvo:
+            return {"ok": False, "erro": f"{item_id}: não existe"}
+        if alvo["estado"] not in ("pendente", "bloqueada"):
+            return {"ok": False, "erro": f"{item_id}: está {alvo['estado']}"}
+        alvo["reservado"] = {"por": AUTOR["quem"][:120], "motivo": str(motivo)[:200]}
+        _fixar(alvo, motivo)
+        _gravar(d)
+    _diario({"item": item_id, "reservado": True, "motivo": str(motivo)[:300]})
+    return {"ok": True, "id": item_id}
+
+
 MARGEM_MIN = 10  # the Gestor never moves an item to (or from) less than this many minutes from now
 
 
@@ -315,6 +345,8 @@ def segurar(item_id: str, motivo: str) -> dict:
             return {"ok": False, "erro": f"{item_id}: não existe"}
         if alvo["estado"] != "pendente":
             return {"ok": False, "erro": f"{item_id}: está {alvo['estado']} (só pendente é segurado)"}
+        if _reservado(alvo):
+            return {"ok": False, "erro": _reservado(alvo)}
         _mudar(alvo, "bloqueada", bloqueio=f"segurado: {str(motivo)[:200]}", segurado_por=str(AUTOR["quem"])[:80])
         _gravar(d)
     return {"ok": True, "id": item_id, "data": alvo["data"], "hora": alvo["hora"]}
@@ -352,8 +384,8 @@ def remarcar(item_id: str, data: str, hora: str, motivo: str, agora: float | Non
             return {"ok": False, "erro": f"{item_id}: não existe"}
         if alvo["estado"] != "pendente":
             return {"ok": False, "erro": f"{item_id}: está {alvo['estado']} (só pendente é remarcado)"}
-        if _fixado_pelo_operador(alvo):
-            return {"ok": False, "erro": _fixado_pelo_operador(alvo)}
+        if _reservado(alvo) or _fixado_pelo_operador(alvo):
+            return {"ok": False, "erro": _reservado(alvo) or _fixado_pelo_operador(alvo)}
         if _quando({"data": data, "hora": hora}) < agora + MARGEM_MIN * 60:
             return {"ok": False, "erro": f"{data} {hora} já passou ou está a menos de {MARGEM_MIN} min"}
         outro = next((i for i in d["itens"] if i is not alvo and i["data"] == data and canal(i) == canal(alvo)
@@ -393,8 +425,8 @@ def trocar_datas(item_a: str, item_b: str, motivo: str, agora: float | None = No
                 return {"ok": False, "erro": f"{i['id']}: está {i['estado']} (só pendente troca)"}
             if _quando(i) < agora + MARGEM_MIN * 60:
                 return {"ok": False, "erro": f"{i['id']}: sai em menos de {MARGEM_MIN} min"}
-            if _fixado_pelo_operador(i):
-                return {"ok": False, "erro": _fixado_pelo_operador(i)}
+            if _reservado(i) or _fixado_pelo_operador(i):
+                return {"ok": False, "erro": _reservado(i) or _fixado_pelo_operador(i)}
         if canal(a) != canal(b):
             return {"ok": False, "erro": "um é story e o outro é post do feed: só troca dentro do mesmo canal"}
         for i in (a, b):
@@ -422,6 +454,8 @@ def cancelar(item_id: str, motivo: str = "") -> dict:
         alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
         if not alvo:
             return {"ok": False, "erro": f"{item_id}: não existe"}
+        if _reservado(alvo):
+            return {"ok": False, "erro": _reservado(alvo)}
         if canal(alvo) == "feed" and alvo["estado"] in ("pendente", "bloqueada"):
             _marcar_stories_do_dia(d, (alvo["data"],), f"{item_id} foi cancelado: {str(motivo)[:120]}",
                                    era={alvo["data"]: item_id})
@@ -1142,6 +1176,8 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
         alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
         if not alvo or alvo["estado"] != "pendente":
             return {"ok": False, "erro": f"{item_id}: só post pendente é refeito"}
+        if _reservado(alvo):
+            return {"ok": False, "erro": _reservado(alvo)}
         novo = dict(alvo, arquivos=list(arquivos or []), **({"ficha": ficha} if ficha is not None else {}))
         erro = _validar_item(novo)
         if erro:
@@ -1279,7 +1315,9 @@ def conferir_antes(agora: float | None = None, critico=_PADRAO, refazer=None, av
             return {"id": item["id"], "veredito": "erro", "motivo": gate["motivo"]}
         critica = gate["critica"]
         feitas = int(item.get("refeitas") or 0)
-        if refazer is None:
+        if item.get("reservado"):
+            erro = "peça reservada pelo Matheus: só o operador refaz"
+        elif refazer is None:
             erro = "não há quem refaça"
         elif feitas >= REFAZER_MAX:
             erro = f"já refiz {feitas} vezes"

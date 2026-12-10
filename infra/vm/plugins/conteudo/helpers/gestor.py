@@ -141,6 +141,8 @@ def _item(i: dict, agora: float) -> dict:
         linha["refeitas"] = int(i["refeitas"])
     if i.get("liberado"):
         linha["liberado_pelo_matheus"] = True
+    if i.get("reservado"):  # 10/12: Matheus's own piece; nothing else goes on its day
+        linha["reservado_pelo_matheus"] = _curto(i["reservado"].get("motivo"), 160)
     if i.get("fixado"):  # 07/12: day and hour set by Matheus through the operator; the Gestor does not move it
         linha["data_fixada_pelo_matheus"] = _curto(i["fixado"].get("motivo"), 160)
     if i.get("post_mudou"):
@@ -395,6 +397,8 @@ def _erro(a, sim: dict, tocados: set, ocupado, agora: float, ja: int) -> str:
     for i in _ids(a):
         if sim[i]["estado"] in NAO_TOCA:
             return f"{nome}: {i} está {sim[i]['estado']} (o gestor não mexe no que saiu ou está saindo)"
+        if sim[i].get("reservado"):  # 10/12: a piece of Matheus's own campaign; the Gestor never touches it
+            return f"{nome}: {i} é peça reservada pelo Matheus: o gestor não mexe (se algo está errado, avise)"
     it = sim.get(a.get("item") or a.get("item_a"))
     if nome == "cancelar":
         if it["estado"] not in ("pendente", "bloqueada"):
@@ -495,6 +499,8 @@ def _erro_criar(a: dict, sim: dict, ocupado, agora: float) -> str:
     sub = a.get("substitui")
     if sub is not None:
         velho = sim.get(sub) if isinstance(sub, str) and not sub.startswith("_") else None
+        if velho and velho.get("reservado"):
+            return f"criar: {sub} é peça reservada pelo Matheus: não se substitui"
         if not velho or velho["data"] != a["data"] or c().canal(velho) != canal_ or velho["estado"] not in ("pendente", "bloqueada"):
             return f"criar: substitui {str(sub)[:60]!r} não é o {canal_} pendente de {a['data']}"
     outro = ocupado(a["data"], canal_, {sub} if sub else set())

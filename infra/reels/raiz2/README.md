@@ -15,7 +15,7 @@ e bancos (12), dia 4 Vendas para empresas e rede de lojas (17), dia 5 Fernanda, 
 - `node trilha.cjs <segundos>`: trilha sintetizada (sem amostra de terceiros) em `audio/trilha-<s>.wav`; normalizar
   com `ffmpeg -af loudnorm=I=-14:TP=-1.5`.
 - Vídeo: capa 3,4 s, cada lista 4,4 s, fecho 3,4 s, `xfade` de 0,4 s, H.264 + AAC 1080x1920 30 fps.
-- Arquivos no S3: `conteudo/raiz2/v2/`. Agenda: `infra/vm/plugins/conteudo/agendas/raiz2-dez.json` (Reels 19h, story
-  19h30, dia e hora fixados pelo operador).
+- Arquivos no S3: `conteudo/raiz2/v2/`. Agenda: `infra/vm/plugins/conteudo/agendas/raiz2-dez.json` (Reels e story às
+  19h, dia e hora fixados e reservados pelo operador: o gestor e o agente não mexem).
 - Valores da nota, do custo, da Fernanda e do portal são de exemplo e a arte diz isso. IBS 0,1% e CBS 0,9% são as
   alíquotas de teste de 2026.

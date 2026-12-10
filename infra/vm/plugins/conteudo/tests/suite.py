@@ -1533,6 +1533,47 @@ class Suite:
         c.AUTOR["quem"] = "operador: de novo"
         ok(c.remarcar("ter-frases", "2026-10-20", "19:00", "Matheus pediu", agora)["ok"], "o operador muda")
 
+    def t_peca_reservada_pelo_matheus_ninguem_mexe(self):
+        # 10/12, Matheus: "Tem lembrar o hermes de n postar nada nesses dias, substituir por esses posts" (campanha Raiz
+        # 2.0 de 11 a 15/12, artes do operador; o Hermes só publica)
+        c, g = self._gestor()
+        agora = _ts(c, "2026-11-02", "10:00")
+        c.AUTOR["quem"] = "gestor: tentando reservar"
+        ok(not c.reservar("car-sex", "campanha")["ok"], "só o operador reserva")
+        c.AUTOR["quem"] = "operador: campanha do Matheus"
+        ok(c.reservar("car-sex", "campanha Raiz 2.0 do Matheus")["ok"], "o operador reserva")
+        item = next(i for i in c.carregar()["itens"] if i["id"] == "car-sex")
+        ok(item.get("reservado") and item.get("fixado"), f"reservada e com dia fixo: {item}")
+        # the Gestor's helpers refuse
+        c.AUTOR["quem"] = "gestor: o Crítico reprovou"
+        for nome, r in (("cancelar", c.cancelar("car-sex", "reprovado")),
+                        ("segurar", c.segurar("car-sex", "reprovado")),
+                        ("remarcar", c.remarcar("car-sex", "2026-11-07", "19:00", "plano", agora)),
+                        ("trocar_datas", c.trocar_datas("car-sex", "car-ter", "plano", agora)),
+                        ("refeito", c.refeito("car-sex", ["conteudo/x/1.jpg", "conteudo/x/2.jpg"], "refiz"))):
+            ok(not r["ok"] and "reservada pelo Matheus" in r["erro"], f"{nome}: {r}")
+        # and the Gestor's model is refused before acting, nothing else goes on the day
+        itens = c.carregar()["itens"]
+        for a in ({"acao": "cancelar", "item": "car-sex", "motivo": "m"}, {"acao": "segurar", "item": "car-sex", "motivo": "m"},
+                  {"acao": "trocar", "item_a": "car-ter", "item_b": "car-sex", "motivo": "m"}):
+            _, rec = g.validar([a], itens, agora)
+            ok(rec and "reservada pelo Matheus" in rec[0]["erro"], f"{a['acao']}: {rec}")
+        criar = {"acao": "criar", "data": "2026-11-06", "formato": "REELS", "titulo": "x", "ideia": "y", "motivo": "m"}
+        _, rec = g.validar([dict(criar, substitui="car-sex")], itens, agora)
+        ok(rec and "não se substitui" in rec[0]["erro"], rec)
+        _, rec = g.validar([criar], itens, agora)
+        ok(rec and "já tem feed" in rec[0]["erro"], f"o dia não recebe outro post: {rec}")
+        ok(g._item(item, agora).get("reservado_pelo_matheus"), "o gestor vê que é do Matheus")
+        # the advance check never redoes it
+        refez = []
+        r = c.conferir_antes(_ts(c, "2026-11-05", "20:00"), critico=type("C", (), {"criticar": staticmethod(
+            lambda *x: {"veredito": "reprova", "motivos": ["m"]})})(), refazer=lambda it, cr: refez.append(it) or {"ok": True},
+            url=lambda chave: "https://s3/" + chave, baixar=lambda l, d: Path(d).write_bytes(b"x"))
+        ok(r and r["id"] == "car-sex" and not refez and "operador" in r["erro"], f"não refaz: {r} {refez}")
+        # the operator still can
+        c.AUTOR["quem"] = "operador: Matheus mudou de ideia"
+        ok(c.remarcar("car-sex", "2026-11-06", "19:00", "Matheus pediu 19h", agora)["ok"], "o operador mexe")
+
     def t_story_que_chama_o_post_e_refeito_quando_o_post_muda(self):
         # 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". O story de
         # 06/12 tinha a capa do carrossel planejado ("4 erros"); o carrossel foi trocado e o story saiu igual.

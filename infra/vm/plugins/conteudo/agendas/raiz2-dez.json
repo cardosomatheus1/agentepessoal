@@ -19,7 +19,7 @@
  {
   "id": "raiz2-d1-story",
   "data": "2026-12-11",
-  "hora": "19:30",
+  "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
    "conteudo/raiz2/v2/story-dia1.jpg"
@@ -52,7 +52,7 @@
  {
   "id": "raiz2-d2-story",
   "data": "2026-12-12",
-  "hora": "19:30",
+  "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
    "conteudo/raiz2/v2/story-dia2.jpg"
@@ -85,7 +85,7 @@
  {
   "id": "raiz2-d3-story",
   "data": "2026-12-13",
-  "hora": "19:30",
+  "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
    "conteudo/raiz2/v2/story-dia3.jpg"
@@ -118,7 +118,7 @@
  {
   "id": "raiz2-d4-story",
   "data": "2026-12-14",
-  "hora": "19:30",
+  "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
    "conteudo/raiz2/v2/story-dia4.jpg"
@@ -151,7 +151,7 @@
  {
   "id": "raiz2-d5-story",
   "data": "2026-12-15",
-  "hora": "19:30",
+  "hora": "19:00",
   "tipo": "STORY",
   "arquivos": [
    "conteudo/raiz2/v2/story-dia5.jpg"
