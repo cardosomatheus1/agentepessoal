@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family:'Manrope'; src:url('assets/fonts/manrope-latin-variable.woff2') format('woff2'); font-weight:400 800; }
+@font-face { font-family:'Serif'; src:url('assets/fonts/instrument-serif-italic-latin.woff2') format('woff2'); font-style:italic; }
+:root { --night:#101d18; --card:#1b3026; --soft:#2b4433; --fio:#3b5043; --txt:#f5f7ed; --mut:#b5c2b6; --lima:#c8f17a;
+  --botao:#245d38; --forest:#27613c; --tint:#e9f1df; --bg:#f5f2e9; --paper:#fcfaf3; --cardc:#fdfbf6; --softc:#ece8dc;
+  --borda:#d9d5c7; --ink:#182b23; --mutc:#58665e; --ruim:#8c2a17; --ruimbg:#fbe3dd; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1080px; height:1920px; overflow:hidden; font-family:'Manrope',sans-serif; }
+.pal { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.escuro { background:var(--night); color:var(--txt); } .claro { background:var(--bg); color:var(--ink); }
+em { font-family:'Serif'; font-style:italic; font-weight:400; letter-spacing:-0.01em; }
+.escuro em { color:var(--lima); } .claro em { color:var(--forest); }
+.raizes { position:absolute; inset:0; opacity:.55; }
+.brilho { position:absolute; width:1300px; height:1300px; border-radius:50%; background:radial-gradient(circle, rgba(200,241,122,.12), rgba(200,241,122,0) 62%); }
+.topo { position:absolute; left:96px; right:96px; top:250px; display:flex; align-items:center; justify-content:space-between; }
+.selo { display:inline-flex; align-items:center; gap:14px; font-weight:800; font-size:26px; letter-spacing:.14em; text-transform:uppercase; }
+.escuro .selo { color:var(--lima); } .claro .selo { color:var(--forest); }
+.v20 { font-weight:800; letter-spacing:-0.02em; font-size:30px; padding:8px 20px; border-radius:999px; }
+.escuro .v20 { background:var(--lima); color:var(--night); } .claro .v20 { background:var(--forest); color:var(--paper); }
+.dia { font-weight:800; font-size:26px; letter-spacing:.12em; text-transform:uppercase; padding:8px 18px; border-radius:999px; }
+.escuro .dia { color:var(--txt); border:2px solid var(--fio); } .claro .dia { color:var(--ink); border:2px solid var(--borda); }
+h1 { position:absolute; left:96px; right:96px; font-weight:800; letter-spacing:-0.045em; line-height:1.02; }
+.sub { position:absolute; left:96px; right:150px; font-size:40px; line-height:1.3; font-weight:500; }
+.escuro .sub { color:var(--mut); } .claro .sub { color:var(--mutc); }
+.frente { position:absolute; left:96px; right:96px; top:340px; display:flex; align-items:baseline; justify-content:space-between; }
+.frente .nome { font-size:80px; line-height:1; font-weight:800; letter-spacing:-0.045em; }
+.frente .parte { white-space:nowrap; margin-left:20px; font-size:30px; font-weight:700; color:var(--mut); }
+.itens { position:absolute; left:96px; right:150px; top:500px; }
+.item { display:flex; gap:26px; padding:26px 0; border-top:2px solid var(--fio); }
+.item .num { flex:none; width:58px; font-size:30px; font-weight:800; color:var(--lima); font-variant-numeric:tabular-nums; padding-top:4px; }
+.item .t { font-size:40px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+.item .d { font-size:29px; line-height:1.32; color:var(--mut); margin-top:8px; }
+.tag { display:inline-block; vertical-align:middle; font-size:20px; letter-spacing:.06em; font-weight:800; padding:4px 12px; border-radius:999px; background:var(--soft); color:var(--lima); margin-left:8px; }
+.rodape { position:absolute; left:96px; right:96px; display:flex; align-items:center; justify-content:space-between; }
+.logo { height:76px; }
+.arroba { font-size:28px; font-weight:700; } .escuro .arroba { color:var(--mut); } .claro .arroba { color:var(--mutc); }
+.cta { display:inline-flex; align-items:center; gap:14px; font-weight:800; font-size:38px; letter-spacing:-0.02em; padding:26px 44px; border-radius:999px; background:var(--botao); color:#fff; }
+.chips { position:absolute; left:96px; right:96px; display:flex; flex-direction:column; gap:18px; }
+.chips.quatro .chipf { padding:20px 30px; font-size:40px; }
+.chipf { display:flex; justify-content:space-between; align-items:center; background:var(--card); border:2px solid var(--fio); border-radius:18px; padding:28px 32px; font-size:44px; font-weight:800; letter-spacing:-0.03em; }
+.chipf span { font-size:30px; color:var(--lima); font-weight:800; letter-spacing:0; }
+.nota { position:absolute; left:96px; right:160px; font-size:24px; font-weight:600; color:var(--mut); }
+.claro .nota { color:var(--mutc); }
+/* janelas dos stories */
+.janela { position:absolute; left:96px; right:96px; border-radius:20px; overflow:hidden; background:var(--cardc); color:var(--ink); border:2px solid var(--borda); box-shadow:0 24px 60px rgba(24,43,35,.12); }
+.barra { height:58px; background:var(--softc); display:flex; align-items:center; gap:12px; padding:0 24px; font-size:24px; font-weight:700; color:var(--mutc); }
+.barra i { width:14px; height:14px; border-radius:50%; background:var(--borda); display:inline-block; } .barra b { margin-left:14px; color:var(--ink); }
+.corpo { padding:26px 34px 30px; }
+.linha { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:2px solid var(--softc); font-size:31px; }
+.linha:last-child { border-bottom:0; } .linha .r { font-weight:800; font-variant-numeric:tabular-nums; }
+.pil { display:inline-block; padding:8px 18px; border-radius:999px; font-size:24px; font-weight:800; }
+.ok { background:var(--tint); color:var(--forest); } .novo { background:var(--lima); color:var(--night); } .nao { background:var(--ruimbg); color:var(--ruim); }
+.ex { font-size:22px; color:var(--mutc); font-weight:700; letter-spacing:.06em; margin-top:16px; }
+.grande { font-size:96px; font-weight:800; letter-spacing:-0.05em; font-variant-numeric:tabular-nums; color:var(--forest); }
+.barrah { height:40px; border-radius:8px; }
+.msg { max-width:86%; padding:22px 26px; border-radius:22px; font-size:31px; line-height:1.3; margin-bottom:16px; }
+.eu { margin-left:auto; background:var(--forest); color:var(--paper); border-bottom-right-radius:6px; }
+.ela { background:var(--softc); color:var(--ink); border-bottom-left-radius:6px; }
+.quem { font-size:22px; font-weight:800; color:var(--forest); letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px; }
+.valor { font-size:58px; font-weight:800; letter-spacing:-0.04em; }
+.cs { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.c { font-size:22px; font-weight:700; padding:8px 14px; border-radius:999px; background:var(--paper); border:2px solid var(--borda); color:var(--mutc); }
+.c.l { color:var(--forest); border-color:var(--forest); }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script src="dados.js"></script>
+<script>
+const LOGO_E = '<img class="logo" src="assets/rc-logo-dark-v26.png">', LOGO_C = '<img class="logo" src="assets/rc-logo-light-v26.png">';
+const RAIZES = (cor) => `<svg class="raizes" viewBox="0 0 1080 1920"><g fill="none" stroke="${cor}" stroke-width="2.5" stroke-linecap="round">
+ <path d="M980 1920 C 960 1700, 1040 1560, 900 1400 S 760 1180, 860 980"/><path d="M900 1400 C 820 1330, 700 1340, 640 1260"/>
+ <path d="M860 980 C 900 900, 1000 880, 1040 780"/><path d="M120 0 C 140 160, 40 260, 110 420"/><path d="M110 420 C 160 470, 250 470, 300 540"/></g></svg>`;
+const topo = (n) => `<div class="topo"><span class="selo">Atualização <span class="v20">Raiz 2.0</span></span><span class="dia">Novidades · dia ${n} de 5</span></div>`;
+const rodE = (txt, top) => `<div class="rodape" style="top:${top}px">${LOGO_E}<span class="arroba">${txt}</span></div>`;
+const rodC = (txt, top) => `<div class="rodape" style="top:${top}px">${LOGO_C}<span class="arroba">${txt}</span></div>`;
+const PILOTO = 'Novidades liberadas aos poucos, empresa por empresa.';
+const q = new URLSearchParams(location.search), D = DIAS[Number(q.get('d') || 1) - 1], s = q.get('s') || 'capa';
+const total = D.frentes.reduce((a, f) => a + f[1], 0);
+
+function capa() {
+  return `<div class="pal escuro"><div class="brilho" style="left:-300px;top:300px"></div>${RAIZES('#3b5043')}${topo(D.n)}
+  <h1 id="h" style="top:340px;font-size:${D.n === 1 ? 124 : D.n === 5 ? 96 : 104}px">${D.titulo}</h1>
+  <p class="sub" id="sb">${D.sub}</p>
+  <div class="chips${D.frentes.length > 3 ? ' quatro' : ''}" id="ch">${D.frentes.map(([f, k]) => `<div class="chipf">${f}<span>${k} novidades</span></div>`).join('')}</div>
+  <p class="nota" style="top:1360px">${PILOTO}</p>${rodE('@raiz.connect', 1410)}</div>`;
+}
+function lista(i) {
+  const [frente, itens, rodapeTxt] = D.listas[i];
+  const mesmas = D.listas.map((l, k) => [l[0], k]).filter(([f]) => f === frente);
+  const parte = mesmas.length > 1 ? `${mesmas.findIndex(([, k]) => k === i) + 1} de ${mesmas.length}` : '';
+  let antes = 0; for (let k = 0; k < i; k++) if (D.listas[k][0] === frente) antes += D.listas[k][1].length;
+  const pequeno = itens.length > 5;
+  return `<div class="pal escuro"><div class="brilho" style="right:-450px;top:${300 + i * 200}px"></div>${RAIZES('#3b5043')}${topo(D.n)}
+  <div class="frente"><span class="nome">${frente}</span><span class="parte">${parte}</span></div>
+  <div class="itens" style="top:${pequeno ? 470 : 490}px">${itens.map(([t, d], k) => `<div class="item" style="${pequeno ? 'padding:18px 0' : ''}"><div class="num">${String(antes + k + 1).padStart(2, '0')}</div>
+   <div><div class="t" style="${pequeno ? 'font-size:36px' : ''}">${t}</div><div class="d" style="${pequeno ? 'font-size:26px' : ''}">${d}</div></div></div>`).join('')}</div>
+  ${rodapeTxt ? `<p class="nota" id="nt">${rodapeTxt}</p>` : ''}
+  ${rodE('@raiz.connect', 1420)}</div>`;
+}
+function fecho() {
+  const prox = D.amanha ? `<p class="sub" style="top:900px;font-size:44px;color:var(--txt)">Amanhã: <b style="color:var(--lima)">${D.amanha}.</b></p>` : `<p class="sub" style="top:900px;font-size:44px;color:var(--txt)">Foram 5 dias e <b style="color:var(--lima)">75 novidades.</b></p>`;
+  return `<div class="pal escuro"><div class="brilho" style="left:-200px;top:600px"></div>${RAIZES('#3b5043')}${topo(D.n)}
+  <h1 style="top:360px;font-size:${D.amanha ? 112 : 120}px">${D.amanha ? `Isso foi o <em>dia ${D.n}.</em>` : 'Isso é o <em>Raiz&nbsp;2.0.</em>'}</h1>
+  <p class="sub" style="top:${D.amanha ? 640 : 640}px">${total} novidades hoje: ${D.frentes.map(f => f[0]).join(', ').replace(/, ([^,]*)$/, ' e $1')}.</p>
+  ${prox}
+  <div class="rodape" style="top:1130px"><span class="cta">Chame no WhatsApp e agende a demonstração</span></div>
+  ${rodE('@raiz.connect', 1410)}</div>`;
+}
+const STORY = {
+ 1: () => `<h1 style="top:360px;font-size:92px">Quanto produzir <em>amanhã?</em></h1>
+  <div class="janela" style="top:640px"><div class="barra"><i></i><i></i><i></i><b>Produção · Planejamento</b></div><div class="corpo">
+   <div class="linha"><span>Pedidos para amanhã</span><span class="r">2.500</span></div>
+   <div class="linha"><span>Já prontos</span><span class="r">500</span></div>
+   <div class="linha"><span>Produzir</span><span class="grande" style="font-size:64px">2.000</span></div>
+   <div class="linha"><span>Falta comprar</span><span class="pil nao">Farinha 40 kg até 14h</span></div>
+   <div class="ex">VALORES DE EXEMPLO</div></div></div>
+  <p class="sub" style="top:1200px;font-size:36px">O Raiz planeja pelas encomendas. É uma das 17 novidades de hoje.</p>`,
+ 2: () => `<h1 style="top:360px;font-size:92px">O custo subiu. <em>Por quê?</em></h1>
+  <div class="janela" style="top:640px"><div class="barra"><i></i><i></i><i></i><b>Resultados · Desvio do custo</b></div><div class="corpo">
+   <div class="linha"><span>Diferença no mês</span><span class="r" style="font-size:44px;color:var(--ruim)">+ R$ 9.000</span></div>
+   <div class="linha"><span>Preço do insumo</span><span class="r">R$ 5.400</span></div>
+   <div class="linha"><span>Desperdício</span><span class="r">R$ 2.250</span></div>
+   <div class="linha"><span>Mix de vendas</span><span class="r">R$ 1.350</span></div>
+   <div class="ex">VALORES DE EXEMPLO</div></div></div>
+  <p class="sub" style="top:1200px;font-size:36px">O Raiz separa cada parte. É uma das 9 novidades de hoje.</p>`,
+ 3: () => `<h1 style="top:360px;font-size:92px">A reforma chegou. A sua <em>nota também.</em></h1>
+  <div class="janela" style="top:680px"><div class="barra"><i></i><i></i><i></i><b>Nota fiscal · NF-e 001.248</b></div><div class="corpo">
+   <div class="linha"><span>Produtos</span><span class="r">R$ 1.250,00</span></div>
+   <div class="linha"><span>IBS <span class="pil novo">novo</span></span><span class="r">R$ 1,25</span></div>
+   <div class="linha"><span>CBS <span class="pil novo">novo</span></span><span class="r">R$ 11,25</span></div>
+   <div class="linha"><span>Situação</span><span class="pil ok">Autorizada</span></div>
+   <div class="ex">VALORES DE EXEMPLO</div></div></div>
+  <p class="sub" style="top:1220px;font-size:36px">Mais 11 novidades de nota, contador e bancos no Reel de hoje.</p>`,
+ 4: () => `<h1 style="top:360px;font-size:92px">Pedido às 23h12, <em>sem você.</em></h1>
+  <div class="janela" style="top:640px"><div class="barra"><i></i><i></i><i></i><b>Portal do cliente · Café Aroma</b></div><div class="corpo">
+   <div class="linha"><span>Pão de queijo 1 kg</span><span class="r">40 cx</span></div>
+   <div class="linha"><span>Coxinha congelada</span><span class="r">25 cx</span></div>
+   <div class="linha"><span>Preço</span><span class="pil ok">Tabela deste cliente</span></div>
+   <div class="linha"><span>Pedido</span><span class="pil novo">Enviado 23h12</span></div>
+   <div class="ex">EXEMPLO</div></div></div>
+  <p class="sub" style="top:1180px;font-size:36px">O cliente vê o catálogo com o preço dele e pede sozinho. Uma das 17 novidades de hoje.</p>`,
+ 5: () => `<h1 style="top:360px;font-size:92px">De onde ela tirou <em>esse número?</em></h1>
+  <div class="janela" style="top:640px"><div class="barra"><i></i><i></i><i></i><b>Fernanda</b></div><div class="corpo">
+   <div class="msg eu">Quanto eu vendi em novembro?</div>
+   <div class="msg ela"><div class="quem">Fernanda</div><div class="valor">R$ 48.320,00</div>
+    <div class="cs"><span class="c">01 a 30/11</span><span class="c">vendas faturadas</span><span class="c l">Ver os registros →</span></div></div>
+   <div class="ex">VALORES DE EXEMPLO</div></div></div>
+  <p class="sub" style="top:1220px;font-size:36px">Dos seus lançamentos, sempre com o link. Último dia de novidades do Raiz 2.0.</p>`,
+};
+function story() {
+  return `<div class="pal claro">${RAIZES('#d9d5c7')}${topo(D.n)}${STORY[D.n]()}${rodC('Todas no Reel de hoje', 1500)}</div>`;
+}
+document.getElementById('raiz').innerHTML = s === 'capa' ? capa() : s === 'fecho' ? fecho() : s === 'story' ? story() : lista(Number(s.slice(1)));
+window.pronto = (async () => {
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode()));
+  const h = document.getElementById('h');
+  if (h) { const sb = document.getElementById('sb'); sb.style.top = (h.getBoundingClientRect().bottom + 24) + 'px';
+    document.getElementById('ch').style.top = (sb.getBoundingClientRect().bottom + 50) + 'px'; }
+  const fr = document.querySelector('.frente'), it0 = document.querySelector('.itens');
+  if (fr && it0) it0.style.top = Math.max(470, fr.getBoundingClientRect().bottom + 36) + 'px';
+  const ch = document.getElementById('ch'), np = document.querySelector('.pal > .nota');
+  if (ch && np) np.style.top = (ch.getBoundingClientRect().bottom + 24) + 'px';
+  const it = document.querySelector('.itens'), nt = document.getElementById('nt');
+  if (it && nt) nt.style.top = (it.getBoundingClientRect().bottom + 16) + 'px';
+})();
+</script>
+</body>
+</html>
