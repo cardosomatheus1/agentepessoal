@@ -913,8 +913,12 @@ def narracao_do_video(item: dict, audio: Path) -> str:
     """The narration with its times, for the Crítico's fala × tela check: measured on the audio first."""
     falha = ""
     try:
-        if not audio.exists():
-            _rodar(["ffmpeg", "-y", "-loglevel", "error", "-i", str(audio.parent / _video_nome(item)), "-vn", "-ac", "1",
+        # 11/12: raiz2-d1-reels was reproved for "nenhuma fala ouvida", but the narrated video has a voice: the audio
+        # in the cache was from the first version of the post (music only) and was never extracted again when the
+        # operator swapped the video. The audio is taken again whenever the video is newer than it.
+        video = audio.parent / _video_nome(item)
+        if not audio.exists() or (video.exists() and video.stat().st_mtime > audio.stat().st_mtime):
+            _rodar(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
                     "-b:a", "64k", str(audio)])
         medida = (_TRANSCREVER or _whisper)(str(audio)).strip()
         if medida:

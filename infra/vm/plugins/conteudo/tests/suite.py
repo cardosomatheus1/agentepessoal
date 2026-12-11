@@ -1845,6 +1845,33 @@ class Suite:
         c._TRANSCREVER = lambda caminho: ""
         ok(c.narracao_do_video(dict(ITEM, id="r"), audio) == c.SEM_FALA, "vídeo sem fala: diz que não há fala")
 
+    def t_audio_velho_do_cache_e_tirado_de_novo(self):
+        # 11/12: raiz2-d1-reels reprovado por "nenhuma fala ouvida": o áudio no cache era da primeira versão do post
+        # (só música) e o vídeo narrado que entrou depois nunca teve o áudio tirado de novo
+        c = _modulo()
+        pasta = c.PASTA / "cache" / "r"
+        pasta.mkdir(parents=True)
+        audio, video = pasta / "narracao.mp3", pasta / "pov.mp4"
+        audio.write_bytes(b"musica")
+        video.write_bytes(b"narrado")
+        os.utime(audio, (1000, 1000))
+        os.utime(video, (2000, 2000))
+        rodados, ouvidos = [], []
+        antes = c._rodar
+        c._rodar = lambda cmd, timeout=120: rodados.append(cmd) or ""
+        c._TRANSCREVER = lambda caminho: ouvidos.append(caminho) or "[0.5s a 2.0s] Chegou o Raiz 2.0."
+        try:
+            n = c.narracao_do_video(dict(ITEM, id="r"), audio)
+            ok(len(rodados) == 1 and str(video) in rodados[0] and rodados[0][-1] == str(audio),
+               f"vídeo mais novo que o áudio: tira o áudio de novo: {rodados}")
+            ok("Chegou o Raiz 2.0" in n, f"e ouve o áudio novo: {n}")
+            os.utime(audio, (3000, 3000))
+            rodados.clear()
+            c.narracao_do_video(dict(ITEM, id="r"), audio)
+            ok(rodados == [], "áudio já tirado deste vídeo: não tira de novo")
+        finally:
+            c._rodar = antes
+
     def t_refaz_pela_ficha(self):
         # 24/10: post feito fora da rotina, com ficha, é refeito pelo agente sozinho
         c, s, chamadas = self._semana()
