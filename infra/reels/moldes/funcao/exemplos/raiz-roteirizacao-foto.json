@@ -1,0 +1,20 @@
+{
+ "_marca": "raiz",
+ "_formato": "carrossel",
+ "funcionalidade": "Roteirização das entregas",
+ "visual": "foto",
+ "capa": "Na sexta, cada motoboy sai para um lado com um pedido só",
+ "foto": "fotos/delivery.jpg",
+ "faz": "Junta os pedidos que esperam motoboy em rotas no mapa, com um clique",
+ "tela": {
+  "imagem": "../funcao/exemplos/telas/f-restaurant-delivery-roteirizacao-2.jpg",
+  "destaque": {"x": 80, "y": 25.8, "largura": 9.4, "altura": 4.6}
+ },
+ "exemplo": {
+  "numero": "3 rotas",
+  "texto": "11 pedidos da sexta saem em 3 rotas, cada motoboy com os endereços de uma região"
+ },
+ "fecho": "Quer ver as rotas com os seus pedidos?",
+ "convite": "Chama no WhatsApp",
+ "_origem": {"tela": "sistema"}
+}

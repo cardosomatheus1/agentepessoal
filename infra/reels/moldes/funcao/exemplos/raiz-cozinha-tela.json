@@ -1,0 +1,13 @@
+{
+ "_marca": "raiz",
+ "_formato": "carrossel",
+ "funcionalidade": "Cozinha (KDS)",
+ "visual": "tela",
+ "capa": "Mesa e iFood chegam juntos e a cozinha não sabe qual sai antes",
+ "faz": "Mostra todos os pedidos numa tela só, do mais antigo para o mais novo",
+ "tela": {"imagem": "../funcao/exemplos/telas/cozinha-kds.jpg", "destaque": {"x": 18.9, "y": 30, "largura": 39, "altura": 14}},
+ "exemplo": {"numero": "21:35", "texto": "A Mesa 7 entrou às 21:35, antes dos dois pedidos do iFood, e aparece primeiro na fila"},
+ "fecho": "Quer ver a fila da sua cozinha assim?",
+ "convite": "Chama no WhatsApp",
+ "_origem": {"tela": "sistema"}
+}

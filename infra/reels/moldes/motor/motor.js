@@ -119,7 +119,7 @@ const Motor = {
   // to put it there: eight carousels fell on it from 06 to 10/11. Every screen gets its own seal.
   // 11/11: only a screen shown big gets the seal; a loupe (produto-semana) or a thumbnail of the same screen does not
   _telasInteiras() {
-    const telas = $$('img').filter(i => /\/telas\//.test(i.getAttribute('src') || ''));
+    const telas = $$('img').filter(i => /\/telas\//.test(i.getAttribute('src') || '') && !i.dataset.lupa);  // 17/12: a loupe (molde funcao) is a detail, not the screen
     for (const i of telas) { i.style.objectFit = 'contain'; i.style.background = 'var(--fundo)'; }
     if (Motor.FORMATO !== 'carrossel') return;  // video: the molde's nota
     const grande = new Set();
@@ -350,8 +350,10 @@ const Motor = {
   },
 
   // logo choice: version made for this background, else the other one on a contrasting pill, else the name
-  _logo(grande) {
-    const M = Motor.M, escuro = lum(Motor.ESTILO === 'pop' ? Motor.T.fundo : Motor.T.fundo) < .35;
+  // 17/12: a carousel slide can paint its own light background (data-fundo="claro" on the slide, molde funcao): the
+  // logo of that slide is the one made for a light background
+  _logo(grande, claro) {
+    const M = Motor.M, escuro = !claro && lum(Motor.ESTILO === 'pop' ? Motor.T.fundo : Motor.T.fundo) < .35;
     const certo = escuro ? M.logo_escuro : M.logo_claro, outro = escuro ? M.logo_claro : M.logo_escuro;
     const d = document.createElement('div'); d.className = 'logo';
     // a photo instead of a logo (profile photo, storefront, the owner): round photo + name
@@ -366,7 +368,7 @@ const Motor = {
   },
   _marca(onde) {
     if (Motor.def.semMarca) return;
-    const m = Motor._logo(false); m.id = Motor.FORMATO === 'carrossel' ? '' : 'marca';
+    const m = Motor._logo(false, !!(onde.dataset && onde.dataset.fundo === 'claro')); m.id = Motor.FORMATO === 'carrossel' ? '' : 'marca';
     if (Motor.FORMATO === 'carrossel') { m.className += ' marca-slide'; Object.assign(m.style, { position: 'absolute', left: '84px', top: '64px', zIndex: 80 }); const im = m.querySelector('img:not(.avatar)'); if (im) im.style.height = '46px'; if (m.classList.contains('selo')) Object.assign(m.style, { padding: '10px 20px', borderRadius: '999px', background: m.style.getPropertyValue('--selo') }); const nm = m.querySelector('.nome'); if (nm && !m.classList.contains('com-foto')) Object.assign(nm.style, { fontFamily: 'var(--ft)', fontWeight: 900, fontSize: '30px' }); }
     else { const im = m.querySelector('img:not(.avatar)'); if (im) { im.style.height = '72px'; im.style.maxWidth = '380px'; im.style.objectFit = 'contain'; } if (m.classList.contains('selo')) Object.assign(m.style, { padding: '12px 24px', borderRadius: '999px', background: m.style.getPropertyValue('--selo') }); }
     if (Motor.FORMATO !== 'carrossel') m.id = 'marca';

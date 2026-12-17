@@ -3163,17 +3163,23 @@ class Suite:
                 ok("quiz" in viz and "passo-a-passo" not in viz and "faca-nao-faca" not in viz and "tipos-cliente" in viz, viz)
             finally:
                 s._abertas = velho
-            # 04/12, Matheus: "Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que explorar mais
-            # o sistema": o carrossel é a visita às telas (por-dentro), que não sai por repetir o molde do vizinho
+            # 17/12, Matheus: "os carrosséis estão todos com a mesma cara. Variar de verdade entre posts": o carrossel
+            # funcao não sai por repetir o molde do vizinho (ele varia pela cara); a visita às telas (por-dentro) logo
+            # depois de outra trava, como qualquer molde
             with s._exclusivo():
                 w = s.carregar(sid)
                 w["propostas"].append({"n": 6, "data": "2026-11-09", "estado": "agendada", "spec": {"motor": "molde", "molde": "por-dentro"}})
+                w["propostas"].append({"n": 7, "data": "2026-11-07", "estado": "agendada", "spec": {"motor": "molde", "molde": "funcao", "ficha": {"visual": "foto"}}})
                 s._gravar(w)
             c.carregar = lambda: {"itens": [
-                {"id": "k6", "data": "2026-11-09", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 6}}]}
+                {"id": "k6", "data": "2026-11-09", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 6}},
+                {"id": "k7", "data": "2026-11-07", "tipo": "CARROSSEL", "estado": "pendente", "origem": {"semana": sid, "n": 7}}]}
             s._abertas = lambda: []
             try:
-                ok("por-dentro" not in s._moldes_vizinhos("2026-11-10"), "a visita às telas do vizinho não trava o carrossel")
+                viz = s._moldes_vizinhos("2026-11-10")
+                ok("por-dentro" in viz and "funcao" not in viz, f"a visita às telas do vizinho trava, o funcao não: {viz}")
+                ok(s.visuais_vizinhos("2026-11-10") == ["passeio"], s.visuais_vizinhos("2026-11-10"))
+                ok(s.visuais_vizinhos("2026-11-08") == ["foto", "passeio"], s.visuais_vizinhos("2026-11-08"))
             finally:
                 s._abertas = velho
             pasta = Path(tempfile.mkdtemp(prefix="pordentro_"))
@@ -3188,9 +3194,68 @@ class Suite:
             ok(d["critica"]["veredito"] == "reprova" and "por-dentro" in d["critica"]["motivos"][0], d["critica"])
             d = s._item_feed(object(), "", sid, 92, "CARROSSEL", "2026-11-20", ideia, desenho=jogo("por-dentro"))
             ok(not any("por-dentro" in m for m in d["critica"]["motivos"]), f"a visita às telas passa: {d['critica']}")
-            ok("Acerte a enquete A, B, C ou D" in s.REGRAS_COMUNS and "por-dentro" in s.REGRAS_COMUNS, "a regra está no briefing comum")
+            ok("Nada de mito ou verdade" in s.REGRAS_COMUNS and "por-dentro" in s.REGRAS_COMUNS, "a regra está no briefing comum")
         finally:
             s.FOCO_FUNCIONALIDADES = foco
+
+    LEGENDA_BOA = ("Na sexta, cada motoboy sai para um lado da cidade com um pedido só.\n\n"
+                   "A roteirização da Raiz junta os pedidos que esperam motoboy em rotas no mapa, com um clique.\n\n"
+                   "Exemplo: 11 pedidos da sexta saem em 3 rotas, cada motoboy com os endereços de uma região.\n\n"
+                   "Quer ver com os seus pedidos? Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.")
+
+    def t_carrossel_funcao_legenda_e_cara(self):
+        # 17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve ...
+        # Estrutura: problema concreto do dono em uma frase, o que a função faz em uma frase simples, exemplo prático com
+        # número ou situação real, e só então o convite"; "os carrosséis estão todos com a mesma cara"; "Um assunto por post"
+        c, s, _ = self._semana(reprovar=())
+        foco = s.FOCO_FUNCIONALIDADES
+        s.FOCO_FUNCIONALIDADES = True
+        velho = s._abertas
+        try:
+            ok(s.problemas_da_legenda(self.LEGENDA_BOA) == [], s.problemas_da_legenda(self.LEGENDA_BOA))
+            misturada = ("Dezembro chega com calor forte e chuva no fim da tarde, e a geladeira trabalha dobrado. É nessa hora "
+                         "que o pacote fica no fundo. E ninguém vê.\n\nNa Raiz, cada entrada fica com o lote.\n\n"
+                         "Quer ver? Chama no WhatsApp.")
+            ruins = s.problemas_da_legenda(misturada)
+            ok(any("primeiro parágrafo" in r for r in ruins) and any("número" in r for r in ruins), ruins)
+            ok(any("convite" in r for r in s.problemas_da_legenda(self.LEGENDA_BOA.rsplit("\n\n", 1)[0])), "sem o convite no fim")
+            ok(any("parágrafo" in r for r in s.problemas_da_legenda("Tudo num parágrafo só, 3 rotas. Chama no WhatsApp.")), "um parágrafo só")
+            sid = "s20261214-1"
+            with s._exclusivo():
+                s._gravar({"id": sid, "propostas": []})
+            c.carregar = lambda: {"itens": [
+                {"id": "a1", "data": "2026-12-15", "tipo": "CARROSSEL", "estado": "publicada", "origem": {"semana": "s20261207-1", "n": 1},
+                 "ficha": {"spec": {"motor": "molde", "molde": "funcao", "ficha": {"visual": "numero"}}}}]}
+            s._abertas = lambda: []
+            pasta = Path(tempfile.mkdtemp(prefix="funcao_"))
+            artes = [pasta / f"s{k}.jpg" for k in (1, 2, 3, 4)]
+            for a in artes:
+                a.write_bytes(b"\xff\xd8\xff arte")
+            aprova = {"veredito": "aprova", "motivos": [], "sugestoes": []}
+            vistos = []
+            def desenho(visual, legenda):
+                def f():
+                    return {"spec": {"motor": "molde", "molde": "funcao", "formato": "carrossel", "legenda": legenda,
+                                     "ficha": {"visual": visual}}, "arquivos": [str(a) for a in artes], "falta": [], "critica": dict(aprova)}
+                return f
+            ideia = {"titulo": "Sexta lotada", "ideia": "roteirização", "funcionalidade": "roteirizacao", "legenda": self.LEGENDA_BOA}
+            b = s._briefing("CARROSSEL", "2026-12-18", ideia)
+            ok(b.get("evitar_visuais") == ["numero"] and b["legenda"] == self.LEGENDA_BOA, b.get("evitar_visuais"))
+            d = s._item_feed(object(), "", sid, 1, "CARROSSEL", "2026-12-18", ideia, desenho=desenho("numero", ""))
+            ok(d["critica"]["veredito"] == "reprova" and "mesma do carrossel vizinho" in d["critica"]["motivos"][0], d["critica"])
+            d = s._item_feed(object(), "", sid, 2, "CARROSSEL", "2026-12-18", ideia, desenho=desenho("foto", ""))
+            ok(d["critica"]["veredito"] == "aprova" and d["legenda"] == self.LEGENDA_BOA, d["critica"])
+            # a caption out of the order is not kept: the Designer writes another, and if it is also out, the piece is reproved
+            ruim = dict(ideia, legenda=misturada)
+            ok(s._briefing("CARROSSEL", "2026-12-18", ruim)["legenda"] == "", "a legenda misturada volta ao Designer")
+            d = s._item_feed(object(), "", sid, 3, "CARROSSEL", "2026-12-18", ruim, desenho=desenho("tela", self.LEGENDA_BOA))
+            ok(d["critica"]["veredito"] == "aprova" and d["legenda"] == self.LEGENDA_BOA, d["critica"])
+            d = s._item_feed(object(), "", sid, 4, "CARROSSEL", "2026-12-18", ruim, desenho=desenho("tela", misturada))
+            ok(d["critica"]["veredito"] == "reprova" and "17/12" in d["critica"]["motivos"][0], d["critica"])
+            ok("Um assunto por post" in s.REGRAS_COMUNS and "quatro parágrafos" in s.REGRAS_COMUNS, "a regra está no briefing comum")
+        finally:
+            s.FOCO_FUNCIONALIDADES = foco
+            s._abertas = velho
 
     def t_referencia_declarada_e_nunca_citada(self):
         # 11/11: "não buscam tendências de outros concorrentes ... nada disso é aproveitado": each proposal says which

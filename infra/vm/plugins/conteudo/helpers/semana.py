@@ -93,7 +93,13 @@ FOCO_FUNCIONALIDADES = True
 # Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema, mostrar, explicar
 # como funciona". Com o foco, o carrossel é a visita às telas da funcionalidade (molde por-dentro): o formato se repete
 # de propósito, e o que não volta é a funcionalidade (JANELA_FUNCIONALIDADE).
-CARROSSEL_DO_SISTEMA = "por-dentro"
+CARROSSEL_DO_SISTEMA = "funcao"
+# 17/12, Matheus: "os carrosséis estão todos com a mesma cara. Variar de verdade entre posts: mudar layout, cor de
+# fundo, tamanho e posição do título, usar tela real do sistema em alguns, foto em outros, número grande em destaque em
+# outros. Manter a identidade da Raiz, mas sem parecer o mesmo template trocando o texto" e "Um assunto por post". O
+# carrossel da funcionalidade é o molde funcao (4 caras: foto, numero, tela, manchete) ou a visita às telas
+# (por-dentro, a cara "passeio"); a cara não repete a do carrossel anterior nem a do seguinte (VISUAL_DO_CARROSSEL).
+CARROSSEIS_DO_SISTEMA = ("funcao", "por-dentro")
 JANELA_FUNCIONALIDADE = 28
 CUSTO_POR_SEMANA = 1
 ARQ_FUNCIONALIDADES = Path(__file__).resolve().parents[1] / "funcionalidades.json"
@@ -574,16 +580,24 @@ REGRAS_COMUNS = (
     "repasse aparece como conta a receber\") não se faz, e o que a funcionalidade faz é dito como o catálogo diz.\n"
     "- Variedade no story: o layout e o visual não se repetem em dias seguidos, e em 7 dias nenhum layout aparece mais "
     f"de {MAX_LAYOUT} vezes. Quem cria escolhe o layout pelo assunto, não pelo dia da semana.\n"
-    "- Carrossel (Matheus, 04/12: \"extremamente sem graça esse tipo de carrossel sempre repetido de semana em semana. "
-    "Mito ou verdade? Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema, "
-    "mostrar, explicar como funciona\"): o carrossel é a visita às telas da funcionalidade (molde por-dentro): a dor "
-    "do dono na capa, uma tela real inteira por slide com onde fica, o que faz e como funciona (dizendo onde olhar na "
-    "tela), e o que muda na rotina, fechando na chamada do WhatsApp. As telas são da funcionalidade e, para mostrar o "
-    "caminho dela, das etapas vizinhas do mesmo fluxo (a ficha técnica antes da ordem de produção): é uma funcionalidade "
-    "mostrada por inteiro. Nada de mito ou verdade, quiz de A, B ou C, time A ou B nem "
-    "frases. Esse formato se repete toda semana de propósito: o que não se repete é a funcionalidade.\n"
-    "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias (menos o por-dentro do "
-    "carrossel); título em lista numerada "
+    "- Um assunto por post (Matheus, 17/12: \"Se a função é previsão de compras, o post inteiro é sobre isso, do "
+    "primeiro slide à legenda\"): uma funcionalidade só, da capa à legenda; nada de juntar outra função, dica solta ou "
+    "assunto do momento que não seja dela.\n"
+    "- Legenda que se entende em 3 segundos (Matheus, 17/12: \"Hoje a legenda mistura vários assuntos antes de chegar "
+    "no ponto, e quem lê fica confuso\"): quatro parágrafos curtos, nesta ordem: 1) o problema concreto do dono numa "
+    "frase; 2) o que a função faz numa frase simples; 3) um exemplo prático com número ou situação real (valores de "
+    "exemplo quando houver R$); 4) só então o convite (chamar no WhatsApp para agendar a demonstração). Sem rodeio, sem "
+    "frase genérica, sem travessão, sem abrir com data ou clima antes do problema.\n"
+    "- Carrossel (Matheus, 04/12: \"tem que explorar mais o sistema, mostrar, explicar como funciona\"; 17/12: \"os "
+    "carrosséis estão todos com a mesma cara. Variar de verdade entre posts\"): mostra uma funcionalidade, nos mesmos "
+    "quatro passos da legenda (problema, o que faz com a tela real, exemplo com número, convite), no molde funcao, que "
+    "tem quatro caras: foto (foto da situação na capa), numero (número grande na capa), tela (a tela real inclinada com "
+    "a lupa no ponto) e manchete (só o título, enorme); ou, de vez em quando, a visita às telas (molde por-dentro). A "
+    "cara não repete a do carrossel anterior nem a do seguinte, e cada cara muda o fundo, o layout e o tamanho do "
+    "título: tem de parecer outro post, não o mesmo modelo com outro texto. Nada de mito ou verdade, quiz de A, B ou "
+    "C, time A ou B nem frases.\n"
+    "- Variedade no feed: o molde (a capa) não repete o de nenhum post dos últimos 14 dias (menos o funcao, que varia "
+    "pela cara); título em lista numerada "
     "(\"3 sinais\", \"3 passos\") ou capa com contagem (\"3 erros que custam caro\") só um a cada 14 dias; o título não "
     "começa como o de um post recente. Vídeo mostra a funcionalidade funcionando: a dor em "
     "uma cena e depois a tela real dela (molde lanca-app, no computador: as telas do sistema são de computador e no "
@@ -614,7 +628,8 @@ REGRAS_COMUNS = (
     "agendou nos últimos 14 dias (lista abaixo) não sai, mesmo certa. Exceção: o POV de humor é o post de humor de "
     "toda semana (Matheus, 05/11), e o formato (POV, a conta no chute, a virada \"a Raiz já sabe\") se repete de "
     "propósito; ele só é mais do mesmo se repetir o assunto e a piada (o mesmo produto, a mesma conta, o mesmo meme). "
-    "O mesmo vale para o carrossel por-dentro: o formato é fixo, e ele só é mais do mesmo se repetir a funcionalidade. "
+    "O carrossel funcao é mais do mesmo se repetir a funcionalidade ou a cara (foto, numero, tela, manchete) do "
+    "carrossel vizinho. "
     "Fora isso, o Crítico só reprova por regra quebrada, "
     "informação falsa, texto ilegível ou ideia mole; gosto vai em sugestão.")
 
@@ -655,6 +670,20 @@ def radar(agora: float | None = None) -> dict:
 
 
 def _molde_do_item(i: dict, semanas: dict) -> str:
+    spec = _spec_do_item(i, semanas)
+    return str(spec.get("molde") or ("pov" if spec.get("pov") else ""))
+
+
+def visual_do_spec(spec: dict) -> str:
+    """The look of a carousel (17/12): the funcao's "visual" field; the screen tour (por-dentro) is the look "passeio"."""
+    spec = spec or {}
+    if spec.get("molde") == "por-dentro":
+        return "passeio"
+    ficha = spec.get("ficha") if isinstance(spec.get("ficha"), dict) else {}
+    return str(ficha.get("visual") or "") if spec.get("molde") == "funcao" else ""
+
+
+def _spec_do_item(i: dict, semanas: dict) -> dict:
     o = i.get("origem") or {}
     try:
         if o.get("semana") and o["semana"] not in semanas:
@@ -662,8 +691,7 @@ def _molde_do_item(i: dict, semanas: dict) -> str:
     except (ValueError, OSError):
         semanas[o.get("semana")] = {}
     p = next((x for x in (semanas.get(o.get("semana")) or {}).get("propostas") or [] if x.get("n") == o.get("n")), None) or {}
-    spec = p.get("spec") or (i.get("ficha") or {}).get("spec") or {}
-    return str(spec.get("molde") or ("pov" if spec.get("pov") else ""))
+    return p.get("spec") or (i.get("ficha") or {}).get("spec") or {}
 
 
 def feed_vizinho(fora="", irmaos=()) -> list[dict]:
@@ -678,7 +706,9 @@ def feed_vizinho(fora="", irmaos=()) -> list[dict]:
         if i.get("tipo") == "STORY" or i.get("estado") in ("cancelada", "falhou") or i.get("id") in _foras(fora):
             continue
         titulo = (i.get("origem") or {}).get("titulo") or (i.get("ficha") or {}).get("titulo") or ""
-        saida.append({"data": str(i.get("data")), "titulo": _texto(titulo, 120), "molde": _molde_do_item(i, semanas),
+        spec = _spec_do_item(i, semanas)
+        saida.append({"data": str(i.get("data")), "titulo": _texto(titulo, 120),
+                      "molde": str(spec.get("molde") or ("pov" if spec.get("pov") else "")), "visual": visual_do_spec(spec),
                       "tipo": i.get("tipo"), "id": i.get("id"),
                       "funcionalidade": (i.get("origem") or {}).get("funcionalidade") or ""})
         vistos.add(i.get("id"))
@@ -689,6 +719,7 @@ def feed_vizinho(fora="", irmaos=()) -> list[dict]:
         spec = p.get("spec") or {}
         saida.append({"data": p.get("data"), "titulo": _texto(p.get("titulo"), 120), "tipo": p.get("formato_pedido"),
                       "molde": str(spec.get("molde") or ("pov" if p.get("pov") else "")), "id": p.get("id"),
+                      "visual": visual_do_spec(spec),
                       "funcionalidade": str(p.get("funcionalidade") or "")})
     return saida
 
@@ -1334,12 +1365,61 @@ def _moldes_vizinhos(dia: str, janela: int = JANELA_MOLDE, fora="", irmaos=()) -
         usados |= tour_perto
     if usados & set(TOUR) and not FOCO_FUNCIONALIDADES:  # 02/12: o vídeo mostra a funcionalidade, e a tela é a prova
         usados |= set(TOUR)
-    if FOCO_FUNCIONALIDADES:  # 04/12: a visita às telas é o carrossel de toda semana; o assunto é que não repete
+    if FOCO_FUNCIONALIDADES:  # 17/12: o funcao é o carrossel de toda semana; a cara e o assunto é que não repetem
         usados.discard(CARROSSEL_DO_SISTEMA)
     if numerada:  # one numbered list in 14 days, in the title or on the cover
         # 04/12: com o foco em funcionalidades, o molde de tela inteira não sai por isso (o título continua conferido)
         usados |= set(CAPA_NUMERADA) - (set(TELA_INTEIRA["CARROSSEL"]) - (tour_perto or set()) if tour_perto is not None else set())
     return sorted(usados)
+
+
+def problemas_da_legenda(legenda: str) -> list[str]:
+    """17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve. Hoje a
+    legenda mistura vários assuntos antes de chegar no ponto ... Estrutura: problema concreto do dono em uma frase, o
+    que a função faz em uma frase simples, exemplo prático com número ou situação real, e só então o convite". What a
+    carousel caption breaks of that ([] when it follows it): 3 to 5 short paragraphs, the first one the problem (one or
+    two sentences, up to 220 letters), a number before the invitation, the WhatsApp invitation at the end, up to 750
+    letters. The same check as the especialistas' _legenda_estrutura, which the Designer's correction round runs."""
+    legenda = str(legenda or "").strip()
+    if not legenda:
+        return ["legenda vazia"]
+    partes = [x.strip() for x in re.split(r"\n\s*\n", legenda) if x.strip()]
+    erros = []
+    if not 3 <= len(partes) <= 5:
+        erros.append(f"a legenda tem {len(partes)} parágrafo(s); são quatro curtos: o problema, o que a função faz, o "
+                     "exemplo com número, o convite")
+    frases = [f for f in re.split(r"(?<=[.!?])\s+", partes[0]) if f.strip()]
+    if len(partes[0]) > 220 or len(frases) > 2:
+        erros.append("o primeiro parágrafo da legenda não é só o problema do dono numa frase")
+    if len(partes) > 1 and not re.search(r"\d", "\n".join(partes[:-1])):
+        erros.append("a legenda não tem exemplo com número")
+    if not re.search(r"whats\s?app", partes[-1], re.I):
+        erros.append("a legenda não termina no convite do WhatsApp")
+    if len(legenda) > 750:
+        erros.append(f"a legenda tem {len(legenda)} letras (até 750)")
+    return erros
+
+
+def visuais_vizinhos(dia: str, fora="", irmaos=()) -> list[str]:
+    """17/12: the looks (visual_do_spec) of the feed carousel just before and just after `dia`, within JANELA_MOLDE
+    days: a carousel does not wear the same face as its neighbour."""
+    try:
+        d0 = dt.date.fromisoformat(str(dia)[:10])
+    except ValueError:
+        return []
+    posts = []
+    for v in feed_vizinho(fora, irmaos):
+        if v.get("tipo") not in ("CARROSSEL", "IMAGE") or not v.get("visual"):
+            continue
+        try:
+            d = dt.date.fromisoformat(str(v.get("data"))[:10])
+        except ValueError:
+            continue
+        if d != d0 and abs((d - d0).days) <= JANELA_MOLDE:
+            posts.append((d, v["visual"]))
+    antes = max((r for r in posts if r[0] < d0), default=None)
+    depois = min((r for r in posts if r[0] > d0), default=None)
+    return sorted({r[1] for r in (antes, depois) if r})
 
 
 # 04/12: os moldes que mostram a tela real inteira, por tipo de post. Com o foco em funcionalidades (a tela é a prova),
@@ -1388,12 +1468,16 @@ def _briefing(formato: str, dia: str, p: dict, irmaos=()) -> dict:
     g = p.get("gestor") if isinstance(p.get("gestor"), dict) else {}
     fora = _fora_de(p)
     evitar = sorted(set(_moldes_vizinhos(dia, fora=fora, irmaos=irmaos)) | set(g.get("moldes_ruins") or [])) if formato != "STORY" else []
+    caras = visuais_vizinhos(dia, fora=fora, irmaos=irmaos) if formato == "CARROSSEL" else []
+    legenda = str(p.get("legenda") or "").strip()
+    if formato == "CARROSSEL" and FOCO_FUNCIONALIDADES and p.get("funcionalidade") and legenda and problemas_da_legenda(legenda):
+        legenda = ""  # 17/12: a caption out of the order is written again by the Designer, with the rule
     ideia = _texto(p.get("ideia"), 1200) + (f"\n\nInstrução do gestor de conteúdo (siga à risca): {_texto(g['instrucao'], 600)}"
                                             if g.get("instrucao") else "")
     ref = p.get("referencia") if isinstance(p.get("referencia"), dict) else None
-    return {**({"evitar_moldes": evitar} if evitar else {}), "marca": "raiz", "rede": "instagram @raiz.connect", "formato": formato,
+    return {**({"evitar_moldes": evitar} if evitar else {}), **({"evitar_visuais": caras} if caras else {}), "marca": "raiz", "rede": "instagram @raiz.connect", "formato": formato,
             "titulo": _texto(p.get("titulo"), 120), "ideia": ideia,
-            "legenda": str(p.get("legenda") or "").strip(), "data": dia,
+            "legenda": legenda, "data": dia,
             "regras": REGRAS + (" " + HUMOR if _humor(p) else ""), **({"tom": "humor"} if _humor(p) else {}),
             **({"referencia": ref} if ref else {}),
             **({"funcionalidade": _ficha_funcionalidade(p.get("funcionalidade"))} if funcionalidade(p.get("funcionalidade")) else {}),
@@ -1476,17 +1560,27 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
         d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
             f"molde {molde} repetido: os posts vizinhos já usam {', '.join(briefing['evitar_moldes'])}"]
             + list(d["critica"].get("motivos") or []))
-    if FOCO_FUNCIONALIDADES and formato == "CARROSSEL" and molde and molde != CARROSSEL_DO_SISTEMA:
+    if FOCO_FUNCIONALIDADES and formato == "CARROSSEL" and molde and molde not in CARROSSEIS_DO_SISTEMA:
         d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
-            f"molde {molde}: o carrossel da Raiz é a visita às telas da funcionalidade (molde {CARROSSEL_DO_SISTEMA}); "
+            f"molde {molde}: o carrossel da Raiz mostra uma funcionalidade (molde {' ou '.join(CARROSSEIS_DO_SISTEMA)}); "
             "Matheus, 04/12: \"Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que explorar "
             "mais o sistema, mostrar, explicar como funciona\""] + list(d["critica"].get("motivos") or []))
+    cara = visual_do_spec(d.get("spec") or {})
+    if formato == "CARROSSEL" and cara and cara in (briefing.get("evitar_visuais") or []):
+        d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
+            f"carrossel com a cara {cara}, a mesma do carrossel vizinho ({', '.join(briefing['evitar_visuais'])}); Matheus, "
+            "17/12: \"os carrosséis estão todos com a mesma cara. Variar de verdade entre posts\""]
+            + list(d["critica"].get("motivos") or []))
     if nota:
         d["critica"]["motivos"] = [nota] + d["critica"]["motivos"]
     if not briefing["titulo"]:  # a new idea from the Designer: its own title
         briefing["titulo"] = _texto(d["spec"].get("titulo") or (d["spec"].get("ficha") or {}).get("titulo")
                                     or "ideia nova do Designer", 120)
     legenda = briefing["legenda"] or str(d["spec"].get("legenda") or "").strip()
+    if formato == "CARROSSEL" and molde in CARROSSEIS_DO_SISTEMA and (ruins := problemas_da_legenda(legenda)):
+        d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
+            "legenda fora da ordem que o Matheus pediu em 17/12 (problema, o que faz, exemplo com número, convite): "
+            + "; ".join(ruins)] + list(d["critica"].get("motivos") or []))
     repetido = titulo_repetido(briefing["titulo"], dia, feed_vizinho(_fora_de(p), irmaos))
     capa = capa_numerada(d.get("spec") or {})
     if not repetido and capa and estrutura(briefing["titulo"])[0] != "lista numerada":

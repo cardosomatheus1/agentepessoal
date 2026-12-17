@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css">
+<style>
+/* "Uma função": a carousel about ONE feature of a system, in four slides that follow the caption: the owner's
+   problem, what the feature does (with the real screen), an example with a number, and the invitation. Four looks
+   (visual) that change layout, background, title size and position, so two posts in a row do not look alike. */
+.slide .bg{position:absolute;inset:0;z-index:0}
+.slide>*:not(.bg){z-index:2}
+.s-escuro{--tx:var(--texto);--tx2:var(--texto2);--ac:var(--destaque);--sob:var(--sobre-destaque)}
+.s-escuro .bg{background:var(--fundo)}
+.s-verde{--tx:var(--texto);--tx2:var(--texto2);--ac:var(--destaque);--sob:var(--sobre-destaque)}
+.s-verde .bg{background:radial-gradient(900px 900px at 85% 0%, color-mix(in srgb,var(--c2) 85%,var(--texto)) 0%, var(--c2) 55%, color-mix(in srgb,var(--c2) 70%,var(--fundo)) 100%)}
+.s-lima{--tx:var(--sobre-destaque);--tx2:var(--sobre-destaque);--ac:var(--fundo);--sob:var(--texto)}
+.s-lima .bg{background:var(--destaque)}
+.s-creme{--tx:var(--fundo);--tx2:var(--fundo2);--ac:var(--c2);--sob:var(--texto)}
+.s-creme .bg{background:var(--texto)}
+.slide .tx{color:var(--tx)}
+.slide .tx2{color:var(--tx2)}
+.slide .ac{color:var(--ac)}
+.slide .pill{display:inline-block;padding:0 26px;border-radius:999px;background:var(--ac);color:var(--sob);font-weight:800;white-space:nowrap}
+.slide .rot{position:absolute;left:84px;width:912px;height:44px;font-size:28px;font-weight:800;letter-spacing:3px;white-space:nowrap}
+/* screen (whole, with the menu) and the loupe on the spot the text talks about */
+.slide .tela{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.35)}
+.slide .tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide .dq{position:absolute;border:5px solid var(--destaque);border-radius:10px;box-shadow:0 0 0 3px rgba(0,0,0,.45);z-index:5}
+.slide .lupa{position:absolute;border-radius:22px;overflow:hidden;border:6px solid var(--ac);box-shadow:0 24px 60px rgba(0,0,0,.45);background:#000}
+.slide .lupa img{position:absolute;max-width:none}
+/* --- cover: foto --- */
+.v-foto.capa .foto{position:absolute;inset:0;overflow:hidden}
+.v-foto.capa .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-foto.capa .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.9) 100%)}
+.v-foto.capa .rot{top:780px;color:#c8f17a}
+.v-foto.capa .cp{position:absolute;left:84px;width:912px;top:836px;height:330px;font-size:84px;color:#ffffff;line-height:1.02}
+.v-foto.capa .pe{position:absolute;left:84px;width:700px;top:1196px;height:50px;font-size:34px;color:#ffffff;opacity:.85}
+/* --- cover: numero --- */
+.v-numero.capa .rot{top:150px}
+.v-numero.capa .nb{position:absolute;left:84px;width:912px;top:200px;height:400px;font-size:330px;line-height:1;font-weight:800;letter-spacing:-.06em;white-space:nowrap}
+.v-numero.capa .nr{position:absolute;left:84px;width:912px;top:610px;height:110px;font-size:46px;font-weight:700;line-height:1.15}
+.v-numero.capa .ln{position:absolute;left:84px;width:200px;top:760px;height:10px;border-radius:5px;background:var(--tx)}
+.v-numero.capa .cp{position:absolute;left:84px;width:912px;top:810px;height:340px;font-size:74px;line-height:1.04}
+.v-numero.capa .pe{position:absolute;left:84px;width:700px;top:1196px;height:50px;font-size:34px}
+/* --- cover: tela --- */
+.v-tela.capa .rot{top:150px}
+.v-tela.capa .cp{position:absolute;left:84px;width:912px;top:206px;height:300px;font-size:76px;line-height:1.04}
+.v-tela.capa .tela{left:120px;width:1060px;top:600px;height:662px;transform:rotate(-4deg);border:4px solid var(--fundo)}
+.v-tela.capa .lupa{left:84px;width:430px;top:900px;height:300px;transform:rotate(3deg);z-index:6}
+/* --- cover: manchete (type only, huge) --- */
+.v-manchete.capa .rot{top:160px}
+.v-manchete.capa .cp{position:absolute;left:84px;width:912px;top:230px;height:860px;font-size:132px;line-height:.98;letter-spacing:-.05em}
+.v-manchete.capa .faixa{position:absolute;left:0;right:0;top:1130px;height:96px;background:var(--destaque)}
+.v-manchete.capa .faixa div{position:absolute;left:84px;width:912px;top:0;height:96px;line-height:96px;font-size:40px;font-weight:800;color:var(--sobre-destaque);white-space:nowrap}
+/* --- slide 2: what it does (two layouts) --- */
+.faz .rot{top:150px}
+.faz.l-cima .ft{position:absolute;left:84px;width:912px;top:206px;height:260px;font-size:66px;line-height:1.08}
+.faz.l-cima .tela{left:40px;width:1000px;top:520px;height:625px}
+.faz.l-cima .lupa{right:60px;width:420px;top:1000px;height:250px}
+.faz.l-baixo .tela{left:40px;width:1000px;top:210px;height:625px}
+.faz.l-baixo .lupa{left:60px;width:420px;top:690px;height:250px}
+.faz.l-baixo .ft{position:absolute;left:84px;width:912px;top:990px;height:260px;font-size:62px;line-height:1.08}
+/* --- slide 3: example with a number (two layouts) --- */
+.ex .rot{top:150px}
+.ex .tag{position:absolute;height:56px;line-height:56px;font-size:28px}
+.ex.l-centro .nb{position:absolute;left:84px;width:912px;top:300px;height:420px;font-size:300px;line-height:1;font-weight:800;letter-spacing:-.06em;text-align:center;white-space:nowrap}
+.ex.l-centro .et{position:absolute;left:84px;width:912px;top:760px;height:330px;font-size:56px;font-weight:700;line-height:1.16;text-align:center}
+.ex.l-centro .tag{left:50%;transform:translateX(-50%);top:1150px}
+.ex.l-lado .tag{left:84px;top:210px}
+.ex.l-lado .nb{position:absolute;left:84px;width:912px;top:320px;height:300px;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.06em;white-space:nowrap}
+.ex.l-lado .br{position:absolute;left:84px;width:16px;top:690px;height:440px;border-radius:8px;background:var(--ac)}
+.ex.l-lado .et{position:absolute;left:140px;width:856px;top:690px;height:440px;font-size:60px;font-weight:700;line-height:1.14}
+/* --- slide 4: the invitation --- */
+.cv .fn{position:absolute;left:84px;width:912px;top:300px;height:60px;font-size:40px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+.cv .ch{position:absolute;left:84px;width:912px;top:380px;height:420px;font-size:92px;line-height:1.02}
+.cv .bt{position:absolute;left:84px;width:912px;top:900px;height:110px}
+.cv .bt span{height:110px;line-height:110px;font-size:46px;max-width:912px}
+.cv .pf{position:absolute;left:84px;width:912px;top:1060px;height:60px;font-size:40px;font-weight:700}
+</style></head><body><div id="palco"></div>
+<script src="../motor/motor.js"></script>
+<script>
+// Matheus, 17/12: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve" ...
+// "os carrosséis estão todos com a mesma cara. Variar de verdade entre posts: mudar layout, cor de fundo, tamanho e
+// posição do título, usar tela real do sistema em alguns, foto em outros, número grande em destaque em outros" ...
+// "Um assunto por post". The four slides follow the caption (problem, what it does, example, invitation) and are all
+// about the one feature; the look (visual) sets the cover and the background of every slide.
+const mk = (tag, cls, txt, pai) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (pai) pai.appendChild(e); return e; };
+// background of slides 1 to 4 for each look, and the layout of slides 2 and 3
+const VISUAIS = {
+  foto:     { fundos: ['foto', 'creme', 'lima', 'escuro'], faz: 'l-cima', ex: 'l-lado' },
+  numero:   { fundos: ['lima', 'escuro', 'creme', 'verde'], faz: 'l-baixo', ex: 'l-centro' },
+  tela:     { fundos: ['creme', 'verde', 'lima', 'escuro'], faz: 'l-cima', ex: 'l-centro' },
+  manchete: { fundos: ['escuro', 'lima', 'verde', 'creme'], faz: 'l-baixo', ex: 'l-lado' },
+};
+const CLARO = new Set(['lima', 'creme']);
+function conferir(F, $m) {
+  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(F.funcionalidade.trim())) $m.erro(`funcionalidade: "${F.funcionalidade}" é o id do catálogo; escreva o nome como o dono fala, com acento`);
+  if (F.visual === 'foto' && !F.foto) $m.erro('visual foto: falta a foto da capa');
+  if (F.visual === 'numero' && !F.capa_numero) $m.erro('visual numero: falta capa_numero (o número grande da capa)');
+  const d = F.tela.destaque;
+  if (d && (d.x + d.largura > 100.5 || d.y + d.altura > 100.5)) $m.erro('tela.destaque: passa da borda da tela (x + largura e y + altura até 100)');
+  if ((F.visual === 'tela') && !d) $m.erro('visual tela: marque o destaque da tela (a capa mostra o ponto de perto)');
+  // one subject: the example is about this feature's screen, not a second topic; the number must be in the text
+  if (!/\d/.test(F.exemplo.numero)) $m.erro('exemplo.numero: precisa ter um número');
+}
+// the loupe: the marked spot of the screen, enlarged, cut from the same image (a detail, not a cropped screen)
+function lupa(pai, F, $m, w, h) {
+  const d = F.tela.destaque; if (!d) return null;
+  const L = mk('div', 'lupa', null, pai), img = mk('img', null, null, L);
+  img.src = $m.midia(F.tela.imagem);
+  img.dataset.lupa = '1';
+  // the region (with a margin) fills the loupe keeping the screen's 16:10 proportion
+  const mx = 2, rx = Math.max(0, d.x - mx), ry = Math.max(0, d.y - mx), rw = Math.min(100 - rx, d.largura + 2 * mx), rh = Math.min(100 - ry, d.altura + 2 * mx);
+  // the loupe takes the spot's own proportion (no strip of something else around it), never taller than h
+  h = Math.min(h, Math.max(120, w * (rh * 1000) / (rw * 1600))); L.style.height = h + 'px';
+  const escala = Math.min(w / (rw / 100 * 1600), h / (rh / 100 * 1000));
+  const iw = 1600 * escala, ih = 1000 * escala;
+  Object.assign(img.style, { width: iw + 'px', height: ih + 'px', left: (-(rx / 100) * iw + (w - rw / 100 * iw) / 2) + 'px', top: (-(ry / 100) * ih + (h - rh / 100 * ih) / 2) + 'px' });
+  return L;
+}
+function tela(pai, F, $m) {
+  const T = mk('div', 'tela', null, pai), img = mk('img', null, null, T);
+  $m.filmagem(img, F.tela.imagem, 0);
+  if (F.tela.destaque) { const d = F.tela.destaque, q = mk('div', 'dq', null, T); Object.assign(q.style, { left: d.x + '%', top: d.y + '%', width: d.largura + '%', height: d.altura + '%' }); }
+  return T;
+}
+Motor.molde({
+  id: 'funcao', formatos: ['carrossel'], slideFinal: false, semGrao: true,  // the light slides would get the dark vignette
+  slides(F, M, $m) {
+    conferir(F, $m);
+    const V = VISUAIS[F.visual] || VISUAIS.manchete, palco = $m.$('#palco'), nome = F.funcionalidade;
+    const novo = (i, cls) => {
+      const f = V.fundos[i], s = mk('div', `slide v-${F.visual} ${cls} s-${f === 'foto' ? 'escuro' : f}`, null, palco);
+      if (CLARO.has(f)) s.dataset.fundo = 'claro';
+      mk('div', 'bg', null, s); return s;
+    };
+    // 1. the owner's problem
+    const s1 = novo(0, 'capa');
+    if (F.visual === 'foto') {
+      const fo = mk('div', 'foto', null, s1); $m.filmagem(mk('img', null, null, fo), F.foto, 0);
+      mk('div', 'rot t seg', nome.toUpperCase(), s1);
+      mk('div', 'cp tit t seg', F.capa, s1);
+      mk('div', 'pe t seg', 'arrasta para ver como resolve', s1);
+    } else if (F.visual === 'numero') {
+      mk('div', 'rot ac t seg', nome.toUpperCase(), s1);
+      mk('div', 'nb tit tx t seg', F.capa_numero.valor, s1);
+      mk('div', 'nr tx t seg', F.capa_numero.rotulo, s1);
+      mk('div', 'ln', null, s1);
+      mk('div', 'cp tit tx t seg', F.capa, s1);
+      mk('div', 'pe tx2 t seg', 'arrasta para ver como resolve', s1);
+    } else if (F.visual === 'tela') {
+      mk('div', 'rot ac t seg', nome.toUpperCase(), s1);
+      mk('div', 'cp tit tx t seg', F.capa, s1);
+      tela(s1, F, $m);
+      lupa(s1, F, $m, 430, 300);
+    } else {
+      mk('div', 'rot ac t seg', nome.toUpperCase(), s1);
+      mk('div', 'cp tit tx t seg', F.capa, s1);
+      const fx = mk('div', 'faixa', null, s1); mk('div', 't seg', 'arrasta para ver como resolve', fx);
+    }
+    // 2. what it does, in one sentence, with the real screen
+    const s2 = novo(1, 'faz ' + V.faz);
+    mk('div', 'rot ac t seg', 'O QUE A RAIZ FAZ'.replace('RAIZ', (M.nome || 'Raiz').split(' ')[0].toUpperCase()), s2);
+    mk('div', 'ft tit tx t seg', F.faz, s2);
+    tela(s2, F, $m);
+    lupa(s2, F, $m, 420, V.faz === 'l-cima' ? 250 : 250);
+    // 3. the example with a number
+    const s3 = novo(2, 'ex ' + V.ex);
+    mk('div', 'rot ac t seg', 'NA PRÁTICA', s3);
+    if (V.ex === 'l-lado') mk('div', 'br', null, s3);
+    mk('div', 'nb tit tx t seg', F.exemplo.numero, s3);
+    mk('div', 'et tx t seg', F.exemplo.texto, s3);
+    mk('div', 'tag pill t seg', 'exemplo', s3);
+    // 4. the invitation
+    const s4 = novo(3, 'cv');
+    mk('div', 'fn ac t seg', nome.toUpperCase(), s4);
+    mk('div', 'ch tit tx t seg', F.fecho, s4);
+    const bt = mk('div', 'bt', null, s4); mk('span', 'pill t seg', F.convite || M.chamada || 'Fale com a gente', bt);
+    if (M.perfil) mk('div', 'pf tx2 t seg', M.perfil, s4);
+    $m.$$('.slide img', palco).forEach(i => { i.style.scale = '1'; i.style.translate = '0 0'; });
+  },
+});
+</script></body></html>

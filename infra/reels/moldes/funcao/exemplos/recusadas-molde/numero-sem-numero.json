@@ -1,0 +1,12 @@
+{
+ "_marca": "raiz",
+ "_formato": "carrossel",
+ "funcionalidade": "Lotes e validade",
+ "visual": "numero",
+ "capa": "O pacote novo vai para a frente e o antigo vence no fundo",
+ "faz": "Guarda o lote e a validade de cada entrada e mostra o que vence primeiro",
+ "tela": {"imagem": "../funcao/exemplos/telas/f-estoque-estoque-lotes.jpg"},
+ "exemplo": {"numero": "2 dias", "texto": "A muçarela do lote de segunda vence em 2 dias e aparece no topo da lista"},
+ "fecho": "Quer ver isso com os seus insumos?",
+ "_origem": {"tela": "sistema"}
+}

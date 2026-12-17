@@ -1,0 +1,114 @@
+{
+ "formatos": [
+  "carrossel"
+ ],
+ "voz": "não",
+ "musica": "nenhuma",
+ "publico": "dono",
+ "campos": {
+  "funcionalidade": {
+   "tipo": "texto",
+   "min": 3,
+   "max": 34,
+   "dica": "o nome da função como o dono entende: Roteirização das entregas, Previsão de compras"
+  },
+  "visual": {
+   "tipo": "escolha",
+   "opcoes": [
+    "foto",
+    "numero",
+    "tela",
+    "manchete"
+   ],
+   "dica": "a cara do post: foto (foto da situação na capa), numero (número grande na capa), tela (a tela real inclinada com a lupa no ponto), manchete (só o título, enorme); não repita a do carrossel anterior"
+  },
+  "capa": {
+   "tipo": "texto",
+   "min": 12,
+   "max": 64,
+   "dica": "o problema concreto do dono, numa frase: Na sexta, cada motoboy sai com uma entrega de um lado da cidade"
+  },
+  "capa_numero": {
+   "tipo": "objeto",
+   "obrigatorio": false,
+   "dica": "só no visual numero: o número grande da capa e o que ele conta",
+   "campos": {
+    "valor": {
+     "tipo": "texto",
+     "min": 1,
+     "max": 6,
+     "dica": "o número, curto: 40 min, 11, 3x"
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "min": 8,
+     "max": 52,
+     "dica": "o que ele conta: de espera para o cliente que pediu primeiro"
+    }
+   }
+  },
+  "foto": {
+   "tipo": "foto",
+   "obrigatorio": false,
+   "dica": "só no visual foto: a foto da situação do problema (fotos/x.jpg), sem texto nela"
+  },
+  "faz": {
+   "tipo": "texto",
+   "min": 15,
+   "max": 80,
+   "dica": "o que a função faz, numa frase simples: Junta os pedidos em rotas no mapa com um clique"
+  },
+  "tela": {
+   "tipo": "objeto",
+   "dica": "a tela real da função, inteira, com o menu",
+   "campos": {
+    "imagem": {
+     "tipo": "foto",
+     "real": true,
+     "dica": "a tela real do sistema, de computador e inteira"
+    },
+    "destaque": {
+     "tipo": "objeto",
+     "obrigatorio": false,
+     "dica": "o ponto da tela que a frase cita, em % da tela (x e y do canto de cima à esquerda): vira a lupa; obrigatório no visual tela",
+     "campos": {
+      "x": {"tipo": "numero", "min": 0, "max": 100},
+      "y": {"tipo": "numero", "min": 0, "max": 100},
+      "largura": {"tipo": "numero", "min": 4, "max": 40},
+      "altura": {"tipo": "numero", "min": 3, "max": 40}
+     }
+    }
+   }
+  },
+  "exemplo": {
+   "tipo": "objeto",
+   "dica": "um exemplo prático da mesma função, com número",
+   "campos": {
+    "numero": {
+     "tipo": "texto",
+     "min": 1,
+     "max": 7,
+     "dica": "o número em destaque: 3 rotas, 11, 25 min"
+    },
+    "texto": {
+     "tipo": "texto",
+     "min": 20,
+     "max": 110,
+     "dica": "a situação com o número: 11 pedidos da sexta viram 3 rotas, cada motoboy com uma região"
+    }
+   }
+  },
+  "fecho": {
+   "tipo": "texto",
+   "min": 10,
+   "max": 56,
+   "dica": "o convite em forma de frase curta: Quer ver com os seus pedidos?"
+  },
+  "convite": {
+   "tipo": "texto",
+   "max": 40,
+   "obrigatorio": false,
+   "dica": "o botão: Chama no WhatsApp (sem ele, a chamada da marca)"
+  }
+ }
+}

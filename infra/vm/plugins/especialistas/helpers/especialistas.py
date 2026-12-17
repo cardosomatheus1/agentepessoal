@@ -151,13 +151,20 @@ O que você faz:
   regra da tela real, escura e inteira com o menu (decisão #85) não vale para ele, e a conversa ou o caderno do
   "antes" são cena de humor, não depoimento (11/11: todo POV morria nessa regra). Julgue se a piada é de
   identificação, se a conta fecha e se nada debocha do cliente.
+- Carrossel funcao (17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema
+  resolve"; "Um assunto por post"): quatro slides na ordem da legenda (o problema, o que a função faz com a tela real e a
+  lupa no ponto, um exemplo com número marcado "exemplo", o convite). A lupa é um pedaço ampliado da mesma tela real, que
+  aparece inteira ao lado: vale. A foto da capa (cara foto) é cena da situação, não tela. Reprove se a peça mistura
+  outra função ou outro assunto, se a frase do "o que faz" não é simples, se o exemplo não tem número ou situação real,
+  e se a legenda não segue a ordem problema, o que faz, exemplo, convite. A cara (foto, numero, tela, manchete) muda de
+  propósito de um carrossel para o outro.
 - No carrossel por-dentro (04/12, Matheus: "tem que explorar mais o sistema, mostrar, explicar como funciona"), o
   contorno colorido sobre a tela (quando há) marca o ponto que a explicação cita: é a tela inteira com um realce, não
   recorte nem sobreposição que esconde a tela. Na Raiz a tela vai sem contorno e a explicação diz onde olhar. As telas
   são da funcionalidade da peça e, para mostrar o caminho dela, das etapas vizinhas do mesmo fluxo (a ficha técnica
   antes da ordem de produção, as perdas e o mínimo e máximo junto da visão do estoque): isso é uma funcionalidade
   mostrada por inteiro, não várias. Julgue se a tela é real e do fluxo, e se a explicação só diz o que a tela mostra. O
-  formato se repete toda semana de propósito; só é mais do mesmo se repetir a funcionalidade.
+  formato só é mais do mesmo se repetir a funcionalidade ou vier logo depois de outro por-dentro.
 - A abertura do vídeo lanca-app (as dores do dono chegando como cartões de notificação, com o título por cima) é cena
   encenada do molde, como o caderno do POV: não é tela do sistema nem interface falsa, e a regra da tela real não vale
   para ela (04/12: os Reels de 05/12 e 10/12 foram reprovados por "interface falsa" nessa abertura). Julgue se as dores
@@ -681,7 +688,9 @@ MOLDES_DA_RAIZ = {
     # verdade? Acerte a enquete A, B, C ou D ... Não tem propaganda nenhuma ... tem que explorar mais o sistema,
     # mostrar, explicar como funciona". O carrossel da Raiz é a visita às telas da funcionalidade (por-dentro), e o
     # jogo (mito, quiz, time, frases) sai também do Reel.
-    "carrossel": ("por-dentro",),
+    # 17/12, Matheus: "os carrosséis estão todos com a mesma cara. Variar de verdade entre posts": o molde funcao (4
+    # caras: foto, numero, tela, manchete) e, de vez em quando, a visita às telas
+    "carrossel": ("funcao", "por-dentro"),
     # 12/11: "expectativa" left too: its close is a shop's product "pra você" (a pepperoni pizza "PRA VOCÊ" in the Reel
     # of 02/12), an ad to the consumer; the owner's "expectativa e realidade" is told with frases or explica
     "reel": ("conta-mudou", "custo-escondido", "chat", "passo-a-passo",
@@ -890,6 +899,32 @@ CHAMADA_DA_RAIZ = re.compile(r"whats\s?app", re.I)
 LINK_NA_BIO = re.compile(r"link (da|na) bio", re.I)
 
 
+def _legenda_estrutura(spec: dict) -> list[str]:
+    """17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve. Hoje a
+    legenda mistura vários assuntos antes de chegar no ponto ... Estrutura: problema concreto do dono em uma frase, o
+    que a função faz em uma frase simples, exemplo prático com número ou situação real, e só então o convite". The
+    caption of a feed piece: 3 to 5 short paragraphs, the first one short (the problem), a number before the
+    invitation, nothing long."""
+    legenda = str(spec.get("legenda") or "").strip()
+    if not legenda:
+        return []
+    partes = [p.strip() for p in re.split(r"\n\s*\n", legenda) if p.strip()]
+    erros = []
+    if not 3 <= len(partes) <= 5:
+        erros.append(f"ficha: a legenda tem {len(partes)} parágrafo(s); são quatro curtos, nesta ordem: o problema do "
+                     "dono numa frase, o que a função faz numa frase, o exemplo com número, o convite (Matheus, 17/12)")
+    frases = [f for f in re.split(r"(?<=[.!?])\s+", partes[0]) if f.strip()]
+    if len(partes[0]) > 220 or len(frases) > 2:
+        erros.append("ficha: o primeiro parágrafo da legenda tem de ser só o problema concreto do dono, numa frase (até "
+                     "220 letras), sem rodeio antes (Matheus, 17/12: \"mistura vários assuntos antes de chegar no ponto\")")
+    if len(partes) > 1 and not re.search(r"\d", "\n".join(partes[:-1])):
+        erros.append("ficha: a legenda não tem exemplo com número (Matheus, 17/12: \"exemplo prático com número ou "
+                     "situação real\")")
+    if len(legenda) > 750:
+        erros.append(f"ficha: a legenda tem {len(legenda)} letras; curta e direta, até 750")
+    return erros
+
+
 def _legenda_generica(spec: dict) -> list[str]:
     """10/11, real: the Wednesday carousel reproved for a caption ending "Conheça a solução para sua operação." The
     rule was only in the Designer's prompt (end on the concrete step, never "saiba mais"/"conheça"); now the
@@ -990,6 +1025,8 @@ def _conferir_spec(spec: dict) -> list[str]:
             if marca == "raiz":
                 problemas += _jargao(json.dumps(_texto_dito(spec["ficha"]), ensure_ascii=False))
                 problemas += _legenda_generica(spec)
+                if spec.get("_formato_pedido") in ("carrossel", "reel") and spec.get("molde") != "pov":
+                    problemas += _legenda_estrutura(spec)
                 problemas += _telas_desconhecidas(spec["ficha"])
                 problemas += _exemplo_repetido(spec["ficha"])
             pedido = spec.get("_formato_pedido")
@@ -1170,7 +1207,17 @@ def telas_do_sistema(formato: str = "") -> str:
                 # 22/10: told "use lanca-app to show the system", a carousel slot kept coming back as a video
                 # 04/12, Matheus: "Mito ou verdade? Acerte a enquete A, B, C ou D ... muito sem graça ... tem que
                 # explorar mais o sistema, mostrar, explicar como funciona"
-                "Num carrossel, use o molde por-dentro: cada item de \"telas\" é uma tela acima (caminho no campo "
+                "Num carrossel, use o molde funcao (17/12, Matheus: \"cada post tem que deixar óbvio em 3 segundos o "
+                "que a função faz e qual problema resolve\"; \"Um assunto por post\"): \"capa\" é o problema concreto do "
+                "dono numa frase; \"faz\" é o que a função faz numa frase simples; \"tela\" é uma tela acima (caminho "
+                "em \"imagem\") com \"destaque\" no ponto que a frase cita (vira a lupa; meça na imagem anexa); "
+                "\"exemplo\" traz um número curto e a situação com ele; \"fecho\" é o convite em pergunta curta. "
+                "Escolha a cara em \"visual\": foto (uma foto do banco da situação do problema, em \"foto\"), numero "
+                "(um número grande na capa, em \"capa_numero\"), tela (a tela inclinada com a lupa na capa) ou manchete "
+                "(só o título, enorme); nunca a cara listada em evitar_visuais do briefing. Tudo é da mesma "
+                "funcionalidade, do primeiro slide à legenda. A legenda segue a mesma ordem, em quatro parágrafos "
+                "curtos: o problema numa frase, o que a função faz numa frase, o exemplo com número, o convite. "
+                "De vez em quando (nunca logo depois de outro), a visita às telas no molde por-dentro: cada item de \"telas\" é uma tela acima (caminho no campo "
                 "\"imagem\"), na ordem em que o dono usaria, com \"nome\" (onde fica no menu da tela), \"titulo\" (o que "
                 "ela faz por ele) e \"explicacao\" (como funciona, só o que a tela mostra, dizendo onde olhar: no alto, "
                 "na coluna tal, no botão tal); sem \"destaque\" (na Raiz a tela vai limpa). O campo \"funcionalidade\" é "
