@@ -1,11 +1,11 @@
 ---
 name: prospeccao-instagram
 description: "Como fazer a prospecção da Raiz Connect pela conta @raiz.connect no navegador: achar e avaliar leads, aquecer (seguir, curtir, comentar), mandar mensagens no Direct, ler e registrar respostas, sempre pela ferramenta prospeccao. Vale para as rodadas agendadas e para pedidos avulsos do Matheus."
-version: 6.0.0
+version: 6.1.0
 adaptada_hermes: 2026-12-18
 origem_a0: 5.5.0
 atualizada: 2026-12-18
-ressemear: hermes-1
+ressemear: hermes-1-humanizer
 tags: ["instagram", "prospecção", "prospeccao", "raiz connect", "leads", "direct"]
 trigger_patterns:
   - "prospec"
@@ -213,6 +213,10 @@ quem "deve receber" cada tipo agora e os "Textos de hoje"; os textos seguem o pl
   sem resposta ou só com agradecimento, "agora não" há 30 dias, ou "vou passar pro dono"): pelo playbook. Em `base`, o
   que há de novo no perfil, se houver.
 - **aquecer:** não proponha. A ferramenta tira do estoque sozinha.
+- **Antes de propor qualquer texto** (abertura, lembrete, seguimento, resposta, comentário): passe-o pela skill
+  `humanizer` (skill_view) para tirar o jeito de texto de IA (frase feita, elogio genérico, três itens em fila,
+  fecho de efeito). Ela não muda o que o playbook manda: tamanho, tema, variante, sem link e o tom de conversa.
+  (Matheus, 18/12: "Então já aplica essas melhorias na nossa rotina".)
 - **resposta:** na rodada de execução, logo depois de registrar a fala (seção 2), com `base` = a fala entre aspas.
 
 ## 5. Achar leads (rodada de busca)

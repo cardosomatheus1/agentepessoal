@@ -161,6 +161,13 @@ for f in sorted((H / "rotinas").glob("*.json")):
         checa(f'fill_input("<seletor do campo de senha>", "{s_}")' in pedido, f"rotina {f.name}: {s_} só no fill_input")
 checa("BASE=\"nousresearch/hermes-agent:v1.0.7\"" in sh and "FROM nousresearch/hermes-agent:v1.0.7" in
       (H / "imagem" / "Dockerfile").read_text(), "o Hermes na 1.0.7")
+for u in ("4qfNuwRX", "Hy9dAsTo"):  # 18/12: ideação e humanizer no marketing
+    pedido = json.loads((H / "rotinas" / f"{u}.json").read_text())["pedido"]
+    checa("creative-ideation" in pedido and "humanizer" in pedido and "já aplica essas melhorias" in pedido,
+          f"rotina {u}: usa a ideação criativa e o humanizer")
+checa("humanizer" in prosp_skill, "a prospecção passa os textos pelo humanizer")
+checa('for s in creative-ideation hyperframes; do' in sh and '"official/creative/$s" --yes' in sh
+      and '[ -d "$DADOS/skills/creative/$s" ] ||' in sh, "as skills opcionais do marketing instaladas uma vez")
 checa('install -m 644 "$AQUI/navegador.html"' in (H.parent / "portal" / "subir.sh").read_text(),
       "o portal leva a página do Navegador (tela.html do A0)")
 # fase 7: o dia de sombra numa cópia dos dados, no ensaio, com o relógio; para sozinho

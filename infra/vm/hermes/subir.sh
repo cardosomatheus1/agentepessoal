@@ -203,6 +203,12 @@ if echo "$RESPOSTA" | grep -qi "PONTE OK"; then
   done
   docker exec hermes python3 /opt/data/agentepessoal/rotinas_aplicar.py | grep "^ROTINAS_OK" \
     || { echo "HERMES_SEM_ROTINAS: as rotinas não foram aplicadas"; exit 1; }
+  # Skills oficiais opcionais da 1.0 para o marketing (Matheus, 18/12: "já aplica essas melhorias na nossa rotina"):
+  # ideias por métodos de criação e vídeo por HTML (HyperFrames). O humanizer já vem instalado. Uma vez cada.
+  for s in creative-ideation hyperframes; do
+    [ -d "$DADOS/skills/creative/$s" ] || docker exec -u 10000 hermes hermes skills install "official/creative/$s" --yes \
+      >/dev/null 2>&1 || echo "HERMES_SKILL_OPCIONAL_FALHOU: $s"
+  done
   # o modelo do áudio (faster-whisper small) baixa uma vez para o cache, em segundo plano
   docker exec -d hermes python3 -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8')"
   # a fonte que está no ar fica guardada: virada.sh (virar/voltar) sobe o Hermes de novo a partir dela
