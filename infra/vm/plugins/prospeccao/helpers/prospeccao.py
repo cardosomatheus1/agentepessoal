@@ -786,7 +786,8 @@ SCRIPT_DIRECT = """(async () => {
 # list and every ref of the screen read before it is gone; the first click on a conversation failed 11× ("Could not
 # locate element with role=button name=…") and only the retry, after reading the screen again, worked.
 LISTA_REFEITA = ("⚠️ A leitura trocou as abas da caixa (Principal, Geral, Solicitações) e rolou a lista: as refs da tela de "
-                 "antes não valem mais. Antes de clicar numa conversa, rode `browser_snapshot` e use a ref nova.")
+                 "antes (e as posições) não valem mais. Antes de clicar numa conversa, leia a tela de novo e use o que ela "
+                 "mostrar agora.")
 
 
 def json_de_caixa(dados) -> bool:

@@ -1,12 +1,13 @@
-# Imagem do Hermes com os pacotes que os helpers dos nossos plugins usam e a oficial não traz (migração, fase 2;
-# faster-whisper na fase 6: o áudio do celular, a mesma versão do A0; adb + uiautomator2 na virada: o celular Android,
-# as mesmas versões do A0; patchright e flask: os moldes de vídeo e a suíte do Segundo Cérebro, como no A0).
-# patches/: correções no código do navegador da oficial (cabeçalho de cada um diz o quê e por quê), aplicadas com git
-# apply; se a oficial mudar e um não encaixar, o build para (nada sobe pela metade).
-# xvfb e xdotool: a tela do navegador e o toque do "Resolver aqui" como mouse de verdade (navegador.sh), como no A0.
-# O venv da oficial não tem pip: o uv (versão fixa) instala direto nele. Versões fixas; mude com teste.
+# Imagem do Hermes (1.0.7 desde 18/12; antes 0.22.2) com os pacotes que os helpers dos nossos plugins usam e a oficial
+# não traz: faster-whisper (o áudio do celular, a mesma versão do A0), adb + uiautomator2 (o celular Android),
+# patchright e flask (os moldes de vídeo e a suíte do Segundo Cérebro); xvfb e xdotool (a tela do navegador e o toque
+# do "Resolver aqui" como mouse de verdade, navegador.sh). O venv da oficial não tem pip: o uv (versão fixa) instala
+# direto nele. Versões fixas; mude com teste.
+# patches/: cloudflare (sem Runtime.enable em cada frame, em browser/supervisor_*.py) e sessao_por_conversa (cada
+# conversa ou rotina com a sua aba no navegador logado). Se a oficial mudar e um não encaixar, o build para.
+# Voltar à 0.22.2: reverter o commit da troca e implantar (a imagem velha fica na VM).
 FROM ghcr.io/astral-sh/uv:0.5.11 AS uv
-FROM nousresearch/hermes-agent:v0.22.2
+FROM nousresearch/hermes-agent:v1.0.7
 COPY --from=uv /uv /usr/local/bin/uv
 RUN apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends adb xvfb xdotool \
  && rm -rf /var/lib/apt/lists/*
@@ -18,8 +19,10 @@ RUN uv pip install --no-cache --python /opt/hermes/.venv/bin/python3 \
  && /opt/hermes/.venv/bin/python3 -c "import bs4, dns.resolver, docx, openpyxl, pypdf, xlrd, yaml, numpy, faster_whisper, uiautomator2, patchright, flask" \
  && adb version && which Xvfb xdotool && /opt/hermes/.venv/bin/python3 -c "import PIL.features as f; assert f.check_feature('xcb')"
 COPY patches /tmp/patches
-RUN cd /opt/hermes/tools && for p in /tmp/patches/*.patch; do git apply -p1 "$p" || exit 1; done \
- && ! grep -q '"Runtime.enable"' browser_supervisor_frames.py \
- && grep -q 'challenges' browser_supervisor_dialogs.py && grep -q '_acquire_own_tab' browser_tool_session.py \
- && cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c "import tools.browser_tool, tools.browser_supervisor, tools.browser_cdp_tool" \
+RUN cd /opt/hermes/browser && git apply -p1 /tmp/patches/cloudflare.patch \
+ && cd /opt/hermes/tools && git apply -p1 /tmp/patches/sessao_por_conversa.patch \
+ && ! grep -q '"Runtime.enable"' /opt/hermes/browser/supervisor_frames.py \
+ && grep -q 'challenges' /opt/hermes/browser/supervisor_dialogs.py \
+ && grep -q '_hermes_sessao_do_dono' /opt/hermes/tools/browser_use_cli.py \
+ && cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c "import tools.browser_use_cli as b, browser.supervisor; assert b._hermes_sessao_do_dono('cron:abc:1') == 'cron-abc'; assert b._hermes_sessao_do_dono('') == ''" \
  && rm -rf /tmp/patches

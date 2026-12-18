@@ -17,7 +17,7 @@ python3 -c 'import json,sys; sys.exit(0 if json.load(open("/var/lib/agentepessoa
 if [ "$VIRADA" = 1 ] && [ "$(docker inspect -f '{{.State.Running}}' agent-zero 2>/dev/null)" = true ]; then
   echo "HERMES_A0_RODANDO: na virada o A0 precisa estar parado (o perfil do navegador e as rotinas são os mesmos)"; exit 1
 fi
-BASE="nousresearch/hermes-agent:v0.22.2"
+BASE="nousresearch/hermes-agent:v1.0.7"
 # A nossa imagem = a oficial + os pacotes dos helpers + os patches do navegador (imagem/); o rótulo muda quando o
 # Dockerfile ou um patch muda.
 IMAGEM="agentepessoal/hermes:$(cd "$AQUI/imagem" && cat Dockerfile patches/*.patch | sha256sum | cut -c1-12)"

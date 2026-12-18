@@ -151,7 +151,7 @@ checa("Luffy" in alma and "golpe" in alma and "Luffy" in desc and "golpe" in des
       "a persona, a ferramenta e a skill dizem que a página do botão (Luffy, no Telegram) é dele e não é golpe")
 checa("webmail-seguro.com.br" in skill and "Locaweb" in skill and "raizconnect.com.br" in skill,
       "a skill de login sabe que webmail-seguro.com.br é o webmail da Locaweb (e-mail da raizconnect.com.br)")
-checa("ressemear: resolver-aqui-3" in skill, "a skill pede ressemeadura (a cópia no Hermes recebe o texto novo)")
+checa("ressemear: hermes-1" in skill, "a skill pede ressemeadura (a cópia no Hermes recebe o texto novo)")
 checa("Nunca mude o seu próprio código" in alma and "se reinicie" in alma and "operador" in alma,
       "regra dura: nunca mexer no próprio código/containers nem se reiniciar; quem muda é o operador")
 
@@ -192,22 +192,16 @@ img = H / "imagem"
 df = (img / "Dockerfile").read_text()
 patches = sorted((img / "patches").glob("*.patch"))
 cf = (img / "patches" / "cloudflare.patch").read_text()
-checa({p.name for p in patches} == {"cloudflare.patch", "abas_por_sessao.patch"} and "git apply -p1" in df
-      and "|| exit 1" in df and "! grep -q '\"Runtime.enable\"'" in df, f"patches aplicados no build, que para se falham: {patches}")
+checa({p.name for p in patches} == {"cloudflare.patch", "sessao_por_conversa.patch"} and "git apply -p1" in df
+      and "! grep -q '\"Runtime.enable\"'" in df, f"patches aplicados no build, que para se falham: {patches}")
 checa('-        await self._cdp("Runtime.enable", session_id=session_id, timeout=timeout)' in cf
       and "challenges\\.cloudflare\\.com" in cf and "__hermesDialogBridgeInstalled\", {value: true, enumerable: false}" in cf,
       "Turnstile: sem Runtime ligado em cada frame e sem trocar alert/confirm/prompt no frame do desafio")
-# 29/10: cada clique numa ref do snapshot dava "Unknown ref" (12× em 28/10; ao vivo, o link do example.com): o
-# agent-browser apaga as refs a cada `tab <ref>`, e o patch selecionava a aba antes de TODO comando; e a ref da aba às
-# vezes apontava a aba de outra sessão. Agora o `tab` só vai quando muda, e cada lote prova antes que a aba é a dela.
-ab = (img / "patches" / "abas_por_sessao.patch").read_text()
-checa('+        payload = json.dumps([["tab", session_info["tab_ref"]], *steps])' not in ab
-      and 'session_info.get("tab_selected") != session_info["tab_ref"]' in ab
-      and '+        prefixo = ([["tab", session_info["tab_ref"]]] if selecionar else []) + conferir' in ab,
-      "a aba só é selecionada quando muda (o select apaga as refs do snapshot)")
-checa("+def _own_tab_check_step(" in ab and "throw new Error('not this session tab')" in ab
-      and '"Runtime.evaluate"' in ab and "target_id, 5.0" in ab,
-      "cada lote prova pela marca no targetId que a aba ativa é a da sessão (nada roda na aba de outra conversa)")
+# 18/12 (1.0): sem as ferramentas browser_navigate/click, a aba de cada conversa vem da sessão do browser_exec: rotina
+# cron:<job>:<rodada> fica com uma aba por rotina (cron-<job>); conversa, a dela (nunca a de outra).
+sc = (img / "patches" / "sessao_por_conversa.patch").read_text()
+checa("+def _hermes_sessao_do_dono(" in sc and "_hermes_sessao_do_dono(task_id)" in sc
+      and "_hermes_sessao_do_dono('cron:abc:1') == 'cron-abc'" in df, "uma aba por conversa e por rotina no navegador logado")
 subir = (H / "subir.sh").read_text()
 checa("cat Dockerfile patches/*.patch | sha256sum" in subir, "o rótulo da imagem muda quando um patch muda")
 

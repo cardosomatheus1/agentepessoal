@@ -84,7 +84,7 @@ def pode(login: str, convidado_instancia: str) -> bool:
 
 
 def _registro_abas() -> Path:
-    """browser_own_tabs.json do Hermes (patch abas_por_sessao): dono (a conversa, ou cron:<job>) -> a aba dele."""
+    """browser_own_tabs.json do Hermes 0.22 (patch abas_por_sessao; na 1.0 vale a aba do browser_exec): dono (a conversa, ou cron:<job>) -> a aba dele."""
     try:
         from hermes_constants import get_hermes_home
         return Path(get_hermes_home()) / "browser_own_tabs.json"

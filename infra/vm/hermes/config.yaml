@@ -15,11 +15,9 @@ timezone: "America/Bahia"
 # do próprio Hermes, semeadas uma vez (o curador cuida delas depois).
 compression:
   enabled: true
-# Navegador: as ferramentas próprias do Hermes (browser_navigate/snapshot/click…), não o Browser Use (browser_exec): a
-# aprovação antes de clicar e o ensaio só leitura precisam ver cada ação (revisor do A0). Ele liga no nosso Chromium
-# logado por BROWSER_CDP_URL (navegador.sh).
-browser:
-  backend: "off"
+# Navegador (Hermes 1.0, 18/12): uma ferramenta só, o browser_exec (código Python com as funções do browser-harness),
+# no nosso Chromium logado por BROWSER_CDP_URL (navegador.sh). O plugin lê o código antes de rodar (navegador_codigo.py)
+# para a aprovação, o ensaio só leitura e a senha do cofre só em campo de senha.
 # Conectores (fase 3): no container hermes-mcp (mcp.sh), que guarda os tokens; o Hermes só tem o endereço.
 # No ensaio o Google é só leitura (Gmail, Agenda, Drive, Docs, Planilhas); o GitHub do A0 já é só leitura.
 mcp_servers:

@@ -2718,7 +2718,7 @@ class Suite:
         # 30/10-04/11 (11×): navigate na caixa -> ler_direct (o script troca Principal/Geral/Solicitações e rola a lista)
         # -> browser_click na ref de antes: "Could not locate element with role=button name=user-profile-picture
         # CostaFit | Comida Saudável Congelada 4 minutes ago Unread"; só a 2ª tentativa, depois de ler a tela, acertava
-        ok("browser_snapshot" in p.LISTA_REFEITA and "refs" in p.LISTA_REFEITA and "Geral" in p.LISTA_REFEITA,
+        ok("leia a tela de novo" in p.LISTA_REFEITA and "browser_snapshot" not in p.LISTA_REFEITA and "refs" in p.LISTA_REFEITA and "Geral" in p.LISTA_REFEITA,
            f"o aviso diz que a lista foi refeita e manda ler a tela de novo: {p.LISTA_REFEITA}")
         trecho = fonte.split('if acao == "ler_direct":')[1].split('if acao == "falha":')[0]
         ok("refeita = p.LISTA_REFEITA" in trecho.split("_ler_direct_da_tela")[0] and trecho.count("refeita") >= 4,

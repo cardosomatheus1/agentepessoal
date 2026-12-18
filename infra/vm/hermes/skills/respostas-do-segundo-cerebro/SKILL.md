@@ -1,11 +1,12 @@
 ---
 name: respostas-do-segundo-cerebro
 description: "Responder perguntas sobre o que o Matheus já registrou (oferta, garantia, cliente ideal, preço em posts, ritmo, posicionamento) usando só o Segundo Cérebro / contexto.zip, citando a fonte de cada resposta."
-version: 1.0.1
-adaptada_hermes: 2026-10-23
+version: 2.0.0
+adaptada_hermes: 2026-12-18
+ressemear: hermes-1
 origem_a0: 1.0.1
 origem: aprendizado
-atualizada: 2026-10-23
+atualizada: 2026-12-18
 tags: ["aprendizado"]
 trigger_patterns:
   - "sem pesquisar na web"
@@ -35,5 +36,5 @@ Vale para pedidos do tipo "sem pesquisar na web, diga qual é a oferta / garanti
 - **Não parafraseie a garantia nem o nome da oferta**: copie do arquivo. Detalhes que mudam o sentido ("não é devolução de dinheiro, é não cobrar a próxima mensalidade") entram na resposta.
 - **Separe o canal**: regras de oferta mudam entre post público e conversa privada da prospecção (link, receita, vaga). Diga a qual das duas a resposta se refere.
 - **Nomes antigos descartados** (ex.: o nome anterior da oferta) só aparecem como "saiu de tudo", nunca como a oferta atual.
-- **Sem web**: se o pedido proíbe pesquisar, não abra navegador (`browser_navigate`) nem use `web_search`/`web_extract`; link externo do plano de marketing que não abre é dito como limite, não inventado.
+- **Sem web**: se o pedido proíbe pesquisar, não abra o navegador (`browser_exec`) nem use `web_search`/`web_extract`; link externo do plano de marketing que não abre é dito como limite, não inventado.
 - **Não tire da cabeça o que o arquivo não diz**: valores, prazos e vagas só como estão no texto. Cite a fala do Matheus (campo `citacao`) só quando for a forma mais clara.

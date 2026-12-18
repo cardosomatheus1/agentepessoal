@@ -249,6 +249,23 @@ esteve no ar continua valendo. O A0 fica parado e intacto por 7 dias (até 30/10
 - Celular virtual (redroid): é o único driver fora do padrão no kernel e os erros dele precederam a trava de 23:22.
   Recomendação (decisão do Matheus): ligar o `android` só quando for usar o celular, ou levá-lo a uma VM pequena separada.
 
+## Hermes 1.0.7 (18/12, Matheus: "Vamos tentar", "Começa")
+A oficial passou da 0.22.2 para a 1.0.7. O que mudou para nós: o navegador virou uma ferramenta só, o `browser_exec`
+(código Python com as funções do browser-harness: `goto_url`, `js`, `click_at_xy`, `fill_input`, `press_key`,
+`capture_screenshot`...); as `browser_navigate/snapshot/click/type/press/console/vision` saíram.
+- **Travas:** `navegador_codigo.py` lê o código antes de rodar (leitura ou ação, cliques, segredos); `navegador_aba.py`
+  acha a aba da conversa (sessão do harness) para o endereço e o rótulo do clique na aprovação. Senha do cofre só como
+  `fill_input("<campo de senha>", "§§secret(NOME)")`, e só num campo de senha de verdade; código "livre" (os, open,
+  subprocess) é recusado no navegador (use o terminal).
+- **Imagem:** `imagem/` parte da v1.0.7 com os patches `cloudflare` e `sessao_por_conversa` (uma aba por conversa e
+  uma por rotina, `cron-<job>`).
+- **Skills e rotinas:** as 17 skills e as 5 rotinas do navegador reescritas para o `browser_exec` (ressemeadas com
+  `ressemear: hermes-1`; a versão do curador fica em `skills_antigas/`).
+- **Testado antes numa cópia ao lado** (`/opt/hermes-teste`, navegador .240): ponte, 27 ferramentas, leitura de página
+  com aba própria, Cloudflare, rotina "Prospecção buscar" inteira, rótulo do clique e página da aba ao vivo.
+- **Voltar à 0.22.2:** reverter o commit da troca e `implantar.py --hermes` (a imagem `agentepessoal/hermes:fa92c851628a`
+  fica na VM).
+
 ## Decisões do Matheus (23/10)
 1. Convidados (ilia, will) e o login da Fernanda: **continuam**.
 2. Android virtual (celular, tela ao vivo): **continua**.

@@ -1,9 +1,11 @@
 ---
 name: celular
 description: "Controlar o celular Android virtual do usuário: instalar e abrir apps, tocar, deslizar, digitar e jogar, com a ferramenta celular (ação + texto da tela num passo só)."
-version: 1.0.0
-adaptada_hermes: 2026-10-23
+version: 2.0.0
+adaptada_hermes: 2026-12-18
+ressemear: hermes-1
 origem_a0: 1.0.0
+atualizada: 2026-12-18
 tags: ["android", "celular", "app", "jogo", "adb", "phone"]
 trigger_patterns:
   - "celular"
@@ -39,7 +41,7 @@ Leva cerca de 0,5–2 s. Telas sem texto (jogo, foto, vídeo) já vêm com uma i
 
 Se vier **NÃO MUDOU**, a ação não fez nada: **não repita a mesma ação** — escolha outra. Para dezenas de passos repetidos (jogos), escreva um script com a skill **piloto-rapido**.
 
-Use o celular só para o que é de celular (app Android, pedido explícito). Para sites e programas, prefira o navegador do computador (`browser_navigate`, `browser_snapshot` etc.).
+Use o celular só para o que é de celular (app Android, pedido explícito). Para sites e programas, prefira o navegador do computador (ferramenta `browser_exec`, skill navegador-leitura-e-rolagem).
 
 ## Terminal (só para o que a ferramenta não faz)
 

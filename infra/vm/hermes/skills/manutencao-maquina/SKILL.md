@@ -1,9 +1,11 @@
 ---
 name: manutencao-maquina
 description: "Cuidar da memória e do navegador da máquina do agente: quando fechar abas, o que a limpeza automática já faz, como ver se a máquina está apertada e o que fazer se travar. Use antes de tarefas longas de navegador e quando o Matheus disser que o agente está lento ou travou."
-version: 1.0.0
-adaptada_hermes: 2026-10-23
+version: 2.0.0
+adaptada_hermes: 2026-12-18
+ressemear: hermes-1
 origem_a0: 1.0.0
+atualizada: 2026-12-18
 tags: ["manutenção", "memória", "navegador", "abas", "lento", "travou", "limpeza"]
 trigger_patterns:
   - "lento"
@@ -31,8 +33,8 @@ ficavam abertas para sempre. Em 10/10 chegaram a 75 processos do Chromium (11,8 
 
 ## O que você faz
 
-- **Uma aba por tarefa.** Para ir a outra página, use `browser_navigate` com o novo endereço na mesma aba, em vez de
-  abrir outra. Não deixe abas "para depois".
+- **Uma aba por tarefa.** Para ir a outra página, use `goto_url(<novo endereço>)` no `browser_exec`, na mesma aba, em
+  vez de abrir outra com `new_tab`. Não deixe abas "para depois" (`list_tabs()` mostra as abertas).
 - **Antes de uma tarefa longa de navegador** (busca de leads, análise de anúncios), confira a memória com `terminal`:
   `free -m` (coluna "available"). Abaixo de 3 GB, não comece antes de liberar memória (veja abaixo).
 

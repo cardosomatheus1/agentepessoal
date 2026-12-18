@@ -1,11 +1,11 @@
 ---
 name: prospeccao-instagram
 description: "Como fazer a prospecção da Raiz Connect pela conta @raiz.connect no navegador: achar e avaliar leads, aquecer (seguir, curtir, comentar), mandar mensagens no Direct, ler e registrar respostas, sempre pela ferramenta prospeccao. Vale para as rodadas agendadas e para pedidos avulsos do Matheus."
-version: 5.6.0
-adaptada_hermes: 2026-10-23
+version: 6.0.0
+adaptada_hermes: 2026-12-18
 origem_a0: 5.5.0
-atualizada: 2026-11-14
-ressemear: continuacao-curta-1411
+atualizada: 2026-12-18
+ressemear: hermes-1
 tags: ["instagram", "prospecção", "prospeccao", "raiz connect", "leads", "direct"]
 trigger_patterns:
   - "prospec"
@@ -23,6 +23,10 @@ trigger_patterns:
 A ferramenta `prospeccao` decide o quê e quando (limites, prazos, quem recebe o quê, pausas) e entrega o texto exato
 de cada ação. O playbook (`prospeccao` acao "playbook") tem as regras comerciais, os modelos e os fatos sobre a Raiz:
 leia-o inteiro antes do primeiro texto de cada rodada. Esta skill ensina o como: o navegador e a ordem das chamadas.
+
+O navegador é o `browser_exec` (funções e regras na skill navegador-leitura-e-rolagem): primeira linha do código é
+`# <passo>` (honesto: "# Clica em Seguir no perfil @fulano"), ler e agir em chamadas separadas, e depois de agir ler de
+novo para conferir.
 
 Todo texto passa por um revisor automático; nada vai ao Matheus para aprovar. Reprovado volta com "REESCREVA" e o
 motivo: corrija exatamente isso e mande de novo só esse item (mensagem: `propor`, até 3 versões por perfil e tipo no
@@ -46,13 +50,14 @@ do dia, um envio por mensagem dele. Não diga "deixo para amanhã" a uma ordem d
 - **Limite de consulta** ("http 429" na resposta de um script, sem clique seu): a ferramenta registra sozinha; se ela
   não avisou, chame `limite_consulta`. Até o dia seguinte, nenhum script e nenhum perfil aberto para avaliar (abrir o
   perfil de quem vai receber mensagem continua valendo). **Na dúvida entre bloqueio e limite, é bloqueio.**
-- **Leia a página:** depois de navegar, leia o conteúdo (`browser_snapshot`, com full=true para o texto inteiro) e
-  decida só pelo que leu. Clique que falha (referência não encontrada): a página mudou; leia de novo e use a
-  referência nova, ou vá pelo endereço (perfil: https://www.instagram.com/<@>/). Nunca repita a mesma referência; só
-  desista depois de recarregar a página uma vez. Pop-up ("Ativar notificações", "Salvar suas informações de login",
+- **Leia a página:** depois de navegar, leia o conteúdo (`js("document.body.innerText")`, em fatias se for longo) e
+  decida só pelo que leu. Para clicar, ache o elemento pelo texto no DOM e use as coordenadas dessa leitura
+  (`click_at_xy`). Clique que falha (elemento não achado, clique sem efeito): a página mudou; leia de novo e use as
+  coordenadas novas, ou vá pelo endereço (perfil: https://www.instagram.com/<@>/). Nunca repita o mesmo clique nas
+  mesmas coordenadas; só desista depois de recarregar a página uma vez. Pop-up ("Ativar notificações", "Salvar suas informações de login",
   cookies): feche com "Agora não".
 - **O que conta como visto:** só o que está escrito (legenda, texto na arte, nome e preço do produto, bio, cardápio,
-  destaque). O print (`browser_vision`) serve para ler o texto da arte, as reações e o que está não lido. A
+  destaque). O print (`capture_screenshot()` + `vision_analyze`) serve para ler o texto da arte, as reações e o que está não lido. A
   descrição automática do Instagram ("Pode ser uma imagem de…") não é fato. Em `base`, copie entre aspas o trecho
   escrito (dizendo se é da legenda, da arte ou da bio) e a data do post. **Último post** = o mais recente entre os 4
   primeiros da grade (até 3 podem estar fixados, e o alfinete nem sempre aparece no texto): compare as datas.
@@ -60,7 +65,7 @@ do dia, um envio por mensagem dele. Não diga "deixo para amanhã" a uma ordem d
   (playbook) e registre "demo": quem chama é o Matheus.
 - **Nunca apague mensagem** (desfazer envio) sem ordem explícita do Matheus, nem a que saiu duplicada ou cortada
   (registre como está, seção 3). Apagada por ordem dele: `apagada` (acao_id, detalhe).
-- **Tentativas têm fim:** digitar (script no Direct, `browser_type` no comentário), no máximo 2 vezes por ação. Não
+- **Tentativas têm fim:** digitar (script no Direct, `type_text` no comentário), no máximo 2 vezes por ação. Não
   deu: `resultado` ok=false (ou `comentado` ok=false) com o que viu, e siga.
 - **Esperar:** "ESPERE" diz até que horas. Espere no `terminal` com o comando que a ferramenta mostra (cerca de 3 min
   por vez; repita) e chame de novo. Se passar do início da próxima rodada, termine.
@@ -102,19 +107,20 @@ atenção do Instagram.
 
 ## 2. Ler respostas (toda rodada de execução, antes de agir)
 
-1. **Direct:** a lista de conversas NÃO aparece no texto da página (`browser_snapshot`): "Primary vazio" por ele não
-   quer dizer nada (13/10: seis conversas na tela, uma delas resposta). Por isso, toda rodada:
+1. **Direct:** a lista de conversas NÃO aparece no texto da página (`document.body.innerText`): "Primary vazio" por ele
+   não quer dizer nada (13/10: seis conversas na tela, uma delas resposta). Por isso, toda rodada:
    - abra https://www.instagram.com/direct/inbox/ e chame `prospeccao` acao "ler_direct" SEM `dados` (a ferramenta
      roda o script na própria aba; não copie JSON). Ele lê a lista de Principal, Geral e
      Solicitações (a última mensagem de cada conversa), registra as respostas de leads (o Matheus é avisado por ela),
      separa as automáticas e, quando o `contexto` pede **VARREDURA COMPLETA**, já a registra. Abra só o que ele
-     mandar abrir: clique no nome na lista (pelo print, com `browser_vision`, se a referência falhar);
-   - script com erro: abra a caixa e leia pelo print (`browser_vision`), não pelo texto;
+     mandar abrir: clique no nome na lista (coordenadas achadas pelo nome no DOM; se não achar, pelo print com
+     `capture_screenshot()` + `vision_analyze`, e clique onde o nome aparece);
+   - script com erro: abra a caixa e leia pelo print (`capture_screenshot()` + `vision_analyze`), não pelo texto;
    - notificações (https://www.instagram.com/accounts/activity/): na primeira rodada de cada turno (10h08 e 14h08), na
      última (19h38), na VARREDURA COMPLETA e quando o coração estiver acima de zero.
 2. **É fala da pessoa** quando a ÚLTIMA coisa na conversa é dela: mensagem, áudio, figurinha, ou reação (❤️, 👍) à 1ª
    mensagem, ao lembrete ou a uma pergunta nossa. A reação não vira mensagem nova: se o texto da página não mostrar, olhe
-   o print (`browser_vision`) embaixo do nosso balão; nota "reagiu com <reação> a: <começo da nossa frase>". Reação a
+   o print (`capture_screenshot()` + `vision_analyze`) embaixo do nosso balão; nota "reagiu com <reação> a: <começo da nossa frase>". Reação a
    mensagem nossa que não perguntava nada (link enviado, agradecimento, despedida): não é fala; não registre.
 3. **Resposta automática não é fala** ("Automation powered by Manychat", "já já entraremos em contato", "recebemos sua
    mensagem" segundos depois da nossa): não registre nem responda; anote só na `caixa_lida`. Se ela disser que só
@@ -163,13 +169,15 @@ saído. Só olhe a tela (a conversa ou o botão «Seguindo») e chame `resultado
    sobre o qual você tenha algo próprio a dizer. `comentar` (acao_id, texto, base) ANTES do `resultado`; publique só
    com **COMENTÁRIO APROVADO** e depois chame `comentado` (ok, detalhe). "NÃO COMENTE" ou reprovado duas vezes: siga
    sem comentário. Para publicar: abra o link do post (`https://www.instagram.com/p/<código>/`), clique em "Adicione um
-   comentário…", digite o texto EXATO com `browser_type`, **Publicar** e confira que ele aparece.
+   comentário…" (coordenadas lidas), digite o texto EXATO com `type_text("<texto>")` em outra chamada, leia de novo e
+   confira que o campo tem o texto uma vez só, clique em **Publicar** (coordenadas lidas agora) e confira que ele
+   aparece.
 5. `resultado` ok=true se SEGUIU, mesmo que o comentário falhe; no detalhe, o que saiu e o que não saiu.
 
 **Mandar no Direct** (primeira mensagem, lembrete, seguimento, resposta, parceiro)
 1. Abra sempre pelo perfil: https://www.instagram.com/<@>/ e rode o script "PARA ABRIR A CONVERSA" que a `proxima`
-   traz, com `browser_console` (expression = o script) (ele acha o botão Mensagem/Message pelo texto; não clique por
-   referência, a página se redesenha depois de carregar). "SEM BOTÃO MENSAGEM": recarregue UMA vez e rode de novo. Conversa em Solicitações ("Aceitar", "Excluir", "Bloquear"): se a ação é resposta, clique em **Aceitar** e siga.
+   traz, numa chamada de ação, com `js(<script>)` (o script passado como texto; ele acha o botão Mensagem/Message pelo
+   texto e clica; não clique por coordenada lida antes, a página se redesenha depois de carregar). "SEM BOTÃO MENSAGEM": recarregue UMA vez e rode de novo. Conversa em Solicitações ("Aceitar", "Excluir", "Bloquear"): se a ação é resposta, clique em **Aceitar** e siga.
 2. **Leia a conversa antes de digitar.** Resposta automática (seção 2) não conta como fala. Não envie, chame
    `resultado` ok=false com o que viu e siga, se:
    - é primeira mensagem, lembrete, seguimento ou parceiro e a última coisa na conversa é da pessoa: trate pela seção 2;
@@ -180,12 +188,13 @@ saído. Só olhe a tela (a conversa ou o botão «Seguindo») e chame `resultado
    - há conversa que a ação não previa; é lembrete ou seguimento e a nossa anterior não aparece; ou o Instagram não
      deixa mandar (conta que só recebe de quem ela segue).
    A ação que falhou nunca é refeita; uma resposta nova, aprovada depois, sai normalmente.
-3. **Não digite à mão.** Clique no campo, aperte **Control+a** e depois **Backspace** (`browser_press`) para
-   apagar rascunho de tentativa anterior, e rode o script "PARA DIGITAR NO DIRECT" que a `proxima` traz, com
-   `browser_console` (expression = o script).
+3. **Não digite à mão.** Clique no campo (`click_at_xy` nas coordenadas lidas), aperte **Control+a**
+   (`press_key("a", modifiers=2)`) e depois, em outra chamada, **Backspace** (`press_key("Backspace")`) para apagar
+   rascunho de tentativa anterior, e rode o script "PARA DIGITAR NO DIRECT" que a `proxima` traz, numa chamada de
+   ação, com `js(<script>)` (o script passado como texto), imprimindo o que ele devolve.
 4. Só siga se o script devolver **OK**. "CAMPO NÃO ESTÁ VAZIO" ou "DUPLICADO": repita o passo 3 (no máximo 2 vezes no
-   total). Com OK, rode o script de **CONFERÊNCIA** que a `proxima` traz (`browser_console`) e só aperte Enter
-   (`browser_press` "Enter") se ele devolver **PODE ENVIAR** (20/10: o editor repetiu o texto depois do OK e saiu
+   total). Com OK, rode o script de **CONFERÊNCIA** que a `proxima` traz (`js(<script>)`, numa leitura) e só aperte
+   Enter (`press_key("Enter")`, em outra chamada) se ele devolver **PODE ENVIAR** (20/10: o editor repetiu o texto depois do OK e saiu
    duplicado). Outra resposta: não envie; `resultado` ok=false.
 5. **Confira:** a sua última mensagem aparece UMA vez, igual à aprovada. Saiu duplicada ou cortada: não apague;
    `resultado` ok=true com o detalhe ("saiu duplicada"), e o Matheus decide.

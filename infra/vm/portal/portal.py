@@ -295,7 +295,7 @@ PONTE_URL = os.environ.get("PORTAL_PONTE", "http://127.0.0.1:8789")  # a ponte d
 PAGINA_NAVEGADOR = AQUI / "navegador.html"
 TECLAS_NAV = {"Enter": (13, "\r"), "Backspace": (8, ""), "Tab": (9, "\t"), "Escape": (27, "")}
 PRONTO = ("(Ele resolveu o que você pediu na tela do navegador, pelo botão \"Resolver aqui\" do Telegram. Leia a página de "
-          "novo (browser_snapshot), confira se ficou certo e siga com a tarefa; se não ficou, diga o que falta.)")
+          "novo, confira se ficou certo e siga com a tarefa; se não ficou, diga o que falta.)")
 TAMANHO = "(() => [innerWidth, innerHeight])()"
 PRONTOS: set = set()  # os links cujo "✅ Terminei" já foi avisado
 
