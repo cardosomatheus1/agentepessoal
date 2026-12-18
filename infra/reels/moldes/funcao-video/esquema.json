@@ -1,0 +1,122 @@
+{
+ "publico": "cliente_final",
+ "nota": "Uma funcionalidade mostrada na tela de verdade, com a cara aprovada pelo Matheus em 18/12 (o Reels de exemplo do HyperFrames): a dor numa cena escura com a palavra-chave em serifada, depois 1 a 3 telas reais num painel claro, a câmera mergulhando no ponto que importa com um anel aceso e a frase que explica embaixo. Curto: 18 a 40 s.",
+ "formatos": [
+  "reel"
+ ],
+ "voz": "sim",
+ "musica": "tecnologica",
+ "musica_sob_voz": true,
+ "campos": {
+  "contexto": {
+   "tipo": "texto",
+   "max": 34,
+   "obrigatorio": false,
+   "dica": "linha pequena acima da dor, em itálico: dono de restaurante, me diz"
+  },
+  "dor": {
+   "tipo": "texto",
+   "min": 10,
+   "max": 64,
+   "dica": "a dor como pergunta ou frase de quem vive ela: Fornecedor novo ainda vem de indicação?"
+  },
+  "dor_destaque": {
+   "tipo": "texto",
+   "max": 26,
+   "obrigatorio": false,
+   "dica": "as palavras-chave da dor, que ganham a letra de destaque (um trecho copiado igual da dor): indicação?"
+  },
+  "detalhe": {
+   "tipo": "texto",
+   "max": 96,
+   "obrigatorio": false,
+   "dica": "uma linha com o custo da dor: Horas no Google, ligação que ninguém atende e preço sem comparar."
+  },
+  "marca_texto": {
+   "tipo": "texto",
+   "max": 30,
+   "obrigatorio": false,
+   "dica": "trecho do detalhe que ganha o marca-texto (tem de estar no detalhe): Horas no Google"
+  },
+  "telas": {
+   "tipo": "lista",
+   "min": 1,
+   "max": 3,
+   "dica": "as telas reais da funcionalidade, em ordem; cada uma com o ponto que a câmera mostra",
+   "item": {
+    "imagem": {
+     "tipo": "foto",
+     "real": true,
+     "dica": "print REAL da tela do sistema (deitado 16:10, como os do catálogo), caminho relativo a midia/"
+    },
+    "chamada": {
+     "tipo": "texto",
+     "max": 30,
+     "obrigatorio": false,
+     "dica": "linha pequena acima do título: na Raiz é assim"
+    },
+    "titulo": {
+     "tipo": "texto",
+     "min": 8,
+     "max": 60,
+     "dica": "o que a pessoa faz ou vê nessa tela: Escolhe o ramo. Clica em buscar."
+    },
+    "titulo_destaque": {
+     "tipo": "texto",
+     "max": 26,
+     "obrigatorio": false,
+     "dica": "as palavras-chave do título, em destaque (um trecho copiado igual do título): buscar."
+    },
+    "legenda": {
+     "tipo": "texto",
+     "min": 10,
+     "max": 110,
+     "dica": "embaixo da tela: o que ela resolve, concreto: Procura atacadistas da sua cidade no cadastro da Receita. Só entra quem tem CNPJ ativo."
+    },
+    "destaque": {
+     "tipo": "objeto",
+     "dica": "o ponto da tela que importa, em % do print (x e y do canto de cima à esquerda); a câmera aproxima nele e o anel acende em volta. Um botão, um selo, uma coluna: até 60% de largura e de altura",
+     "campos": {
+      "x": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "y": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "largura": {
+       "tipo": "numero",
+       "min": 3,
+       "max": 60
+      },
+      "altura": {
+       "tipo": "numero",
+       "min": 2,
+       "max": 60
+      }
+     }
+    }
+   }
+  },
+  "falas": {
+   "tipo": "lista",
+   "min": 3,
+   "max": 5,
+   "item": {
+    "tipo": "texto",
+    "max": 170
+   },
+   "dica": "telas + 2 falas: a dor, uma por tela (diz o que a tela mostra), chamada; 18 a 40 s no total"
+  },
+  "nota": {
+   "tipo": "texto",
+   "max": 40,
+   "obrigatorio": false,
+   "dica": "valores de exemplo (as telas têm a empresa de demonstração)"
+  }
+ },
+ "pausa_fala": 0.5
+}

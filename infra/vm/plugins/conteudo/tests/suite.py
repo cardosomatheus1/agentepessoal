@@ -3104,11 +3104,13 @@ class Suite:
         c.carregar = lambda: {"itens": [
             {"id": "a", "data": "2026-11-01", "tipo": "CARROSSEL", "estado": "publicada", "origem": {"semana": sid, "n": 1}},
             {"id": "b", "data": "2026-11-04", "tipo": "REELS", "estado": "publicada", "origem": {"semana": sid, "n": 2}}]}
-        ok(s._moldes_vizinhos("2026-11-09") == ["demonstracao", "faca-nao-faca", "lanca-app", "passo-a-passo", "tipos-cliente"],
+        ok(s._moldes_vizinhos("2026-11-09") == ["demonstracao", "faca-nao-faca", "funcao-video", "lanca-app", "passo-a-passo", "tipos-cliente"],
            s._moldes_vizinhos("2026-11-09"))
-        ok(s._moldes_vizinhos("2026-11-13") == ["demonstracao", "faca-nao-faca", "lanca-app", "passo-a-passo", "tipos-cliente"],
+        ok(s._moldes_vizinhos("2026-11-13") == ["demonstracao", "faca-nao-faca", "funcao-video", "lanca-app", "passo-a-passo", "tipos-cliente"],
            f"a capa com contagem não volta em 14 dias; o passeio pelas telas, em 9: {s._moldes_vizinhos('2026-11-13')}")
         ok(s._moldes_vizinhos("2026-11-16") == [], "depois disso, voltam")
+        # 18/12, Matheus: "Ficou legal" (o Reels de exemplo): o funcao-video é da família do passeio pelas telas
+        ok("funcao-video" in s.TOUR and "funcao-video" in s.TELA_INTEIRA["REELS"], "funcao-video conta como passeio pelas telas")
         ok(s.capa_numerada({"ficha": {"tema": "3 mitos sobre a tela da cozinha"}}) and not s.capa_numerada({"ficha": {"tema": "O preço e o custo"}}),
            "a contagem escrita na capa pela ficha também é vista")
         irmao = {"id": "x-1", "data": "2026-11-17", "formato_pedido": "CARROSSEL", "titulo": "t", "spec": {"molde": "mito"}}

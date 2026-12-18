@@ -600,9 +600,10 @@ REGRAS_COMUNS = (
     "pela cara); título em lista numerada "
     "(\"3 sinais\", \"3 passos\") ou capa com contagem (\"3 erros que custam caro\") só um a cada 14 dias; o título não "
     "começa como o de um post recente. Vídeo mostra a funcionalidade funcionando: a dor em "
-    "uma cena e depois a tela real dela (molde lanca-app, no computador: as telas do sistema são de computador e no "
-    "celular do molde demonstracao ficam ilegíveis), com a fala dizendo o que a tela daquela cena mostra; o molde de "
-    "vídeo não repete o do Reel anterior.\n"
+    "uma cena e depois a tela real dela (molde funcao-video, curto, de 18 a 40 s: a dor numa cena escura e cada tela "
+    "num painel claro com a câmera no ponto, o estilo que o Matheus aprovou em 18/12; ou lanca-app, o comercial de um "
+    "minuto, no computador: as telas do sistema são de computador e no celular do molde demonstracao ficam ilegíveis), "
+    "com a fala dizendo o que a tela daquela cena mostra; o molde de vídeo não repete o do Reel anterior.\n"
     "- Concreto e plausível: o conteúdo da peça se apoia em número ou exemplo concreto (o produto, a quantidade, a "
     "conta), não em frase que serve para qualquer negócio; a capa, a chamada para comentar e o fecho, que são fixos do "
     "molde, não precisam de número. Valores de exemplo do tamanho de um pequeno "
@@ -1322,7 +1323,7 @@ def _formato_feed(formato: str) -> str:
     return "CARROSSEL" if str(formato).upper() == "IMAGE" else formato
 
 
-TOUR = ("lanca-app", "demonstracao")  # the videos that are a walk through the system's screens: one family
+TOUR = ("lanca-app", "demonstracao", "funcao-video")  # the videos that are a walk through the system's screens: one family
 # the moldes whose cover is a count written by the template itself ("3 erros que custam caro", "3 passos", "4 tipos de
 # cliente"): whatever the title says, the post reads as one more numbered list (11/11: asked for a question-and-answer
 # carousel, the Designer delivered faca-nao-faca and the cover came out "3 erros que custam caro")

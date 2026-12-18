@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/motor.css">
+<style>
+/* Matheus, 18/12 ("Ficou legal", sobre o Reels de exemplo feito com o HyperFrames): the pain on the dark background with
+   the key words in the accent letter, then each real screen on a light panel, the camera diving into the spot that
+   matters, a ring lighting it, and one line under it saying what it solves */
+#c0k{position:absolute;left:90px;top:560px;width:880px;height:70px;font-size:46px;color:var(--texto2)}
+#c0p{position:absolute;left:90px;top:640px;width:820px;height:430px;font-size:100px;line-height:1.04}
+#c0d{position:absolute;left:90px;top:1110px;width:820px;height:230px;font-size:50px;line-height:1.3;color:var(--texto2)}
+#c0d .mk{color:var(--sobre-destaque)}
+/* light panel per screen */
+.claro .painel{position:absolute;inset:0;background:var(--texto)}
+.claro .kk{position:absolute;left:90px;top:392px;width:880px;height:60px;font-size:40px;color:color-mix(in srgb,var(--fundo) 62%,var(--texto))}
+.claro .tt{position:absolute;left:90px;top:462px;width:900px;height:226px;font-size:78px;line-height:1.05;color:var(--fundo)}
+.claro .dest{color:color-mix(in srgb,var(--destaque) 45%,var(--fundo))}
+body.e-kit .claro .dest{color:var(--c2)}
+.claro .quadro{position:absolute;left:70px;top:712px;width:940px;height:588px;border-radius:24px;overflow:hidden;background:var(--fundo);box-shadow:0 30px 70px color-mix(in srgb,var(--fundo) 40%,transparent),0 0 0 2px color-mix(in srgb,var(--fundo) 18%,transparent)}
+.claro .quadro img{position:absolute;left:0;top:0;width:940px;height:588px;transform-origin:0 0}
+.claro .anel{position:absolute;border:6px solid var(--destaque);border-radius:16px;box-shadow:0 0 30px color-mix(in srgb,var(--destaque) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--destaque) 30%,transparent);opacity:0}
+.claro .lg{position:absolute;left:90px;top:1326px;width:820px;height:112px;font-size:38px;line-height:1.25;font-weight:600;color:color-mix(in srgb,var(--fundo) 82%,var(--texto))}
+body.f-reel #nota{bottom:auto;top:1446px;left:90px;right:auto;width:600px;height:40px;text-align:left;font-size:30px;color:color-mix(in srgb,var(--fundo) 60%,var(--texto))}
+</style></head><body><div id="palco">
+<div class="cena" id="c0"><div class="cam full">
+ <div class="mao t" id="c0k"></div>
+ <div class="tit t seg rv" id="c0p"></div>
+ <div class="t2 t" id="c0d"></div>
+</div></div>
+<div class="nota t" id="nota"></div>
+</div>
+<script src="../motor/motor.js"></script>
+<script>
+// "Função em vídeo": narrated. Scene 0 is the pain, one scene per real screen (light panel, camera dives into the
+// destaque, ring lights it, caption under it); the last line is the call (engine's final scene).
+let D = {};
+const QW = 940, QH = 588, ZMAX = 2.2;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// text with a stretch of it in the accent letter; the accent must be a piece of the text, copied exactly
+function comDestaque($m, nome, txt, dest) {
+  if (!dest) return esc(txt);
+  const i = txt.indexOf(dest);
+  if (i < 0) { $m.erro(`${nome}: o destaque precisa ser um trecho do texto, copiado igual ("${dest}" não está em "${txt}")`); return esc(txt); }
+  return esc(txt.slice(0, i)) + `<span class="dest kit-it">${esc(dest)}</span>` + esc(txt.slice(i + dest.length));
+}
+// camera that frames the destaque: zoom so the spot fills most of the frame (max ZMAX), centered, clamped to the edges
+function camera(d) {
+  const rx = d.x / 100 * QW, ry = d.y / 100 * QH, rw = d.largura / 100 * QW, rh = d.altura / 100 * QH;
+  const s = Math.max(1, Math.min(ZMAX, 0.85 * QW / rw, 0.8 * QH / rh));
+  const cx = rx + rw / 2, cy = ry + rh / 2;
+  const tx = Math.min(0, Math.max(QW - QW * s, QW / 2 - cx * s)), ty = Math.min(0, Math.max(QH - QH * s, QH / 2 - cy * s));
+  return { s, tx, ty, anel: { x: rx * s + tx - 12, y: ry * s + ty - 12, w: rw * s + 24, h: rh * s + 24 } };
+}
+Motor.molde({
+  id: 'funcao-video', formatos: ['reel'],
+  montar(F, M, $m) {
+    const { $ } = $m, n = F.telas.length;
+    if (F.falas.length !== n + 2) $m.erro(`falas: são ${n + 2} (a dor, uma por tela (${n}), chamada); vieram ${F.falas.length}`);
+    if (window.TEMPOS && window.TEMPOS.length > 1) { const dur = window.TEMPOS[window.TEMPOS.length - 1];
+      if (dur < 18 || dur > 40) $m.erro(`duração ${dur.toFixed(1)} s: o molde pede 18 a 40 s (encurte ou alongue as falas)`); }
+    F.telas.forEach((s, k) => { const d = s.destaque;
+      if (d.x + d.largura > 100.5 || d.y + d.altura > 100.5) $m.erro(`telas[${k + 1}].destaque: passa da borda da tela (x + largura e y + altura até 100)`); });
+    // 0: the pain
+    if (F.contexto) $('#c0k').textContent = F.contexto; else $('#c0k').remove();
+    $('#c0p').innerHTML = comDestaque($m, 'dor_destaque', F.dor, F.dor_destaque);
+    if (F.detalhe) {
+      let h = esc(F.detalhe);
+      if (F.marca_texto) { if (!F.detalhe.includes(F.marca_texto)) $m.erro(`marca_texto: "${F.marca_texto}" não está no detalhe`);
+        else h = esc(F.detalhe).replace(esc(F.marca_texto), `<span class="mk" id="c0m">${esc(F.marca_texto)}</span>`); }
+      $('#c0d').innerHTML = h;
+    } else $('#c0d').remove();
+    // 1..n: one light panel per screen
+    const palco = $('#palco'), nota = $('#nota');
+    D = { n, cam: [] };
+    F.telas.forEach((s, k) => {
+      const c = document.createElement('div'); c.className = 'cena claro'; c.id = 'c' + (k + 1);
+      c.innerHTML = `<div class="painel"></div>${s.chamada ? `<div class="mao t kk">${esc(s.chamada)}</div>` : ''}
+        <div class="tit t seg rv tt">${comDestaque($m, `telas[${k + 1}].titulo_destaque`, s.titulo, s.titulo_destaque)}</div>
+        <div class="quadro"><img alt="" src="${esc($m.midia(s.imagem))}"><div class="anel"></div></div>
+        <div class="t2 t seg lg">${esc(s.legenda)}</div>`;
+      palco.insertBefore(c, nota);
+      const cam = camera(s.destaque); D.cam.push(cam);
+      Object.assign(c.querySelector('.anel').style, { left: cam.anel.x + 'px', top: cam.anel.y + 'px', width: cam.anel.w + 'px', height: cam.anel.h + 'px' });
+    });
+    nota.textContent = F.nota || '';
+    return { duracoes: [4.5, ...F.telas.map(() => 5.5)] };
+  },
+  quadro(t, F, $m) {
+    const { $, p, eo, eio, ini, fim } = $m, n = D.n;
+    // 0: the pain
+    $m.cena('#c0', t, 0, 0, { push: 0.03 });
+    const a0 = ini(0);
+    if ($('#c0k')) $m.entra('#c0k', t, a0 + 0.15, 0.5, 30);
+    $m.revela('#c0p', t, a0 + 0.3, 0.06);
+    if ($('#c0d')) { const d0 = a0 + Math.min(1.6, 0.35 * (fim(0) - a0)); $m.entra('#c0d', t, d0, 0.5, 40); if ($('#c0m')) $m.marcador('#c0m', t, d0 + 0.45); }
+    // 1..n: screens
+    for (let k = 1; k <= n; k++) {
+      const c = $('#c' + k); $m.cena(c, t, k, k, { trans: 'deslize', push: 0 });
+      if (c.style.visibility === 'hidden') continue;
+      const a = ini(k), d = fim(k) - a, cam = D.cam[k - 1];
+      const kk = c.querySelector('.kk'); if (kk) $m.entra(kk, t, a + 0.2, 0.45, 24);
+      $m.revela(c.querySelector('.tt'), t, a + 0.3, 0.05);
+      $m.entra(c.querySelector('.quadro'), t, a + 0.5, 0.6, 120, 0.06);
+      const z0 = a + Math.min(1.3, 0.25 * d), z = eio(p(t, z0, 1.3));
+      c.querySelector('.quadro img').style.transform = `translate(${cam.tx * z}px,${cam.ty * z}px) scale(${1 + (cam.s - 1) * z})`;
+      const an = c.querySelector('.anel'), aq = eo(p(t, z0 + 1.2, 0.4));
+      an.style.opacity = aq; an.style.transform = `scale(${1.15 - 0.15 * aq})`;
+      $m.entra(c.querySelector('.lg'), t, z0 + 0.7, 0.5, 30);
+    }
+    $('#nota').style.opacity = t >= ini(1) && t < fim(n) ? 1 : 0;
+    // the dark vignette would grey the light panels: it fades out while they are on screen
+    const vh = $('#vinheta'); if (vh) vh.style.opacity = 1 - eio(p(t, ini(1), 0.5)) * (1 - eio(p(t, fim(n), 0.5)));
+  },
+});
+</script></body></html>

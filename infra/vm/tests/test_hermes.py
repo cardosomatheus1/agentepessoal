@@ -165,6 +165,8 @@ for u in ("4qfNuwRX", "Hy9dAsTo"):  # 18/12: ideação e humanizer no marketing
     pedido = json.loads((H / "rotinas" / f"{u}.json").read_text())["pedido"]
     checa("creative-ideation" in pedido and "humanizer" in pedido and "já aplica essas melhorias" in pedido,
           f"rotina {u}: usa a ideação criativa e o humanizer")
+checa("molde funcao-video" in json.loads((H / "rotinas" / "4qfNuwRX.json").read_text())["pedido"],
+      "a semana de posts oferece o Reels no molde funcao-video (o estilo aprovado em 18/12)")
 checa("humanizer" in prosp_skill, "a prospecção passa os textos pelo humanizer")
 checa('for s in creative-ideation hyperframes; do' in sh and '"official/creative/$s" --yes' in sh
       and '[ -d "$DADOS/skills/creative/$s" ] ||' in sh, "as skills opcionais do marketing instaladas uma vez")

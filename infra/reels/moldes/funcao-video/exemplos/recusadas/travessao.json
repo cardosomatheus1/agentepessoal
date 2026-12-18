@@ -1,0 +1,46 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "contexto": "dono de restaurante, me diz",
+ "dor": "Fornecedor novo — ainda por indicação?",
+ "dor_destaque": "indicação?",
+ "detalhe": "Horas no Google, ligação que ninguém atende e preço sem comparar.",
+ "marca_texto": "Horas no Google",
+ "telas": [
+  {
+   "imagem": "../funcao-video/exemplos/telas/f-suprimentos-descoberta.jpg",
+   "chamada": "na Raiz é assim",
+   "titulo": "Escolhe o ramo. Clica em buscar.",
+   "titulo_destaque": "buscar.",
+   "legenda": "Procura atacadistas da sua cidade no cadastro da Receita. Só entra quem tem CNPJ ativo.",
+   "destaque": {
+    "x": 19.5,
+    "y": 67.5,
+    "largura": 11,
+    "altura": 4
+   }
+  },
+  {
+   "imagem": "../funcao-video/exemplos/telas/f-suprimentos-descoberta-2.jpg",
+   "titulo": "Quem tem mais chance de atender aparece primeiro.",
+   "titulo_destaque": "chance de atender",
+   "legenda": "WhatsApp, atacado como atividade principal e anos de empresa contam pontos.",
+   "destaque": {
+    "x": 29.3,
+    "y": 50.5,
+    "largura": 13.5,
+    "altura": 10
+   }
+  }
+ ],
+ "falas": [
+  "Fornecedor novo ainda vem de indicação? Horas no Google, ligação que ninguém atende e preço sem comparar.",
+  "Na Raiz Connect, você escolhe o ramo e clica em buscar. Ela procura atacadistas da sua cidade no cadastro da Receita.",
+  "E quem tem mais chance de atender aparece primeiro: WhatsApp, atacado e anos de empresa contam pontos.",
+  "Você decide quem vira fornecedor. Link na bio."
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

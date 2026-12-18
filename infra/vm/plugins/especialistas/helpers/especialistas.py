@@ -695,7 +695,10 @@ MOLDES_DA_RAIZ = {
     # of 02/12), an ad to the consumer; the owner's "expectativa e realidade" is told with frases or explica
     "reel": ("conta-mudou", "custo-escondido", "chat", "passo-a-passo",
              "faca-nao-faca", "explica", "glossario", "sabia-que", "lista-cinco", "piramide", "comparativo", "funil",
-             "pergunta-cliente", "lanca-app", "demonstracao", "oferta-completa"),
+             "pergunta-cliente", "lanca-app", "demonstracao", "oferta-completa",
+             # 18/12, Matheus ("Ficou legal", o Reels de exemplo do HyperFrames): a dor numa cena e a tela real num
+             # painel claro, com a câmera mergulhando no ponto
+             "funcao-video"),
 }
 
 

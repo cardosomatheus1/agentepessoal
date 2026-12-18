@@ -1,0 +1,59 @@
+{
+ "_marca": "nexos",
+ "_formato": "reel",
+ "contexto": "quem vende pelo WhatsApp sabe",
+ "dor": "Cliente pergunta às 23h e só tem resposta amanhã.",
+ "dor_destaque": "amanhã.",
+ "detalhe": "Até lá, ele já comprou de quem respondeu primeiro.",
+ "marca_texto": "respondeu primeiro",
+ "telas": [
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-conversas.png",
+   "titulo": "O assistente responde nas suas regras.",
+   "titulo_destaque": "suas regras.",
+   "legenda": "Preço, prazo e estoque saem do que você cadastrou. O que ele não sabe, passa para você.",
+   "destaque": {
+    "x": 17.5,
+    "y": 20.5,
+    "largura": 45,
+    "altura": 39
+   }
+  },
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-clientes.png",
+   "chamada": "e no dia seguinte",
+   "titulo": "Cada conversa vira um próximo passo.",
+   "titulo_destaque": "próximo passo.",
+   "legenda": "A lista mostra quem está quente e o que fazer com cada um.",
+   "destaque": {
+    "x": 16.5,
+    "y": 31.5,
+    "largura": 30,
+    "altura": 25
+   }
+  },
+  {
+   "imagem": "../lanca-app/exemplos/telas/nexos-pc-resultados.png",
+   "titulo": "E você vê o que voltou em venda.",
+   "titulo_destaque": "voltou em venda.",
+   "legenda": "Conversas respondidas, pedidos fechados e o que mudou depois.",
+   "destaque": {
+    "x": 17.5,
+    "y": 21.5,
+    "largura": 23,
+    "altura": 33
+   }
+  }
+ ],
+ "falas": [
+  "Cliente pergunta às onze da noite e só tem resposta amanhã. Até lá, já comprou de quem respondeu primeiro.",
+  "No Nexos, o assistente responde nas suas regras: preço, prazo e estoque saem do que você cadastrou.",
+  "No dia seguinte, cada conversa vira um próximo passo, e você sabe quem está quente.",
+  "E no fim, você vê o que voltou em venda.",
+  "Nexos. Teste pelo link da bio."
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

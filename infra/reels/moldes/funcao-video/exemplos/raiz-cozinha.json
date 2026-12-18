@@ -1,0 +1,29 @@
+{
+ "_marca": "raiz",
+ "_formato": "reel",
+ "dor": "O pedido do iFood some no meio da correria?",
+ "dor_destaque": "correria?",
+ "telas": [
+  {
+   "imagem": "../funcao-video/exemplos/telas/cozinha-kds.jpg",
+   "titulo": "Mesa e iFood na mesma tela da cozinha.",
+   "titulo_destaque": "mesma tela",
+   "legenda": "Cada pedido com o tempo correndo. O que atrasa fica em vermelho.",
+   "destaque": {
+    "x": 18.9,
+    "y": 30,
+    "largura": 39,
+    "altura": 14
+   }
+  }
+ ],
+ "falas": [
+  "O pedido do iFood some no meio da correria? E a cozinha só descobre quando o cliente reclama.",
+  "Na tela da cozinha da Raiz, o pedido da mesa e o do iFood aparecem juntos, cada um com o tempo correndo. O que atrasa fica em vermelho.",
+  "Raiz Connect. O link está na bio."
+ ],
+ "nota": "valores de exemplo",
+ "_origem": {
+  "telas": "sistema"
+ }
+}

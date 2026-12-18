@@ -477,6 +477,8 @@ class Suite:
         ok("destaque" not in spec["ficha"]["telas"][0], "na Raiz, a tela do por-dentro vai sem contorno")
         ok("pergunta-cliente" in m.moldes_da_marca(cat, "doces-da-lu", "carrossel"), "outra marca segue com ele")
         ok("expectativa" not in m.MOLDES_DA_RAIZ["reel"], "o Reel da Raiz não fecha com produto de loja \"pra você\"")
+        # 18/12, Matheus: "Ficou legal" (o Reels de exemplo do HyperFrames): o estilo vira o molde funcao-video
+        ok("funcao-video" in m.MOLDES_DA_RAIZ["reel"], "o Reel da Raiz pode sair no molde funcao-video")
 
     def t_valores_de_exemplo_nao_se_repete_no_texto(self):
         # 12/11: four "(valores de exemplo)" in the four steps of a Reel; the motor puts the note on screen

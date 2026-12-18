@@ -636,6 +636,41 @@
    "publico": "cliente_final"
   },
   {
+   "id": "funcao-video",
+   "nome": "Função em vídeo",
+   "grupo": "Ensinar",
+   "onda": 3,
+   "origem": null,
+   "situacao": "Mostra UMA funcionalidade de um sistema funcionando, em vídeo curto: a dor do dono numa cena escura e depois 1 a 3 telas reais num painel claro, com a câmera mergulhando no ponto que importa, um anel aceso e a frase do que ela resolve.",
+   "formatos": [
+    "reel"
+   ],
+   "duracao": "18 a 40 s",
+   "voz": "sim",
+   "midia": "1 a 3 prints reais do sistema, de computador e inteiros",
+   "cenas": [
+    "a dor, com a palavra-chave em destaque e um marca-texto",
+    "uma cena por tela: título, a tela, a câmera aproximando no ponto, o anel e a legenda",
+    "final"
+   ],
+   "ficha": {
+    "dor": "até 64 (destaque opcional)",
+    "detalhe": "até 96, opcional",
+    "telas": "1 a 3, com título até 60, legenda até 110 e o ponto da tela",
+    "falas": "telas + 2"
+   },
+   "diferencial": "Uma função só, curta, na tela de verdade: o estilo aprovado pelo Matheus no Reels de exemplo de 18/12.",
+   "exemplos": [
+    "Sistema de restaurante: achar fornecedor novo",
+    "Cozinha: mesa e iFood na mesma tela",
+    "Atendimento: o assistente que responde nas suas regras"
+   ],
+   "regras": [
+    "Matheus, 18/12: \"Ficou legal\" (o Reels de exemplo feito com o HyperFrames). Telas reais, com _origem; o destaque é um ponto (botão, selo, coluna), não a tela inteira."
+   ],
+   "publico": "cliente_final"
+  },
+  {
    "id": "por-dentro",
    "nome": "Por dentro do sistema",
    "grupo": "Ensinar",
