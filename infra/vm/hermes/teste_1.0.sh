@@ -30,6 +30,13 @@ liberar_cdp() {
   iptables -I DOCKER-USER -s "$ip/32" -d "$nav/32" -p tcp --dport 9223 -j ACCEPT
   iptables -I DOCKER-USER -s "$nav/32" -d "$ip/32" -m state --state ESTABLISHED,RELATED -j ACCEPT
 }
+sobrepor_skills() {  # skills-1.0/<nome> por cima de skills/agentepessoal/<nome> da cópia
+  mkdir -p "$T/data/skills/agentepessoal"
+  for s in "$AQUI"/skills-1.0/*/; do
+    n=$(basename "$s"); rm -rf "$T/data/skills/agentepessoal/$n"; cp -r "$s" "$T/data/skills/agentepessoal/$n"
+  done
+}
+
 case "${1:-}" in
 iniciar)
   docker image inspect "$IMAGEM" >/dev/null 2>&1 || docker build -q -t "$IMAGEM" "$AQUI/imagem-1.0" >/dev/null
@@ -50,12 +57,14 @@ iniciar)
     "$AQUI/config.yaml" "$T/data/config.yaml"
   install -m 644 "$AQUI/SOUL.md" "$T/data/SOUL.md"
   cp -r "$AQUI"/plugins/* "$T/data/plugins/"
-  cp -a "$D/skills" "$T/data/skills"  # as curadas de hoje; a reescrita para o browser_exec entra por ressemear
+  cp -a "$D/skills" "$T/data/skills"  # as curadas de hoje, por cima as reescritas para o browser_exec (skills-1.0)
+  sobrepor_skills
   [ -d "$D/memories" ] && cp -a "$D/memories" "$T/data/memories"
   python3 -c "import sqlite3,sys; a=sqlite3.connect(sys.argv[1]); b=sqlite3.connect(sys.argv[2]); a.backup(b); b.close()" \
     "$D/state.db" "$T/data/state.db"  # cópia consistente com o Hermes rodando
   cp -a "$D/scripts/." "$T/data/scripts/"
   rm -rf "$T/data/agentepessoal/rotinas_fonte"; cp -r "$AQUI/rotinas" "$T/data/agentepessoal/rotinas_fonte"
+  cp "$AQUI"/rotinas-1.0/*.json "$T/data/agentepessoal/rotinas_fonte/"  # as reescritas para o browser_exec
   install -m 755 "$AQUI/rotinas_aplicar.py" "$AQUI/rotina_rodar.py" "$T/data/agentepessoal/"
   chown -R 10000:10000 "$T/data"
   CDP=$(bash "$AQUI/navegador.sh" "$IMAGEM" --nome hermes-navegador-teste --ip-final 240 --renovar-perfil \
@@ -78,13 +87,17 @@ iniciar)
   chown -R 10000:10000 "$T/data/cron"  # o docker exec roda como root: a trava do cron tem de ser do Hermes
   echo "TESTE_OK $IMAGEM cdp=$CDP"
   ;;
-plugins)  # troca só os nossos plugins (desta pasta) e reinicia o Hermes de teste
+plugins)  # troca os nossos plugins, as skills e as rotinas reescritas (desta pasta) e reinicia o Hermes de teste
   rm -rf "$T/data/plugins"; mkdir -p "$T/data/plugins"; cp -r "$AQUI"/plugins/* "$T/data/plugins/"
-  chown -R 10000:10000 "$T/data/plugins"
+  sobrepor_skills
+  cp "$AQUI"/rotinas-1.0/*.json "$T/data/agentepessoal/rotinas_fonte/"
+  chown -R 10000:10000 "$T/data/plugins" "$T/data/skills" "$T/data/agentepessoal"
   docker restart hermes-teste >/dev/null
   liberar_cdp 1  # o IP pode mudar no reinício
   for i in $(seq 1 90); do curl -fsS -m 3 http://127.0.0.1:8644/health >/dev/null 2>&1 && break; sleep 2; done
   docker exec hermes-teste sh -c 'grep -h "ferramentas registradas" /opt/data/logs/agent.log | tail -1'
+  docker exec hermes-teste python3 /opt/data/agentepessoal/rotinas_aplicar.py | grep "^ROTINAS_OK" || echo "TESTE_SEM_ROTINAS"
+  chown -R 10000:10000 "$T/data/cron"
   ;;
 conferir)
   echo "container: $(docker inspect -f '{{.State.Status}} {{.Config.Image}}' hermes-teste 2>/dev/null || echo 'não existe')"

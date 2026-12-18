@@ -1,6 +1,7 @@
 """Tests of the Hermes install (infra/vm/hermes, 23/10 migration): the config loads and points the model at our proxy
 without any key in git; the persona carries the rules that hold always; the install script keeps the API server on
 the host's loopback and the live data at the same path. Run from the repository root: python3 infra/vm/tests/test_hermes.py"""
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -147,6 +148,30 @@ checa("De 1 a 3 frases, até ~300 caracteres" in prosp_skill and "nunca o catál
 login_skill = (H / "skills" / "login-sites-navegador" / "SKILL.md").read_text()
 checa("resolver_aqui" in login_skill and "tool_search" not in login_skill and "\nressemear: " in login_skill,
       "a skill de login manda usar o resolver_aqui (e é ressemeada)")
+# Hermes 1.0 (18/12): skills e rotinas reescritas para o browser_exec ficam à parte (skills-1.0/, rotinas-1.0/) e só a
+# cópia de teste as usa, até a troca; o Hermes 0.22 de hoje não pode receber instrução de ferramenta que não tem
+VELHAS_NAV = re.compile(r"browser_(navigate|snapshot|click|type|press|scroll|back|console|vision|get_images)\b")
+for d in sorted(x for x in (H / "skills-1.0").iterdir() if x.is_dir()):
+    texto = (d / "SKILL.md").read_text()
+    cab = yaml.safe_load(texto.split("---", 2)[1])
+    checa(cab.get("name") == d.name and cab.get("description") and cab.get("ressemear") == "hermes-1"
+          and (H / "skills" / d.name).is_dir(), f"skill 1.0 {d.name}: cabeçalho, ressemear hermes-1 e existe hoje")
+    checa(not VELHAS_NAV.search(texto), f"skill 1.0 {d.name} ainda cita o navegador antigo: {VELHAS_NAV.findall(texto)[:3]}")
+r10 = sorted((H / "rotinas-1.0").glob("*.json"))
+checa(len(r10) == 5, f"as 5 rotinas que usam o navegador reescritas ({len(r10)})")
+for f in r10:
+    nova, velha = json.loads(f.read_text()), json.loads((H / "rotinas" / f.name).read_text())
+    checa(set(nova) == set(velha) and {k: v for k, v in nova.items() if k not in ("pedido", "adaptada_hermes")}
+          == {k: v for k, v in velha.items() if k not in ("pedido", "adaptada_hermes")},
+          f"rotina 1.0 {f.name}: só o pedido muda")
+    checa(not VELHAS_NAV.search(nova["pedido"]) and "browser_exec" in nova["pedido"],
+          f"rotina 1.0 {f.name}: pedido no browser_exec ({VELHAS_NAV.findall(nova['pedido'])[:3]})")
+    for s in re.findall(r"§§secret\(\w+\)", nova["pedido"]):
+        checa(f'fill_input("<seletor do campo de senha>", "{s}")' in nova["pedido"], f"rotina 1.0 {f.name}: {s} só no fill_input")
+t10 = (H / "teste_1.0.sh").read_text()
+checa(subprocess.run(["bash", "-n", str(H / "teste_1.0.sh")]).returncode == 0 and "sobrepor_skills\n" in t10
+      and 'cp "$AQUI"/rotinas-1.0/*.json "$T/data/agentepessoal/rotinas_fonte/"' in t10 and "skills-1.0" not in sh
+      and "rotinas-1.0" not in sh and "/opt/hermes-teste" in t10, "a cópia de teste usa as 1.0; o subir.sh de hoje não")
 checa('install -m 644 "$AQUI/navegador.html"' in (H.parent / "portal" / "subir.sh").read_text(),
       "o portal leva a página do Navegador (tela.html do A0)")
 # fase 7: o dia de sombra numa cópia dos dados, no ensaio, com o relógio; para sozinho
