@@ -107,7 +107,7 @@ checa(Path(arquivo).read_bytes() == b"ABC" and str(arquivo).startswith(str(r.PRI
 checa(app["titulo"].endswith("Resolver aqui") and "&aba=B2" in app["url"]
       and tela.conferir(app["url"].split("t=", 1)[1].split("&")[0], SEGREDO)["contexto"] == "tg-matheus",
       f"o botão abre a aba nesta conversa: {app}")
-checa("Terminei" in texto and "browser_snapshot" in texto and "Não tente resolver" in texto,
+checa("Terminei" in texto and "leia a página de novo" in texto and "Não tente resolver" in texto,
       f"o agente espera e confere depois: {texto}")
 
 # login de teste: vai para a caixa de testes (a ponte cuida), assinado com o login dele
@@ -163,12 +163,21 @@ reg2.write_text(json.dumps({"tg-ilia": {"target_id": "A1", "used": 9}, "tgp1-mat
 checa(r.aba_da_conversa("tg-matheus", reg2) == ["SUMIU", "B2"] and r.aba_da_conversa("cron:job7:run3", reg2) == ["B2"]
       and r.aba_da_conversa("tgp2-matheus", reg2) == [] and r.aba_da_conversa("x", tmp / "nao-existe.json") == [],
       "as abas da conversa (a própria e a segunda dela; a rotina pela do job; nunca a de outra conversa)")
+# Hermes 1.0: a aba que o browser_exec desta conversa usa agora vem antes do registro antigo
+import types as _types
+nav10 = _types.ModuleType("agentepessoal_navegador_aba")
+nav10.nome_da_sessao = lambda t, args=None: "tg-matheus" if t == "tg-matheus" else ""
+nav10.alvo_da_sessao = lambda nome: "C3" if nome == "tg-matheus" else ""
+sys.modules["agentepessoal_navegador_aba"] = nav10
+checa(r.aba_da_conversa("tg-matheus", reg2) == ["C3"] and r.aba_da_conversa("cron:job7:run3", reg2) == ["B2"],
+      "1.0: a aba do browser_exec da conversa; sem ela, o registro antigo")
+del sys.modules["agentepessoal_navegador_aba"]
 nav = Navegador()
 rodar({"pedido": "Entre no 99Food"}, "tg-matheus", Ponte(), nav=nav, registro=reg2)
 checa(nav.fotos == ["B2"], f"sem aba: a desta conversa que ainda está aberta, não a primeira da lista: {nav.fotos}")
 nav, p = Navegador(), Ponte()
 texto = rodar({"pedido": "x"}, "tgp2-matheus", p, nav=nav, registro=reg2)
-checa(texto.startswith("NÃO FEITO") and "browser_navigate" in texto and not p.envios and not nav.fotos,
+checa(texto.startswith("NÃO FEITO") and "Abra a página no navegador" in texto and not p.envios and not nav.fotos,
       f"conversa sem aba própria: não manda a aba de outra conversa: {texto}")
 
 # O print vem da tela do X (com tela, o print por CDP de página com Cloudflare trava); sem ela, o do CDP

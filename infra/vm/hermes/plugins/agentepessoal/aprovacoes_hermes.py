@@ -16,6 +16,11 @@ O que é nosso de verdade e entra aqui, num gancho `pre_tool_call`:
 
 O Hermes não tem a "intenção declarada" do A0: o rótulo do elemento vem da última leitura da página (`post_tool_call`
 do browser_snapshot guarda ref → rótulo por sessão) e a página atual do último browser_navigate.
+
+Hermes 1.0 (18/12): o navegador é uma ferramenta só, o `browser_exec`, que roda código. navegador_codigo.py lê o código
+antes: o que só lê passa; o resto vai SEMPRE ao revisor (sem o filtro de palavras: um clique por coordenada não diz o
+que clica), com o passo que o agente escreveu na primeira linha, cada ação, o endereço de verdade da aba desta conversa
+e o rótulo do elemento debaixo de cada clique (navegador_aba.py).
 """
 import hashlib
 import importlib.util
@@ -162,23 +167,49 @@ def _avisar(login: str, texto: str) -> None:
         log.warning("aprovacoes: aviso não saiu: %s: %s", type(exc).__name__, exc)
 
 
+def _exec(args: dict, kw: dict, sessao: str) -> tuple:
+    """browser_exec: (só lê?, intenção para o revisor, endereço da aba) — e a página desta sessão passa a ser esse."""
+    nav = sys.modules["agentepessoal_navegador_codigo"]
+    aba_mod = sys.modules["agentepessoal_navegador_aba"]
+    analise = nav.analisar(str(args.get("code") or ""))
+    if analise["leitura"]:
+        return True, "", ""
+    aqui = aba_mod.onde(str(kw.get("task_id") or sessao), args)
+    url = aqui["url"]
+    if not url.startswith("http"):
+        url = (_paginas.get(sessao) or {}).get("url", "")
+    if url:
+        with _trava:
+            _paginas.setdefault(sessao, {"url": "", "refs": {}})["url"] = url
+    return False, nav.resumo(analise, url, aba_mod.rotulos(aqui["ws"], analise["cliques"])), url
+
+
 def checar(tool_name="", args=None, **kw):
     """Gancho `pre_tool_call`."""
     if tool_name in LEITURA or tool_name in DO_HERMES:
         return None
     args = args if isinstance(args, dict) else {}
     sessao = _sessao(kw)
+    quer_exec = ""
+    if tool_name == "browser_exec":
+        try:
+            so_le, quer_exec, _ = _exec(args, kw, sessao)
+        except Exception as exc:  # leitor fora: o revisor decide sem o resumo
+            log.warning("aprovacoes: browser_exec não lido: %s: %s", type(exc).__name__, exc)
+            so_le, quer_exec = False, f"browser_exec (código não lido: {str(exc)[:80]})"
+        if so_le:
+            return None
     rv = revisor()
     ponte = sys.modules["agentepessoal_ponte_a0"]
     login = ponte.login_da_sessao(sessao)
     nome_a0, args_a0 = _como_a0(tool_name, args)
-    quer = intencao(tool_name, args, sessao) if tool_name.startswith("browser_") else ""
+    quer = quer_exec or (intencao(tool_name, args, sessao) if tool_name.startswith("browser_") else "")
     cofre = rv.valores_do_cofre(login)
     if rv.digitando_para_alguem(nome_a0, args_a0, quer):
         motivos = rv.vazamento(args_a0, cofre)
         if motivos:
             return _barrar(motivos)
-    if not rv.precisa_revisao(nome_a0, args_a0, quer):
+    if tool_name != "browser_exec" and not rv.precisa_revisao(nome_a0, args_a0, quer):
         return None
     cfg = config()
     try:

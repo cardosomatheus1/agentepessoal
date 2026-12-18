@@ -21,6 +21,8 @@ def _sub(nome: str, arquivo: str):
     return modulo
 
 
+navegador_codigo = _sub("agentepessoal_navegador_codigo", "navegador_codigo.py")  # o que um browser_exec faz (1.0)
+navegador_aba = _sub("agentepessoal_navegador_aba", "navegador_aba.py")  # a aba de cada conversa e o elemento clicado
 cofre = _sub("agentepessoal_cofre", "cofre_hermes.py")
 uso = _sub("agentepessoal_uso", "uso_hermes.py")
 acesso = _sub("agentepessoal_acesso", "acesso_hermes.py")

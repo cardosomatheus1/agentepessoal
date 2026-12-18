@@ -1,0 +1,39 @@
+Aba própria por conversa no browser_exec (Hermes 1.0): sem `session`, o nome da sessão sai do task_id (a conversa;
+toda execução de uma rotina `cron:<job>:<run>` usa a do job). No navegador logado compartilhado (BROWSER_CDP_URL) uma
+sessão com nome ganha aba própria (_OWN_TAB_PREAMBLE da própria oficial); sem nome todas dividiriam a aba padrão.
+Substitui o abas_por_sessao.patch da 0.22.2 (as ferramentas browser_navigate/click… saíram da oficial na 0.22.7).
+Aplicado com git apply em /opt/hermes/tools sobre nousresearch/hermes-agent:v1.0.7.
+
+--- orig/browser_use_cli.py
++++ vivo/browser_use_cli.py
+@@ -848,6 +848,21 @@
+     return None
+ 
+ 
++def _hermes_sessao_do_dono(task_id: Optional[str]) -> str:
++    """agentepessoal: sem ``session``, cada conversa (e cada rotina: toda execução de ``cron:<job>:<run>`` é a do
++    job) tem a sua aba no navegador logado compartilhado. Sem isso todas dividiriam a aba padrão e uma conversa
++    navegaria por cima da outra (o mesmo dono do antigo abas_por_sessao.patch)."""
++    partes = str(task_id or "").split(":")
++    dono = f"cron-{partes[1]}" if len(partes) >= 3 and partes[0] == "cron" and partes[1] else str(task_id or "")
++    dono = re.sub(r"[^A-Za-z0-9_-]+", "-", dono).strip("-_")
++    if not dono:
++        return ""
++    if len(dono) > 64:
++        import hashlib
++        dono = dono[:47] + "-" + hashlib.sha256(dono.encode()).hexdigest()[:16]
++    return dono
++
++
+ def browser_exec(code: str, session: str = "", timeout_s: int = _DEFAULT_TIMEOUT_S,
+                  task_id: Optional[str] = None, local: bool = False):
+     """Run Python code through the browser-use CLI, and return its output"""
+@@ -857,6 +872,8 @@
+     # A direct (non-dispatch) entry meets the same allowlist, before any setup.
+     if refusal := hosted_tool_refusal("browser_exec") or _no_code_error(code):
+         return tool_error(refusal)
++    if not session:
++        session = _hermes_sessao_do_dono(task_id)
+ 
+     # The verdict is carried into the route, never re-derived: the predicate resolves DNS, so a second
+     # evaluation could relax the floor and still pick the cloud for a rebinding host.

@@ -69,6 +69,23 @@ checa(r == "tempo esgotado" and not avisos, "lote que não termina em 3 h: desis
 checa(s.terminou({"state": "error"}) and not s.terminou({"state": "running"}) and not s.terminou(None),
       "terminou: erro conta, rodando não")
 
+# estado(): o registro durável mudou de lugar na 1.0 (tools/async_delegation -> agent/subagents/background)
+for nome in ("agent", "agent.subagents", "agent.subagents.background", "tools", "tools.async_delegation"):
+    sys.modules.pop(nome, None)
+novo = types.ModuleType("agent.subagents.background")
+novo.get_durable_delegation = lambda d: {"state": "completed", "de": "1.0", "id": d}
+for nome, mod in (("agent", types.ModuleType("agent")), ("agent.subagents", types.ModuleType("agent.subagents")),
+                  ("agent.subagents.background", novo)):
+    sys.modules[nome] = mod
+checa(s.estado("x") == {"state": "completed", "de": "1.0", "id": "x"}, "1.0: lê o registro em agent.subagents.background")
+for nome in ("agent", "agent.subagents", "agent.subagents.background"):
+    sys.modules.pop(nome)
+velho = types.ModuleType("tools.async_delegation")
+velho.get_durable_delegation = lambda d: {"state": "running", "de": "0.22"}
+sys.modules["tools"] = types.ModuleType("tools")
+sys.modules["tools.async_delegation"] = velho
+checa(s.estado("x") == {"state": "running", "de": "0.22"}, "0.22: segue lendo tools.async_delegation")
+
 if falhas:
     raise SystemExit("test_subagentes_hermes: " + "; ".join(falhas))
 print("test_subagentes_hermes: ok")

@@ -25,9 +25,11 @@ _trava = threading.Lock()
 
 
 def estado(delegation_id: str) -> dict | None:
-    from tools import async_delegation  # o registro durável do próprio Hermes
-
-    return async_delegation.get_durable_delegation(delegation_id)
+    try:  # o registro durável do próprio Hermes: agent/subagents/background.py desde a 1.0
+        from agent.subagents.background import get_durable_delegation
+    except ImportError:  # 0.22: tools/async_delegation.py
+        from tools.async_delegation import get_durable_delegation
+    return get_durable_delegation(delegation_id)
 
 
 def terminou(rec: dict | None) -> bool:

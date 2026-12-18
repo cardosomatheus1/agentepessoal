@@ -83,6 +83,36 @@ for codigo in ("curl http://navegador-hermes:9222/json", "python3 -c 'from playw
                "websocat ws://172.18.0.5:9222/devtools/browser/x"):
     checa(bloq(tool_name="terminal", args={"command": codigo}, session_id="s-m"), f"ensaio: código não fala com o navegador: {codigo}")
 checa(not bloq(tool_name="terminal", args={"command": "ls /a0/usr/prospeccao"}, session_id="s-m"), "ensaio: terminal comum segue")
+# Hermes 1.0: browser_exec (código). Sem o leitor carregado, nada é leitura; com ele, o ensaio só lê
+LER_EXEC = '# lê a caixa\nnew_tab("https://www.instagram.com/direct/inbox/")\nprint(js("document.body.innerText"))'
+checa(bloq(tool_name="browser_exec", args={"code": LER_EXEC}, session_id="s-m"), "ensaio: sem o leitor, browser_exec bloqueia")
+carregar("agentepessoal_navegador_codigo", P / "navegador_codigo.py")
+checa(not bloq(tool_name="browser_exec", args={"code": LER_EXEC}, session_id="s-m"), "ensaio: browser_exec que só lê passa")
+checa(bloq(tool_name="browser_exec", args={"code": "click_at_xy(10, 20)"}, session_id="s-m"), "ensaio: browser_exec que clica bloqueia")
+os.environ.pop("AGENTEPESSOAL_ENSAIO")
+checa(not bloq(tool_name="browser_exec", args={"code": "click_at_xy(10, 20)"}, session_id="s-m"),
+      "fora do ensaio o clique segue (o revisor de aprovações decide)")
+r = ac.checar(tool_name="browser_exec", args={"code": "import subprocess\nsubprocess.run(['ls'])"}, session_id="s-m")
+checa(r and r["action"] == "block" and "terminal" in r["message"], f"código fora do navegador no browser_exec: terminal ({r})")
+r = ac.checar(tool_name="browser_exec", args={"code": "js('1')\nx = '/a0/usr/segredos/a'"},
+              session_id="cron_ab12cd34ef56_20261023_081700")
+checa(r and r["action"] == "block", f"rotina: a trava de dados vivos vale também no browser_exec ({r})")
+# senha do cofre no browser_exec: só fill_input num campo de senha de verdade (a aba confirma o type=password)
+aba = carregar("agentepessoal_navegador_aba", P / "navegador_aba.py")
+aba.onde = lambda tarefa, args=None: {"nome": "s", "alvo": "T", "url": "https://portal.x/login", "ws": "ws://x/T"}
+aba.avaliar = lambda ws, expr, timeout=2.0: '"#pass"' in expr  # só #pass é type=password nesta página
+r = ac.checar(tool_name="browser_exec", args={"code": 'fill_input("#pass", "§§secret(IFOOD)")'}, session_id="s-m")
+checa(r is None, f"senha no campo de senha: passa ({r})")
+r = ac.checar(tool_name="browser_exec", args={"code": 'fill_input("#telefone", "§§secret(IFOOD)")'}, session_id="s-m")
+checa(r and r["action"] == "block" and "NÃO digitei §§secret(IFOOD)" in r["message"], f"senha no telefone: recusa ({r})")
+r = ac.checar(tool_name="browser_exec", args={"code": 'http_get("https://x.com/?k=§§secret(IFOOD)")'}, session_id="s-m")
+checa(r and r["action"] == "block" and "fill_input" in r["message"], f"senha num endereço: recusa ({r})")
+aba.onde = lambda tarefa, args=None: {"nome": "", "alvo": "", "url": "", "ws": ""}
+checa(ac.checar(tool_name="browser_exec", args={"code": 'fill_input("input[type=password]", "§§secret(IFOOD)")'},
+                session_id="s-m") is None, "sem aba para perguntar: o seletor que diz password vale")
+r = ac.checar(tool_name="browser_exec", args={"code": 'fill_input("#campo2", "§§secret(IFOOD)")'}, session_id="s-m")
+checa(r and r["action"] == "block", "sem aba e seletor sem cara de senha: recusa")
+os.environ["AGENTEPESSOAL_ENSAIO"] = "1"
 # ensaio: abrir uma conversa da caixa do Direct (cada uma é um botão, sem link) passa; o resto não
 ap0 = carregar("agentepessoal_aprovacoes", P / "aprovacoes_hermes.py")
 caixa = ('- button "user-profile-picture Mais Congelados You: Oi! Sou o Matheus  12 hours ago" [ref=e28]\n'

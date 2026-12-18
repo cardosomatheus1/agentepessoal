@@ -9,6 +9,9 @@ Hermes trata erro ou demora dele como bloqueio):
   e o clique que só abre uma conversa da caixa do Direct). Clicar no resto, digitar, teclar, rodar JS ou CDP ficam
   bloqueados: com o perfil logado do Instagram, um clique pode seguir,
   curtir ou mandar um Direct. E o terminal/código não fala com o navegador por fora (CDP, devtools, Playwright).
+- Hermes 1.0 (18/12): o navegador é o `browser_exec` (código). No ensaio só passa o código que só lê
+  (navegador_codigo.py). Em qualquer conversa, código do browser_exec que sai do navegador (os, subprocess, open,
+  eval…) é recusado: é terminal disfarçado, sem as aprovações e as travas do terminal; use o terminal.
 """
 import importlib.util
 import json
@@ -63,7 +66,7 @@ ROTINA_PROIBIDO = re.compile(
 
 
 def checar_rotina(tool_name: str, args: dict, sessao: str):
-    if not ROTINA.match(sessao or "") or tool_name not in CODIGO:
+    if not ROTINA.match(sessao or "") or (tool_name not in CODIGO and tool_name != "browser_exec"):
         return None
     texto = json.dumps(args, ensure_ascii=False, default=str)
     if ROTINA_PROIBIDO.search(texto):
@@ -117,6 +120,26 @@ def checar(tool_name="", args=None, session_id="", task_id="", **kw):
     bloqueio_rotina = checar_rotina(tool_name, args, str(session_id or task_id or ""))
     if bloqueio_rotina:
         return bloqueio_rotina
+    if tool_name == "browser_exec":
+        analise = _analise_exec(args)
+        if analise["livre"]:
+            return _bloqueio("browser_exec é só para o navegador (as funções dele e Python de juntar texto): "
+                             f"{', '.join(analise['acoes'][:3])} sai do navegador. Para arquivo, sistema ou rede, use "
+                             "o terminal.")
+        if analise.get("segredo_fora"):
+            return _bloqueio("NÃO rodei: §§secret(...) só pode ser o texto inteiro de fill_input(<seletor do campo de "
+                             "senha>, \"§§secret(NOME)\"). Em endereço, http_get, js, type_text ou variável a senha iria "
+                             "para outro lugar. Reescreva só com fill_input no campo de senha.")
+        for seg in analise.get("segredos") or []:
+            if not _campo_de_senha(args, session_id or task_id, task_id or session_id, seg["seletor"]):
+                return _bloqueio(f"NÃO digitei {seg['texto'].strip()}: o campo {seg['seletor']!r} não é de senha. Senha do "
+                                 "cofre só em campo de senha (type=password); e-mail e usuário vão como texto normal. "
+                                 "Leia a página e use o seletor do campo de senha.")
+        if ensaio() and not analise["leitura"]:
+            return _bloqueio("Ensaio do Hermes: o navegador só lê (abrir, esperar, ler a página, rolar, print). "
+                             f"Este código age ({', '.join(analise['acoes'][:3])}): não tente de outro jeito; diga ao "
+                             "operador o que ia fazer.")
+        return None
     if ensaio():
         if tool_name == "browser_click" and abre_conversa(str(session_id or task_id or ""), args):
             return None
@@ -128,6 +151,29 @@ def checar(tool_name="", args=None, session_id="", task_id="", **kw):
             return _bloqueio("Ensaio do Hermes: o terminal e o código não falam com o navegador por fora. Use as "
                              "ferramentas browser_* (no ensaio, só leitura).")
     return None
+
+
+def _campo_de_senha(args: dict, sessao: str, tarefa: str, seletor: str) -> bool:
+    aba = sys.modules.get("agentepessoal_navegador_aba")
+    if aba is None:
+        return False
+    try:
+        aqui = aba.onde(str(tarefa or sessao or ""), args)
+        return aba.campo_de_senha(aqui.get("ws", ""), seletor)
+    except Exception:
+        return False
+
+
+def _analise_exec(args: dict) -> dict:
+    nav = sys.modules.get("agentepessoal_navegador_codigo")
+    if nav is None:  # sem o leitor, nada do browser_exec é leitura
+        return {"leitura": False, "livre": False, "acoes": ["código não lido"],
+                "segredo_fora": "§§secret(" in str(args.get("code") or "")}
+    try:
+        return nav.analisar(str(args.get("code") or ""))
+    except Exception as exc:
+        return {"leitura": False, "livre": False, "acoes": [f"código não lido ({type(exc).__name__})"],
+                "segredo_fora": "§§secret(" in str(args.get("code") or "")}
 
 
 def _jobs_do_cron() -> list:

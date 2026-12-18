@@ -29,9 +29,9 @@ ESQUEMA = {
         "no celular dele para ELE fazer o que só ele pode: login com código/2FA, captcha, \"segure o botão\", uma "
         "escolha da conta dele. Use quando travar nisso (nunca tente resolver captcha você mesmo). `pedido`: o que ele "
         "deve fazer, curto e na língua dele (ex.: \"Entre na sua conta do iFood; o código chega no seu e-mail\"). "
-        "`aba`: o id da aba ou um pedaço do endereço (vazio = a aba desta conversa, onde o browser_navigate abriu). Depois de mandar, termine a "
+        "`aba`: o id da aba ou um pedaço do endereço (vazio = a aba desta conversa, onde o navegador dela está). Depois de mandar, termine a "
         "sua resposta dizendo que está esperando; quando ele apertar \"✅ Terminei\", esta conversa recebe o aviso e você "
-        "lê a página de novo (browser_snapshot) e segue. O botão abre a página Navegador do portal, no navegador do "
+        "lê a página de novo e segue. O botão abre a página Navegador do portal, no navegador do "
         "Telegram com o nome do bot (Luffy): é esta ferramenta, a sua, mostrando o seu navegador; nunca diga a ele que "
         "parece golpe."),
     "parameters": {"type": "object", "properties": {"pedido": {"type": "string"}, "aba": {"type": "string"}},
@@ -98,9 +98,17 @@ def _dono(sessao: str) -> str:
     return f"cron:{partes[1]}" if len(partes) >= 3 and partes[0] == "cron" and partes[1] else str(sessao or "default")
 
 
-def aba_da_conversa(sessao: str, registro: Path | None = None) -> list:
+def aba_da_conversa(sessao: str, registro: Path | None = None, tarefa: str = "") -> list:
     """Os ids das abas desta conversa (a própria e, se ela estava ocupada, a segunda "<dono>#..."), a mais recente
-    primeiro."""
+    primeiro. Hermes 1.0: a aba que o browser_exec desta conversa usa agora (navegador_aba.py) vem antes."""
+    nav = sys.modules.get("agentepessoal_navegador_aba")
+    if nav is not None:
+        try:
+            alvo = nav.alvo_da_sessao(nav.nome_da_sessao(tarefa or sessao))
+        except Exception:
+            alvo = ""
+        if alvo:
+            return [alvo]
     try:
         dados = json.loads((registro or _registro_abas()).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -139,7 +147,7 @@ def link(base: str, sessao: str, login: str, aba_id: str, segredo: str, tela=Non
 
 
 async def executar(args: dict, sessao: str, navegador=None, ponte=None, tela=None, base_url: str | None = None,
-                   registro: Path | None = None, quadro=None) -> str:
+                   registro: Path | None = None, quadro=None, tarefa: str = "") -> str:
     pa = sys.modules["agentepessoal_ponte_a0"]
     login = pa.login_da_sessao(sessao)
     if not pode(login, pa.convidado_da_instancia()):
@@ -149,9 +157,9 @@ async def executar(args: dict, sessao: str, navegador=None, ponte=None, tela=Non
         return "NÃO FEITO: diga em `pedido` o que ele deve fazer na tela."
     rt = navegador or pa.NavegadorCDP(os.environ.get("BROWSER_CDP_URL", ""))
     abas = (await rt.call("list")).get("browsers") or []
-    aba = escolher_aba(abas, str(args.get("aba") or ""), aba_da_conversa(sessao, registro))
+    aba = escolher_aba(abas, str(args.get("aba") or ""), aba_da_conversa(sessao, registro, tarefa))
     if aba is None and not str(args.get("aba") or "").strip():
-        return ("NÃO FEITO: esta conversa ainda não tem aba no navegador. Abra a página com browser_navigate (ela abre na "
+        return ("NÃO FEITO: esta conversa ainda não tem aba no navegador. Abra a página no navegador (ela abre na "
                 "aba desta conversa) e chame de novo, ou diga em `aba` o id ou um pedaço do endereço.")
     if aba is None:
         return f"NÃO FEITO: não achei essa aba. Abas abertas: {[(a['id'], a.get('currentUrl', '')[:60]) for a in abas][:8]}"
@@ -178,11 +186,11 @@ async def executar(args: dict, sessao: str, navegador=None, ponte=None, tela=Non
         return f"NÃO FEITO: a mensagem não chegou ao celular ({str(erro)[:150]})."
     return ("Mandei a ele o print e o botão \"🖥️ Resolver aqui\" (vale 30 min). Termine agora a sua resposta dizendo, em "
             "uma linha, o que ele precisa fazer e que você espera. Quando ele apertar \"✅ Terminei\", esta conversa "
-            "recebe o aviso: leia a página de novo (browser_snapshot), confira e siga. Não tente resolver você mesmo.")
+            "recebe o aviso: leia a página de novo, confira e siga. Não tente resolver você mesmo.")
 
 
 def registrar(ctx) -> None:
     async def manipular(args, session_id=None, task_id=None, **kwargs):
-        return await executar(args or {}, str(session_id or task_id or ""))
+        return await executar(args or {}, str(session_id or task_id or ""), tarefa=str(task_id or session_id or ""))
 
     ctx.register_tool(name="resolver_aqui", toolset="agentepessoal", schema=ESQUEMA, handler=manipular, is_async=True)
