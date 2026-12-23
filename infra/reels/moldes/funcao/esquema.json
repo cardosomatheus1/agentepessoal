@@ -204,7 +204,7 @@
    "tipo": "texto",
    "max": 40,
    "obrigatorio": false,
-   "dica": "o botão: Chama no WhatsApp (sem ele, a chamada da marca)"
+   "dica": "o botão: Agende sua demonstração no WhatsApp (sem ele, a chamada da marca)"
   }
  }
 }
