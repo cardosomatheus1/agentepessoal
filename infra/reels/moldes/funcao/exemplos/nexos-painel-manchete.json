@@ -5,8 +5,34 @@
  "visual": "manchete",
  "capa": "Cinco abas abertas para saber como está o dia",
  "faz": "Junta os atendimentos de hoje e quem está em cada um numa tela",
- "tela": {"imagem": "../lanca-app/exemplos/telas/nexos-pc-hoje.png", "destaque": {"x": 18, "y": 14, "largura": 36, "altura": 24}},
- "exemplo": {"numero": "4", "texto": "Quatro clientes esperando retorno aparecem no topo, com o nome de quem atende cada um"},
+ "tela": {
+  "imagem": "../lanca-app/exemplos/telas/nexos-pc-hoje.png",
+  "destaque": {
+   "x": 18,
+   "y": 14,
+   "largura": 36,
+   "altura": 24
+  }
+ },
+ "exemplo": {
+  "numero": "4",
+  "texto": "Quatro clientes esperando retorno aparecem no topo, com o nome de quem atende cada um"
+ },
+ "resultado": {
+  "titulo": "Ninguém fica sem resposta até amanhã",
+  "itens": [
+   {
+    "onde": "Atendente",
+    "texto": "Abre a conversa parada direto pelo painel"
+   },
+   {
+    "onde": "Dono",
+    "texto": "Vê quem ainda espera antes de fechar o dia"
+   }
+  ]
+ },
  "fecho": "Quer ver o painel com a sua equipe?",
- "_origem": {"tela": "sistema"}
+ "_origem": {
+  "tela": "sistema"
+ }
 }

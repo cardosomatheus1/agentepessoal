@@ -8,13 +8,48 @@
  "faz": "Junta os pedidos que esperam motoboy em rotas no mapa, com um clique",
  "tela": {
   "imagem": "../funcao/exemplos/telas/f-restaurant-delivery-roteirizacao-2.jpg",
-  "destaque": {"x": 80, "y": 25.8, "largura": 9.4, "altura": 4.6}
+  "destaque": {
+   "x": 80,
+   "y": 25.8,
+   "largura": 9.4,
+   "altura": 4.6
+  }
  },
  "exemplo": {
   "numero": "3 rotas",
   "texto": "11 pedidos da sexta saem em 3 rotas, cada motoboy com os endereços de uma região"
  },
+ "resultado": {
+  "titulo": "A rota sai pronta para o motoboy",
+  "itens": [
+   {
+    "onde": "Motoboy",
+    "texto": "Recebe no WhatsApp as paradas, o mapa e quanto cobrar em cada uma"
+   },
+   {
+    "onde": "Cliente",
+    "texto": "Vê quantas entregas faltam antes da dele"
+   },
+   {
+    "onde": "Loja",
+    "texto": "Acompanha cada pedido até o motoboy marcar Entregue"
+   }
+  ],
+  "prova": {
+   "imagem": "../funcao/exemplos/telas/f-restaurant-delivery.jpg",
+   "texto": "O pedido já mostra que saiu e com quem está",
+   "destaque": {
+    "x": 19.5,
+    "y": 55.4,
+    "largura": 40,
+    "altura": 8
+   }
+  }
+ },
  "fecho": "Quer ver as rotas com os seus pedidos?",
  "convite": "Chama no WhatsApp",
- "_origem": {"tela": "sistema"}
+ "_origem": {
+  "tela": "sistema",
+  "resultado": "sistema"
+ }
 }

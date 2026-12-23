@@ -110,19 +110,19 @@ cancelava story "porque pelo plano o story de quarta chama o Reel".
   real, e o aprovado entra na agenda de verdade. Não há ação nem parâmetro na ferramenta; arquivo forjado é ignorado; a
   semana fica marcada com `ensaio`.
 
-## Legenda em 4 partes, cara variada e um assunto por post (17/12)
+## Legenda em 5 partes, cara variada e um assunto por post (17/12)
 
 Matheus, 17/12: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve. Hoje a legenda
 mistura vários assuntos antes de chegar no ponto ... Estrutura: problema concreto do dono em uma frase, o que a função
 faz em uma frase simples, exemplo prático com número ou situação real, e só então o convite"; "os carrosséis estão
 todos com a mesma cara. Variar de verdade entre posts"; "Um assunto por post". Medido: os carrosséis de 07 a 23/12 eram
 todos por-dentro (mesmo fundo escuro, mesma capa), porque a regra de 04/12 fixava esse molde.
-- **Molde `funcao`** (`infra/reels/moldes/funcao`): 4 slides na ordem da legenda (problema, o que faz com a tela real e a
-  lupa no ponto, exemplo com número, convite), com 4 caras (`visual`): foto, numero, tela, manchete; cada cara muda o
+- **Molde `funcao`** (`infra/reels/moldes/funcao`): 5 ou 6 slides na ordem da legenda (problema, o que faz com a tela real e a
+  lupa no ponto, exemplo com número, resultado, a tela que prova o resultado quando há, convite), com 4 caras (`visual`): foto, numero, tela, manchete; cada cara muda o
   fundo de cada slide (escuro, verde, lima, creme), o layout e o tamanho do título. O motor põe o logo certo em slide de
   fundo claro (`data-fundo="claro"`). O por-dentro fica como a cara "passeio", nunca logo depois de outro.
 - **Cara não repete** (`semana.visuais_vizinhos`): a cara do carrossel anterior e do seguinte vai no briefing
   (`evitar_visuais`); repetida, o código reprova.
-- **Legenda** (`semana.problemas_da_legenda`, e `_legenda_estrutura` no especialistas): 3 a 5 parágrafos, o primeiro só
-  o problema, um número antes do convite, o convite do WhatsApp no fim, até 750 letras. Legenda proposta fora disso
+- **Legenda** (`semana.problemas_da_legenda`, e `_legenda_estrutura` no especialistas): 5 ou 6 parágrafos, o primeiro só
+  o problema, o resultado antes do convite (23/12, Matheus: "parece que falta terminar o conteúdo até o final"), um número antes do convite, o convite do WhatsApp no fim, até 750 letras. Legenda proposta fora disso
   volta ao Designer; o carrossel de função com legenda fora disso é reprovado.

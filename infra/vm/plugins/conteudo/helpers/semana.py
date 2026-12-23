@@ -584,13 +584,16 @@ REGRAS_COMUNS = (
     "primeiro slide à legenda\"): uma funcionalidade só, da capa à legenda; nada de juntar outra função, dica solta ou "
     "assunto do momento que não seja dela.\n"
     "- Legenda que se entende em 3 segundos (Matheus, 17/12: \"Hoje a legenda mistura vários assuntos antes de chegar "
-    "no ponto, e quem lê fica confuso\"): quatro parágrafos curtos, nesta ordem: 1) o problema concreto do dono numa "
+    "no ponto, e quem lê fica confuso\"; 23/12: \"parece que falta terminar o conteúdo até o final\"): cinco parágrafos curtos, nesta ordem: 1) o problema concreto do dono numa "
     "frase; 2) o que a função faz numa frase simples; 3) um exemplo prático com número ou situação real (valores de "
-    "exemplo quando houver R$); 4) só então o convite (chamar no WhatsApp para agendar a demonstração). Sem rodeio, sem "
+    "exemplo quando houver R$); 4) o resultado: o que acontece depois sozinho e onde aparece (estoque, contas a pagar, "
+    "cozinha), só o que o catálogo confirma; 5) só então o convite (chamar no WhatsApp para agendar a demonstração). "
+    "O post nunca para no exemplo: quem lê precisa ver como termina. Sem rodeio, sem "
     "frase genérica, sem travessão, sem abrir com data ou clima antes do problema.\n"
     "- Carrossel (Matheus, 04/12: \"tem que explorar mais o sistema, mostrar, explicar como funciona\"; 17/12: \"os "
     "carrosséis estão todos com a mesma cara. Variar de verdade entre posts\"): mostra uma funcionalidade, nos mesmos "
-    "quatro passos da legenda (problema, o que faz com a tela real, exemplo com número, convite), no molde funcao, que "
+    "cinco passos da legenda (problema, o que faz com a tela real, exemplo com número, o resultado com a tela real onde "
+    "ele aparece, convite), no molde funcao, que "
     "tem quatro caras: foto (foto da situação na capa), numero (número grande na capa), tela (a tela real inclinada com "
     "a lupa no ponto) e manchete (só o título, enorme); ou, de vez em quando, a visita às telas (molde por-dentro). A "
     "cara não repete a do carrossel anterior nem a do seguinte, e cada cara muda o fundo, o layout e o tamanho do "
@@ -1378,7 +1381,8 @@ def problemas_da_legenda(legenda: str) -> list[str]:
     """17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve. Hoje a
     legenda mistura vários assuntos antes de chegar no ponto ... Estrutura: problema concreto do dono em uma frase, o
     que a função faz em uma frase simples, exemplo prático com número ou situação real, e só então o convite". What a
-    carousel caption breaks of that ([] when it follows it): 3 to 5 short paragraphs, the first one the problem (one or
+    carousel caption breaks of that ([] when it follows it). 23/12: "parece que falta terminar o conteúdo até o final",
+    so the result comes between the example and the invitation: 5 or 6 short paragraphs, the first one the problem (one or
     two sentences, up to 220 letters), a number before the invitation, the WhatsApp invitation at the end, up to 750
     letters. The same check as the especialistas' _legenda_estrutura, which the Designer's correction round runs."""
     legenda = str(legenda or "").strip()
@@ -1386,9 +1390,9 @@ def problemas_da_legenda(legenda: str) -> list[str]:
         return ["legenda vazia"]
     partes = [x.strip() for x in re.split(r"\n\s*\n", legenda) if x.strip()]
     erros = []
-    if not 3 <= len(partes) <= 5:
-        erros.append(f"a legenda tem {len(partes)} parágrafo(s); são quatro curtos: o problema, o que a função faz, o "
-                     "exemplo com número, o convite")
+    if not 5 <= len(partes) <= 6:
+        erros.append(f"a legenda tem {len(partes)} parágrafo(s); são cinco curtos: o problema, o que a função faz, o "
+                     "exemplo com número, o resultado (o que acontece depois e onde aparece), o convite")
     frases = [f for f in re.split(r"(?<=[.!?])\s+", partes[0]) if f.strip()]
     if len(partes[0]) > 220 or len(frases) > 2:
         erros.append("o primeiro parágrafo da legenda não é só o problema do dono numa frase")
@@ -1580,7 +1584,7 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
     legenda = briefing["legenda"] or str(d["spec"].get("legenda") or "").strip()
     if formato == "CARROSSEL" and molde in CARROSSEIS_DO_SISTEMA and (ruins := problemas_da_legenda(legenda)):
         d["critica"] = dict(d["critica"], veredito="reprova", motivos=[
-            "legenda fora da ordem que o Matheus pediu em 17/12 (problema, o que faz, exemplo com número, convite): "
+            "legenda fora da ordem que o Matheus pediu em 17/12 e 23/12 (problema, o que faz, exemplo com número, resultado, convite): "
             + "; ".join(ruins)] + list(d["critica"].get("motivos") or []))
     repetido = titulo_repetido(briefing["titulo"], dia, feed_vizinho(_fora_de(p), irmaos))
     capa = capa_numerada(d.get("spec") or {})

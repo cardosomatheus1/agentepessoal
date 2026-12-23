@@ -1171,10 +1171,11 @@ def _anotar(item_id: str, evento: dict, **campos) -> bool:
     return True
 
 
-def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None, capa: str | None = None) -> dict:
-    """The agent's redo of a pending post the advance check reproved: same id, day, hour, format and caption, new
-    files (already in S3 and in the cache), the new cover of a Reel when it has one and, for a post with its own
-    ficha, the ficha of the new version. The old check goes away, so the next pass judges the new files."""
+def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None, capa: str | None = None,
+            legenda: str | None = None) -> dict:
+    """The agent's redo of a pending post the advance check reproved: same id, day, hour and format, new files
+    (already in S3 and in the cache), the new cover of a Reel when it has one, the ficha of the new version for a post
+    with its own, and the caption only when a new one comes (23/12: the post and its caption gain the result). The old check goes away, so the next pass judges the new files."""
     with _exclusivo():
         d = carregar()
         alvo = next((i for i in d["itens"] if i["id"] == item_id), None)
@@ -1183,7 +1184,8 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
         if _reservado(alvo):
             return {"ok": False, "erro": _reservado(alvo)}
         novo = dict(alvo, arquivos=list(arquivos or []), **({"ficha": ficha} if ficha is not None else {}),
-                    **({"capa": capa} if capa is not None else {}))
+                    **({"capa": capa} if capa is not None else {}),
+                    **({"legenda": legenda} if legenda is not None else {}))
         erro = _validar_item(novo)
         if erro:
             return {"ok": False, "erro": f"{item_id}: {erro}"}
@@ -1193,10 +1195,14 @@ def refeito(item_id: str, arquivos: list, motivo: str, ficha: dict | None = None
             alvo["ficha"] = ficha
         if capa is not None:
             alvo["capa"] = capa
+        legenda_antes = alvo.get("legenda")
+        if legenda is not None:
+            alvo["legenda"] = legenda
         alvo.pop("conferido", None)
         alvo.pop("post_mudou", None)  # redone with the day's post as it is now
         _gravar(d)
-    _diario({"item": item_id, "refeito": True, "de": antes, "para": list(arquivos), "motivo": str(motivo)[:300]})
+    _diario({"item": item_id, "refeito": True, "de": antes, "para": list(arquivos), "motivo": str(motivo)[:300],
+             **({"legenda_antes": legenda_antes} if legenda is not None else {})})
     return {"ok": True, "id": item_id, "arquivos": list(arquivos)}
 
 

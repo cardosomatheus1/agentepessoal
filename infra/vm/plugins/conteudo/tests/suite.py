@@ -1587,6 +1587,19 @@ class Suite:
         reel = next(i for i in c.carregar()["itens"] if i["id"] == "reel-qua")
         ok(r["ok"] and reel["arquivos"] == ["conteudo/v3/r.mp4"] and reel["capa"] == "conteudo/v3/r-capa.jpg"
            and reel["ficha"]["titulo"] == "Raiz 2.0 narrado" and reel.get("reservado"), f"trocado, ainda reservado: {r} {reel}")
+        # 23/12, Matheus: "parece que falta terminar o conteúdo até o final": the new version may bring its caption too
+        antes = next(i for i in c.carregar()["itens"] if i["id"] == "car-sex")["legenda"]
+        novas = ["conteudo/v4/1.jpg", "conteudo/v4/2.jpg"]
+        ok(not c.refeito("car-sex", novas, "x", legenda="com emoji \U0001f600")["ok"], "a legenda nova passa pela mesma conferência")
+        ok(c.refeito("car-sex", novas, "x")["ok"] and next(i for i in c.carregar()["itens"] if i["id"] == "car-sex")["legenda"] == antes,
+           "sem legenda nova, a de antes fica")
+        ok(c.refeito("car-sex", novas, "com o resultado", legenda="Legenda nova. Chama no WhatsApp.")["ok"]
+           and next(i for i in c.carregar()["itens"] if i["id"] == "car-sex")["legenda"] == "Legenda nova. Chama no WhatsApp.", "legenda trocada")
+
+    def t_telas_sem_marca_de_cliente(self):
+        # 23/12, Matheus: "tem um desses posts aí que tem a logo da mama, que não deve aparecer"
+        indice = (Path(__file__).resolve().parents[1] / "story" / "telas" / "indice.json").read_text(encoding="utf-8")
+        ok("mamma" not in indice.lower(), "nenhuma tela do banco mostra a marca de um cliente")
 
     def t_story_que_chama_o_post_e_refeito_quando_o_post_muda(self):
         # 07/12, Matheus: "A último story falou q o carrossel mostrava uma coisa e a postagem foi outra". O story de
@@ -3203,6 +3216,7 @@ class Suite:
     LEGENDA_BOA = ("Na sexta, cada motoboy sai para um lado da cidade com um pedido só.\n\n"
                    "A roteirização da Raiz junta os pedidos que esperam motoboy em rotas no mapa, com um clique.\n\n"
                    "Exemplo: 11 pedidos da sexta saem em 3 rotas, cada motoboy com os endereços de uma região.\n\n"
+                   "Cada motoboy recebe a rota no WhatsApp, e a loja acompanha até o Entregue.\n\n"
                    "Quer ver com os seus pedidos? Chama no WhatsApp (o contato está no perfil) e agenda a demonstração.")
 
     def t_carrossel_funcao_legenda_e_cara(self):
@@ -3222,6 +3236,9 @@ class Suite:
             ok(any("primeiro parágrafo" in r for r in ruins) and any("número" in r for r in ruins), ruins)
             ok(any("convite" in r for r in s.problemas_da_legenda(self.LEGENDA_BOA.rsplit("\n\n", 1)[0])), "sem o convite no fim")
             ok(any("parágrafo" in r for r in s.problemas_da_legenda("Tudo num parágrafo só, 3 rotas. Chama no WhatsApp.")), "um parágrafo só")
+            # 23/12, Matheus: "parece que falta terminar o conteúdo até o final": the caption that stops at the example
+            partes = self.LEGENDA_BOA.split("\n\n")
+            ok(any("resultado" in r for r in s.problemas_da_legenda("\n\n".join(partes[:3] + partes[4:]))), "sem o resultado")
             sid = "s20261214-1"
             with s._exclusivo():
                 s._gravar({"id": sid, "propostas": []})
@@ -3254,7 +3271,7 @@ class Suite:
             ok(d["critica"]["veredito"] == "aprova" and d["legenda"] == self.LEGENDA_BOA, d["critica"])
             d = s._item_feed(object(), "", sid, 4, "CARROSSEL", "2026-12-18", ruim, desenho=desenho("tela", misturada))
             ok(d["critica"]["veredito"] == "reprova" and "17/12" in d["critica"]["motivos"][0], d["critica"])
-            ok("Um assunto por post" in s.REGRAS_COMUNS and "quatro parágrafos" in s.REGRAS_COMUNS, "a regra está no briefing comum")
+            ok("Um assunto por post" in s.REGRAS_COMUNS and "cinco parágrafos" in s.REGRAS_COMUNS and "nunca para no exemplo" in s.REGRAS_COMUNS, "a regra está no briefing comum")
         finally:
             s.FOCO_FUNCIONALIDADES = foco
             s._abertas = velho

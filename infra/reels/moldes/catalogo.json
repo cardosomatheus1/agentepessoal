@@ -712,17 +712,19 @@
    "grupo": "Ensinar",
    "onda": 3,
    "origem": null,
-   "situacao": "Mostra UMA funcionalidade de um sistema em quatro slides que se entendem em 3 segundos: o problema do dono, o que a função faz (com a tela real e a lupa no ponto), um exemplo com número e o convite. Quatro caras que mudam fundo, layout e título: foto, numero, tela e manchete (para quem vende software a outros negócios).",
+   "situacao": "Mostra UMA funcionalidade de um sistema em cinco ou seis slides que se entendem em 3 segundos: o problema do dono, o que a função faz (com a tela real e a lupa no ponto), um exemplo com número, o resultado (o que acontece depois, e a tela que mostra) e o convite. Quatro caras que mudam fundo, layout e título: foto, numero, tela e manchete (para quem vende software a outros negócios).",
    "formatos": [
     "carrossel"
    ],
-   "duracao": "4 slides",
+   "duracao": "5 ou 6 slides",
    "voz": "não",
-   "midia": "1 print real do sistema, de computador e inteiro; na cara foto, uma foto da situação",
+   "midia": "1 ou 2 prints reais do sistema, de computador e inteiros (o segundo prova o resultado); na cara foto, uma foto da situação",
    "cenas": [
     "capa: o problema, na cara escolhida (foto, número grande, tela inclinada com lupa ou manchete)",
     "o que a função faz numa frase, com a tela real e a lupa",
     "o exemplo com número, marcado exemplo",
+    "o resultado: o que acontece depois, lugar por lugar",
+    "a tela real em que o resultado aparece (opcional)",
     "o convite"
    ],
    "ficha": {
@@ -732,6 +734,7 @@
     "faz": "até 80",
     "tela": "imagem e destaque opcional",
     "exemplo": "número (até 7) e texto (até 110)",
+    "resultado": "título (até 62), 2 ou 3 itens (onde até 30, texto até 84) e prova opcional (outra tela, texto até 80)",
     "fecho": "até 56"
    },
    "diferencial": "Uma função só, na ordem da legenda, com cara diferente a cada post.",
@@ -741,7 +744,8 @@
     "Plataforma de atendimento: o painel do dia"
    ],
    "regras": [
-    "Matheus, 17/12: 'cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve' e 'Um assunto por post'. A cara não repete a do carrossel anterior."
+    "Matheus, 17/12: 'cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve' e 'Um assunto por post'. A cara não repete a do carrossel anterior.",
+    "Matheus, 23/12: 'parece que falta terminar o conteúdo até o final'. O post não para no exemplo: mostra o resultado, só com o que o sistema faz de verdade, e de preferência a tela em que o mesmo exemplo aparece."
    ],
    "publico": "dono"
   },

@@ -400,11 +400,11 @@
   }
  },
  "f-restaurant-cardapio.jpg": {
-  "mostra": "Cadastros > Cardápio, aba Configuração: nome 'Mamma — Massas Artesanais', logo, cores, mensagem 'Massa fresca feita na casa, todo dia.', Mostrar preços e Permitir pedidos marcados, chave PIX vazia, desconto do garçom 0%, couvert desmarcado. Nenhum item do cardápio na tela.",
+  "mostra": "Cadastros > Cardápio, aba Configuração: nome 'Pizzaria Bella Napoli', logo, cores, mensagem 'Massa fresca feita na casa, todo dia.', Mostrar preços e Permitir pedidos marcados, chave PIX vazia, desconto do garçom 0%, couvert desmarcado. Nenhum item do cardápio na tela.",
   "destaque": {
    "x": 60,
    "y": 28,
-   "o_que": "Nome e logo do cardápio Mamma"
+   "o_que": "Nome e logo do cardápio"
   }
  },
  "f-restaurant-comandas.jpg": {
@@ -536,7 +536,7 @@
   }
  },
  "f-sales-caixa.jpg": {
-  "mostra": "Vendas > Caixa (PDV Cantina Mamma), aberto em 02/12 por Patrícia Guimarães: botões Sangria, Suprimento, Pagar despesa, Fechar caixa; cartões Abertura R$ 200,00, Vendas R$ 0,00, Sangrias, Suprimentos, Saldo esperado R$ 200,00; 'Nenhuma movimentação neste caixa'.",
+  "mostra": "Vendas > Caixa (PDV Cantina), aberto em 02/12 por Patrícia Guimarães: botões Sangria, Suprimento, Pagar despesa, Fechar caixa; cartões Abertura R$ 200,00, Vendas R$ 0,00, Sangrias, Suprimentos, Saldo esperado R$ 200,00; 'Nenhuma movimentação neste caixa'.",
   "destaque": {
    "x": 67,
    "y": 12,
@@ -576,7 +576,7 @@
   }
  },
  "f-sales-venda-rapida-produtos.jpg": {
-  "mostra": "Vendas > Venda rápida, aba Produtos (Cantina Mamma): aviso 'Falta dados da empresa para emitir a NFC-e'; busca/bipar produto; filtros Kits/Massas frescas/Massas recheadas/Molhos/Pratos prontos/Serviços; grade de botões com preço e estoque; carrinho vazio com FINALIZAR.",
+  "mostra": "Vendas > Venda rápida, aba Produtos (Cantina): aviso 'Falta dados da empresa para emitir a NFC-e'; busca/bipar produto; filtros Kits/Massas frescas/Massas recheadas/Molhos/Pratos prontos/Serviços; grade de botões com preço e estoque; carrinho vazio com FINALIZAR.",
   "destaque": {
    "x": 46,
    "y": 62,

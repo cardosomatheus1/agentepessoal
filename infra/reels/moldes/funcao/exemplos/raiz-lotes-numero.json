@@ -3,12 +3,35 @@
  "_formato": "carrossel",
  "funcionalidade": "Lotes e validade",
  "visual": "numero",
- "capa_numero": {"valor": "3 kg", "rotulo": "de muçarela no lixo porque venceu no fundo"},
+ "capa_numero": {
+  "valor": "3 kg",
+  "rotulo": "de muçarela no lixo porque venceu no fundo"
+ },
  "capa": "O pacote novo vai para a frente e o antigo vence no fundo",
  "faz": "Guarda o lote e a validade de cada entrada e mostra o que vence primeiro",
- "tela": {"imagem": "../funcao/exemplos/telas/f-estoque-estoque-lotes.jpg"},
- "exemplo": {"numero": "2 dias", "texto": "A muçarela do lote de segunda vence em 2 dias e aparece no topo da lista para usar antes"},
+ "tela": {
+  "imagem": "../funcao/exemplos/telas/f-estoque-estoque-lotes.jpg"
+ },
+ "exemplo": {
+  "numero": "2 dias",
+  "texto": "A muçarela do lote de segunda vence em 2 dias e aparece no topo da lista para usar antes"
+ },
+ "resultado": {
+  "titulo": "O antigo sai antes e não vai para o lixo",
+  "itens": [
+   {
+    "onde": "Estoque",
+    "texto": "A baixa usa primeiro o lote que vence antes"
+   },
+   {
+    "onde": "Aviso",
+    "texto": "O sistema avisa sozinho quando um lote está perto de vencer"
+   }
+  ]
+ },
  "fecho": "Quer ver isso com os seus insumos?",
  "convite": "Chama no WhatsApp",
- "_origem": {"tela": "sistema"}
+ "_origem": {
+  "tela": "sistema"
+ }
 }

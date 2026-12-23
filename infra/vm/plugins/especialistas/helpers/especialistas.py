@@ -152,11 +152,13 @@ O que você faz:
   "antes" são cena de humor, não depoimento (11/11: todo POV morria nessa regra). Julgue se a piada é de
   identificação, se a conta fecha e se nada debocha do cliente.
 - Carrossel funcao (17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema
-  resolve"; "Um assunto por post"): quatro slides na ordem da legenda (o problema, o que a função faz com a tela real e a
-  lupa no ponto, um exemplo com número marcado "exemplo", o convite). A lupa é um pedaço ampliado da mesma tela real, que
+  resolve"; "Um assunto por post"; 23/12: "parece que falta terminar o conteúdo até o final"): cinco ou seis slides na ordem da
+  legenda (o problema, o que a função faz com a tela real e a lupa no ponto, um exemplo com número marcado "exemplo", o
+  resultado: o que acontece depois e onde, de preferência seguido da tela real que mostra isso, o convite). A lupa é um pedaço ampliado da mesma tela real, que
   aparece inteira ao lado: vale. A foto da capa (cara foto) é cena da situação, não tela. Reprove se a peça mistura
   outra função ou outro assunto, se a frase do "o que faz" não é simples, se o exemplo não tem número ou situação real,
-  e se a legenda não segue a ordem problema, o que faz, exemplo, convite. A cara (foto, numero, tela, manchete) muda de
+  se o post para no exemplo sem mostrar o resultado, se o resultado promete o que o catálogo não diz ou não continua o
+  mesmo exemplo, e se a legenda não segue a ordem problema, o que faz, exemplo, resultado, convite. A cara (foto, numero, tela, manchete) muda de
   propósito de um carrossel para o outro.
 - No carrossel por-dentro (04/12, Matheus: "tem que explorar mais o sistema, mostrar, explicar como funciona"), o
   contorno colorido sobre a tela (quando há) marca o ponto que a explicação cita: é a tela inteira com um realce, não
@@ -906,16 +908,18 @@ def _legenda_estrutura(spec: dict) -> list[str]:
     """17/12, Matheus: "cada post tem que deixar óbvio em 3 segundos o que a função faz e qual problema resolve. Hoje a
     legenda mistura vários assuntos antes de chegar no ponto ... Estrutura: problema concreto do dono em uma frase, o
     que a função faz em uma frase simples, exemplo prático com número ou situação real, e só então o convite". The
-    caption of a feed piece: 3 to 5 short paragraphs, the first one short (the problem), a number before the
+    caption of a feed piece (23/12: "parece que falta terminar o conteúdo até o final", so the result comes before the
+    invitation): 5 or 6 short paragraphs, the first one short (the problem), a number before the
     invitation, nothing long."""
     legenda = str(spec.get("legenda") or "").strip()
     if not legenda:
         return []
     partes = [p.strip() for p in re.split(r"\n\s*\n", legenda) if p.strip()]
     erros = []
-    if not 3 <= len(partes) <= 5:
-        erros.append(f"ficha: a legenda tem {len(partes)} parágrafo(s); são quatro curtos, nesta ordem: o problema do "
-                     "dono numa frase, o que a função faz numa frase, o exemplo com número, o convite (Matheus, 17/12)")
+    if not 5 <= len(partes) <= 6:
+        erros.append(f"ficha: a legenda tem {len(partes)} parágrafo(s); são cinco curtos, nesta ordem: o problema do "
+                     "dono numa frase, o que a função faz numa frase, o exemplo com número, o resultado (o que acontece "
+                     "depois e onde aparece), o convite (Matheus, 17/12 e 23/12)")
     frases = [f for f in re.split(r"(?<=[.!?])\s+", partes[0]) if f.strip()]
     if len(partes[0]) > 220 or len(frases) > 2:
         erros.append("ficha: o primeiro parágrafo da legenda tem de ser só o problema concreto do dono, numa frase (até "
@@ -1214,12 +1218,16 @@ def telas_do_sistema(formato: str = "") -> str:
                 "que a função faz e qual problema resolve\"; \"Um assunto por post\"): \"capa\" é o problema concreto do "
                 "dono numa frase; \"faz\" é o que a função faz numa frase simples; \"tela\" é uma tela acima (caminho "
                 "em \"imagem\") com \"destaque\" no ponto que a frase cita (vira a lupa; meça na imagem anexa); "
-                "\"exemplo\" traz um número curto e a situação com ele; \"fecho\" é o convite em pergunta curta. "
+                "\"exemplo\" traz um número curto e a situação com ele; \"resultado\" conta como a história termina (23/12, "
+                "Matheus: \"parece que falta terminar o conteúdo até o final\"): \"titulo\" e 2 ou 3 \"itens\", cada um "
+                "com \"onde\" (estoque, contas a pagar, cozinha) e \"texto\" (o que acontece lá sozinho), só o que o "
+                "catálogo confirma, e, sempre que houver, \"prova\": outra tela acima, diferente da de \"tela\", em que "
+                "o mesmo exemplo aparece, com \"destaque\" nele; \"fecho\" é o convite em pergunta curta. "
                 "Escolha a cara em \"visual\": foto (uma foto do banco da situação do problema, em \"foto\"), numero "
                 "(um número grande na capa, em \"capa_numero\"), tela (a tela inclinada com a lupa na capa) ou manchete "
                 "(só o título, enorme); nunca a cara listada em evitar_visuais do briefing. Tudo é da mesma "
-                "funcionalidade, do primeiro slide à legenda. A legenda segue a mesma ordem, em quatro parágrafos "
-                "curtos: o problema numa frase, o que a função faz numa frase, o exemplo com número, o convite. "
+                "funcionalidade, do primeiro slide à legenda. A legenda segue a mesma ordem, em cinco parágrafos "
+                "curtos: o problema numa frase, o que a função faz numa frase, o exemplo com número, o resultado, o convite. "
                 "De vez em quando (nunca logo depois de outro), a visita às telas no molde por-dentro: cada item de \"telas\" é uma tela acima (caminho no campo "
                 "\"imagem\"), na ordem em que o dono usaria, com \"nome\" (onde fica no menu da tela), \"titulo\" (o que "
                 "ela faz por ele) e \"explicacao\" (como funciona, só o que a tela mostra, dizendo onde olhar: no alto, "

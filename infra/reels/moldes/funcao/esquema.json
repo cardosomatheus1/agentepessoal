@@ -72,10 +72,26 @@
      "obrigatorio": false,
      "dica": "o ponto da tela que a frase cita, em % da tela (x e y do canto de cima à esquerda): vira a lupa; obrigatório no visual tela",
      "campos": {
-      "x": {"tipo": "numero", "min": 0, "max": 100},
-      "y": {"tipo": "numero", "min": 0, "max": 100},
-      "largura": {"tipo": "numero", "min": 4, "max": 40},
-      "altura": {"tipo": "numero", "min": 3, "max": 40}
+      "x": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "y": {
+       "tipo": "numero",
+       "min": 0,
+       "max": 100
+      },
+      "largura": {
+       "tipo": "numero",
+       "min": 4,
+       "max": 40
+      },
+      "altura": {
+       "tipo": "numero",
+       "min": 3,
+       "max": 40
+      }
      }
     }
    }
@@ -95,6 +111,86 @@
      "min": 20,
      "max": 110,
      "dica": "a situação com o número: 11 pedidos da sexta viram 3 rotas, cada motoboy com uma região"
+    }
+   }
+  },
+  "resultado": {
+   "tipo": "objeto",
+   "dica": "o fim da história: o que acontece depois, por causa da função, até o dono não ter mais o problema da capa",
+   "campos": {
+    "titulo": {
+     "tipo": "texto",
+     "min": 12,
+     "max": 62,
+     "dica": "o resultado numa frase: Uma nota, e três lugares já ficam prontos"
+    },
+    "itens": {
+     "tipo": "lista",
+     "min": 2,
+     "max": 3,
+     "dica": "onde o resultado cai, na ordem em que acontece; só o que o catálogo diz que o sistema faz",
+     "item": {
+      "tipo": "objeto",
+      "campos": {
+       "onde": {
+        "tipo": "texto",
+        "min": 3,
+        "max": 30,
+        "dica": "o lugar: Estoque, Contas a pagar, Cozinha"
+       },
+       "texto": {
+        "tipo": "texto",
+        "min": 15,
+        "max": 84,
+        "dica": "o que acontece ali: a mercadoria entra e o custo médio é refeito"
+       }
+      }
+     }
+    },
+    "prova": {
+     "tipo": "objeto",
+     "obrigatorio": false,
+     "dica": "a tela real onde o resultado aparece (outra tela, não a do o que faz); use sempre que houver",
+     "campos": {
+      "imagem": {
+       "tipo": "foto",
+       "real": true,
+       "dica": "a tela real do sistema, de computador e inteira"
+      },
+      "texto": {
+       "tipo": "texto",
+       "min": 15,
+       "max": 80,
+       "dica": "o que se vê nela: A conta do frigorífico já está lá, com valor e vencimento"
+      },
+      "destaque": {
+       "tipo": "objeto",
+       "obrigatorio": false,
+       "dica": "o ponto da tela onde o resultado aparece, em % da tela: vira a lupa",
+       "campos": {
+        "x": {
+         "tipo": "numero",
+         "min": 0,
+         "max": 100
+        },
+        "y": {
+         "tipo": "numero",
+         "min": 0,
+         "max": 100
+        },
+        "largura": {
+         "tipo": "numero",
+         "min": 4,
+         "max": 40
+        },
+        "altura": {
+         "tipo": "numero",
+         "min": 3,
+         "max": 40
+        }
+       }
+      }
+     }
     }
    }
   },
