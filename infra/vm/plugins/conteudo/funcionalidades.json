@@ -677,7 +677,7 @@
  {
   "id": "cardapio-digital-qr",
   "nome": "Cardápio digital com QR Code",
-  "o_que_faz": "Cada PDV tem o seu cardápio (categorias, itens ligados aos produtos, adicionais que baixam insumo do estoque, fotos). Gera QR Codes da mesa: o cliente vê o cardápio no celular e, se você ativar Permitir pedidos, faz o pedido pela mesa. Item sem custo ou sem produto ligado é avisado.",
+  "o_que_faz": "Cada PDV tem o seu cardápio (categorias, itens ligados aos produtos, adicionais que baixam insumo do estoque, fotos). Gera QR Codes da mesa: o cliente vê o cardápio no celular e, se você ativar Permitir pedidos, faz o pedido pela mesa, que vai direto para a tela da cozinha e para a comanda. Item sem custo ou sem produto ligado é avisado.",
   "dor": "Cardápio impresso desatualizado e garçom sobrecarregado.",
   "como_mostrar": "Cadastros > Cardápio, aba QR Codes; escanear o QR com o celular e navegar no cardápio. Na aba Configuração, ligar Mostrar preços e Permitir pedidos.",
   "grupo": "gestao",
@@ -688,7 +688,7 @@
  {
   "id": "delivery-proprio",
   "nome": "Delivery próprio com link da loja",
-  "o_que_faz": "O cliente pede pelo link do cardápio, escolhe entrega ou retirada, bairro (com taxa por bairro) e forma de pagamento, podendo pagar Pix na hora, e acompanha o pedido por um link. Na loja você pausa ou retoma o delivery, lança pedido por telefone, avança cada pedido até Entregue, cancela com motivo obrigatório e vê o acerto de cada motoboy.",
+  "o_que_faz": "O cliente pede pelo link do cardápio, escolhe entrega ou retirada, bairro (com taxa por bairro) e forma de pagamento, podendo pagar Pix na hora, e acompanha o pedido por um link. Na loja você pausa ou retoma o delivery, lança pedido por telefone (que, como o do link, vai direto para a tela da cozinha e para as comandas), avança cada pedido até Entregue, cancela com motivo obrigatório e vê o acerto de cada motoboy.",
   "dor": "Pagar comissão de app em todo pedido e perder pedido de telefone.",
   "como_mostrar": "Salão e delivery > Delivery > Entregas. Mostrar Sua loja de delivery (pausa e link do cardápio), clicar em Novo pedido por telefone, avançar um pedido até Entregue e, em Entregadores, clicar em Ver acerto.",
   "grupo": "gestao",

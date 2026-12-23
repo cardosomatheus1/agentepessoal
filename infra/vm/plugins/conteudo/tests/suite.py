@@ -1596,6 +1596,13 @@ class Suite:
         ok(c.refeito("car-sex", novas, "com o resultado", legenda="Legenda nova. Chama no WhatsApp.")["ok"]
            and next(i for i in c.carregar()["itens"] if i["id"] == "car-sex")["legenda"] == "Legenda nova. Chama no WhatsApp.", "legenda trocada")
 
+    def t_o_critico_recebe_o_catalogo_da_funcao(self):
+        # 23/12: "essas funções não estão confirmadas no catálogo fornecido": o portão não mandava o catálogo
+        c = _modulo()
+        item = {"id": "x-cat", "tipo": "CARROSSEL", "arquivos": [], "legenda": "x", "origem": {"funcionalidade": "contas-a-pagar-e-receber"}}
+        ok("compras recebidas geram as contas a pagar" in c.material_do_post(item)[1]["catalogo"], "o catálogo da função vai junto")
+        ok("catalogo" not in c.material_do_post(dict(item, origem={}))[1], "sem função conhecida, nada")
+
     def t_telas_sem_marca_de_cliente(self):
         # 23/12, Matheus: "tem um desses posts aí que tem a logo da mama, que não deve aparecer"
         indice = (Path(__file__).resolve().parents[1] / "story" / "telas" / "indice.json").read_text(encoding="utf-8")

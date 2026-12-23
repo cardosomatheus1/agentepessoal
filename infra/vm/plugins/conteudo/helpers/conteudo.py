@@ -831,6 +831,18 @@ def uma_linha(motivos, limite: int = 200) -> str:
     return texto if len(texto) <= limite else texto[:limite - 1] + "…"
 
 
+def o_que_o_catalogo_diz(funcionalidade: str) -> str:
+    """What funcionalidades.json confirms about the post's feature, "" when it is not there. 23/12: the Crítico reproved
+    "a compra recebida vira conta a pagar sozinha" as not confirmed, because the gate never handed it the catalog."""
+    try:
+        d = json.loads((Path(__file__).resolve().parents[1] / "funcionalidades.json").read_text(encoding="utf-8"))
+        lista = d if isinstance(d, list) else d.get("funcionalidades", d)
+        achada = next((x for x in lista if x.get("id") == funcionalidade), None) if funcionalidade else None
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return f"o catálogo do sistema confirma sobre {achada['nome']}: {achada['o_que_faz']}" if achada else ""
+
+
 def material_do_post(item: dict) -> tuple[str, dict]:
     """(tipo, material) for criticar(): the caption, the format and the local copies of the files when they exist
     (semana.aprovar() leaves them in cache/<id>/, the same place baixar_post() uses). A Reel also brings what is
@@ -844,6 +856,8 @@ def material_do_post(item: dict) -> tuple[str, dict]:
                 "imagens": imagens}
     if (item.get("ficha") or {}).get("brief"):
         material["brief"] = str(item["ficha"]["brief"])[:1500]
+    if (certo := o_que_o_catalogo_diz((item.get("origem") or {}).get("funcionalidade", ""))):
+        material["catalogo"] = certo
     if item.get("tipo") == "REELS":
         try:
             material.update(material_do_video(item, material["imagens"]))
