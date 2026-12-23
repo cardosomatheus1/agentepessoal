@@ -43,6 +43,20 @@ STORIES = 7
 # de madrugada). O story sai antes e chama o post.
 HORA = "19:00"
 HORA_STORY = "18:30"
+# 23/12, Matheus: "Dia 24 é noite de Natal, né? O ideal seria algum post natalino, inclusive mais cedo [...] Dia 25 a
+# mesma coisa. Coisas [...] voltadas para o Natal, e não isso": às 19h destes dias as pessoas estão na ceia. O post é da
+# data, sai de manhã e não precisa mostrar uma funcionalidade. {mm-dd: (hora do post, hora do story)}
+DIAS_DE_FESTA = {"12-24": ("10:00", "11:00"), "12-25": ("09:00", "10:00"), "12-31": ("10:00", "11:00"), "01-01": ("10:00", "11:00")}
+
+
+def dia_de_festa(dia: str) -> bool:
+    return str(dia)[5:10] in DIAS_DE_FESTA
+
+
+def hora_do_dia(dia: str, formato: str) -> str:
+    """The hour a piece goes out on `dia`: the morning on a feast day, else the usual one."""
+    post, story = DIAS_DE_FESTA.get(str(dia)[5:10], (HORA, HORA_STORY))
+    return story if formato == "STORY" else post
 JANELA_DIAS = 21  # how far ahead to look for free days
 PROXY = "http://host.docker.internal:8787"  # the host holds the AWS identity; the container has none
 PONTE = Path("/a0/usr/plugins/whatsapp/helpers/ponte.py")
@@ -155,6 +169,8 @@ def conferir_funcionalidades(feed: list, stories: list, fora: str = "") -> str:
         return ""
     usadas, custo = {}, 0
     for dia, x in feed:
+        if dia_de_festa(dia) and not x.get("funcionalidade"):
+            continue
         rotulo = f"post de {_rotulo_dia(dia)} (\"{_texto(x.get('titulo'), 50)}\")"
         fid = str(x.get("funcionalidade") or "").strip()
         erro = _sem_funcionalidade(rotulo, fid)
@@ -173,7 +189,7 @@ def conferir_funcionalidades(feed: list, stories: list, fora: str = "") -> str:
                     f"{JANELA_FUNCIONALIDADE} dias. Escolha uma que ainda não apareceu")
         usadas[fid] = rotulo
     for dia, x in stories:
-        if str(x.get("layout") or "") in SEM_REFERENCIA:
+        if str(x.get("layout") or "") in SEM_REFERENCIA or (dia_de_festa(dia) and not x.get("funcionalidade")):
             continue
         rotulo = f"story de {_rotulo_dia(dia)}"
         fid = str(x.get("funcionalidade") or "").strip()
@@ -805,7 +821,7 @@ def historico_recente(agora: float | None = None, fora="") -> list[str]:
 # datas, de hypes e etc, qd for fazer o planejamento semanal"). As datas fixas e móveis saem daqui; os assuntos do
 # momento (lançamento, final, reality, show, feriado, clima) a rotina da semana pesquisa e registra em hypes.json.
 DATAS_FIXAS = (
-    ("01-01", "Ano Novo", "ressaca de fim de ano e planejamento do mês"),
+    ("01-01", "Ano Novo", "DIA DE FESTA: o post é de feliz ano novo, de manhã; nada de função do sistema nem de venda"),
     ("03-15", "Dia do Consumidor", "promoção e atendimento; o dono pensa em ação de venda"),
     ("05-01", "Dia do Trabalhador", "feriado: movimento muda, equipe de folga"),
     ("05-28", "Dia do Hambúrguer", "hamburguerias em alta: custo do burger, combo, iFood"),
@@ -817,8 +833,9 @@ DATAS_FIXAS = (
     ("10-12", "Dia das Crianças", "combo infantil, família no salão"),
     ("10-31", "Halloween", "cardápio temático e meme"),
     ("11-20", "Dia da Consciência Negra (feriado)", "NADA se posta neste dia, nem story: tema sensível (Matheus, 19/11); nenhuma peça cita a data"),
-    ("12-24", "Véspera de Natal", "encomendas, ceia, pico de pedido"),
-    ("12-31", "Réveillon", "encomendas e fechamento do ano"),
+    ("12-24", "Véspera de Natal", "DIA DE FESTA: o post e o story são de Natal (quem faz a ceia dos outros), de manhã; nada de função do sistema"),
+    ("12-25", "Natal", "DIA DE FESTA: o post é de feliz Natal para quem trabalha com comida, de manhã; nada de função do sistema nem de venda"),
+    ("12-31", "Réveillon", "DIA DE FESTA: o post é de virada do ano, de manhã; nada de função do sistema"),
 )
 CALENDARIO_DIAS = 10  # quanto à frente a seção olha
 HYPE_MAX = 8  # assuntos do momento no briefing (o resto não cabe no teto do Gestor)
@@ -1602,7 +1619,7 @@ def _item_feed(esp, nota: str, sid: str, n: int, formato: str, dia: str, p: dict
         citado = cita_concorrente(f"{briefing['titulo']} {legenda}")
         problema = c().validar_legenda(legenda) or (
             f"a legenda ou o título cita {citado}: referência inspira, nunca aparece em público" if citado else "")
-    return {"n": n, "id": f"{sid}-{n}", "data": dia, "hora": str(p.get("hora") or HORA), "titulo": briefing["titulo"],
+    return {"n": n, "id": f"{sid}-{n}", "data": dia, "hora": str(p.get("hora") or hora_do_dia(dia, formato)), "titulo": briefing["titulo"],
           "ideia": _texto(p.get("ideia"), 1200) + (f"\n\nInstrução do gestor de conteúdo (siga à risca): "
                                                    f"{_texto(p['gestor']['instrucao'], 600)}"
                                                    if isinstance(p.get("gestor"), dict) and p["gestor"].get("instrucao") else ""),
@@ -1651,7 +1668,7 @@ def _item_story(esp, sid: str, n: int, campos: dict, dia: str, itens: list, sufi
 
 def _proposta_story(sid: str, n: int, campos: dict, dia: str, d: dict, ref: dict | None = None) -> dict:
     titulo = f"{campos.get('layout', '?')}: {_texto(campos.get('manchete') or 'oferta Lucro na Mão', 100)}"
-    return {"n": n, "id": f"{sid}-{n}", "data": dia, "hora": HORA_STORY, "titulo": titulo, "ideia": "",
+    return {"n": n, "id": f"{sid}-{n}", "data": dia, "hora": hora_do_dia(dia, "STORY"), "titulo": titulo, "ideia": "",
           "formato_pedido": "STORY", "tipo": "STORY" if d["arquivos"] else "", "arquivos": d["arquivos"],
           "capa": "", "legenda": _texto(campos.get("manchete"), 200), "spec": {"story": campos},
           **({"referencia": ref} if ref else {}),
@@ -2339,7 +2356,7 @@ def criar(data: str, formato: str, dados: dict, agora: float | None = None, subi
     except ValueError:
         return {"ok": False, "erro": "data (AAAA-MM-DD) inválida"}
     canal_ = "story" if formato == "STORY" else "feed"
-    hora = HORA_STORY if formato == "STORY" else HORA
+    hora = hora_do_dia(data, formato)
     if c()._quando({"data": data, "hora": hora}) < agora + FOLGA_AUTO_MIN * 60:
         return {"ok": False, "erro": f"{data} {hora} já passou ou está perto demais para criar"}
     # 11/11: Wednesday's approved carousel was cancelled to make room for a new one, and the day ended with nothing.

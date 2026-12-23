@@ -1603,6 +1603,17 @@ class Suite:
         ok("compras recebidas geram as contas a pagar" in c.material_do_post(item)[1]["catalogo"], "o catálogo da função vai junto")
         ok("catalogo" not in c.material_do_post(dict(item, origem={}))[1], "sem função conhecida, nada")
 
+    def t_dia_de_festa_tem_post_da_data_e_de_manha(self):
+        # 23/12, Matheus: "Dia 24 é noite de Natal ... o ideal seria algum post natalino, inclusive mais cedo"
+        s = self._semana(funcionalidades=True)[1]
+        for dia in ("2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"):
+            ok(s.hora_do_dia(dia, "CARROSSEL") <= "10:00" and s.hora_do_dia(dia, "STORY") <= "11:00", f"{dia} sai de manhã")
+            ok(s.conferir_funcionalidades([(dia, {"titulo": "Feliz Natal"})], [(dia, {"layout": "frase"})]) == "", f"{dia} não pede função")
+        ok(s.hora_do_dia("2026-12-23", "IMAGE") == s.HORA and s.hora_do_dia("2026-12-23", "STORY") == s.HORA_STORY, "dia comum, hora comum")
+        ok("diga qual funcionalidade" in s.conferir_funcionalidades([("2026-12-23", {"titulo": "x"})], []), "dia comum pede função")
+        nomes = [n for _, n, _ in s.datas_na_janela(dt.date(2026, 12, 24), dt.date(2026, 12, 25))]
+        ok(nomes == ["Véspera de Natal", "Natal"], nomes)
+
     def t_telas_sem_marca_de_cliente(self):
         # 23/12, Matheus: "tem um desses posts aí que tem a logo da mama, que não deve aparecer"
         indice = (Path(__file__).resolve().parents[1] / "story" / "telas" / "indice.json").read_text(encoding="utf-8")

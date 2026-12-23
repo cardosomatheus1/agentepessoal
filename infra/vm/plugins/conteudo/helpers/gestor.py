@@ -492,7 +492,7 @@ def _erro_criar(a: dict, sim: dict, ocupado, agora: float) -> str:
         return "criar: data (AAAA-MM-DD) inválida"
     if sum(1 for i in sim if str(i).startswith("novo-")) >= MAX_CRIAR:
         return f"criar: no máximo {MAX_CRIAR} por execução"
-    hora = semana().HORA_STORY if formato == "STORY" else semana().HORA
+    hora = semana().hora_do_dia(str(a["data"]), formato)
     if c()._quando({"data": a["data"], "hora": hora}) < agora + semana().FOLGA_AUTO_MIN * 60:
         return f"criar: {a['data']} {hora} já passou ou está perto demais (desenhar e julgar leva minutos)"
     canal_ = "story" if formato == "STORY" else "feed"
